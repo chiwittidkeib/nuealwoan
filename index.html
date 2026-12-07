@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.11.17-115219">
+<meta name="app-version" content="2026.12.07-125020">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="color-scheme" content="dark">
@@ -1586,6 +1586,29 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]){padding-top:max(8
 .ghcd.warn .ghbar i{background:linear-gradient(90deg,#ea580c,#fb923c)}.ghcd.bad .ghbar i{background:linear-gradient(90deg,#dc2626,#f87171)}
 .ghinfo{font-size:13px;text-align:center;margin-bottom:6px;line-height:1.6}
 @media (max-width:520px){.ghnum b{font-size:32px}}@media (prefers-reduced-motion:reduce){.ghcd.bad{animation:none}}
+.impb{background:linear-gradient(180deg,#6d28d9,#4c1d95)!important;color:#fff!important;border-color:#4c1d95!important}
+.impopt{display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0 6px;font-weight:600;font-size:14px}.impopt label{display:flex;align-items:center;gap:6px}
+.impq{width:100%;margin:2px 0 10px}
+.impcat{margin-bottom:12px}.impch{display:flex;align-items:center;gap:8px;padding:4px 2px 6px}.impch b{font-size:15px}.impch span{font-size:12px;opacity:.7;flex:1}
+.improw{display:flex;align-items:center;gap:10px;padding:8px 10px;margin-bottom:6px;border-radius:12px;border:1.5px solid var(--line,rgba(127,127,127,.25));background:var(--surface,rgba(255,255,255,.04));cursor:pointer}
+.improw.on{border-color:#7c3aed;box-shadow:0 0 0 3px rgba(124,58,237,.18)}.improw input{width:20px;height:20px;flex:0 0 auto;accent-color:#7c3aed}
+.impim{width:52px;height:52px;flex:0 0 auto;border-radius:10px;overflow:hidden;background:var(--sunk);display:flex;align-items:center;justify-content:center}.impim img{width:100%;height:100%;object-fit:cover}.impim i{font-style:normal;font-size:10px;opacity:.6}
+.impnm{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.5}.impnm b{font-size:15px}.impnm small{font-size:12px;opacity:.75}
+.impdup{font-size:11px;font-weight:700;color:#b45309;background:rgba(245,158,11,.16);padding:2px 8px;border-radius:99px;white-space:nowrap}
+.xferbtn{background:linear-gradient(180deg,#0ea5e9,#0369a1)!important;color:#fff!important;border-color:#0369a1!important;box-shadow:0 0 12px rgba(14,165,233,.35)}
+.xfrow{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;padding:10px;margin-bottom:8px;border-radius:14px;border:1.5px solid var(--line,rgba(127,127,127,.25));background:var(--surface,rgba(255,255,255,.04))}
+.xfrow.on{border-color:#0ea5e9;box-shadow:0 0 0 3px rgba(14,165,233,.16)}.xfrow.over{border-color:#dc2626;box-shadow:0 0 0 3px rgba(220,38,38,.18)}
+.xfava{width:48px;height:48px;border-radius:12px;overflow:hidden;background:var(--sunk);display:flex;align-items:center;justify-content:center;font-size:20px}.xfava img{width:100%;height:100%;object-fit:cover}
+.xfnm{min-width:0;display:flex;flex-direction:column;gap:3px;line-height:1.5}.xfnm b{font-size:15px}.xfnm small{font-size:12px;opacity:.75}
+.xftg{font-size:13px!important;height:36px!important;min-height:0!important;padding:4px 8px!important;max-width:100%}.xftg:disabled{opacity:.45}
+.xfq{display:grid;grid-template-columns:36px 70px 36px;gap:4px;align-items:center;text-align:center}.xfq .btn{padding:0;height:36px;min-height:0}.xfin{height:36px!important;min-height:0!important;text-align:center;font-weight:800;padding:2px 4px!important;width:100%}
+.xfv{grid-column:1/-1;font-size:12px;font-weight:700;color:#0284c7}
+.xfsum{flex:1 1 100%;font-size:13px;text-align:center;margin-bottom:4px}
+@media (max-width:560px){.xfrow{grid-template-columns:44px 1fr}.xfq{grid-column:1/-1;grid-template-columns:44px 1fr 44px}}
+.xfcard{border:1.5px solid rgba(14,165,233,.45)}.xfbadge{font-size:11px;font-weight:800;color:#b45309;background:rgba(245,158,11,.18);padding:3px 10px;border-radius:99px}
+.xfkpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}.xfkpi>div{padding:10px 12px;border-radius:12px;background:var(--sunk);display:flex;flex-direction:column}.xfkpi small{font-size:12px;opacity:.8}.xfkpi b{font-size:22px}.xfkpi i{font-style:normal;font-size:12px;opacity:.7}
+.xfdays{margin:6px 0 8px;font-size:13px}.xfdays>div{display:flex;justify-content:space-between;padding:4px 2px;border-bottom:1px dashed rgba(127,127,127,.25)}
+.xflist{display:flex;flex-direction:column;gap:6px}.xfi{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--sunk);border-left:4px solid #f59e0b}.xfi.in{border-left-color:#0ea5e9}.xfi div{display:flex;flex-direction:column;min-width:0;line-height:1.5}.xfi small{font-size:12px;opacity:.75}.xfi>span{font-weight:800;white-space:nowrap}
 .kaline{padding:10px 12px;border-radius:12px;background:var(--sunk);font-weight:700;font-size:14px}.kaline.ok{background:rgba(22,163,74,.12);color:#15803d}.kaline.bad{background:rgba(220,38,38,.12);color:#b91c1c}
 
 #secF{display:flex;flex-wrap:wrap!important;overflow:visible!important;gap:6px}#secF .chip{flex:none}
@@ -2212,7 +2235,7 @@ function poLivePromoIds(){const ids=new Set();poPromos().filter(p=>poPromoState(
 function viewMenu(){
   const cats=curCats(),pIds=poLivePromoIds(),pN=S.menu.filter(m=>pIds.has(m.id)).length;
   if(S.menuCat==='__promo'&&!pN)S.menuCat='all';
-  let h=`<div class="sec-h"><h2>${isPo()?'เมนูร้านพรีออเดอร์':'เมนูและราคา'}${can('menu_edit')?'':' <span class="pill mute" style="font-size:12px;vertical-align:middle">👁 ดูอย่างเดียว</span>'}</h2>${can('menu_edit')?(S.role==='owner'||(isPo()&&poAdmin())?'<button class="btn sm" data-act="catOpen" type="button">จัดการหมวด</button>':'')+`<button class="btn sm${S.menuSort?' pri':''}" data-act="menuSortMode" type="button">${S.menuSort?'✓ เสร็จ (จัดลำดับ)':'↕️ จัดลำดับเมนู'}</button>`+'<button class="btn sm" data-act="optBulk" type="button">ตั้งตัวเลือกหลายเมนู</button>'+(isPo()?'':'<button class="btn sm combob" data-act="combos" type="button">🎁 Combo เซ็ต</button>')+(promoCan()?'<button class="btn sm combob" data-act="poPromos" type="button">🎁 โปรโมชั่น</button>':'')+'<button class="btn pri sm" data-act="menuEdit" type="button">+ เพิ่มเมนู</button>':''}</div>
+  let h=`<div class="sec-h"><h2>${isPo()?'เมนูร้านพรีออเดอร์':'เมนูและราคา'}${can('menu_edit')?'':' <span class="pill mute" style="font-size:12px;vertical-align:middle">👁 ดูอย่างเดียว</span>'}</h2>${can('menu_edit')?(S.role==='owner'||(isPo()&&poAdmin())?'<button class="btn sm" data-act="catOpen" type="button">จัดการหมวด</button>':'')+`<button class="btn sm${S.menuSort?' pri':''}" data-act="menuSortMode" type="button">${S.menuSort?'✓ เสร็จ (จัดลำดับ)':'↕️ จัดลำดับเมนู'}</button>`+'<button class="btn sm" data-act="optBulk" type="button">ตั้งตัวเลือกหลายเมนู</button>'+(impCan()?'<button class="btn sm impb" data-act="impOpen" type="button">📥 ดึงเมนูร้านอื่น</button>':'')+(isPo()?'':'<button class="btn sm combob" data-act="combos" type="button">🎁 Combo เซ็ต</button>')+(promoCan()?'<button class="btn sm combob" data-act="poPromos" type="button">🎁 โปรโมชั่น</button>':'')+'<button class="btn pri sm" data-act="menuEdit" type="button">+ เพิ่มเมนู</button>':''}</div>
   <div class="chips-row"><div class="chips"><button class="chip" aria-pressed="${S.menuCat==='all'}" data-act="menuCat" data-v="all" type="button">ทั้งหมด (${S.menu.length})</button>${pN?`<button class="chip chip-promo" aria-pressed="${S.menuCat==='__promo'}" data-act="menuCat" data-v="__promo" type="button">📢 ${esc(poPromoTab())} (${pN})</button>`:''}${cats.map(c=>`<button class="chip" aria-pressed="${S.menuCat===c}" data-act="menuCat" data-v="${esc(c)}" type="button">${esc(c)}</button>`).join('')}</div>${can('menu_edit')?`<button type="button" class="msort-tg${S.menuSort?' on':''}" data-act="menuSortMode">${S.menuSort?'✓ เสร็จ':'↕️ จัดลำดับ'}</button>`:''}<div class="mlay" role="group" aria-label="รูปแบบการแสดง"><button type="button" data-act="menuLay" data-v="list" aria-pressed="${S.menuLay!=='grid'}" title="แบบรายการ">☰ รายการ</button><button type="button" data-act="menuLay" data-v="grid" aria-pressed="${S.menuLay==='grid'}" title="แบบตาราง">▦ ตาราง</button></div></div>`;
   const list=S.menu.filter(m=>S.menuCat==='__promo'?pIds.has(m.id):S.menuCat==='all'||m.cat===S.menuCat);
   if(pIds.size){const ci=c=>{const i=cats.indexOf(c);return i<0?999:i};list.sort((a,b)=>(S.menuCat==='all'?ci(a.cat)-ci(b.cat):0)||(pIds.has(b.id)-pIds.has(a.id)))}
@@ -2244,7 +2267,7 @@ function viewBack(){
   if(t==='stock'||t==='dstock'||t==='pstock'||t==='sstock'){const gD=t==='dstock',gS=t==='sstock',gP=t==='pstock'||gS,GK=gS?'season':t==='pstock'?'pack':gD?'drink':'food',SL=stockList().filter(x=>stTab(x)===GK);
     const low=SL.filter(isLow);h+=gS?`<div class="card"><h3 style="margin:0">🧂 เครื่องปรุงรส</h3><p class="help" style="margin:0">เต้าเจี้ยว น้ำตาล น้ำปลา น้ำส้มสายชู ผงรสดี พริกไทย ฯลฯ · ของที่ตั้งเป็น "เบิกใช้" ตัดได้ที่ ✂️ ตัดสต็อกขายวันนี้ (แท็บวัตถุดิบอาหาร) · ต้นทุนนับรวมฝั่งอาหาร</p></div>`:gP?`<div class="card"><h3 style="margin:0">📦 บรรจุภัณฑ์ใส่อาหาร</h3><p class="help" style="margin:0">กล่อง ถ้วยน้ำจิ้ม ถุง หนังยาง ช้อน-ส้อม ขวด ฯลฯ · ใส่ในสูตรเมนู แล้วระบบตัดตามยอดขายตอน${isPo()?'ปิดยอด':'รับเงิน'}ให้เอง · ต้นทุนนับรวมฝั่งอาหาร</p></div>`:wdCard(gD?'drink':'food');const q0=String(S.stQ||'').trim().toLowerCase(),hid=s=>q0&&!String(s.name||'').toLowerCase().includes(q0)?' hidden':'';
     if(SL.length)h+=`<div class="stsearch"><input id="stQ" type="search" placeholder="🔍 ค้นหา${gS?'เครื่องปรุง เช่น น้ำปลา น้ำตาล':gP?'บรรจุภัณฑ์ เช่น กล่อง ถุง ช้อน':gD?'วัตถุดิบ เช่น นม ผงชา แก้ว':'วัตถุดิบ เช่น ไก่ น้ำปลา'}" value="${esc(S.stQ||'')}" autocomplete="off" aria-label="ค้นหาวัตถุดิบ"><span class="muted" id="stQn"></span></div>`;
-    h+=`<div class="sec-h"><h2>${gS?'เครื่องปรุงรสทั้งหมด':gP?'บรรจุภัณฑ์ทั้งหมด':gD?'วัตถุดิบเครื่องดื่มทั้งหมด':'วัตถุดิบทั้งหมด'}${low.length?` <span class="stp low" style="font-size:12px;vertical-align:middle">⚠️ ต้องเติม ${low.length}</span>`:''}</h2><button class="btn sm goldbtn" data-act="stockEdit" data-g="${GK}" type="button">＋ เพิ่ม${gS?'เครื่องปรุงรส':gP?'บรรจุภัณฑ์':'วัตถุดิบ'+(gD?'เครื่องดื่ม':'')}</button></div>`;
+    h+=`<div class="sec-h"><h2>${gS?'เครื่องปรุงรสทั้งหมด':gP?'บรรจุภัณฑ์ทั้งหมด':gD?'วัตถุดิบเครื่องดื่มทั้งหมด':'วัตถุดิบทั้งหมด'}${low.length?` <span class="stp low" style="font-size:12px;vertical-align:middle">⚠️ ต้องเติม ${low.length}</span>`:''}</h2>${xferCan()?'<button class="btn sm xferbtn" data-act="xferOpen" type="button">🔄 โยกสต็อกไปร้านอื่น</button>':''}<button class="btn sm goldbtn" data-act="stockEdit" data-g="${GK}" type="button">＋ เพิ่ม${gS?'เครื่องปรุงรส':gP?'บรรจุภัณฑ์':'วัตถุดิบ'+(gD?'เครื่องดื่ม':'')}</button></div>`;
     if(!SL.length)return h+`<div class="empty"><b>ยังไม่มีวัตถุดิบ</b>${gS?"เพิ่ม น้ำปลา น้ำตาล ผงรสดี พริกไทย":gP?"เพิ่ม กล่อง ถ้วยน้ำจิ้ม ถุง หนังยาง ช้อน-ส้อม":gD?"เพิ่ม นม ผงชา น้ำเชื่อม แก้ว หลอด ฝา":isPo()?"เพิ่มข้าวสาร ไก่ ซอส แตงกวา กล่อง":"เพิ่มเส้น ลูกชิ้น เนื้อสัตว์ ผัก"} เพื่อติดตามของคงเหลือและต้นทุน</div>`;
     const lay=(()=>{try{return localStorage.getItem('nl_stlay')||'card'}catch(e){return 'card'}})();
     h+=`<div class="stbar"><div class="seg prgrp" role="group"><button type="button" data-act="stLay" data-v="card" aria-pressed="${lay!=='table'}">▦ การ์ด</button><button type="button" data-act="stLay" data-v="table" aria-pressed="${lay==='table'}">☰ ตาราง</button></div><span class="muted">${SL.length} รายการ · มูลค่าคลัง ${baht(SL.reduce((a,x)=>a+Math.max(0,+x.qty||0)*(+x.unitCost||0),0))}</span></div>`;
@@ -2339,6 +2362,7 @@ function viewReport(){const RK=S.report.range in RANGES?S.report.range:'today';i
   const chs=['dinein','walkin','takeaway',...DELIV].map(c=>{const os=D.orders.filter(o=>chOf(o)===c);return [c,os.length,os.reduce((s,o)=>s+(+o.total||0),0),os.reduce((s,o)=>s+(+o.gp||0),0)]}).filter(x=>x[1]);
   if(chs.length>1||(chs[0]&&chs[0][0]!=='dinein'))h+=`<div class="card prcard"><div class="prh"><h3>ยอดขายแยกช่องทาง</h3></div><div class="prsplit">${prDonut(chs.map(([c,n,v])=>[CH[c].n+' ('+n+')',v]),chs.reduce((s,x)=>s+x[2],0),'ทุกช่องทาง')}<div class="pri">${chs.map(([c,n,v,g])=>`<div class="kv"><span><span class="chip-ch" style="--chc:${CH[c].c}">${CH[c].n}</span> ${n} บิล</span><span>${baht(v)}${g?` <small class="muted">GP ${baht(g)}</small>`:''}</span></div>`).join('')}</div></div></div>`;
   h+=cashCardG({out:{buy,exp:exp-wasteT},got:cash+pp+platNet+oinc,gotTxt:`เงินสด ${baht(cash)} · พร้อมเพย์ ${baht(pp)}${platGross?' · แอป(หัก GP) '+baht(platNet):''}${oinc?' · รายรับอื่น '+baht(oinc):''}`,owe:0,vat:vatT,len,rec:{purch:D.purch,exp:D.exp.filter(e=>!(e.waste||e.cat===WASTE_CAT)),inc:D.inc||[]},stock:stockList()});
+  h+=xferCard('noodle',D.a,D.b||Date.now()+DAY);
   h+=prExpG(D.exp,buy,D.purch.length);
   h+=`<details class="card prtbl"><summary><b>🧾 บิลที่ชำระแล้ว (${D.orders.length})</b></summary>${D.orders.length?'<div class="list">'+D.orders.slice(0,100).map(o=>`<div class="row click" data-act="bill" data-id="${o.id}"><div class="grow"><div class="t">${esc(tableLabel(o))} <span class="pill ${o.method==='cash'?'mute':'ok'}">${methodName(o.method)}</span></div><div class="s">${o.orderNo?esc(o.orderNo)+' · ':''}${dshort(o.paidAt)} ${hm(o.paidAt)} · ${linesCount(o.items)} รายการ</div></div><div class="r"><b>${baht(o.total)}</b></div></div>`).join('')+'</div>':`<div class="empty"><b>ยังไม่มีบิลในช่วงนี้</b>บิลจะขึ้นที่นี่หลังกดรับเงิน</div>`}</details>`;
   return h;
@@ -2375,7 +2399,7 @@ let __negT=0;
 if(!window.__sx){window.__sx=1;new MutationObserver(()=>{sxDecorate();if(document.body.classList.contains('shop-kn'))['header.top','#view','#panel','#toast','#tabs'].forEach(q=>knIcons(document.querySelector(q)));clearTimeout(__negT);__negT=setTimeout(()=>{['#view','#panel','#sheet'].forEach(q=>{const r=document.querySelector(q);if(r)negMark(r)})},120)}).observe(document.body,{childList:true,subtree:true})}
 function renderSheet(){const s=S.sheet;if(!s)return;setTimeout(fmtNums,0);
   {const pn=$('#panel');if(pn&&pn.parentElement)pn.parentElement.classList.toggle('findmode',s.type==='poFind')}
-  ({qrOut:sheetQrOut,knRc:sheetKnRc,knQr:sheetKnQr,cashOpen:sheetCashOpen,cashClose:sheetCashClose,knPay:sheetKnPay,knSale:sheetKnSale,knSet:sheetKnSet,wdHist:sheetWdHist,poWd:sheetPoWd,poCost:sheetPoCost,poFind:sheetPoFind,poEdit:sheetPoEdit,poArrive:sheetPoArrive,poPromos:sheetPoPromos,poPromoEdit:sheetPoPromoEdit,poPick:sheetPoPick,poPayQr:sheetPoPayQr,poScan:sheetPoScan,combos:sheetCombos,comboEdit:sheetComboEdit,poNote:sheetPoNote,reset:sheetReset,poCx:sheetPoCx,poSlips:sheetPoSlips,lmBook:sheetLmBook,poRound:sheetPoRound,poSlipBad:sheetPoSlipBad,order:sheetOrder,pay:sheetPay,menuEdit:sheetMenu,cats:sheetCats,voiceRec:sheetVoiceRec,optBulk:sheetOptBulk,stockEdit:sheetStock,purchase:sheetPurchase,expense:sheetExpense,settings:sheetSettings,walkinQr:sheetWalkinQr,openTbl:sheetOpenTbl,newDel:sheetNewDel,staffNew:sheetStaffNew,staffPw:sheetStaffPw,bill:sheetBill,qr:sheetQr,qrOne:sheetQrOne,rcQr:sheetRcQr,income:sheetIncome,catList:sheetCatList,reward:sheetReward,rdNew:sheetRdNew,riders:sheetRiders,myAcct:sheetMyAcct,coupons:sheetCoupons,cpnEdit:sheetCpnEdit,dlReq:sheetDlReq,dlLink:sheetDlLink,oaPost:sheetOaPost,menuView:sheetMenuView,poRcQr:sheetPoRcQr,receipt:sheetReceipt,member:sheetMember,poSet:sheetPoSet,poQr:sheetPoQr}[s.type])();}
+  ({stXfer:sheetStXfer,menuImp:sheetMenuImp,qrOut:sheetQrOut,knRc:sheetKnRc,knQr:sheetKnQr,cashOpen:sheetCashOpen,cashClose:sheetCashClose,knPay:sheetKnPay,knSale:sheetKnSale,knSet:sheetKnSet,wdHist:sheetWdHist,poWd:sheetPoWd,poCost:sheetPoCost,poFind:sheetPoFind,poEdit:sheetPoEdit,poArrive:sheetPoArrive,poPromos:sheetPoPromos,poPromoEdit:sheetPoPromoEdit,poPick:sheetPoPick,poPayQr:sheetPoPayQr,poScan:sheetPoScan,combos:sheetCombos,comboEdit:sheetComboEdit,poNote:sheetPoNote,reset:sheetReset,poCx:sheetPoCx,poSlips:sheetPoSlips,lmBook:sheetLmBook,poRound:sheetPoRound,poSlipBad:sheetPoSlipBad,order:sheetOrder,pay:sheetPay,menuEdit:sheetMenu,cats:sheetCats,voiceRec:sheetVoiceRec,optBulk:sheetOptBulk,stockEdit:sheetStock,purchase:sheetPurchase,expense:sheetExpense,settings:sheetSettings,walkinQr:sheetWalkinQr,openTbl:sheetOpenTbl,newDel:sheetNewDel,staffNew:sheetStaffNew,staffPw:sheetStaffPw,bill:sheetBill,qr:sheetQr,qrOne:sheetQrOne,rcQr:sheetRcQr,income:sheetIncome,catList:sheetCatList,reward:sheetReward,rdNew:sheetRdNew,riders:sheetRiders,myAcct:sheetMyAcct,coupons:sheetCoupons,cpnEdit:sheetCpnEdit,dlReq:sheetDlReq,dlLink:sheetDlLink,oaPost:sheetOaPost,menuView:sheetMenuView,poRcQr:sheetPoRcQr,receipt:sheetReceipt,member:sheetMember,poSet:sheetPoSet,poQr:sheetPoQr}[s.type])();}
 const head=(t,sub)=>`<div class="sh-head"><div class="grow"><h2>${t}</h2>${sub?`<small>${sub}</small>`:''}</div><button class="x" data-act="close" type="button" aria-label="ปิด">×</button></div>`;
 
 /* order */
@@ -2852,6 +2876,74 @@ async function tplSaveAll(list){const ok=await write('config/settings',r=>r.upda
 async function saveCats(list){list=[...new Set(list.map(x=>String(x).trim()).filter(Boolean))].slice(0,30);if(isKn()){const ok=await write('config/kn',r=>r.set({...(S.kn||{}),cats:list}));if(ok)S.kn={...(S.kn||{}),cats:list};return ok}if(isPo()){const ok=await write('config/po',r=>r.set({...(S.po||{}),cats:list}));if(ok)S.po={...(S.po||{}),cats:list};return ok}const ok=await write('config/settings',r=>r.update({cats:list}));if(ok)S.settings={...S.settings,cats:list};return ok}
 async function addCat(){if(S.role!=='owner'){deny();return null}const n=(prompt('ชื่อหมวดใหม่ เช่น ของหวาน, เมนูพิเศษ')||'').trim().slice(0,30);if(!n)return null;
   const cats=curCats();if(cats.includes(n)){toast('มีหมวดนี้อยู่แล้ว');return n}if(await saveCats([...cats,n])){toast('เพิ่มหมวด "'+n+'" แล้ว');return n}return null}
+/* ======================= ดึงเมนู + รูป จากร้านอื่น (แอดมินเท่านั้น) ======================= */
+const SHOP_NM={noodle:'เนื้อล้วนๆ',po:'ข้าวมันไก่',kn:'ล้านฅนเมียง'},SHOP_IC={noodle:'🍜',po:'🍗',kn:'🏮'};
+const impCan=()=>S.role==='owner'&&!S.viewAs;
+const menuOf=sh=>(sh==='po'?S.poMenu:sh==='kn'?S.knMenu:S.nMenu)||[];
+const catsOf=sh=>sh==='po'?((S.po&&S.po.cats)||[]):sh==='kn'?((S.kn&&S.kn.cats)||[]):(S.settings.cats||[]);
+const impNorm=x=>String(x||'').replace(/\s+/g,'').toLowerCase();
+function sheetMenuImp(){if(!impCan())return closeSheet();const _sb=$('#panel .sh-body'),_sc=_sb&&S.sheet.type==='menuImp'&&_sb.querySelector('.impcat,.empty')?_sb.scrollTop:0;const sh=S.sheet,tg=S.shop,srcs=['noodle','po','kn'].filter(x=>x!==tg);
+  if(!sh.src||sh.src===tg)sh.src=srcs[0];if(!sh.sel)sh.sel={};if(sh.ph==null)sh.ph=true;if(sh.op==null)sh.op=true;
+  const have=new Set(S.menu.map(m=>impNorm(m.name)));
+  const L=menuOf(sh.src).filter(m=>!m.combo&&!m.consign),q=impNorm(sh.q),cats=[...new Set([...catsOf(sh.src),...L.map(m=>m.cat||'ไม่มีหมวด')])].filter(c=>L.some(m=>(m.cat||'ไม่มีหมวด')===c));
+  const vis=L.filter(m=>!q||impNorm(m.name).includes(q)||impNorm(m.cat).includes(q)),n=Object.keys(sh.sel).filter(k=>sh.sel[k]&&L.some(m=>m.id===k)).length;
+  const row=m=>{const dup=have.has(impNorm(m.name)),on=!!sh.sel[m.id];return `<label class="improw${on?' on':''}${dup?' dup':''}"><input type="checkbox" data-act="impPick" data-id="${m.id}" ${on?'checked':''}>
+    <span class="impim">${m.img?`<img src="${esc(m.img)}" alt="" loading="lazy">`:'<i>ไม่มีรูป</i>'}</span>
+    <span class="impnm"><b>${esc(m.name)}</b><small>${baht(+m.price||0)}${(m.options||[]).length?' · ตัวเลือก '+m.options.length+' กลุ่ม':''}${m.hidden?' · ยังไม่จำหน่าย':''}</small></span>${dup?'<span class="impdup">มีชื่อนี้แล้ว</span>':''}</label>`};
+  $('#panel').innerHTML=head('📥 ดึงเมนูจากร้านอื่น','เข้า '+SHOP_IC[tg]+' '+SHOP_NM[tg]+' · เฉพาะแอดมิน')+`<div class="sh-body">
+   <div class="card"><h3>ดึงจากร้าน</h3><div class="chips">${srcs.map(x=>`<button class="chip" aria-pressed="${sh.src===x}" data-act="impSrc" data-v="${x}" type="button">${SHOP_IC[x]} ${SHOP_NM[x]} (${menuOf(x).filter(m=>!m.combo&&!m.consign).length})</button>`).join('')}</div>
+    <div class="impopt"><label><input type="checkbox" data-act="impPh" ${sh.ph?'checked':''}> 🖼️ คัดลอกรูปเมนู</label><label><input type="checkbox" data-act="impOp" ${sh.op?'checked':''}> ⚙️ คัดลอกตัวเลือก (เส้น/พิเศษ ฯลฯ)</label></div>
+    <p class="help" style="margin:0">ได้ ชื่อ ราคา หมวด รายละเอียด รูป ตัวเลือก · <b>ไม่ดึงสูตรวัตถุดิบ</b> (สต็อกแยกร้าน ตั้งใหม่ในร้านนี้) · Combo และสินค้าฝากขายไม่ดึง · หมวดที่ร้านนี้ยังไม่มีจะเพิ่มให้เอง · รูปคัดลอกเป็นไฟล์ใหม่ ลบเมนูร้านเดิมรูปก็ไม่หาย</p></div>
+   <input type="search" class="impq" id="impQ" placeholder="🔍 ค้นหาเมนู / หมวด" value="${esc(sh.q||'')}">
+   ${!L.length?'<div class="empty"><b>ร้านนี้ยังไม่มีเมนู</b></div>':cats.map(c=>{const ms=vis.filter(m=>(m.cat||'ไม่มีหมวด')===c);if(!ms.length)return '';const all=ms.every(m=>sh.sel[m.id]);
+     return `<div class="impcat"><div class="impch"><b>${esc(c)}</b><span>${ms.length} เมนู</span><button type="button" class="btn sm" data-act="impCat" data-v="${esc(c)}">${all?'เอาออกทั้งหมวด':'เลือกทั้งหมวด'}</button></div>${ms.map(row).join('')}</div>`}).join('')}
+  </div><div class="sh-foot"><button class="btn" data-act="impAll" type="button">${n&&n===L.length?'ล้างที่เลือก':'เลือกทั้งหมด'}</button><button class="btn pri wide" id="impGo" data-act="impGo" type="button" ${n?'':'disabled'}>📥 ดึง ${n} เมนู เข้า${SHOP_NM[tg]}</button></div>`;
+  if(_sc){const nb=$('#panel .sh-body');if(nb)nb.scrollTop=_sc}
+  const qi=$('#impQ');if(qi){qi.oninput=()=>{sh.q=qi.value;const p=qi.selectionStart;sheetMenuImp();const z=$('#impQ');if(z){z.focus();try{z.setSelectionRange(p,p)}catch(e){}}}}}
+async function impCopyPhoto(m,newId){if(!m.img)return {img:'',imgPath:''};if(!m.imgPath)return {img:m.img,imgPath:''};
+  const ext=(m.imgPath.match(/\.(\w+)$/)||[,'jpg'])[1],to=newId+'/'+Date.now()+'.'+ext;
+  let r=await SB.storage.from('menu-photos').copy(m.imgPath,to);
+  if(r.error){try{const b=await (await fetch(m.img,{cache:'no-store'})).blob();r=await SB.storage.from('menu-photos').upload(to,b,{contentType:b.type||'image/jpeg',cacheControl:'31536000',upsert:false})}catch(e){r={error:e}}}
+  if(r.error)return null;return {img:SB.storage.from('menu-photos').getPublicUrl(to).data.publicUrl,imgPath:to}}
+/* ======================= โยกสต็อกระหว่างร้าน (ต้นทุนติดไปด้วย · ต้นทางบันทึก "ขายออกราคาทุน") ======================= */
+const XF_CAT='ขายออกราคาทุน (โยกสต็อก)';
+const xferCan=()=>S.role==='owner'&&!S.viewAs;
+const inOf=sh=>x=>sh==='po'?x.shop==='po':sh==='kn'?x.shop==='kn':NOOD(x);
+const tagOf=sh=>sh==='po'?{shop:'po'}:sh==='kn'?{shop:'kn'}:{};
+const xfStep=u=>U_BASE[String(u||'').trim()]?0.5:1;
+const xfNorm=x=>String(x||'').replace(/\s+/g,'').toLowerCase();
+function xfAuto(src,to){const L=S.stock.filter(inOf(to));return L.find(d=>xfNorm(d.name)===xfNorm(src.name)&&(d.unit===src.unit||uFactor(src.unit,d.unit)))||null}
+function xfRow(x){const sh=S.sheet,q=+sh.q[x.id]||0,tg=sh.tgt[x.id]||((xfAuto(x,sh.to)||{}).id)||'__new',D=S.stock.filter(inOf(sh.to)).filter(d=>d.unit===x.unit||uFactor(x.unit,d.unit)),av=Math.max(0,+x.qty||0),over=q>av+1e-9;
+  return `<div class="xfrow${q>0?' on':''}${over?' over':''}" data-sid="${x.id}">
+   <div class="xfava">${x.img?`<img src="${esc(x.img)}" alt="">`:`<b>${esc(String(x.name||'?').slice(0,1))}</b>`}</div>
+   <div class="xfnm"><b>${esc(x.name)}</b><small>มี ${num(av)} ${esc(x.unit||'')} · ทุน ${baht(+x.unitCost||0)}/${esc(x.unit||'')}</small>
+    <select class="xftg" data-sid="${x.id}" ${q>0?'':'disabled'}><option value="__new" ${tg==='__new'?'selected':''}>➕ สร้างใหม่ใน${SHOP_NM[sh.to]}</option>${D.map(d=>`<option value="${d.id}" ${tg===d.id?'selected':''}>→ ${esc(d.name)} (มี ${num(+d.qty||0)} ${esc(d.unit||'')})</option>`).join('')}</select></div>
+   <div class="xfq"><button type="button" class="btn sm" data-act="xfStep" data-sid="${x.id}" data-v="-1">−</button><input inputmode="decimal" class="xfin" data-sid="${x.id}" value="${q||''}" placeholder="0"><button type="button" class="btn sm" data-act="xfStep" data-sid="${x.id}" data-v="1">＋</button><small class="xfv">${q>0?baht(r2(q*(+x.unitCost||0))):''}</small></div></div>`}
+function xfTotals(){const sh=S.sheet,L=stockList().filter(x=>(+sh.q[x.id]||0)>0);return {L,n:L.length,v:r2(L.reduce((a,x)=>a+(+sh.q[x.id])*(+x.unitCost||0),0)),bad:L.some(x=>+sh.q[x.id]>Math.max(0,+x.qty||0)+1e-9)}}
+function xfFoot(){const T=xfTotals(),b=$('#xfGo'),t=$('#xfSum');if(t)t.innerHTML=T.n?`${T.n} รายการ · มูลค่าทุน <b>${baht(T.v)}</b>${T.bad?' · <span class="neg">เกินที่มีในคลัง</span>':''}`:'ยังไม่ได้ใส่จำนวน';if(b)b.disabled=!T.n||T.bad}
+function sheetStXfer(){if(!xferCan())return closeSheet();const sh=S.sheet,me=S.shop,tos=['noodle','po','kn'].filter(x=>x!==me);if(!sh.to||sh.to===me)sh.to=tos[0];sh.q=sh.q||{};sh.tgt=sh.tgt||{};
+  const qq=xfNorm(sh.f),L=stockList().filter(x=>!qq||xfNorm(x.name).includes(qq)).sort((a,b)=>((+sh.q[b.id]>0)-(+sh.q[a.id]>0))||String(a.name).localeCompare(String(b.name),'th'));
+  const _sb=$('#panel .sh-body'),_sc=_sb&&$('#panel .xfrow')?_sb.scrollTop:0;
+  $('#panel').innerHTML=head('🔄 โยกสต็อกไปร้านอื่น','จาก '+SHOP_IC[me]+' '+SHOP_NM[me]+' · ต้นทุนติดไปด้วย')+`<div class="sh-body">
+   <div class="card"><h3>โยกไปร้าน</h3><div class="chips">${tos.map(x=>`<button class="chip" aria-pressed="${sh.to===x}" data-act="xfTo" data-v="${x}" type="button">${SHOP_IC[x]} ${SHOP_NM[x]}</button>`).join('')}</div>
+    <p class="help" style="margin:8px 0 0">ของออกจากคลัง${SHOP_NM[me]} → เข้าคลัง${SHOP_NM[sh.to]} พร้อมต้นทุนเฉลี่ย · <b>${SHOP_NM[me]}</b> ได้บันทึก <b>💸 ขายออกราคาทุน</b> (ไม่มีกำไร) · <b>${SHOP_NM[sh.to]}</b> ได้บันทึกเป็นซื้อของเข้า · ชื่อเดียวกันจะเข้ารายการเดิมให้อัตโนมัติ</p></div>
+   <input type="search" id="xfF" class="impq" placeholder="🔍 ค้นหาวัตถุดิบ" value="${esc(sh.f||'')}">
+   ${L.length?L.map(xfRow).join(''):'<div class="empty"><b>ไม่มีของในคลัง</b></div>'}
+  </div><div class="sh-foot"><div id="xfSum" class="xfsum"></div><button class="btn pri wide" id="xfGo" data-act="xfGo" type="button">🔄 โยก + บันทึกขายออกราคาทุน</button></div>`;
+  if(_sc){const nb=$('#panel .sh-body');if(nb)nb.scrollTop=_sc}
+  xfFoot();
+  const f=$('#xfF');if(f)f.oninput=()=>{sh.f=f.value;const p=f.selectionStart;sheetStXfer();const z=$('#xfF');if(z){z.focus();try{z.setSelectionRange(p,p)}catch(e){}}};
+  $('#panel').querySelectorAll('.xfin').forEach(i=>{i.oninput=()=>{const v=Math.max(0,+String(i.value).replace(/[^0-9.]/g,'')||0);sh.q[i.dataset.sid]=v;const r=i.closest('.xfrow'),x=S.stock.find(z=>z.id===i.dataset.sid);if(r&&x){r.classList.toggle('on',v>0);r.classList.toggle('over',v>Math.max(0,+x.qty||0)+1e-9);r.querySelector('.xftg').disabled=!(v>0);r.querySelector('.xfv').textContent=v>0?baht(r2(v*(+x.unitCost||0))):''}xfFoot()}});
+  $('#panel').querySelectorAll('.xftg').forEach(e=>{e.onchange=()=>{sh.tgt[e.dataset.sid]=e.value}})}
+function xferCard(sh,a,b){const outs=(S.inc||[]).filter(inOf(sh)).filter(x=>x.xfer&&+x.at>=a&&+x.at<b),ins=(S.purch||[]).filter(inOf(sh)).filter(x=>x.xfer&&+x.at>=a&&+x.at<b);
+  if(!outs.length&&!ins.length)return '';const tO=outs.reduce((s,x)=>s+(+x.amount||0),0),tI=ins.reduce((s,x)=>s+(+x.amount||0),0);
+  const byDay={};outs.forEach(x=>{const k=toDateInput(+x.at);byDay[k]=(byDay[k]||0)+(+x.amount||0)});const days=Object.entries(byDay).sort((p,q)=>q[0]<p[0]?-1:1);
+  const inG={};ins.forEach(x=>{const k=x.xfer.id||x.id;(inG[k]=inG[k]||{at:x.at,from:x.xfer.from,v:0,n:[]});inG[k].v+=+x.amount||0;inG[k].n.push(x.name+' '+num(+x.qty||0)+' '+(x.unit||''))});
+  return `<div class="card xfcard"><div class="prh"><h3>🔄 โยกสต็อก · ขายออกราคาทุน</h3><span class="xfbadge">ราคาทุน · ไม่มีกำไร</span></div>
+   <div class="xfkpi"><div><small>💸 ขายออกราคาทุน (ส่งให้ร้านอื่น)</small><b>${baht(tO)}</b><i>${outs.length} ครั้ง</i></div><div><small>📥 รับโยกเข้า (นับเป็นซื้อของ)</small><b>${baht(tI)}</b><i>${Object.keys(inG).length} ครั้ง</i></div></div>
+   ${days.length>1?`<div class="xfdays"><b>รวมต่อวัน (ขายออกราคาทุน)</b>${days.map(([k,v])=>`<div><span>${new Date(k).toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short'})}</span><b>${baht(v)}</b></div>`).join('')}</div>`:''}
+   <div class="xflist">${outs.map(x=>`<div class="xfi out"><div><b>💸 ขายออกราคาทุน → ${SHOP_IC[x.xfer.to]||''} ${esc(SHOP_NM[x.xfer.to]||'')}</b><small>${dshort(+x.at)} ${hm(+x.at)} น.${x.by?' · '+esc(x.by):''} · ${esc((x.xfer.items||[]).map(i=>i.n+' '+num(i.q)+' '+(i.u||'')).join(', '))}</small></div><span>${baht(+x.amount||0)}</span></div>`).join('')}
+    ${Object.values(inG).map(g=>`<div class="xfi in"><div><b>📥 รับโยกจาก ${SHOP_IC[g.from]||''} ${esc(SHOP_NM[g.from]||'')}</b><small>${dshort(+g.at)} ${hm(+g.at)} น. · ${esc(g.n.join(', '))}</small></div><span>${baht(r2(g.v))}</span></div>`).join('')}</div></div>`}
 function sheetCats(){const cats=curCats();const cnt=c=>S.menu.filter(m=>m.cat===c).length;
   $('#panel').innerHTML=head('จัดการหมวดเมนู',cats.length+' หมวด · เรียงตามนี้ในหน้าสั่งอาหาร')+`<div class="sh-body">
    <div class="list">${cats.map((c,i)=>`<div class="row"><div class="grow"><div class="t">${esc(c)}</div><div class="s">${cnt(c)} เมนู</div></div>
@@ -3816,7 +3908,7 @@ function viewKnReport(){const r=S.knR||'today',now=sod(),[a,b]=r==='today'?[now,
    <div class="card prcard"><div class="prh"><h3>${len<=1?'ยอดขายรายชั่วโมง':'ยอดขายรายวัน'}</h3></div>${len<=1?`<div class="knh">${H.slice(Math.max(0,h0),h1+1).map((v,i)=>`<div class="knh-b" title="${baht(v)}"><i style="height:${Math.max(2,v/hmx*100)}%"></i><small>${h0+i}</small></div>`).join('')}</div>`
      :`<div class="list">${Object.keys(D).sort().reverse().map(k=>`<div class="row"><div class="grow"><div class="t">${esc(dshort(Date.parse(k+'T12:00:00+07:00')))}</div></div><b>${baht(D[k])}</b></div>`).join('')}</div>`}</div>`:'<div class="empty"><b>ยังไม่มียอดขายในช่วงนี้</b></div>'}
    ${can('expenses')?`<div class="card"><h3>การเงิน (${len} วัน)</h3><div class="kv"><span>ยอดขาย</span><b>${baht(sale)}</b></div><div class="kv"><span>ต้นทุนอาหาร</span><b>−${baht(cost)}</b></div><div class="kv"><span>รายจ่ายร้าน</span><b>−${baht(ex)}</b></div><div class="kv tot"><span>กำไรสุทธิ</span><b style="color:${pf-ex>=0?'var(--ok,#2e7d32)':'var(--chili)'}">${baht(pf-ex)}</b></div><p class="help" style="margin:0">บันทึกรายจ่าย / ซื้อของเข้า ที่แท็บ สต็อกสินค้า</p></div>`:''}
-   ${r==='today'?knPotHtml(sod(),Infinity,0,(cashLast('kn')&&+cashLast('kn').at>=sod()?cashLast('kn').left:null)):''}${cashHistHtml('kn')}
+   ${r==='today'?knPotHtml(sod(),Infinity,0,(cashLast('kn')&&+cashLast('kn').at>=sod()?cashLast('kn').left:null)):''}${xferCard('kn',a,b)}${cashHistHtml('kn')}
    `}
 function sheetKnSet(){const c=knCfg();$('#panel').innerHTML=head('🏪 ตั้งค่าร้าน'+esc(c.shopName||'ล้านฅนเมียง'))+`<form class="sh-body" onsubmit="return false">
   <div class="field"><label for="knSN">ชื่อร้าน</label><input id="knSN" maxlength="40" value="${esc(c.shopName||'ล้านฅนเมียง')}"></div>
@@ -4430,7 +4522,7 @@ function viewPoReport(){{const RS=poRounds(),k=RS.map(r=>r.start+':'+roundOrders
    <div class="prk${anim?' anim':''}"><div class="stat"><span>ยอดขาย</span><b class="num"${anim?cntB(T.s):''}>${baht(T.s)}</b>${cmp?prDelta(T.s,B.T.s):''}${sp(spS)}</div><div class="stat"><span>ต้นทุน</span><b class="num"${anim?cntB(T.c):''}>${baht(T.c)}</b>${cmp?prDelta(T.c,B.T.c,1):''}${sp(spC)}</div><div class="stat"><span>กำไรขั้นต้น</span><b class="num"${anim?cntB(pf):''} style="color:${pf>=0?'var(--ok,#2e7d32)':'var(--chili)'}">${baht(pf)}</b><small class="muted">ส่วนต่าง ${T.s?Math.round(pf/T.s*100):0}%</small>${sp(spP)}</div><div class="stat"><span>ออร์เดอร์</span><b class="num"${anim?cntB(T.o,'i'):''}>${T.o}</b><small class="muted">🍚 ${T.f} กล่อง${T.dr?' · 🥤 น้ำ '+T.dr+' ขวด':''}${T.u?' · ค้าง '+baht(T.u):''}</small></div></div>
    <div class="card prcard"><div class="prh"><h3>ยอดขายรายวัน</h3><div class="prlg"><span><i style="background:${PRC.s}"></i>ยอดขาย</span><span><i style="background:${PRC.c}"></i>ต้นทุน</span><span><i class="ln" style="background:${PRC.p}"></i>กำไร</span></div></div>${prDayChart(A.D,anim)}<p class="help" style="margin:0">แตะ/ชี้ที่วันเพื่อดูตัวเลข${cmp?' · % เทียบกับ'+(len===1?'วันก่อนหน้า':' '+len+' วันก่อนหน้า'):''}</p></div>
    <div class="card prcard"><div class="prh"><h3>แยกตามเมนู · ขายดี</h3><div class="prlg"><span><i style="background:${PRC.c}"></i>ต้นทุน</span><span><i class="dsc pro"></i>โปรโมชั่น</span><span><i class="dsc"></i>ส่วนลด</span><span><i style="background:${PRC.p}"></i>กำไร</span></div></div><div class="prsplit${gA?' anim':''}">${itemsDonut}<div>${itemsHtml}</div></div><p class="help" style="margin:0">ความยาวแท่ง = ราคาเต็ม (ต้นทุน + ส่วนลด/โปร + กำไร) · ตัวเลขใหญ่ = ยอดหลังหักส่วนลด · คลิกวงกลมหรือรายการเพื่อดูแต่ละเมนู · คลิกซ้ำ/ที่ว่างเพื่อกลับ</p></div>
-   ${wiCard()}${poCashCard(T,t0,t1,len,gg)}${prExp(t0,t1)}${poFinCard(T,t0,t1,len)}${cashHistHtml('po')}
+   ${wiCard()}${poCashCard(T,t0,t1,len,gg)}${xferCard('po',t0,t1)}${prExp(t0,t1)}${poFinCard(T,t0,t1,len)}${cashHistHtml('po')}
    <details class="card prtbl"><summary><b>ตารางรายวัน</b></summary><div class="list">${[...A.D].reverse().filter(r=>r.o).map(r=>`<div class="row"><div class="grow"><div class="t">ส่ง${poDayName(r.d)}${['วันนี้','พรุ่งนี้','เมื่อวาน'].includes(poDayName(r.d))?' · '+esc(poDate(r.d)):''}</div><div class="s">${r.o} ออร์เดอร์ · ${r.f} กล่อง${r.dr?' · น้ำ '+r.dr+' ขวด':''}${r.u?' · ค้างจ่าย '+baht(r.u):''}</div></div><div style="text-align:right"><b>${baht(r.s)}</b><div class="s muted">ทุน ${baht(r.c)} · กำไร ${baht(r.s-r.c)}</div></div></div>`).join('')||'<div class="empty">ไม่มียอด</div>'}</div></details>`;
   return h}
 Object.assign(ACT,{
@@ -4445,6 +4537,45 @@ Object.assign(ACT,{
       else{for(const f of files){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),8000);await new Promise(r=>setTimeout(r,250))}toast('✅ บันทึกรูป QR แล้ว'+(files.length>1?' '+files.length+' รูป':''))}
     }catch(e){console.warn(e);toast('สร้างรูปไม่สำเร็จ ลองกดพิมพ์แทน','bad')}
     if(btn.isConnected){btn.disabled=false;btn.textContent=t0}}});
+Object.assign(ACT,{
+  impOpen:()=>{if(!impCan())return toast('ดึงเมนูจากร้านอื่นได้เฉพาะแอดมิน','bad');openSheet({type:'menuImp'})},
+  impSrc:d=>{S.sheet.src=d.v;S.sheet.sel={};sheetMenuImp()},
+  impPick:(d,b)=>{S.sheet.sel[d.id]=!!b.checked;sheetMenuImp()},
+  impPh:(d,b)=>{S.sheet.ph=!!b.checked;sheetMenuImp()},impOp:(d,b)=>{S.sheet.op=!!b.checked;sheetMenuImp()},
+  impCat:d=>{const sh=S.sheet,q=impNorm(sh.q),ms=menuOf(sh.src).filter(m=>!m.combo&&!m.consign&&(m.cat||'ไม่มีหมวด')===d.v&&(!q||impNorm(m.name).includes(q)||impNorm(m.cat).includes(q)));const all=ms.every(m=>sh.sel[m.id]);ms.forEach(m=>sh.sel[m.id]=!all);sheetMenuImp()},
+  impAll:()=>{const sh=S.sheet,L=menuOf(sh.src).filter(m=>!m.combo&&!m.consign);const n=L.filter(m=>sh.sel[m.id]).length;sh.sel={};if(n!==L.length)L.forEach(m=>sh.sel[m.id]=true);sheetMenuImp()},
+  impGo:async()=>{if(!impCan())return deny();const sh=S.sheet,tg=S.shop,L=menuOf(sh.src).filter(m=>sh.sel[m.id]&&!m.combo&&!m.consign);if(!L.length)return;
+    const dupN=L.filter(m=>S.menu.some(x=>impNorm(x.name)===impNorm(m.name))).length;
+    if(!confirm(`ดึง ${L.length} เมนู จาก ${SHOP_NM[sh.src]} เข้า ${SHOP_NM[tg]}?${dupN?`\n\n⚠️ ${dupN} เมนูมีชื่อซ้ำกับที่ร้านนี้มีอยู่ — จะได้เป็นเมนูใหม่อีกรายการ`:''}`))return;
+    const btn=$('#impGo');btn.disabled=true;
+    const cats=curCats(),add=[...new Set(L.map(m=>m.cat).filter(c=>c&&!cats.includes(c)))];if(add.length&&!(await saveCats([...cats,...add]))){btn.disabled=false;return}
+    let ord=Math.max(0,...S.menu.map(m=>+m.ord||0))+1,ok=0,phBad=0;const tag=tg==='po'?{shop:'po'}:tg==='kn'?{shop:'kn'}:{};
+    for(const m of L){btn.textContent=`กำลังดึง ${ok+1}/${L.length}…`;const id=S.db.collection('menu').doc().id;
+      let ph={img:'',imgPath:''};if(sh.ph&&m.img){const r=await impCopyPhoto(m,id);if(r)ph=r;else phBad++}
+      const data={name:m.name,desc:m.desc||'',cat:m.cat||'',price:+m.price||0,cost:+m.cost||0,active:m.active!==false,hidden:!!m.hidden,noNote:!!m.noNote,special:false,dailyLimit:m.dailyLimit??null,recipe:[],options:sh.op?(m.options||[]):[],...ph,ord:ord++,importFrom:{shop:sh.src,id:m.id,at:Date.now()},...tag};
+      if(await write('menu/'+id,r=>r.set(data)))ok++}
+    closeSheet();toast(`✅ ดึงเมนูแล้ว ${ok} รายการ${phBad?` · รูปคัดลอกไม่ได้ ${phBad} รูป`:''}${ok?' · อย่าลืมตั้งสูตรวัตถุดิบ':''}`)}});
+Object.assign(ACT,{
+  xferOpen:()=>{if(!xferCan())return toast('โยกสต็อกได้เฉพาะแอดมิน','bad');if(!stockList().length)return toast('ร้านนี้ยังไม่มีของในคลัง','bad');openSheet({type:'stXfer'})},
+  xfTo:d=>{S.sheet.to=d.v;S.sheet.tgt={};sheetStXfer()},
+  xfStep:d=>{const sh=S.sheet,x=S.stock.find(z=>z.id===d.sid);if(!x)return;const st=xfStep(x.unit);sh.q[d.sid]=Math.max(0,Math.min(Math.max(0,+x.qty||0),r2((+sh.q[d.sid]||0)+st*(+d.v))));sheetStXfer()},
+  xfGo:async()=>{if(!xferCan())return deny();const sh=S.sheet,me=S.shop,to=sh.to,T=xfTotals();if(!T.n||T.bad)return;
+    if(!confirm(`โยก ${T.n} รายการ มูลค่าทุน ${baht(T.v)}\nจาก ${SHOP_NM[me]} → ${SHOP_NM[to]}\n\n${SHOP_NM[me]} จะบันทึก "ขายออกราคาทุน" ${baht(T.v)}`))return;
+    const btn=$('#xfGo');btn.disabled=true;btn.textContent='กำลังโยก…';const xid='xf'+Date.now().toString(36),at=Date.now(),items=[];let fail=0;
+    for(const x of T.L){const q=+sh.q[x.id],c=+x.unitCost||0,v=r2(q*c);let tg=sh.tgt[x.id]||((xfAuto(x,to)||{}).id)||'__new',dst=S.stock.find(z=>z.id===tg);
+      const f=dst?(dst.unit===x.unit?1:uFactor(x.unit,dst.unit)||1):1,tq=r2(q*f);
+      const okS=await write('stock/'+x.id,r=>r.transform(d=>({qty:r2((+d.qty||0)-q)})));if(!okS){fail++;continue}
+      let okD;if(!dst){tg=S.db.collection('stock').doc().id;let ph={};if(x.img){try{const r=await impCopyPhoto({img:x.img,imgPath:x.imgPath},'stock-'+tg);if(r)ph=r}catch(e){}}
+        okD=await write('stock/'+tg,r=>r.set({name:x.name,unit:x.unit,qty:tq,min:+x.min||0,...(x.max?{max:x.max}:{}),unitCost:tq>0?Math.round(v/tq*10000)/10000:c,...(x.grp?{grp:x.grp}:{}),...(x.cut?{cut:x.cut}:{}),...(x.buyUnit?{buyUnit:x.buyUnit,buyPer:x.buyPer}:{}),...ph,xferFrom:me,...tagOf(to)}))}
+      else okD=await write('stock/'+tg,r=>r.transform(d=>{const q0=Math.max(0,+d.qty||0),c0=+d.unitCost||0;return {qty:r2((+d.qty||0)+tq),unitCost:q0>0&&c0>0?Math.round((q0*c0+v)/(q0+tq)*10000)/10000:(tq>0?Math.round(v/tq*10000)/10000:c0)}}));
+      if(!okD){await write('stock/'+x.id,r=>r.transform(d=>({qty:r2((+d.qty||0)+q)})));fail++;continue}
+      const dn=dst?dst.name:x.name,du=dst?dst.unit:x.unit;
+      await write('purchases/'+S.db.collection('purchases').doc().id,r=>r.set({stockId:tg,name:dn,unit:du,qty:tq,amount:v,...(tq>0?{unitPrice:Math.round(v/tq*10000)/10000}:{}),note:'รับโยกสต็อกจาก '+SHOP_NM[me]+' (ราคาทุน)',at,xfer:{id:xid,from:me},...tagOf(to)}));
+      items.push({sid:x.id,n:x.name,q,u:x.unit,c,v,toSid:tg,toN:dn,toQ:tq,toU:du})}
+    const tot=r2(items.reduce((a,i)=>a+i.v,0));
+    if(items.length)await write('incomes/'+xid,r=>r.set({cat:XF_CAT,amount:tot,note:'โยกสต็อกไป '+SHOP_NM[to]+' · '+items.map(i=>i.n+' '+num(i.q)+' '+i.u).join(', ').slice(0,300),at,by:S.me||'',xfer:{id:xid,to,items},...tagOf(me)}));
+    closeSheet();S.report.data=null;
+    toast(items.length?`🔄 โยกแล้ว ${items.length} รายการ → ${SHOP_NM[to]} · 💸 ${SHOP_NM[me]} ขายออกราคาทุน ${baht(tot)}${fail?` · ไม่สำเร็จ ${fail} รายการ`:''}`:'โยกไม่สำเร็จ',items.length?'':'bad')}});
 Object.assign(ACT,{pfDay:d=>{S.pfDay=d.v||'';sheetPoFind()},cashAll:()=>{S.cashAll=!S.cashAll;render()},cashOpen:()=>{S.cashOpen=!S.cashOpen;render()},prGrp:d=>{if(prGrp()===d.v)return;S.prGrp=d.v;prLS('nl_prg',d.v);PRGA=true;render()},prRange:d=>{S.prRange=d.v==='c'?'c':+d.v;prLS('nl_prr',String(d.v));render()},prSort:d=>{S.prSort=d.v;render()}});
 function cashCardG(o){const out=o.out.buy+o.out.exp,got=o.got,owe=o.owe||0,net=got-out,stv=(o.stock||[]).reduce((a,x)=>a+Math.max(0,+x.qty||0)*(+x.unitCost||0),0),pct=out>0?Math.min(100,got/out*100):100,mx=Math.max(1,out,got+owe),col=v=>`color:${v>=0?'#1a8a5c':'var(--chili)'}`;
   const R0=o.rec,rec=[...R0.purch.map(x=>({at:x.at,n:'🛒 ซื้อ '+(x.name||'')+(x.qty?' '+num(x.qty)+' '+(x.unit||''):''),a:-(+x.amount||0),note:x.note})),...R0.exp.map(x=>({at:x.at,n:'💸 '+(x.cat||'รายจ่าย'),a:-(+x.amount||0),note:x.note})),...R0.inc.map(x=>({at:x.at,n:'💰 '+(x.cat||'รายรับ'),a:+x.amount||0,note:x.note}))].sort((a,b)=>b.at-a.at),sh=S.cashAll?rec:rec.slice(0,6),dd=t=>{const d=new Date(t);return d.getDate()+'/'+(d.getMonth()+1)};
