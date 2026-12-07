@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.07-134331">
+<meta name="app-version" content="2026.12.07-135112">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="color-scheme" content="dark">
@@ -2208,8 +2208,8 @@ function viewTables(){
     <div class="stat"><b class="num">${S.today.length}</b><span>บิลที่ชำระแล้ว</span></div>
     <div class="stat"><b class="num">${busy}/${n}</b><span>โต๊ะที่มีลูกค้า</span></div>
     <div class="stat"><b class="money">${baht(pend)}</b><span>ยอดรอชำระ</span></div></div>`;
-  {const own=S.role==='owner'&&!S.viewAs;if(own||S.settings.fast)h+=`<div class="knbar2 nlfbar">${own?`<button type="button" class="qsw fsw${S.settings.fast?' on':''}" role="switch" aria-checked="${!!S.settings.fast}" data-act="nlFastToggle"><span class="qsw-t"><i></i></span><b>⚡ ขายด่วน</b><em>${S.settings.fast?'เปิด':'ปิด'}</em></button>`:''}</div>`}
-  if(S.settings.fast&&!shopClosed()){h=h.replace(/<div class="strip">[\s\S]*?<\/div><\/div>/,'');h+=nlCashBar();return h+viewKnFast()}
+  {const own=['owner','chef'].includes(S.viewAs||S.role);if(own||nlFast())h+=`<div class="knbar2 nlfbar">${own?`<button type="button" class="qsw fsw${nlFast()?' on':''}" role="switch" aria-checked="${!!nlFast()}" data-act="nlFastToggle"><span class="qsw-t"><i></i></span><b>⚡ ขายด่วน</b><em>${nlFast()?'เปิด':'ปิด'}</em></button>`:''}</div>`}
+  if(nlFast()&&!shopClosed()){h=h.replace(/<div class="strip">[\s\S]*?<\/div><\/div>/,'');h+=nlCashBar();return h+viewKnFast()}
   h+=nlCashBar();
   h+=`<div class="quickbar"><button class="btn pri qb" data-act="quickOrder" type="button"><b>+ สั่ง Order</b><small>ไม่ต้องเลือกโต๊ะ</small></button>${S.settings.qrWalkin!==false?`<button class="btn qb" data-act="walkinQr" type="button"><b>QR ให้ลูกค้าสั่งเอง</b><small>ไม่ต้องเลือกโต๊ะ</small></button>`:''}</div>`;
   const fl=['tables','other','deliv'].includes(S.floor)?S.floor:'tables';
@@ -3864,7 +3864,8 @@ const knPP=()=>String(knCfg().promptpay||S.settings.promptpay||'').replace(/\D/g
 function knAdd(m,sel){const extra=(sel.opts||[]).reduce((a,o)=>a+(+o.p||0),0),key=m.id+'|'+(sel.opts||[]).map(o=>o.cid).join(',')+'|'+(sel.note||'');
   const ex=S.knCart.find(l=>l.key===key);if(ex)ex.qty+=sel.qty||1;else S.knCart.push({key,menuId:m.id,name:m.name,price:+m.price||0,extra,opts:sel.opts||[],note:sel.note||'',qty:sel.qty||1,cost:+m.cost||0});render()}
 /* ======================= ⚡ ขายด่วน (ล้านฅนเมียง) — แตะนับยอด แล้วสรุปบันทึกทีเดียว ======================= */
-const kfDay=()=>toDateInput(Date.now()).replace(/-/g,''),kfSh=()=>isKn()?'kn':'noodle',kfId=()=>(kfSh()==='kn'?'T':'N')+kfDay(),kfMenu=()=>kfSh()==='kn'?(S.knMenu||[]):(S.nMenu||[]).filter(m=>!m.consign),kfOn=()=>kfSh()==='kn'?!!knCfg().fast:!!S.settings.fast;
+const nlFast=()=>!!(S.lists&&S.lists.fastNl&&S.lists.fastNl.on);
+const kfDay=()=>toDateInput(Date.now()).replace(/-/g,''),kfSh=()=>isKn()?'kn':'noodle',kfId=()=>(kfSh()==='kn'?'T':'N')+kfDay(),kfMenu=()=>kfSh()==='kn'?(S.knMenu||[]):(S.nMenu||[]).filter(m=>!m.consign),kfOn=()=>kfSh()==='kn'?!!knCfg().fast:!!nlFast();
 const KF={pend:{},t:null,busy:false};
 const kfK=k=>{const i=String(k).lastIndexOf('@');const id=i>0?k.slice(0,i):k,m=kfMenu().find(x=>x.id===id);return {id,m,price:i>0?+k.slice(i+1):(m?+m.price||0:0)}};
 function kfByMenu(){const o={};Object.entries(kfCounts()).forEach(([k,q])=>{if(q>0){const id=kfK(k).id;o[id]=(o[id]||0)+q}});return o}
@@ -4653,7 +4654,7 @@ Object.assign(ACT,{
     toast(items.length?`🔄 โยกแล้ว ${items.length} รายการ → ${SHOP_NM[to]} · 💸 ${SHOP_NM[me]} ขายออกราคาทุน ${baht(tot)}${fail?` · ไม่สำเร็จ ${fail} รายการ`:''}`:'โยกไม่สำเร็จ',items.length?'':'bad')}});
 Object.assign(ACT,{
   knFastToggle:async()=>{if(!canPo())return deny();const on=!knCfg().fast;if(!on&&kfTotal().n&&!confirm('ยังมียอดขายด่วนที่ยังไม่บันทึก '+kfTotal().n+' ที่\nปิดโหมดได้ ยอดไม่หาย (เปิดกลับมาสรุปทีหลังได้)\n\nปิดเลยไหม?'))return;const c={...(S.kn||{}),fast:on};const ok=await write('config/kn',r=>r.set(c));if(ok){S.kn=c;render();toast(on?'⚡ เปิดขายด่วนแล้ว · แตะเมนูเพื่อนับยอด':'ปิดขายด่วนแล้ว')}},
-  nlFastToggle:async()=>{if(!(S.role==='owner'&&!S.viewAs))return deny();const on=!S.settings.fast;if(!on&&kfTotal().n&&!confirm('ยังมียอดขายด่วนที่ยังไม่บันทึก '+kfTotal().n+' ที่\nปิดโหมดได้ ยอดไม่หาย (เปิดกลับมาสรุปทีหลังได้)\n\nปิดเลยไหม?'))return;const ok=await write('config/settings',r=>r.update({fast:on}));if(ok){S.settings={...S.settings,fast:on};render();toast(on?'⚡ เปิดขายด่วนแล้ว · แตะเมนูเพื่อนับยอด':'ปิดขายด่วนแล้ว')}},
+  nlFastToggle:async()=>{if(!['owner','chef'].includes(S.viewAs||S.role))return deny();const on=!nlFast();if(!on&&kfTotal().n&&!confirm('ยังมียอดขายด่วนที่ยังไม่บันทึก '+kfTotal().n+' ที่\nปิดโหมดได้ ยอดไม่หาย (เปิดกลับมาสรุปทีหลังได้)\n\nปิดเลยไหม?'))return;const ok=await write('lists/fastNl',r=>r.set({on,by:S.me||'',at:Date.now()}));if(ok){S.lists={...(S.lists||{}),fastNl:{on}};render();toast(on?'⚡ เปิดขายด่วนแล้ว · แตะเมนูเพื่อนับยอด':'ปิดขายด่วนแล้ว')}},
   kfAdd:d=>{const m=kfMenu().find(x=>x.id===d.id);if(m&&isSoldOut(m))toast(m.name+' ตั้งหมดไว้ · นับให้แล้ว');kfBump(d.id,1)},
   kfSub:(d,b)=>{if(!b.classList.contains('armed')){document.querySelectorAll('.kfm.armed').forEach(x=>kfDisarm(x.closest('.kft')));b.classList.add('armed');b.textContent='ลบ';b._at=Date.now();clearTimeout(b._t);b._t=setTimeout(()=>kfDisarm(b.closest('.kft')),2500);if(navigator.vibrate)try{navigator.vibrate(8)}catch(e){}return}if(Date.now()-(b._at||0)<300)return;kfDisarm(b.closest('.kft'));kfBump(d.id,-1)},
   kfSum:async()=>{await kfFlush();openSheet({type:'knFast'})},
