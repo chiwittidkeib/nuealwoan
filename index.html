@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.07-131808">
+<meta name="app-version" content="2026.12.07-133456">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="color-scheme" content="dark">
@@ -1625,7 +1625,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]){padding-top:max(8
 .kfnm{padding:6px 10px 0;font-weight:800;font-size:15px;line-height:1.5}.kfpr{padding:0 10px 8px;font-size:13px;color:#9a5b2a;font-weight:700}
 .kfn{position:absolute;top:8px;right:8px;min-width:44px;padding:4px 10px;border-radius:99px;background:#ea580c;color:#fff;font-size:20px;font-weight:900;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.3)}.kfn:empty{display:none}
 .kft.pop .kfn{animation:kfPop .28s ease}@keyframes kfPop{40%{transform:scale(1.35)}}
-.kfm{position:absolute;top:8px;left:8px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:22px;font-weight:900;line-height:1;cursor:pointer;display:none}.kft.has .kfm{display:block}
+.kfm{position:absolute;top:8px;left:8px;width:38px;height:38px;border-radius:50%;border:2px solid #fff;background:linear-gradient(180deg,#ef4444,#b91c1c);color:#fff;box-shadow:0 2px 8px rgba(185,28,28,.45);font-size:22px;font-weight:900;line-height:1;cursor:pointer;display:none}.kft.has .kfm{display:block}.kfm.armed{width:auto;min-width:58px;padding:0 10px;border-radius:99px;font-size:15px!important;background:#dc2626;animation:kfArm .6s ease-in-out infinite alternate}@keyframes kfArm{to{box-shadow:0 0 0 5px rgba(220,38,38,.35)}}.kfp{-webkit-user-select:none;user-select:none}.kft{contain:layout paint}
 .kfk{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}.kfk>div{padding:8px 10px;border-radius:12px;background:var(--sunk);display:flex;flex-direction:column}.kfk small{font-size:12px;opacity:.75}.kfk b{font-size:18px}.kfk .hl{background:rgba(22,163,74,.14)}
 @media (max-width:520px){.kfk{grid-template-columns:1fr 1fr}.kfg{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
  .kfp img,.kfph{aspect-ratio:1/1;font-size:26px}.kfnm{font-size:13.5px;padding:4px 7px 0;line-height:1.45}.kfpr{font-size:12px;padding:0 7px 6px}
@@ -1634,7 +1634,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]){padding-top:max(8
 .kfr{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px dashed rgba(127,127,127,.3)}.kfr small{display:block;font-size:12.5px;opacity:.85}
 .kfq{display:flex;align-items:center;gap:6px}.kfq b{min-width:30px;text-align:center;font-size:17px}
 .kfwarn{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;margin-bottom:10px;border-radius:12px;background:rgba(245,158,11,.18);border:1.5px solid #f59e0b;font-weight:600}
-@media (prefers-reduced-motion:reduce){.kft.pop .kfn{animation:none}}
+@media (prefers-reduced-motion:reduce){.kft.pop .kfn,.kfm.armed{animation:none}}
 .kaline{padding:10px 12px;border-radius:12px;background:var(--sunk);font-weight:700;font-size:14px}.kaline.ok{background:rgba(22,163,74,.12);color:#15803d}.kaline.bad{background:rgba(220,38,38,.12);color:#b91c1c}
 
 #secF{display:flex;flex-wrap:wrap!important;overflow:visible!important;gap:6px}#secF .chip{flex:none}
@@ -3868,15 +3868,18 @@ const KF={pend:{},t:null,busy:false};
 function kfCounts(){const id=kfId(),base=(S.knT&&S.knT.id===id&&S.knT.counts)||{},o={...base};Object.entries(KF.pend[id]||{}).forEach(([k,v])=>{o[k]=Math.max(0,(+o[k]||0)+v)});return o}
 function kfTotal(){const C=kfCounts();let n=0,v=0,c=0;Object.entries(C).forEach(([id,q])=>{if(!(q>0))return;const m=kfMenu().find(x=>x.id===id);n+=q;v+=q*(m?+m.price||0:0);c+=q*(m?+m.cost||0:0)});return {n,v:r2(v),c:r2(c),C}}
 function kfListen(){if(!S.db||KF.sub===kfId())return;KF.sub=kfId();if(KF.un)try{KF.un()}catch(e){}
-  const id=kfId();KF.un=S.db.doc('kn_tally/'+id).onSnapshot(d=>{if(kfId()!==id)return;const x=d&&d.exists?d.data():null;S.knT=x?{id,...x}:{id,counts:{}};if(!S.sheet&&kfOn()&&(S.tab==='knsell'||S.tab==='tables'))renderSoon();if(S.sheet&&S.sheet.type==='knFast')sheetKnFast()},()=>{})}
+  const id=kfId();KF.un=S.db.doc('kn_tally/'+id).onSnapshot(d=>{if(kfId()!==id)return;const x=d&&d.exists?d.data():null;S.knT=x?{id,...x}:{id,counts:{}};if(!S.sheet&&kfOn()&&(S.tab==='knsell'||S.tab==='tables')){if(document.getElementById('kfSum'))kfPatch();else renderSoon()}if(S.sheet&&S.sheet.type==='knFast')sheetKnFast()},()=>{})}
 async function kfFlush(){clearTimeout(KF.t);KF.t=null;if(KF.busy){KF.t=setTimeout(kfFlush,400);return}const ids=Object.keys(KF.pend).filter(k=>Object.keys(KF.pend[k]).length);if(!ids.length)return;KF.busy=true;
   for(const id of ids){const P=KF.pend[id];delete KF.pend[id];const ref=S.db.doc('kn_tally/'+id),back=()=>{const q=KF.pend[id]=KF.pend[id]||{};Object.entries(P).forEach(([k,v])=>q[k]=(q[k]||0)+v)};
     const add=d=>{const c={...((d&&d.counts)||{})};Object.entries(P).forEach(([k,v])=>{c[k]=Math.max(0,(+c[k]||0)+v)});return {counts:c,upd:Date.now()}};
     try{await ref.transform(add)}catch(e){if(e&&e.code==='not_found'){try{await ref.set({shop:id[0]==='T'?'kn':'noodle',day:id,at:Date.now(),...add({})})}catch(e2){back();toast('บันทึกยอดไม่สำเร็จ จะลองใหม่','bad')}}else{back();toast('บันทึกยอดไม่สำเร็จ จะลองใหม่','bad')}}}
   KF.busy=false;if(Object.keys(KF.pend).some(k=>Object.keys(KF.pend[k]).length)&&!KF.t)KF.t=setTimeout(kfFlush,1500)}
+function kfPatch(popId){const C=kfCounts();document.querySelectorAll('.kft[data-id]').forEach(t=>{const n=+C[t.dataset.id]||0,b=t.querySelector('.kfn'),txt=n?'×'+num(n):'';if(b&&b.textContent!==txt)b.textContent=txt;if(t.classList.contains('has')!==(n>0))t.classList.toggle('has',n>0);if(!n)kfDisarm(t)});
+  if(popId){const t=document.querySelector(`.kft[data-id="${popId}"]`);if(t){t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')}}
+  const T=kfTotal(),h=document.getElementById('kfSum'),hh=kfHead(T);if(h&&h.innerHTML!==hh)h.innerHTML=hh;const fl=document.getElementById('kfFl');if(fl){fl.hidden=!T.n;const f2=`⚡ ${num(T.n)} ที่ · ${baht(T.v)} <b>สรุป</b>`;if(fl.innerHTML!==f2)fl.innerHTML=f2}}
+function kfDisarm(t){const m=t&&t.querySelector('.kfm');if(m&&m.classList.contains('armed')){m.classList.remove('armed');m.textContent='−';clearTimeout(m._t)}}
 function kfBump(id,d){const C=kfCounts();if(d<0&&!(+C[id]>0))return;const P=KF.pend[kfId()]=KF.pend[kfId()]||{};P[id]=(P[id]||0)+d;clearTimeout(KF.t);KF.t=setTimeout(kfFlush,500);
-  const t=document.querySelector(`.kft[data-id="${id}"]`);if(t){const n=+kfCounts()[id]||0;const b=t.querySelector('.kfn');if(b)b.textContent=n?'×'+num(n):'';t.classList.toggle('has',n>0);t.classList.remove('pop');void t.offsetWidth;if(d>0)t.classList.add('pop')}
-  const T=kfTotal(),h=document.getElementById('kfSum');if(h)h.innerHTML=kfHead(T);const fl=document.getElementById('kfFl');if(fl){fl.hidden=!T.n;fl.innerHTML=`⚡ ${num(T.n)} ที่ · ${baht(T.v)} <b>สรุป</b>`}if(navigator.vibrate)try{navigator.vibrate(d>0?15:[10,40,10])}catch(e){}}
+  kfPatch(d>0?id:null);if(navigator.vibrate)try{navigator.vibrate(d>0?15:[10,40,10])}catch(e){}}
 window.addEventListener('beforeunload',()=>{kfFlush()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)kfFlush()});
 const kfHead=T=>`<div><small>⚡ ขายด่วนวันนี้ (ยังไม่บันทึก)</small><b>${num(T.n)} ที่ · ${baht(T.v)}</b></div><button type="button" class="btn pri" data-act="kfSum" ${T.n?'':'disabled'}>🧾 สรุปยอด · บันทึก</button>`;
@@ -4647,7 +4650,7 @@ Object.assign(ACT,{
   knFastToggle:async()=>{if(!canPo())return deny();const on=!knCfg().fast;if(!on&&kfTotal().n&&!confirm('ยังมียอดขายด่วนที่ยังไม่บันทึก '+kfTotal().n+' ที่\nปิดโหมดได้ ยอดไม่หาย (เปิดกลับมาสรุปทีหลังได้)\n\nปิดเลยไหม?'))return;const c={...(S.kn||{}),fast:on};const ok=await write('config/kn',r=>r.set(c));if(ok){S.kn=c;render();toast(on?'⚡ เปิดขายด่วนแล้ว · แตะเมนูเพื่อนับยอด':'ปิดขายด่วนแล้ว')}},
   nlFastToggle:async()=>{if(!(S.role==='owner'&&!S.viewAs))return deny();const on=!S.settings.fast;if(!on&&kfTotal().n&&!confirm('ยังมียอดขายด่วนที่ยังไม่บันทึก '+kfTotal().n+' ที่\nปิดโหมดได้ ยอดไม่หาย (เปิดกลับมาสรุปทีหลังได้)\n\nปิดเลยไหม?'))return;const ok=await write('config/settings',r=>r.update({fast:on}));if(ok){S.settings={...S.settings,fast:on};render();toast(on?'⚡ เปิดขายด่วนแล้ว · แตะเมนูเพื่อนับยอด':'ปิดขายด่วนแล้ว')}},
   kfAdd:d=>{const m=kfMenu().find(x=>x.id===d.id);if(m&&isSoldOut(m))toast(m.name+' ตั้งหมดไว้ · นับให้แล้ว');kfBump(d.id,1)},
-  kfSub:d=>kfBump(d.id,-1),
+  kfSub:(d,b)=>{if(!b.classList.contains('armed')){document.querySelectorAll('.kfm.armed').forEach(x=>kfDisarm(x.closest('.kft')));b.classList.add('armed');b.textContent='ลบ?';b._at=Date.now();clearTimeout(b._t);b._t=setTimeout(()=>kfDisarm(b.closest('.kft')),2500);if(navigator.vibrate)try{navigator.vibrate(8)}catch(e){}return}if(Date.now()-(b._at||0)<300)return;kfDisarm(b.closest('.kft'));kfBump(d.id,-1)},
   kfSum:async()=>{await kfFlush();openSheet({type:'knFast'})},
   kfAdj:d=>{const s=S.sheet;s.adj[d.id]=Math.max(0,(+s.adj[d.id]||0)+(+d.v));s.cash=null;sheetKnFast()},
   kfCashAll:d=>{const s=S.sheet,tot=Object.entries(s.adj).reduce((a,[id,q])=>a+q*(+(kfMenu().find(x=>x.id===id)||{}).price||0),0);s.cash=d.v==='cash'?r2(tot):0;sheetKnFast()},
