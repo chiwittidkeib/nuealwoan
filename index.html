@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.08-103650">
+<meta name="app-version" content="2026.12.08-111118">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="color-scheme" content="dark">
@@ -1631,6 +1631,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]){padding-top:max(8
 .kfspb{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:8px 6px;border:0;border-top:1.5px dashed rgba(217,119,6,.55);background:linear-gradient(180deg,#fff4cc,#fde68a);color:#78350f;font:inherit;font-weight:800;font-size:13.5px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none}.kfspb:active{filter:brightness(.92)}.kfspb b{font-weight:900}
 .kfwrap.nl .kfspb{background:linear-gradient(180deg,#3a2a12,#2a1d0c);color:#f4d27a;border-top-color:rgba(201,162,74,.5)}
 .kfspbar{display:flex;justify-content:flex-end}.kfspt{font-size:11px;font-weight:800;color:#1c1203;background:linear-gradient(135deg,#fde047,#f59e0b);padding:1px 8px;border-radius:99px;margin-left:4px}
+.kfspr .kfspck{display:flex;align-items:center}.kfspr .kfspck input{width:24px;height:24px;accent-color:#d97706}.kfspr:not(.on){opacity:.6}.kfspr.on{background:rgba(250,204,21,.12);border-radius:10px}.kfspin:disabled{opacity:.45}
 .kfspin{width:92px;text-align:right;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line,#ccc);font:inherit;font-weight:700}
 .kfk{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}.kfk>div{padding:8px 10px;border-radius:12px;background:var(--sunk);display:flex;flex-direction:column}.kfk small{font-size:12px;opacity:.75}.kfk b{font-size:18px}.kfk .hl{background:rgba(22,163,74,.14)}
 @media (max-width:520px){.kfk{grid-template-columns:1fr 1fr}.kfg{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -1907,8 +1908,8 @@ const isKn=()=>S.shop==='kn';
 const NOOD=x=>!x||(x.shop!=='po'&&x.shop!=='kn');
 const inShop=x=>isPo()?x.shop==='po':isKn()?x.shop==='kn':NOOD(x);
 const knCfg=()=>S.kn||{};
-const homeTab=r=>isKn()?'knsell':r==='chef'?(isPo()?'po':'kitchen'):(isPo()?'po':'tables');
-const TAB_OK={knsell:()=>isKn(),knq:()=>isKn(),tables:()=>!isPo()&&!isKn()&&can('tables'),kitchen:()=>!isPo()&&!isKn()&&can('kitchen'),po:()=>isPo(),poprep:()=>isPo(),menu:()=>true,back:()=>isPo()||isKn()?(can('stock')||can('expenses')):(can('stock')||can('expenses')||can('members')),report:()=>!isPo()&&!isKn()&&can('report'),knreport:()=>isKn()&&can('report'),poreport:()=>isPo()&&can('report')};
+const homeTab=r=>isKn()?'knsell':isPo()?'po':'tables';
+const TAB_OK={knsell:()=>isKn(),knq:()=>isKn(),tables:()=>!isPo()&&!isKn()&&(can('tables')||effRole()==='chef'),kitchen:()=>!isPo()&&!isKn()&&can('kitchen'),po:()=>isPo(),poprep:()=>isPo(),menu:()=>true,back:()=>isPo()||isKn()?(can('stock')||can('expenses')):(can('stock')||can('expenses')||can('members')),report:()=>!isPo()&&!isKn()&&can('report'),knreport:()=>isKn()&&can('report'),poreport:()=>isPo()&&can('report')};
 const deny=()=>{toast('ตำแหน่งของคุณไม่มีสิทธิ์ใช้ส่วนนี้ ติดต่อแอดมิน','bad');return true};
 const S={shop:(()=>{try{const v=localStorage.getItem('nl_shop');return v==='po'||v==='kn'?v:'noodle'}catch(e){return 'noodle'}})(),nMenu:[],poMenu:[],knMenu:[],knSales:[],knCart:[],kn:null,po:null,poOrders:[],poDay:null,poF:'',floor:(()=>{try{return localStorage.getItem('nl_floor')||'tables'}catch(e){return 'tables'}})(),tab:'tables',perms:null,backTab:'stock',menuCat:'all',settings:{...DEFAULTS},
   stock:[],members:[],open:{},today:[],calls:[],voice:{},purch:[],exp:[],
@@ -2257,6 +2258,7 @@ function viewTables(){
     <div class="stat"><b class="money">${baht(pend)}</b><span>ยอดรอชำระ</span></div></div>`;
   {const own=['owner','chef'].includes(S.viewAs||S.role);if(own||nlFast())h+=`<div class="knbar2 nlfbar">${own?`<button type="button" class="qsw fsw${nlFast()?' on':''}" role="switch" aria-checked="${!!nlFast()}" data-act="nlFastToggle"><span class="qsw-t"><i></i></span><b>⚡ ขายด่วน</b><em>${nlFast()?'เปิด':'ปิด'}</em></button>`:''}</div>`}
   if(nlFast()&&!shopClosed()){h=h.replace(/<div class="strip">[\s\S]*?<\/div><\/div>/,'');h+=nlCashBar();return h+viewKnFast()}
+  if(!can('tables'))return h+`<div class="empty" style="margin-top:12px"><b>⚡ ขายด่วนปิดอยู่</b>เปิดสวิตช์ด้านบนเพื่อเริ่มแตะนับยอดขาย · หน้าผังโต๊ะ/รับออร์เดอร์ ต้องให้แอดมินติ๊กสิทธิ์ "เปิดโต๊ะ / รับออร์เดอร์" ให้ตำแหน่งแม่ครัว</div>`;
   h+=nlCashBar();
   h+=`<div class="quickbar"><button class="btn pri qb" data-act="quickOrder" type="button"><b>+ สั่ง Order</b><small>ไม่ต้องเลือกโต๊ะ</small></button>${S.settings.qrWalkin!==false?`<button class="btn qb" data-act="walkinQr" type="button"><b>QR ให้ลูกค้าสั่งเอง</b><small>ไม่ต้องเลือกโต๊ะ</small></button>`:''}</div>`;
   const fl=['tables','other','deliv'].includes(S.floor)?S.floor:'tables';
@@ -3921,8 +3923,8 @@ const kfK=k=>{const x=/^(.*)@([\d.]+)(?:\+([\d.]+))?$/.exec(String(k)),id=x?x[1]
 /* ⭐ ราคาพิเศษ: ตั้งต่อเมนูได้ (ราคาเต็ม) · ไม่ตั้ง = ใช้ตัวเลือก "พิเศษ" ของเมนู ถ้าไม่มี = บวกค่าเริ่มต้น (20) · ใส่ 0 = ไม่มีปุ่มพิเศษ */
 const kfSpCfg=()=>((kfSh()==='kn'?knCfg().fsp:(S.lists&&S.lists.fastNl&&S.lists.fastNl.fsp))||{});
 const kfSpOn=()=>kfSpCfg().on!==false;
-function kfSpAdd(m){if(!m)return 0;const c=kfSpCfg(),b=+m.price||0,P=c.p||{};if(P[m.id]!=null&&P[m.id]!=='')return Math.max(0,r2(+P[m.id]-b));
-  let o=0;(m.options||[]).forEach(g=>(g.choices||[]).forEach(ch=>{if(/พิเศษ/.test(ch.name||'')&&+ch.price>0)o=+ch.price}));return o||+(c.add??20)||0}
+function kfSpAdd(m){if(!m)return 0;const P=kfSpCfg().p||{},v=+P[m.id]||0;return v>0?Math.max(0,r2(v-(+m.price||0))):0}
+function kfSpDef(m){const c=kfSpCfg();let o=0;(m.options||[]).forEach(g=>(g.choices||[]).forEach(ch=>{if(/พิเศษ/.test(ch.name||'')&&+ch.price>0)o=+ch.price}));return r2((+m.price||0)+(o||+(c.add??20)||0))}
 const kfSpCan=()=>kfSh()==='kn'?canPo():['owner','chef'].includes(S.viewAs||S.role);
 function kfSpBy(){const o={};Object.entries(kfCounts()).forEach(([k,q])=>{if(q>0){const K=kfK(k);if(K.sp)o[K.id]=(o[K.id]||0)+q}});return o}
 function kfByMenu(){const o={};Object.entries(kfCounts()).forEach(([k,q])=>{if(q>0){const id=kfK(k).id;o[id]=(o[id]||0)+q}});return o}
@@ -3950,7 +3952,7 @@ function viewKnFast(){kfListen();const cats=curCats(),M=kfMenu().filter(m=>!m.hi
   const allCats=[...cats.filter(c=>M.some(m=>m.cat===c)),...[...new Set(M.map(m=>m.cat||'อื่นๆ'))].filter(c=>!cats.includes(c))];
   const L=M.filter(m=>cat==='all'||(m.cat||'อื่นๆ')===cat).sort((a,b)=>(!!b.special-!!a.special));
   return `<div class="kfwrap${kfSh()==='noodle'?' nl':''}"><div class="kfsum" id="kfSum">${kfHead(T)}</div><button type="button" class="kffl" id="kfFl" data-act="kfSum" ${T.n?'':'hidden'}>⚡ ${num(T.n)} ที่ · ${baht(T.v)} <b>สรุป</b></button>
-   <p class="help kfhelp">แตะเมนู = +1 · กด − เมื่อกดเกิน · ปิดแอปยอดไม่หาย · ปิดร้านกด <b>สรุปยอด</b> = บันทึกยอดขาย ตัดสต็อก คิดทุนกำไร · ปุ่ม <b>⭐ พิเศษ</b> = ขายราคาพิเศษ</p>${kfSpCan()?`<div class="kfspbar"><button type="button" class="chip" data-act="kfSpSet">⭐ ตั้งราคาพิเศษ ${spOn?'· +'+num(+(kfSpCfg().add??20)):'· ปิดอยู่'}</button></div>`:''}
+   <p class="help kfhelp">แตะเมนู = +1 · กด − เมื่อกดเกิน · ปิดแอปยอดไม่หาย · ปิดร้านกด <b>สรุปยอด</b> = บันทึกยอดขาย ตัดสต็อก คิดทุนกำไร · ปุ่ม <b>⭐ พิเศษ</b> = ขายราคาพิเศษ</p>${kfSpCan()?`<div class="kfspbar"><button type="button" class="chip" data-act="kfSpSet">⭐ เมนูพิเศษ ${spOn?'· '+num(Object.values(kfSpCfg().p||{}).filter(v=>+v>0).length)+' เมนู':'· ปิดอยู่'}</button></div>`:''}
    ${allCats.length>1?`<div class="knc-tabs" role="tablist"><button type="button" class="knct${cat==='all'?' on':''}" data-act="knCat" data-v="all">🍽️ ทั้งหมด</button>${allCats.map(c=>`<button type="button" class="knct${cat===c?' on':''}" data-act="knCat" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div>`:''}
    <div class="kfg">${L.map(m=>{const n=+C[m.id]||0,so=isSoldOut(m);return `<div class="kft${n?' has':''}${so?' so':''}" data-id="${m.id}"><button type="button" class="kfp" data-act="kfAdd" data-id="${m.id}" aria-label="ขาย ${esc(m.name)} 1 ที่">${m.img?`<img src="${esc(m.img)}" alt="" loading="lazy">`:`<span class="kfph">${esc(String(m.name).slice(0,1))}</span>`}<span class="kfnm">${m.special?'⭐ ':''}${esc(m.name)}</span><span class="kfpr">${baht(+m.price||0)}</span><span class="kfn">${n?'×'+num(n):''}</span><span class="kfsn">${SPB[m.id]?'⭐'+num(SPB[m.id]):''}</span></button>${spOn&&kfSpAdd(m)>0?`<button type="button" class="kfspb" data-act="kfAddSp" data-id="${m.id}" aria-label="ขาย ${esc(m.name)} แบบพิเศษ 1 ที่">⭐ พิเศษ <b>${baht(r2((+m.price||0)+kfSpAdd(m)))}</b></button>`:''}<button type="button" class="kfm" data-act="kfSub" data-id="${m.id}" aria-label="ลด 1">−</button></div>`}).join('')||'<div class="empty"><b>ยังไม่มีเมนู</b></div>'}</div></div>`}
 function sheetKnFast(){const s=S.sheet;if(!s.adj){s.adj={...kfTotal().C}}const A=s.adj,rows=Object.entries(A).filter(([,q])=>q>0).map(([id,q])=>{const K=kfK(id),m0=K.m||{name:'(เมนูถูกลบ)',price:0,cost:0},m={...m0,price:K.price};return {id,m,q,sp:K.sp,add:K.add,old:K.m&&K.base!==(+K.m.price||0)}}).sort((a,b)=>String(a.m.name).localeCompare(String(b.m.name),'th')||a.m.price-b.m.price);
@@ -3966,12 +3968,16 @@ function sheetKnFast(){const s=S.sheet;if(!s.adj){s.adj={...kfTotal().C}}const A
   </div><div class="sh-foot"><button class="btn" data-act="close" type="button">ยังไม่บันทึก</button><button class="btn pri wide" data-act="kfSave" type="button" ${n?'':'disabled'}>✅ บันทึกยอดขาย ${baht(tot)}${s.then?' → ปิดร้าน':''}</button></div>`;
   const ci=$('#kfCash');if(ci)ci.onchange=()=>{s.cash=Math.max(0,+String(ci.value).replace(/[^0-9.]/g,'')||0);sheetKnFast()}}
 function sheetKfSp(){const c=kfSpCfg(),P=c.p||{},M=kfMenu().filter(m=>!m.hidden).sort((a,b)=>String(a.cat||'').localeCompare(String(b.cat||''),'th')||String(a.name).localeCompare(String(b.name),'th'));
-  $('#panel').innerHTML=head('⭐ ราคาพิเศษ · ขายด่วน','ปุ่ม "พิเศษ" ใต้แต่ละเมนู แตะ = ขาย 1 ที่ในราคาพิเศษ')+`<div class="sh-body">
+  const D=S.sheet.d=S.sheet.d||Object.fromEntries(M.map(m=>[m.id,+P[m.id]>0?{on:1,v:+P[m.id]}:{on:0,v:kfSpDef(m)}])),nOn=M.filter(m=>D[m.id]&&D[m.id].on).length;
+  $('#panel').innerHTML=head('⭐ เมนูพิเศษ · ขายด่วน','เลือกเฉพาะเมนูที่มีพิเศษ แล้วตั้งราคา · เมนูอื่นไม่มีปุ่มพิเศษ')+`<div class="sh-body">
    <label class="check"><input type="checkbox" id="kfSpOn" ${c.on!==false?'checked':''}> แสดงปุ่ม <b>⭐ พิเศษ</b> ในหน้าขายด่วน</label>
-   <div class="field" style="margin-top:10px"><label for="kfSpAdd">พิเศษบวกเพิ่มจากราคาปกติ (บาท) · ใช้กับทุกเมนูที่ไม่ได้ตั้งราคาเอง</label><input id="kfSpAdd" inputmode="decimal" value="${num(+(c.add??20)).replace(/,/g,'')}"></div>
-   <p class="help">ตั้งราคาพิเศษเฉพาะเมนู: ใส่ <b>ราคาเต็ม</b> เช่น ปกติ 60 พิเศษ 80 ใส่ 80 · เว้นว่าง = ใช้ค่าเริ่มต้นด้านบน${kfSh()==='noodle'?' (หรือราคาตัวเลือก "พิเศษ" ของเมนูนั้นถ้ามี)':''} · ใส่ <b>0</b> = เมนูนี้ไม่มีพิเศษ</p>
-   <div class="list">${M.map(m=>{const auto=r2((+m.price||0)+(()=>{let o=0;(m.options||[]).forEach(g=>(g.choices||[]).forEach(ch=>{if(/พิเศษ/.test(ch.name||'')&&+ch.price>0)o=+ch.price}));return o||+(c.add??20)||0})());return `<div class="kfr"><div class="grow"><b>${esc(m.name)}</b><small>ปกติ ${baht(+m.price||0)}${m.cat?' · '+esc(m.cat):''}</small></div><input class="kfspin" data-spm="${m.id}" inputmode="decimal" placeholder="${auto}" value="${P[m.id]!=null?P[m.id]:''}" aria-label="ราคาพิเศษ ${esc(m.name)}"></div>`}).join('')||'<div class="empty"><b>ยังไม่มีเมนู</b></div>'}</div>
-  </div><div class="sh-foot"><button class="btn" data-act="close" type="button">ยกเลิก</button><button class="btn pri wide" data-act="kfSpSave" type="button">💾 บันทึก</button></div>`}
+   <div class="field" style="margin-top:10px"><label for="kfSpAdd">ราคาตั้งต้นเวลาติ๊กเมนูใหม่: ปกติ + กี่บาท</label><input id="kfSpAdd" inputmode="decimal" value="${+(c.add??20)}"></div>
+   <p class="help">ติ๊ก ✓ เมนูที่มีพิเศษ → ใส่ <b>ราคาพิเศษเต็ม</b> (เช่น ปกติ 60 พิเศษ 80 ใส่ 80) · เลือกแล้ว <b>${num(nOn)}</b> เมนู</p>
+   <div class="list">${M.map(m=>{const d=D[m.id];return `<div class="kfr kfspr${d.on?' on':''}"><label class="kfspck"><input type="checkbox" data-spc="${m.id}" ${d.on?'checked':''} aria-label="มีพิเศษ ${esc(m.name)}"></label><div class="grow"><b>${esc(m.name)}</b><small>ปกติ ${baht(+m.price||0)}${m.cat?' · '+esc(m.cat):''}${d.on&&d.v>(+m.price||0)?' · <b style="color:#b45309">พิเศษ +'+num(r2(d.v-(+m.price||0)))+'</b>':''}</small></div><input class="kfspin" data-spm="${m.id}" inputmode="decimal" value="${d.v}" ${d.on?'':'disabled'} aria-label="ราคาพิเศษ ${esc(m.name)}"></div>`}).join('')||'<div class="empty"><b>ยังไม่มีเมนู</b></div>'}</div>
+  </div><div class="sh-foot"><button class="btn" data-act="close" type="button">ยกเลิก</button><button class="btn pri wide" data-act="kfSpSave" type="button">💾 บันทึก (${num(nOn)} เมนู)</button></div>`;
+  const ad=$('#kfSpAdd');if(ad)ad.onchange=()=>{const v=Math.max(0,+String(ad.value).replace(/[^0-9.]/g,'')||0);S.sheet.add=v;M.forEach(m=>{if(!D[m.id].on)D[m.id].v=r2((+m.price||0)+v)})};
+  document.querySelectorAll('[data-spc]').forEach(x=>x.onchange=()=>{const d=D[x.dataset.spc],m=M.find(y=>y.id===x.dataset.spc);d.on=x.checked?1:0;if(d.on&&!(d.v>(+m.price||0)))d.v=r2((+m.price||0)+(S.sheet.add??+(c.add??20)));sheetKfSp()});
+  document.querySelectorAll('[data-spm]').forEach(x=>x.onchange=()=>{D[x.dataset.spm].v=Math.max(0,+String(x.value).replace(/[^0-9.]/g,'')||0);sheetKfSp()})}
 function viewKnSell(){const h=viewKnSell0();if(!knCfg().fast)return h;const i=h.indexOf('<div class="kns">');return (i>0?h.slice(0,i):h)+viewKnFast()}
 function viewKnSell0(){S.knSO=false;const cats=curCats(),M=S.menu.filter(m=>!m.hidden),cat=S.knCat||'all',q=String(S.knQ||'').trim().toLowerCase();
   const allCats=[...cats.filter(c=>M.some(m=>m.cat===c)),...[...new Set(M.map(m=>m.cat||'อื่นๆ'))].filter(c=>!cats.includes(c))],usedCats=allCats,cnt=c=>M.filter(m=>(m.cat||'อื่นๆ')===c).length;
@@ -4747,7 +4753,7 @@ Object.assign(ACT,{
   kfAddSp:d=>{const m=kfMenu().find(x=>x.id===d.id);if(m&&isSoldOut(m))toast(m.name+' ตั้งหมดไว้ · นับให้แล้ว');kfBump(d.id,1,true)},
   kfSpSet:()=>{if(!kfSpCan())return deny();openSheet({type:'kfSp'})},
   kfSpSave:async()=>{if(!kfSpCan())return deny();const s=S.sheet,add=Math.max(0,+String(($('#kfSpAdd')||{}).value||'').replace(/[^0-9.]/g,'')||0),p={};
-    document.querySelectorAll('[data-spm]').forEach(i=>{const v=String(i.value).trim();if(v!=='')p[i.dataset.spm]=Math.max(0,+v.replace(/[^0-9.]/g,'')||0)});
+    const D=s.d||{},bad=[];kfMenu().forEach(m=>{const d=D[m.id];if(!d||!d.on)return;if(!(d.v>(+m.price||0)))bad.push(m.name);else p[m.id]=d.v});if(bad.length)return toast('ราคาพิเศษต้องมากกว่าราคาปกติ: '+bad.slice(0,3).join(', '),'bad');
     const fsp={on:!!($('#kfSpOn')||{}).checked,add,p};let ok;
     if(kfSh()==='kn'){const c={...(S.kn||{}),fsp};ok=await write('config/kn',r=>r.set(c));if(ok)S.kn=c}
     else{const fv={...((S.lists&&S.lists.fastNl)||{}),fsp};ok=await write('lists/fastNl',r=>r.set(fv));if(ok)S.lists={...(S.lists||{}),fastNl:fv}}
