@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.08-174921">
+<meta name="app-version" content="2026.12.08-175610">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="color-scheme" content="dark">
@@ -1014,8 +1014,9 @@ body:not(.shop-po) .chip[aria-pressed="true"]{border-color:transparent;color:#ff
 .prdr2{display:inline-block;margin:0 0 10px;padding:5px 12px;border-radius:99px;font-size:13px;background:color-mix(in srgb,var(--surface) 85%,transparent);color:var(--fg);border:1px solid var(--line)}
 .prsplit .prr[data-pn]{cursor:pointer;transition:opacity .2s,transform .2s,background .2s,box-shadow .2s}
 .prsplit.lnkon .prr[data-pn]:not(.lnk){opacity:.4}
-.prsplit .prr.lnk{opacity:1;background:linear-gradient(90deg,rgba(20,184,166,.14),rgba(20,184,166,.04));box-shadow:0 0 0 2px rgba(20,184,166,.55),0 8px 20px rgba(13,148,136,.18);border-radius:12px;position:relative;z-index:1}
-.prsplit .prr.lnk .prb span{filter:brightness(1.08) saturate(1.15)}
+.prsplit .prr.lnk{opacity:1;background:linear-gradient(90deg,rgba(20,184,166,.26),rgba(20,184,166,.06));box-shadow:0 0 0 2px rgba(45,212,191,.85),0 0 18px rgba(20,184,166,.45);border-radius:12px;position:relative;z-index:1}
+.prsplit .dnt.hov .dseg:not(.on){opacity:.35;transition:opacity .2s}.dnt.hov .dnt-r:not(.on){opacity:.5}
+.prr.lnk .prb span{filter:brightness(1.08) saturate(1.15)}
 .dnt-r{transition:background .2s,transform .2s}.dnt-r.on{transform:translateX(4px);background:rgba(20,184,166,.12)!important;box-shadow:inset 3px 0 0 #14b8a6}
 .dsc{background:repeating-linear-gradient(135deg,#db2777 0 4px,#f472b6 4px 8px)!important}.dsc.pro{background:repeating-linear-gradient(135deg,#d97706 0 4px,#fbbf24 4px 8px)!important}.prb span.dsc{min-width:10px!important;box-shadow:0 0 0 1.5px rgba(255,255,255,.9) inset,0 0 8px rgba(217,119,6,.45);position:relative}.prb span.dsc:not(.pro){box-shadow:0 0 0 1.5px rgba(255,255,255,.9) inset,0 0 8px rgba(219,39,119,.45)}
 .prlg i.dsc{display:inline-block;width:18px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px}
@@ -1082,6 +1083,11 @@ body.shop-po .sgm i,body.shop-kn .sgm i{background:rgba(0,0,0,.1)}
 .sgm.ok i.on{background:linear-gradient(180deg,#2dd4bf,#0d9488);box-shadow:0 0 6px rgba(20,184,166,.45)}
 .sgm.low i.on{background:linear-gradient(180deg,#fdba74,#ea580c);box-shadow:0 0 8px rgba(249,115,22,.7)}
 .sgm i.last{animation:sgBlink .9s ease-in-out infinite}
+.prb2 .prb{-webkit-mask-image:repeating-linear-gradient(90deg,#000 0 7px,transparent 7px 9px);mask-image:repeating-linear-gradient(90deg,#000 0 7px,transparent 7px 9px)}
+.prb2 .prb span{position:relative;border-radius:0!important}
+.prb2 .prb span:last-child::after{content:"";position:absolute;right:0;top:0;bottom:0;width:9px;background:#fff;opacity:0;animation:prbBlink .9s ease-in-out infinite}
+@keyframes prbBlink{0%,100%{opacity:0}50%{opacity:.85}}
+@media (prefers-reduced-motion:reduce){.prb2 .prb span:last-child::after{animation:none}}
 @keyframes sgBlink{0%,100%{opacity:1;filter:brightness(1.25)}50%{opacity:.2;filter:none}}
 .sgm.out i{background:rgba(239,68,68,.25);animation:sgOut 1s ease-in-out infinite}
 @keyframes sgOut{0%,100%{background:rgba(239,68,68,.15)}50%{background:rgba(239,68,68,.55)}}
@@ -4715,9 +4721,15 @@ if(!window.__prEv){window.__prEv=1;
   const rowHit=row=>{const sp=row.closest('.prsplit'),w=sp&&sp.querySelector('.dnt');if(!w)return;const nm=nmOf(row.dataset.pn),R=[...w.querySelectorAll('.dnt-r')];let r=R.find(x=>nmOf(x.dataset.nm)===nm);if(!r)r=R.find(x=>x.dataset.nm==='อื่นๆ');if(r)dn(w,r.dataset.dn,1)};
   const on=e=>{const t=e.target;if(!t.closest)return;const h=t.closest('[data-prd]');if(h)return prTip(+h.dataset.prd,h);if(e.type!=='pointerdown')return;
     // โดนัท/รายการเมนู: คลิกเท่านั้น (คลิกซ้ำ = ยกเลิก)
-    const d=t.closest('.dnt [data-dn]');if(d){const w=d.closest('.dnt');if(w.classList.contains('hov')&&d.classList.contains('on'))return dnOff(w);return dn(w,d.dataset.dn)}
-    const pr=t.closest('.prsplit .prr[data-pn]');if(pr){if(pr.classList.contains('lnk')){const w=pr.closest('.prsplit').querySelector('.dnt');if(w)return dnOff(w)}return rowHit(pr)}
-    document.querySelectorAll('.dnt.hov').forEach(dnOff)};
+    const lk=(w,v)=>{const sp=w&&w.closest('.prsplit');if(!sp)return;if(v==null)delete sp.dataset.lock;else sp.dataset.lock=v};
+    const d=t.closest('.dnt [data-dn]');if(d){const w=d.closest('.dnt');if(w.closest('.prsplit')&&w.closest('.prsplit').dataset.lock===String(d.dataset.dn)){lk(w,null);return dnOff(w)}dn(w,d.dataset.dn);lk(w,d.dataset.dn);return}
+    const pr=t.closest('.prsplit .prr[data-pn]');if(pr){const w=pr.closest('.prsplit').querySelector('.dnt');if(w&&pr.classList.contains('lnk')&&pr.closest('.prsplit').dataset.lock!=null){lk(w,null);return dnOff(w)}rowHit(pr);const o=w&&w.querySelector('.dnt-r.on');lk(w,o?o.dataset.dn:null);return}
+    document.querySelectorAll('.prsplit[data-lock]').forEach(sp=>delete sp.dataset.lock);document.querySelectorAll('.dnt.hov').forEach(dnOff)};
+  // เมาส์ชี้ (คอม): ชี้ชิ้นวงกลม/รายการ = ไฮไลต์คู่กัน · ออกนอกกล่อง = กลับค่าเดิม (หรือรายการที่คลิกล็อกไว้)
+  let hvT=0;const hv=e=>{if(e.pointerType!=='mouse'||!e.target.closest)return;const t=e.target,d=t.closest('.dnt [data-dn]'),pr=d?null:t.closest('.prsplit .prr[data-pn]');if(!d&&!pr)return;clearTimeout(hvT);
+    hvT=setTimeout(()=>{if(d){const w=d.closest('.dnt');if(!(w.classList.contains('hov')&&d.classList.contains('on')))dn(w,d.dataset.dn,1)}else if(!pr.classList.contains('lnk'))rowHit(pr)},40)};
+  document.addEventListener('pointerover',hv);
+  document.addEventListener('pointerout',e=>{if(e.pointerType!=='mouse'||!e.target.closest)return;const sp=e.target.closest('.prsplit');if(!sp)return;const rt=e.relatedTarget;if(rt&&rt.closest&&rt.closest('.prsplit')===sp)return;clearTimeout(hvT);const w=sp.querySelector('.dnt');if(!w)return;if(sp.dataset.lock!=null)dn(w,sp.dataset.lock,1);else dnOff(w)});
   document.addEventListener('pointerover',on);document.addEventListener('pointerdown',on);
   document.addEventListener('pointerout',e=>{if(e.pointerType!=='mouse'||!e.target.closest)return;const rt=e.relatedTarget,inn=(sel,el)=>rt&&rt.closest&&rt.closest(sel)===el;const b=e.target.closest('.prc');if(b&&!inn('.prc',b))clr(b);
 });
