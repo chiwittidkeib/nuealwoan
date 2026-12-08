@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.08-114035">
+<meta name="app-version" content="2026.12.08-134228">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="color-scheme" content="dark">
@@ -1073,6 +1073,17 @@ body:not(.shop-po) .chip[aria-pressed="true"]{border-color:transparent;color:#ff
 .stl .str .wdmeter{height:8px}.stl .str .stq b{font-size:36px}.stl .str .stq small{font-size:15px}.stl .str .stq em{font-size:14px}
 @media (max-width:560px){.stl{grid-template-columns:1fr;gap:12px}.stl .str{grid-template-columns:80px minmax(0,1fr) auto;gap:14px;padding:14px 16px}.stl .str .wda{width:80px;height:80px;font-size:30px}.stl .str .wdt b{font-size:19px}.stl .str .stq b{font-size:32px}.stl .str .wdchip{font-size:13.5px}}
 .stt{font-size:16px}.stt thead th{font-size:13.5px;padding:12px 14px}
+.stl{grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:10px}
+.stl .str{grid-template-columns:58px minmax(0,1fr) auto;gap:12px;padding:12px 14px;border-radius:16px;align-items:center}
+.stl .str .wda{width:58px;height:58px;border-radius:14px;font-size:22px}.stl .str .wda .thumb,.stl .str .wda img,.stl .str .stcam2{border-radius:14px}
+.stl .str .wdm{gap:5px;min-width:0}
+.stl .str .wdt{flex-wrap:nowrap;min-width:0}.stl .str .wdt b{font-size:16.5px;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;padding-top:2px}
+.stl .str .wdt>*:not(b){flex:0 0 auto}
+.stl .str .wds{flex-wrap:wrap;gap:4px}.stl .str .wdchip{font-size:12.5px;padding:2px 8px}.stl .str .stp{font-size:12px;padding:2px 8px}
+.stl .str .wdmeter{height:6px}.stl .str .wdm>small{font-size:11.5px;line-height:1.4}
+.stl .str .stq b{font-size:26px}.stl .str .stq small{font-size:13px}.stl .str .stq em{font-size:12px}
+@media (max-width:560px){.stl{grid-template-columns:1fr;gap:8px}.stl .str{grid-template-columns:52px minmax(0,1fr) auto;gap:10px;padding:10px 12px}.stl .str .wda{width:52px;height:52px;font-size:20px}.stl .str .wdt b{font-size:16px}.stl .str .stq b{font-size:24px}}
+
 .stt td{padding:10px 14px}.stt td.av{width:64px;padding:8px 6px 8px 14px}.stt td.av .wda{width:52px;height:52px;border-radius:14px;font-size:20px}
 .stt td b{font-size:16.5px}.stt .qn{font-size:20px!important}.stt td small{font-size:13px}
 .stt .wdchip{font-size:13px;padding:3px 10px}.stt .stp{font-size:13px;padding:3px 12px}
@@ -2360,7 +2371,7 @@ function viewBack(){
       h+=`<div class="sttw"><table class="stt"><thead><tr><th></th>${th('name','วัตถุดิบ')}${th('qty','คงเหลือ','r')}<th class="r">จุดสั่งซื้อ</th>${th('cost','ทุน/หน่วย','r')}${th('val','มูลค่า','r')}${isPo()?'<th>วิธีตัด</th>':''}${th('st','สถานะ')}</tr></thead><tbody>${L.map(s=>{const q=+s.qty||0,lw=isLow(s);return `<tr class="click${lw?' low':''}${q<=0?' out':''}" data-act="stockEdit" data-id="${s.id}" data-sn="${esc(String(s.name||'').toLowerCase())}"${hid(s)}><td class="av">${stAva(s)}</td><td><b>${esc(s.name)}</b>${trendTag(s)}</td><td class="r"><b class="qn">${num(q)}</b> <small>${esc(s.unit||'')}</small></td><td class="r muted">${num(+s.min||0)}</td><td class="r">${baht(+s.unitCost||0)}</td><td class="r">${baht(q*(+s.unitCost||0))}</td>${isPo()?`<td>${stCut(s)==='sale'?'<span class="tg tg-sale"><i>🧾</i>ตามยอดขาย</span>':'<span class="tg tg-use"><i>✂️</i>เบิกใช้</span>'}</td>`:''}<td>${q<=0?'<span class="sb sb-out"><i></i>หมด</span>':lw?'<span class="sb sb-low"><i></i>ต้องเติม</span>':'<span class="sb sb-ok"><i></i>พอ</span>'}</td></tr>`}).join('')}</tbody></table></div>`;
       return h}
     h+='<div class="stl">'+SL.map(s=>{const q=+s.qty||0,m=+s.min||0,mx=+s.max||0,full=mx>0?mx:m*3,pct=Math.min(100,full>0?q/full*100:100),mk=full>0&&m>0?Math.min(100,m/full*100):0,lw=isLow(s),val=q*(+s.unitCost||0);
-      return `<div class="str click${lw?' low':''}${q<=0?' out':''}" data-act="stockEdit" data-id="${s.id}" data-sn="${esc(String(s.name||'').toLowerCase())}"${hid(s)}>${stAva(s)}<div class="wdm"><div class="wdt"><b>${esc(s.name)}</b>${trendTag(s)}${lw?`<span class="stp ${q<=0?'out':'low'}">${q<=0?'หมด':'ต้องเติม'}</span>`:''}</div>
+      return `<div class="str click${lw?' low':''}${q<=0?' out':''}" data-act="stockEdit" data-id="${s.id}" data-sn="${esc(String(s.name||'').toLowerCase())}"${hid(s)}>${stAva(s)}<div class="wdm"><div class="wdt"><b title="${esc(s.name)}">${esc(s.name)}</b>${trendTag(s)}${lw?`<span class="stp ${q<=0?'out':'low'}">${q<=0?'หมด':'ต้องเติม'}</span>`:''}</div>
        <div class="wds"><span class="wdchip">ทุน ${baht(s.unitCost||0)}/${esc(s.unit)}</span>${isPo()?`<span class="wdchip ${stCut(s)==='sale'?'sale':'use'}">${stCut(s)==='sale'?'ตัดตามยอดขาย':'เบิกใช้'}</span>`:''}${s.buyPer&&s.buyUnit?`<span class="wdchip">1 ${esc(s.buyUnit)} ≈ ${num(s.buyPer)} ${esc(s.unit)}</span>`:''}</div>
        <div class="wdmeter stm${lw?' lw':''}" title="${mx>0?'แถบเต็ม = สต็อกเต็ม '+num(mx):'ยังไม่ได้ตั้งสต็อกเต็ม — แถบเต็มคิดจาก 3 เท่าของจุดสั่งซื้อ'}"><i style="width:${Math.max(3,pct)}%"></i>${mk?`<b class="stmk" style="left:${mk}%"></b>`:''}</div><small class="stmc${mx>0&&q>mx?' ov':''}">${mx>0&&q>mx?`⚠️ เกินสต็อกเต็ม ${num(r2(q-mx))} ${esc(s.unit||'')} (เต็ม ${num(mx)})`:mx>0?`${Math.round(q/mx*100)}% ของสต็อกเต็ม ${num(mx)}${q<mx?` · ซื้อเพิ่ม ${num(r2(mx-q))} ${esc(s.unit||'')} ให้เต็ม`:''}`:m>0?`จุดสั่งซื้อ ${num(m)} ${esc(s.unit||'')} · ตั้ง "สต็อกเต็ม" ได้ในหน้าแก้ไข`:''}</small></div><div class="stq"><b>${num(q)}</b><small>${esc(s.unit)}</small>${val>0?`<em>${baht(val)}</em>`:''}</div></div>`}).join('')+'</div>';
     return h;}
