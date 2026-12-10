@@ -41,6 +41,18 @@ body.noodle{--shopbg:url(images/login-bg-m.jpg)}body.po{--shopbg:url(images/bg-p
 .st button.on{color:#fbbf24;text-shadow:0 0 14px rgba(251,191,36,.6)}
 .st button:active{transform:scale(1.25)}
 .st.sm button{font-size:22px}
+.st button{position:relative}
+.fw{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:5}
+.fw i{position:absolute;left:0;top:0;font-style:normal;font-size:13px;color:#fde68a;text-shadow:0 0 8px #fbbf24,0 0 14px #f59e0b;transform:translate(-50%,-50%);animation:fwP 1.4s cubic-bezier(.12,.75,.3,1) forwards}
+@keyframes fwP{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}70%{opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1) rotate(var(--r));opacity:0}}
+.fw b{position:absolute;left:0;top:0;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%);border:3px solid #fbbf24;box-shadow:0 0 18px #fbbf24;animation:fwR 1s ease-out forwards}
+@keyframes fwR{to{width:150px;height:150px;border-width:1px;opacity:0}}
+.st button.boom{animation:boom .6s cubic-bezier(.2,1.8,.4,1)}
+@keyframes boom{30%{transform:scale(1.7) rotate(-12deg);text-shadow:0 0 26px #fde68a,0 0 40px #f59e0b}100%{transform:none}}
+.thumb{display:inline-block;margin-left:6px;font-size:22px;vertical-align:-4px;animation:thumb 1.1s cubic-bezier(.2,1.6,.4,1) both,thumbW 1.6s 1.1s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(251,191,36,.8))}
+@keyframes thumb{0%{transform:translateY(16px) scale(0) rotate(-30deg);opacity:0}60%{transform:translateY(-6px) scale(1.35) rotate(10deg);opacity:1}100%{transform:none}}
+@keyframes thumbW{50%{transform:rotate(-12deg) scale(1.1)}}
+.tp i.wow{color:#fde68a;font-weight:800;text-shadow:0 0 10px rgba(251,191,36,.7)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);border-radius:99px;padding:7px 13px;font:inherit;font-size:13.5px;cursor:pointer;transition:.15s}
 .chips button[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 22%,transparent);border-color:var(--acc);box-shadow:0 0 12px color-mix(in srgb,var(--acc) 40%,transparent)}
@@ -54,6 +66,7 @@ textarea:focus,input:focus{border-color:var(--acc);box-shadow:0 0 0 3px color-mi
 details.card summary{cursor:pointer;list-style:none;font-family:Kanit,sans-serif;font-weight:700;font-size:16px}
 details.card summary::-webkit-details-marker{display:none}
 details.card summary:after{content:' ▸';color:var(--mut)}details[open].card summary:after{content:' ▾'}
+.mih{margin:14px 0 2px;padding-top:12px;border-top:1px solid var(--line);font-family:Kanit,sans-serif;font-weight:700;font-size:15px}.mih small{font-family:'IBM Plex Sans Thai';font-weight:500;color:var(--mut);font-size:12px;margin-left:4px}.mi b small{color:var(--mut);font-weight:500}
 .mi{padding:10px 0;border-bottom:1px dashed var(--line)}.mi:last-child{border-bottom:0}
 .mi .r{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
 .mi input{padding:9px 12px;font-size:14px}
@@ -177,10 +190,10 @@ const badOf=t=>{const n=norm(t);if(!n)return '';for(const w of (D&&D.bad)||[]){c
 const stars=(k,v,sm)=>`<div class="st${sm?' sm':''}" role="radiogroup">${[1,2,3,4,5].map(i=>`<button type="button" class="${i<=v?'on':''}" data-st="${esc(k)}" data-v="${i}" aria-label="${i} ดาว">★</button>`).join('')}</div>`;
 function render(){const it=D.items||[];
   $('#view').innerHTML=`<div class="hd"><img src="${LOGO}" alt=""><h1>${esc(D.name)}</h1><p>ให้คะแนนร้านเรา${D.no?' · บิล '+esc(D.no):''}</p>${D.pointsOn?'<span class="bonus">🎁 รีวิวเสร็จรับ +1 แต้ม</span>':''}</div>
-   <div class="card"><h2>⚡ รีวิวด่วน <small>แตะดาวแต่ละหัวข้อ</small></h2>${(D.topics||[]).map(t=>`<div class="tp"><b>${esc(t)}</b>${stars('t:'+t,R.sc[t]||0)}<i>${LAB[R.sc[t]||0]}</i></div>`).join('')}</div>
+   <div class="card"><h2>🍽️ รีวิวรายการสั่งวันนี้ <small>แตะดาวแต่ละหัวข้อ</small></h2>${(D.topics||[]).map(t=>`<div class="tp"><b>${esc(t)}</b>${stars('t:'+t,R.sc[t]||0)}<i>${LAB[R.sc[t]||0]}</i></div>`).join('')}
+    ${it.length?`<div class="mih">เมนูที่สั่งวันนี้ <small>ให้ดาว/ความเห็นรายเมนู (ไม่ใส่ก็ได้)</small></div>${it.map((x,i)=>`<div class="mi"><div class="r"><b>${esc(x.n)}${+x.q>1?` <small>×${+x.q}</small>`:''}</b>${stars('i:'+i,(R.it[i]||{}).s||0,1)}</div><input data-ic="${i}" maxlength="200" placeholder="ความเห็นเมนูนี้" value="${esc((R.it[i]||{}).c||'')}"><div class="bm" data-ib="${i}"></div></div>`).join('')}`:''}</div>
    <div class="card"><h2>💬 บอกเราหน่อย <small>เลือกได้หลายข้อ</small></h2><div class="chips">${(D.chips||[]).map(c=>`<button type="button" data-ch="${esc(c)}" aria-pressed="${R.ch.has(c)}">${esc(c)}</button>`).join('')}</div>
     <div class="fld"><textarea id="cm" maxlength="500" placeholder="ความคิดเห็นเพิ่มเติม (ไม่ใส่ก็ได้)">${esc(R.cm)}</textarea><div class="bm" id="cmB"></div><div class="cnt" id="cmN">${R.cm.length}/500</div></div></div>
-   ${it.length?`<details class="card"><summary>🍽️ รีวิวรายเมนู <small style="font-weight:500;color:var(--mut);font-family:'IBM Plex Sans Thai'">(ไม่ใส่ก็ได้)</small></summary>${it.map((x,i)=>`<div class="mi"><div class="r"><b>${esc(x.n)}</b>${stars('i:'+i,(R.it[i]||{}).s||0,1)}</div><input data-ic="${i}" maxlength="200" placeholder="ความเห็นเมนูนี้" value="${esc((R.it[i]||{}).c||'')}"><div class="bm" data-ib="${i}"></div></div>`).join('')}</details>`:''}
    ${D.pointsOn?`<div class="card"><h2>⭐ สะสมแต้ม <small>ไม่ใส่ก็ได้ ไม่บังคับ</small></h2>${D.member?`<div class="memok">✅ บิลนี้เป็นของสมาชิก <b>${esc(D.member)}</b> · รีวิวแล้วได้ +1 แต้มอัตโนมัติ</div>`:`
      <div class="fld"><label for="ph">เบอร์มือถือ</label><input id="ph" inputmode="tel" maxlength="12" placeholder="เช่น 0812345678" value="${esc(R.ph)}"></div>
      <div class="fld"><label for="nm">ชื่อเล่น (สำหรับสมาชิกใหม่)</label><input id="nm" maxlength="40" placeholder="เช่น ต้น" value="${esc(R.nm)}"><div class="bm" id="nmB"></div></div>
@@ -189,10 +202,13 @@ function render(){const it=D.items||[];
   $('#bar').hidden=false;bind();check()}
 function bind(){
   $('#view').onclick=e=>{const s=e.target.closest('[data-st]');if(s){const k=s.dataset.st,v=+s.dataset.v;if(k.startsWith('t:'))R.sc[k.slice(2)]=v;else{const i=+k.slice(2);R.it[i]={...(R.it[i]||{}),s:v}}
-      const g=s.parentElement;[...g.children].forEach(b=>b.classList.toggle('on',+b.dataset.v<=v));const lab=g.parentElement.querySelector('i');if(lab&&k.startsWith('t:'))lab.textContent=LAB[v];if(navigator.vibrate)try{navigator.vibrate(8)}catch(_){}check();return}
+      const g=s.parentElement;[...g.children].forEach(b=>b.classList.toggle('on',+b.dataset.v<=v));const lab=g.parentElement.querySelector('i');if(lab&&k.startsWith('t:')){lab.classList.toggle('wow',v===5);lab.textContent=LAB[v]}if(v===5)fw(s);if(navigator.vibrate)try{navigator.vibrate(8)}catch(_){}check();return}
     const c=e.target.closest('[data-ch]');if(c){const v=c.dataset.ch;R.ch.has(v)?R.ch.delete(v):R.ch.add(v);c.setAttribute('aria-pressed',R.ch.has(v));check()}};
   $('#view').oninput=e=>{const t=e.target;if(t.id==='cm'){R.cm=t.value;$('#cmN').textContent=t.value.length+'/500'}else if(t.id==='ph')R.ph=t.value;else if(t.id==='nm')R.nm=t.value;else if(t.dataset.ic!=null){const i=+t.dataset.ic;R.it[i]={...(R.it[i]||{}),c:t.value}}check()};
   $('#send').onclick=submit}
+function fw(btn){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;btn.classList.remove('boom');void btn.offsetWidth;btn.classList.add('boom');
+  const f=document.createElement('span');f.className='fw';const N=26,ch=['✦','★','✧','•','✨','⭐'];let h='<b></b>';for(let i=0;i<N;i++){const a=i/N*Math.PI*2+Math.random()*.3,d=45+Math.random()*60;h+=`<i style="--x:${(Math.cos(a)*d).toFixed(1)}px;--y:${(Math.sin(a)*d).toFixed(1)}px;--r:${Math.round(Math.random()*360)}deg;font-size:${11+Math.random()*12}px;animation-delay:${(i%2?.18:0)+Math.random()*.08}s">${ch[i%ch.length]}</i>`}
+  f.innerHTML=h;btn.appendChild(f);setTimeout(()=>f.remove(),1800);if(navigator.vibrate)try{navigator.vibrate([12,40,18])}catch(_){}}
 function check(){let bad=false;const mark=(el,msgEl,txt)=>{const w=badOf(txt);if(el)el.classList.toggle('badw',!!w);if(msgEl)msgEl.textContent=w?'⚠️ มีถ้อยคำไม่เหมาะสม กรุณาแก้ไขก่อนส่ง':'';if(w)bad=true};
   mark($('#cm'),$('#cmB'),R.cm);mark($('#nm'),$('#nmB'),R.nm);document.querySelectorAll('[data-ic]').forEach(el=>mark(el,document.querySelector(`[data-ib="${el.dataset.ic}"]`),el.value));
   const n=Object.keys(R.sc).length,ph=R.ph.replace(/\D/g,''),phBad=ph&&!/^0\d{8,9}$/.test(ph),csNeed=ph&&!D.member&&!($('#cs')&&$('#cs').checked);

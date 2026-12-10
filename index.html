@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.10-175644">
+<meta name="app-version" content="2026.12.10-181803">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="color-scheme" content="dark">
@@ -3101,6 +3101,7 @@ function sheetMenu(){const m=S.menu.find(x=>x.id===S.sheet.id)||{name:'',cat:cur
    <div class="field"><label>วันนี้</label><div class="help" style="padding-top:10px">${S.sheet.id?'สั่งไปแล้ว '+soldToday(S.sheet.id)+' ที่'+(typeof m.dailyLimit==='number'?' · เหลือ '+menuLeft(m):''):'—'}</div></div></div>
    <p class="help" style="margin:-6px 0 0">เว้นว่าง = ไม่จำกัด (∞) · ใส่ตัวเลข เช่น 20 ระบบนับจากที่สั่งวันนี้ ครบแล้วขึ้น "หมดแล้ว" เอง · เริ่มนับใหม่ทุกวัน</p>
    <label class="check"><input type="checkbox" id="mActive" ${m.active!==false?'checked':''}> เปิดขาย <small class="muted">(เอาติ๊กออก = ขึ้นตรา "หมดแล้ว")</small></label>
+   ${!isPo()&&!isKn()?`<label class="check"><input type="checkbox" id="mRv" ${m.noReview?'':'checked'} ${effRole()==='owner'?'':'disabled'}> 💬 ให้ลูกค้ารีวิวเมนูนี้ได้ <small class="muted">${effRole()==='owner'?'(ไม่ติ๊ก = ไม่ขึ้นในหน้ารีวิวรายเมนู)':'(Admin เท่านั้นที่เปลี่ยนได้)'}</small></label>`:''}
    <label class="check"><input type="checkbox" id="mNote" ${m.noNote?'':'checked'}> ให้ลูกค้าเขียนหมายเหตุ (บอกครัว) ได้ <small class="muted">(ไม่ติ๊ก = ซ่อนช่องหมายเหตุ เช่น เครื่องดื่ม)</small></label>
    <label class="check spchk"><input type="checkbox" id="mSpecial" ${m.special?'checked':''}> ⭐ <b>เมนูพิเศษประจำวัน</b> <small class="muted">(ขึ้นเป็นเมนูแรก มีป้ายเรืองแสง "พิเศษวันนี้" ในหน้าลูกค้า)</small></label>
    <label class="check"><input type="checkbox" id="mHidden" ${m.hidden?'checked':''}> สินค้า ยังไม่จำหน่าย <small class="muted">(ไม่แสดงในหน้าสั่งอาหารเลย)</small></label>
@@ -3278,10 +3279,10 @@ const cleanOpts=O=>O.map(g=>({id:g.id,name:g.name,req:g.type==='req1',max:g.type
 function readIng(){document.querySelectorAll('[data-ing]').forEach(e=>{const g=S.sheet.recipe[+e.dataset.ing];if(!g)return;g[e.dataset.k]=e.dataset.k==='qty'?(parseFloat(e.value)||0):e.value})}
 async function saveMenu(){readIng();const name=val('mName');if(!name)return toast('ใส่ชื่อเมนูก่อน','bad');
   readOpts();const bad=S.sheet.opts.find(g=>!g.name&&g.choices.some(c=>c.name))||S.sheet.opts.find(g=>g.name&&!g.choices.some(c=>c.name));if(bad)return toast(bad.name?'กลุ่ม "'+bad.name+'" ยังไม่มีตัวเลือก':'ตั้งชื่อกลุ่มตัวเลือกก่อน','bad');
-  const data={name,desc:val('mDesc'),cat:val('mCat'),price:nval('mPrice'),cost:($('#mCostMan')&&!$('#mCostMan').checked)?(+$('#mCost').dataset.auto||0):nval('mCost'),...($('#mCostMan')?{costManual:$('#mCostMan').checked}:{}),active:$('#mActive').checked,hidden:$('#mHidden').checked,noNote:!$('#mNote').checked,special:$('#mSpecial').checked,dailyLimit:(v=>v===''?null:Math.max(0,Math.round(+v)||0))(val('mLimit').replace(/[^0-9]/g,'')),recipe:S.sheet.recipe.filter(g=>g.stockId&&g.qty>0),options:cleanOpts(S.sheet.opts)};if(isPo()||(S.menu.find(m=>m.id===S.sheet.id)||{}).shop==='po')data.shop='po';if(isKn()||(S.menu.find(m=>m.id===S.sheet.id)||{}).shop==='kn')data.shop='kn';
+  const data={name,desc:val('mDesc'),cat:val('mCat'),price:nval('mPrice'),cost:($('#mCostMan')&&!$('#mCostMan').checked)?(+$('#mCost').dataset.auto||0):nval('mCost'),...($('#mCostMan')?{costManual:$('#mCostMan').checked}:{}),active:$('#mActive').checked,hidden:$('#mHidden').checked,noNote:!$('#mNote').checked,...($('#mRv')&&effRole()==='owner'?{noReview:!$('#mRv').checked}:{}),special:$('#mSpecial').checked,dailyLimit:(v=>v===''?null:Math.max(0,Math.round(+v)||0))(val('mLimit').replace(/[^0-9]/g,'')),recipe:S.sheet.recipe.filter(g=>g.stockId&&g.qty>0),options:cleanOpts(S.sheet.opts)};if(isPo()||(S.menu.find(m=>m.id===S.sheet.id)||{}).shop==='po')data.shop='po';if(isKn()||(S.menu.find(m=>m.id===S.sheet.id)||{}).shop==='kn')data.shop='kn';
   {const ex=S.menu.find(m=>m.id===S.sheet.id)||{};const cOn=$('#mConsign')&&$('#mConsign').checked;
    if(cOn){const owner=val('mOwner');if(!owner)return toast('ใส่ชื่อผู้ฝากขายก่อน','bad');data.consign={owner:owner.slice(0,40)}}
-   ['consignIn','consignSold','consignRet','consignPaidQty','ord'].forEach(k=>{if(ex[k]!=null)data[k]=ex[k]})}
+   ['consignIn','consignSold','consignRet','consignPaidQty','ord',...(effRole()==='owner'?[]:['noReview'])].forEach(k=>{if(ex[k]!=null)data[k]=ex[k]})}
   const id=S.sheet.id||S.sheet.newId||(S.sheet.newId=S.db.collection('menu').doc().id);
   const ph=S.sheet.photo,oldPath=ph.path;let drop=null;
   if(ph.file){const btn=document.querySelector('[data-act="saveMenu"]');btn.disabled=true;btn.textContent='กำลังอัปโหลดรูป…';
