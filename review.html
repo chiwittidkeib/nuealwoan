@@ -258,7 +258,7 @@ async function start(){const cfg=window.APP_CONFIG||{};
   SB=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_KEY,{auth:{persistSession:false}});
   if(GT&&devDone())return $('#view').innerHTML=`<div class="hd"><img src="${LOGO}" alt=""></div><div class="msg" style="padding-top:20px"><h2>✅ เครื่องนี้รีวิววันนี้แล้ว</h2>ขอบพระคุณที่แสดงความคิดเห็นค่ะ 🙏</div>`;
   const {data,error}=GT?await SB.rpc('review_get_g',{p_tok:GT,p_dev:devId()}):await SB.rpc('review_get',{p_shop:SHOP,p_id:RID,p_tok:TOK});
-  if(error||!data||!data.ok)return $('#view').innerHTML=data&&data.err==='off'?'<div class="msg"><h2>⏸ ปิดรับรีวิวชั่วคราว</h2>ขอบคุณที่สนใจรีวิวร้านเราค่ะ</div>':GT?'<div class="msg"><h2>ลิงก์รีวิวหมดอายุ</h2>สแกน QR รีวิวล่าสุดที่ร้าน</div>':'<div class="msg"><h2>ไม่พบบิล</h2>ลิงก์อาจไม่ถูกต้อง</div>';
+  if(error||!data||!data.ok){const why=error?'rpc: '+String(error.message||error.code||'error').slice(0,120):'err: '+((data&&data.err)||'?');return $('#view').innerHTML=data&&data.err==='off'?'<div class="msg"><h2>⏸ ปิดรับรีวิวชั่วคราว</h2>ขอบคุณที่สนใจรีวิวร้านเราค่ะ</div>':GT?(error?'<div class="msg"><h2>เชื่อมต่อไม่ได้</h2>ลองเปิดลิงก์อีกครั้ง หรือแจ้งพนักงาน</div>':'<div class="msg"><h2>ลิงก์รีวิวหมดอายุ</h2>สแกน QR รีวิวล่าสุดที่ร้าน</div>')+'<p style="text-align:center;color:#9a8a7a;font-size:11px;margin-top:14px;word-break:break-all">'+esc(why)+'</p>':'<div class="msg"><h2>ไม่พบบิล</h2>ลิงก์อาจไม่ถูกต้อง</div>'}
   D=data;document.title='รีวิว '+D.name;if(D.done)return done();render()}
 window.__T={set:d=>{D=d;render()},thanks};
 start();
