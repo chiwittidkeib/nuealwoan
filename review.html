@@ -107,7 +107,9 @@ details.card summary:after{content:' ▸';color:var(--mut)}details[open].card su
 .ty h3{font-family:Kanit,sans-serif;font-size:24px;font-weight:800;margin:0;background:linear-gradient(90deg,#fff,#fde68a,var(--acc),#fff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gm 4s linear infinite}
 @keyframes gm{to{background-position:300% 0}}
 .ty p{margin:10px 0 0;color:#efe2cf;font-size:15.5px;line-height:1.7}
-.ty .wai{font-size:34px;margin-top:6px;animation:bob 1.6s ease-in-out infinite}
+.ty .wai{display:inline-block;font-size:64px;line-height:1;margin-top:8px;transform-origin:50% 90%;filter:drop-shadow(0 0 18px rgba(251,191,36,.75));animation:waiIn .6s .5s cubic-bezier(.2,1.6,.4,1) both,waiBow 2.4s 1.1s ease-in-out infinite}
+@keyframes waiIn{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@keyframes waiBow{0%,45%,100%{transform:rotate(0)}20%{transform:rotate(14deg) translateY(5px)}30%{transform:rotate(-3deg)}}
 @keyframes bob{50%{transform:translateY(-5px)}}
 .ty .pt{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:8px 16px;border-radius:99px;font-weight:800;color:#1b1200;background:linear-gradient(135deg,#fde68a,#fbbf24);box-shadow:0 0 24px rgba(251,191,36,.6);animation:pop .6s 1s both cubic-bezier(.2,1.6,.4,1)}
 .ty .bt{display:flex;flex-direction:column;gap:8px;margin-top:18px}
@@ -195,6 +197,7 @@ function showMemberCard(m){const o=document.getElementById('mCardOv');if(o)o.rem
   document.body.appendChild(el);}
 const TODAY=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Bangkok'}).replace(/-/g,'');
 const devDone=()=>{try{if(localStorage.getItem('rvg_day')===TODAY)return true}catch(e){}try{if(document.cookie.split('; ').includes('rvg_day='+TODAY))return true}catch(e){}return false};
+const devId=()=>{let v='';try{v=localStorage.getItem('rv_dev')||''}catch(e){}if(!v){const m=document.cookie.match(/(?:^|; )rv_dev=([^;]+)/);v=m?m[1]:''}if(!v)v=(crypto.randomUUID?crypto.randomUUID().replace(/-/g,''):Math.random().toString(36).slice(2)+Date.now().toString(36)).slice(0,32);try{localStorage.setItem('rv_dev',v)}catch(e){}try{document.cookie='rv_dev='+v+'; max-age=31536000; path=/; SameSite=Lax'}catch(e){}return v};
 const devMark=()=>{try{localStorage.setItem('rvg_day',TODAY)}catch(e){}try{document.cookie='rvg_day='+TODAY+'; max-age=172800; path=/; SameSite=Lax'}catch(e){}};
 const norm=t=>String(t||'').toLowerCase().replace(/[^a-z0-9ก-๙]/g,'').replace(/(.)\1+/g,'$1');
 const badOf=t=>{const n=norm(t);if(!n)return '';for(const w of (D&&D.bad)||[]){const x=norm(w);if(x&&n.includes(x))return w}return ''};
@@ -234,8 +237,8 @@ async function addImgs(fs){for(const f of fs.slice(0,3-R.img.length)){if(!/^imag
     let fu=shrink(img,1100,.72);if(fu.length>440000)fu=shrink(img,900,.6);const t=shrink(img,260,.6);URL.revokeObjectURL(u);if(fu.length<=450000)R.img.push({t,f:fu})}catch(e){}}const y=scrollY;render();scrollTo(0,y)}
 async function submit(){const b=$('#send');if(GT&&devDone()){D.done=true;return done()}b.disabled=true;b.textContent='กำลังส่ง…';
   const items=(D.mode==='g'?(D.menus||[]).filter(x=>R.pick.has(x.n)):(D.items||[])).map(x=>({n:x.n,s:(R.it[x.n]||{}).s||null,c:((R.it[x.n]||{}).c||'').trim()})).filter(x=>x.s||x.c),imgs=R.img.map(x=>({t:x.t,f:x.f}));
-  const base={p_scores:R.sc,p_items:items,p_chips:[...R.ch],p_comment:R.cm.trim(),p_phone:R.ph.replace(/\D/g,''),p_name:R.nm.trim(),p_imgs:imgs};const {data,error}=GT?await SB.rpc('review_submit_g',{p_tok:GT,...base}):await SB.rpc('review_submit',{p_shop:SHOP,p_id:RID,p_tok:TOK,...base});
-  if(error||!data||!data.ok){const er=data&&data.err;if(er==='done'){D.done=true;return done()}
+  const base={p_scores:R.sc,p_items:items,p_chips:[...R.ch],p_comment:R.cm.trim(),p_phone:R.ph.replace(/\D/g,''),p_name:R.nm.trim(),p_imgs:imgs};const {data,error}=GT?await SB.rpc('review_submit_g',{p_tok:GT,p_dev:devId(),...base}):await SB.rpc('review_submit',{p_shop:SHOP,p_id:RID,p_tok:TOK,...base});
+  if(error||!data||!data.ok){const er=data&&data.err;if(er==='done'||er==='dup'){D.done=true;if(er==='dup')devMark();return done()}
     b.disabled=false;b.textContent='ส่งรีวิว';return alert(er==='bad'?'มีถ้อยคำไม่เหมาะสม กรุณาแก้ไขก่อนส่ง':er==='off'?'ลิงก์รีวิวนี้ปิดอยู่':er==='busy'?'มีรีวิวเข้ามาเยอะ ลองใหม่อีกสักครู่':'ส่งไม่สำเร็จ ลองใหม่อีกครั้ง')}
   if(GT)devMark();thanks(data)}
 function thanks(r){const avg=Object.values(R.sc).reduce((a,v)=>a+v,0)/Math.max(1,Object.keys(R.sc).length);
@@ -253,9 +256,8 @@ async function start(){const cfg=window.APP_CONFIG||{};
   if(!GT&&(!RID||!TOK))return $('#view').innerHTML='<div class="msg"><h2>ลิงก์ไม่ครบ</h2>เปิดรีวิวจากใบเสร็จอีกครั้ง</div>';
   if(!window.supabase||!cfg.SUPABASE_URL)return $('#view').innerHTML='<div class="msg"><h2>ระบบยังไม่พร้อม</h2>ลองใหม่อีกครั้ง</div>';
   SB=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_KEY,{auth:{persistSession:false}});
-  if(GT&&Q.get('d')!==TODAY)return $('#view').innerHTML='<div class="msg"><h2>ลิงก์รีวิวหมดอายุ</h2>สแกน QR รีวิวล่าสุดที่ร้านนะคะ</div>';
   if(GT&&devDone())return $('#view').innerHTML=`<div class="hd"><img src="${LOGO}" alt=""></div><div class="msg" style="padding-top:20px"><h2>✅ เครื่องนี้รีวิววันนี้แล้ว</h2>ขอบพระคุณที่แสดงความคิดเห็นค่ะ 🙏</div>`;
-  const {data,error}=GT?await SB.rpc('review_get_g',{p_tok:GT}):await SB.rpc('review_get',{p_shop:SHOP,p_id:RID,p_tok:TOK});
+  const {data,error}=GT?await SB.rpc('review_get_g',{p_tok:GT,p_dev:devId()}):await SB.rpc('review_get',{p_shop:SHOP,p_id:RID,p_tok:TOK});
   if(error||!data||!data.ok)return $('#view').innerHTML=data&&data.err==='off'?'<div class="msg"><h2>⏸ ปิดรับรีวิวชั่วคราว</h2>ขอบคุณที่สนใจรีวิวร้านเราค่ะ</div>':GT?'<div class="msg"><h2>ลิงก์รีวิวหมดอายุ</h2>สแกน QR รีวิวล่าสุดที่ร้าน</div>':'<div class="msg"><h2>ไม่พบบิล</h2>ลิงก์อาจไม่ถูกต้อง</div>';
   D=data;document.title='รีวิว '+D.name;if(D.done)return done();render()}
 window.__T={set:d=>{D=d;render()},thanks};
