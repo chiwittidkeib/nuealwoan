@@ -2612,18 +2612,15 @@ async function sheetRvSet(){const s=S.sheet;if(!s.cfg){s.cfg={};try{const d=awai
     ${f('rvG','⭐ ลิงก์รีวิว Google (ให้ลูกค้าที่ให้ 4-5 ดาวกดไปรีวิวต่อ)',st.rvG,'https://g.page/r/...')}${f('rvF','👍 ลิงก์รีวิว Facebook',st.rvF,'https://facebook.com/...')}</div>
    <div class="card"><h3>🧾 หัวใบเสร็จ</h3>${f('rcName','ชื่อร้าน',st.rcName)}${f('rcNameEn','ชื่อภาษาอังกฤษ',st.rcNameEn)}${f('rcTag','คำโปรย',st.rcTag)}${f('rcFb','Facebook (ชื่อเพจ)',st.rcFb)}${f('rcFbUrl','ลิงก์ Facebook',st.rcFbUrl)}${f('rcMap','ที่อยู่ / หมุด',st.rcMap)}${f('rcMapUrl','ลิงก์ Google Maps',st.rcMapUrl)}${f('rcThanks','ข้อความขอบคุณ',st.rcThanks)}${f('rcThanks2','ข้อความขอบคุณบรรทัด 2',st.rcThanks2)}</div>
   </div><div class="sh-foot"><button class="btn" data-act="close" type="button">ยกเลิก</button><button class="btn pri wide" data-act="rvSetSave" type="button">💾 บันทึก</button></div>`}
-function rvQkUrl(names){const g=S.rvG||{},u=new URL('review.html',location.href);return u.origin+u.pathname+'?g='+encodeURIComponent(g.tok||'')+'&m='+encodeURIComponent(names.join('|'))}
-function sheetRvQk(){const s=S.sheet;rvGLoad();const g=S.rvG,own=effRole()==='owner',sel=s.qkSel||(s.qkSel=[]),M=(S.nMenu||[]).filter(m=>!m.hidden&&!m.consign&&+m.price>0&&m.name);
+function sheetRvQk(){const s=S.sheet;rvGLoad();const g=S.rvG,own=effRole()==='owner';
   if(!g)setTimeout(()=>{if(S.sheet===s&&s.qk)sheetRvQk()},500);
-  const ready=g&&g.tok&&g.on,url=ready&&sel.length?rvQkUrl(sel):'';
-  $('#panel').innerHTML=head('⚡ ลิงก์รีวิวด่วน','ไม่ผูกบิล · เลือกเมนูที่ลูกค้าทาน แล้วส่งลิงก์/QR ให้')+`<div class="sh-body">
+  const ready=g&&g.tok&&g.on,u=new URL('review.html',location.href),url=ready?u.origin+u.pathname+'?g='+encodeURIComponent(g.tok):'';
+  $('#panel').innerHTML=head('⚡ ลิงก์รีวิวด่วน','ไม่ผูกบิล · ลูกค้าเลือกเมนูที่ทานเองตอนรีวิว')+`<div class="sh-body">
    ${!g?'<div class="empty"><b>กำลังโหลด…</b></div>':!ready?`<div class="empty"><b>ลิงก์รีวิวทั่วไปยังปิดอยู่</b>ลิงก์ด่วนใช้ระบบเดียวกับลิงก์รีวิวทั่วไป<br>${own?'<button type="button" class="btn pri" data-act="rvQkOn" style="margin-top:10px">เปิดรับรีวิวผ่านลิงก์</button>':'ให้เจ้าของเปิดก่อน'}</div>`:`
-   <div class="card"><h3 style="margin:0 0 4px">🍽️ ลูกค้าทานอะไร <small class="muted" style="font-weight:500">เลือกได้หลายเมนู</small></h3><p class="help" style="margin:0 0 6px">เมนูที่เลือกจะถูกติ๊กไว้ให้ในหน้ารีวิวของลูกค้า (ลูกค้าแก้เองได้)</p>
-    <div class="rvqk">${M.map(m=>`<button type="button" class="chip" aria-pressed="${sel.includes(m.name)}" data-act="rvQkT" data-n="${esc(m.name)}">${esc(m.name)}</button>`).join('')||'<span class="muted">ไม่พบเมนู</span>'}</div></div>
-   ${url?`<div class="card" style="text-align:center"><b>${sel.length} เมนู:</b> <span class="muted">${esc(sel.join(' · '))}</span>
+   <div class="card" style="text-align:center"><b>ส่งให้ลูกค้าที่ลืมรีวิว</b><p class="help" style="margin:4px 0 0">ลูกค้าสแกน → เลือกเมนูที่ทาน → ให้ดาว/ความเห็น/แนบรูป</p>
      <div style="background:#fff;border-radius:16px;padding:12px;width:220px;margin:10px auto">${qrSvg(url)}</div><div class="help" style="word-break:break-all">${esc(url)}</div>
      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px"><button type="button" class="btn pri" data-act="knCopy" data-v="${esc(url)}">📋 คัดลอกลิงก์</button><a class="btn" href="https://line.me/R/share?text=${encodeURIComponent('ขอบคุณที่อุดหนุนร้านเนื้อล้วนๆ ค่ะ 🙏 ช่วยรีวิวร้านหน่อยนะคะ\n'+url)}" target="_blank" rel="noopener">💬 ส่ง LINE</a></div>
-     <p class="help" style="margin:8px 0 0">ลิงก์นี้ไม่ผูกบิล · ใส่เบอร์สะสมแต้มได้วันละ 1 แต้มต่อเบอร์</p></div>`:'<div class="empty" style="margin:0"><b>เลือกเมนูอย่างน้อย 1 อย่าง</b>แล้วลิงก์/QR จะขึ้นที่นี่</div>'}`}
+     <p class="help" style="margin:8px 0 0">ใส่เบอร์สะสมแต้มได้วันละ 1 แต้มต่อเบอร์</p></div>`}
   </div><div class="sh-foot"><button class="btn" data-act="rvQkBack" type="button">← เลือกบิล</button><button class="btn wide" data-act="close" type="button">ปิด</button></div>`}
 async function sheetRvLink(){const s=S.sheet;if(s.qk)return sheetRvQk();if(!s.bills){s.bills=[];try{const q=await S.db.collection('orders').where('paidAt','>=',Date.now()-45*DAY).get();s.bills=q.docs.map(d=>({id:d.id,...d.data()})).filter(o=>o.status==='paid').sort((a,b)=>b.paidAt-a.paidAt)}catch(e){toast('โหลดบิลไม่สำเร็จ','bad')}if(S.sheet!==s)return}
   const done=new Set((S.reviews||[]).map(x=>x.rid)),q=String(s.q||'').trim().toLowerCase(),L=s.bills.filter(o=>!q||[o.orderNo,o.billNo,o.name,o.label,o.memberPhone,'โต๊ะ '+o.table].join(' ').toLowerCase().includes(q)).slice(0,60);
@@ -5273,7 +5270,6 @@ Object.assign(ACT,{
     S.settings={...S.settings,...P};closeSheet();toast('✅ บันทึกการตั้งค่ารีวิว & หัวใบเสร็จแล้ว');render()},
   rvLink:()=>{if(effRole()!=='owner')return deny();openSheet({type:'rvLink'})},
   rvQk:()=>{const s=S.sheet;s.qk=true;sheetRvLink()},rvQkBack:()=>{const s=S.sheet;s.qk=false;sheetRvLink()},
-  rvQkT:d=>{const s=S.sheet,a=s.qkSel||(s.qkSel=[]),i=a.indexOf(d.n);i<0?a.push(d.n):a.splice(i,1);sheetRvQk()},
   rvQkOn:async()=>{await ACT.rvGOn({},null);sheetRvLink()},
   rvLinkSel:async d=>{const s=S.sheet;if(!d.id){s.sel=null;return sheetRvLink()}const o=s.bills.find(x=>x.id===d.id);if(!o)return;
     if(!o.rcptTok){const t=rcTok();if(!(await write('orders/'+o.id,r=>r.update({rcptTok:t}))))return;o.rcptTok=t}s.sel=o.id;sheetRvLink()}
