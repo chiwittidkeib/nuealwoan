@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.10-115615">
+<meta name="app-version" content="2026.12.10-122315">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="color-scheme" content="dark">
@@ -4247,7 +4247,7 @@ const chW=()=>{const v=document.getElementById('view'),w=(v&&v.clientWidth)||win
 function hrCard(HM,R,unit){const mode=(()=>{try{return S.hrMode||localStorage.getItem('nl_hrm')||'a'}catch(e){return S.hrMode||'a'}})(),hide=S.hrHide||{};
   const T={};Object.values(HM).forEach(m=>Object.entries(m).forEach(([n,x])=>{const t=T[n]=T[n]||{q:0,s:0};t.q+=x.q;t.s+=x.s}));const ns=Object.keys(T).sort((a,b)=>T[b].q-T[a].q||T[b].s-T[a].s),top=ns.slice(0,6),oth=ns.length>6;
   const M=[...top,...(oth?['อื่นๆ']:[])],col=n=>HRC[n==='อื่นๆ'?6:top.indexOf(n)%6],val=(h,n)=>{const m=HM[h]||{};if(n==='อื่นๆ')return ns.slice(6).reduce((a,k)=>({q:a.q+((m[k]||{}).q||0),s:a.s+((m[k]||{}).s||0)}),{q:0,s:0});return m[n]||{q:0,s:0}};
-  const hrs=[];for(let h=R.h0;h<=R.h1;h++)hrs.push(h);if(!hrs.length||!ns.length)return '';
+  const hrs=[];for(let h=R.h0;h<=R.h1;h++)hrs.push(h);if(!hrs.length||!ns.length)return `<div class="card rh-hr hrc"><div class="rh-h"><h3>ยอดรายชั่วโมง${R.days>1?' <small class="muted" style="font-weight:500">รวม '+num(R.days)+' วัน</small>':''}</h3></div><div class="empty" style="margin:0"><b>${R.days>1?'ยังไม่มียอดขายในช่วงนี้':'ยังไม่มียอดขายวันนี้'}</b>${R.days>1?'':'เมื่อมีบิลหรือแตะขายด่วน กราฟรายชั่วโมงจะขึ้นทันที'}</div></div>`;
   const W=chW(),X0=48,X1=W-36,Y0=24,Y1=200,bw=(X1-X0)/hrs.length,tq=hrs.map(h=>M.reduce((a,n)=>a+val(h,n).q,0)),ts=hrs.map(h=>M.reduce((a,n)=>a+val(h,n).s,0)),pk=tq.indexOf(Math.max(...tq));
   const tip=h=>`<b>${h}:00–${h+1}:00</b> · ${num(tq[hrs.indexOf(h)])} ${unit} · ${baht(r2(ts[hrs.indexOf(h)]))}<br>`+M.map(n=>{const v=val(h,n);return v.q?`<i style="background:${col(n)}"></i>${esc(n)} ${num(v.q)} · ${baht(r2(v.s))}`:''}).filter(Boolean).join('<br>');
   let g='';const hs2=bw<44?2:1,xl=hrs.map((h,i)=>i%hs2&&i!==hrs.length-1?'':`<text x="${(X0+i*bw+bw/2).toFixed(1)}" y="${Y1+16}" class="hrx">${h}:00</text>`).join('');
