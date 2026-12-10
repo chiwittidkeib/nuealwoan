@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.10-155923">
+<meta name="app-version" content="2026.12.10-160613">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="color-scheme" content="dark">
@@ -4126,10 +4126,11 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)kfFlush()})
 const kfQrRx=()=>{const t=S.knT;return t&&t.id===kfId()?r2(+t.qrRx||0):0};
 const kfHead=T=>`<div><small>⚡ ขายด่วนวันนี้ (ยังไม่บันทึก)</small><b>${num(T.n)} ที่ · ${baht(T.v)}</b>${kfQrRx()?`<small class="kfqrx">📱 รับโอนแล้ว ${baht(kfQrRx())}</small>`:''}</div><div class="kfhb"><button type="button" class="btn kfqrb" data-act="kfQrOpen">📱 QR รับเงิน</button><button type="button" class="btn pri" data-act="kfSum" ${T.n?'':'disabled'}>🧾 สรุปยอด · บันทึก</button></div>`;
 const kfPP=()=>isKn()?knPP():String(S.settings.promptpay||'').replace(/\D/g,'')||(ppQr()?'QR':'');
+const kfQrRe=()=>{const q=['#panel .kqbl','#panel .sh-body','#panel','#sheet'],v=q.map(x=>{const e=document.querySelector(x);return e?e.scrollTop:0});sheetKfQr();q.forEach((x,i)=>{const e=document.querySelector(x);if(e)e.scrollTop=v[i]})};
 async function kfMemLook(d){const s=S.sheet;if(!s||s.type!=='kfQr')return;s.mem={ph:d,loading:1};sheetKfQr();
   let M={ph:d,found:false};try{const x=await S.db.doc('members/'+d).get();if(x&&x.exists){const v=x.data();M={ph:d,found:true,name:v.name||'',points:+v.points||0}}}catch(e){}
   if(S.sheet===s&&String(s.ph||'').replace(/\D/g,'')===d){s.mem=M;sheetKfQr()}}
-function sheetKfQr(){const s=S.sheet,amt=r2(+s.amt||0),pp=kfPP(),SH=kfSh(),M=kfMenu().filter(m=>+m.price>0),PR=[...new Set(M.map(m=>+m.price))].sort((a,b)=>a-b).slice(0,6),Q=[...new Set([...PR,100,200,300,500])].sort((a,b)=>a-b);
+function sheetKfQr(){const s=S.sheet,amt=r2(+s.amt||0),pp=kfPP(),SH=kfSh(),M=kfMenu().filter(m=>+m.price>0&&m.active!==false&&!m.hidden&&!(typeof isSoldOut==='function'&&isSoldOut(m))),PR=[...new Set(M.map(m=>+m.price))].sort((a,b)=>a-b).slice(0,6),Q=[...new Set([...PR,100,200,300,500])].sort((a,b)=>a-b);
   if(!pp){$('#panel').innerHTML=head('📱 QR รับเงิน','')+`<div class="sh-body"><div class="empty"><b>ยังไม่ได้ตั้งพร้อมเพย์</b>ตั้งได้ที่ ⚙️ ตั้งค่าระบบส่วนกลาง → พร้อมเพย์ &amp; เบอร์โทร</div></div><div class="sh-foot"><button class="btn wide" data-act="close" type="button">ปิด</button></div>`;return}
   $('#panel').innerHTML=head('📱 QR รับเงิน','พิมพ์ยอด แล้วให้ลูกค้าสแกนจ่าย · ระบบใส่ยอดใน QR ให้')+`<div class="sh-body">
    <div class="field"><label for="kqAmt">ยอดที่ต้องจ่าย (บาท)</label><input id="kqAmt" inputmode="decimal" value="${amt?amt:''}" placeholder="เช่น 140" style="font-size:26px;font-weight:800;text-align:center"></div>
@@ -5035,14 +5036,14 @@ Object.assign(ACT,{
   kfAdj:d=>{const s=S.sheet;s.adj[d.id]=Math.max(0,(+s.adj[d.id]||0)+(+d.v));s.cash=null;sheetKnFast()},
   kfQrOpen:()=>openSheet({type:'kfQr',amt:0}),
   kfQrAmt:d=>{S.sheet.amt=+d.v||0;S.sheet.cnt={};sheetKfQr()},
-  kfQrBOpen:(d,b,e)=>{if(e)e.preventDefault();S.sheet.bOpen=!S.sheet.bOpen;sheetKfQr()},
+  kfQrBOpen:(d,b,e)=>{if(e)e.preventDefault();S.sheet.bOpen=!S.sheet.bOpen;kfQrRe()},
   kfQrB:d=>{const s=S.sheet,C=s.cnt=s.cnt||{};C[d.k]=Math.max(0,(C[d.k]||0)+(+d.d));if(!C[d.k])delete C[d.k];s.bOpen=1;
-    const M=kfMenu();s.amt=r2(Object.entries(C).reduce((a,[k,q])=>{const sp=k.endsWith('+'),m=M.find(x=>x.id===(sp?k.slice(0,-1):k));return a+(m?q*((+m.price||0)+(sp?kfSpAdd(m):0)):0)},0));sheetKfQr()},
+    const M=kfMenu();s.amt=r2(Object.entries(C).reduce((a,[k,q])=>{const sp=k.endsWith('+'),m=M.find(x=>x.id===(sp?k.slice(0,-1):k));return a+(m?q*((+m.price||0)+(sp?kfSpAdd(m):0)):0)},0));kfQrRe()},
   kfQrMemCard:()=>{const M=S.sheet.mem;if(M&&M.found)showMemberCard({phone:maskPhone(M.ph),name:M.name,points:M.points})},
   kfQrMemAdd:async()=>{const s=S.sheet,M=s.mem,nm=String(($('#kqNm')||{}).value||s.nm||'').trim().slice(0,40);if(!M||M.found)return;if(!nm){toast('ใส่ชื่อสมาชิกก่อน','bad');return}
     const ok=await write('members/'+M.ph,r=>r.set({phone:M.ph,name:nm,points:0,lots:{},hist:[],totalSpent:0,visits:0,createdAt:Date.now(),lastAt:Date.now(),src:'fast'}));if(!ok)return;
     s.mem={ph:M.ph,found:true,name:nm,points:0};sheetKfQr();toast('✅ เพิ่มสมาชิกคุณ'+nm+' แล้ว · กด "ได้รับเงินแล้ว" เพื่อรับแต้มบิลนี้');showMemberCard({phone:maskPhone(M.ph),name:nm,points:0,note:'สมัครสมาชิกใหม่ · แต้มบิลนี้จะเข้าหลังกด "ได้รับเงินแล้ว"'})},
-  kfQrBClr:()=>{S.sheet.cnt={};S.sheet.amt=0;sheetKfQr()},
+  kfQrBClr:()=>{S.sheet.cnt={};S.sheet.amt=0;kfQrRe()},
   kfQrImg:async()=>{const el=document.querySelector('#kqCard .ppc')||document.querySelector('#kqCard'),btn=$('#kqImg');if(!el)return;const t0=btn.textContent;btn.disabled=true;btn.textContent='กำลังสร้างรูป…';
     try{if(!window.html2canvas)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
       const cv=await html2canvas(el,{scale:3,backgroundColor:null,useCORS:true,width:el.offsetWidth,height:el.offsetHeight}),blob=await new Promise(r=>cv.toBlob(r,'image/png')),f=new File([blob],'qr-'+String(S.sheet.amt).replace('.','_')+'baht.png',{type:'image/png'});
