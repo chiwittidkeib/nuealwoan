@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.09-021007">
+<meta name="app-version" content="2026.12.09-163805">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="color-scheme" content="dark">
@@ -1119,6 +1119,7 @@ body.shop-po .ctip,body.shop-kn .ctip{background:rgba(255,251,243,.97);color:#2e
 .ltd{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.ltd span{display:flex;flex-direction:column;align-items:center;padding:4px 8px;border-radius:10px;background:rgba(99,102,241,.1);min-width:52px}.ltd small{font-size:11px;opacity:.75}
 input.bad{border-color:var(--chili)!important}
 .kfold-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#4a0f0f,#3d2507);color:#fff;border:2px solid #ef4444;animation:lowPill 1.2s ease-in-out infinite}.kfold-bar small{display:block;opacity:.85;font-size:12.5px;margin-top:2px}
+.kfsplit{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.kfsplit>div{padding:10px 12px;border-radius:12px;border:1.5px solid}.kfsplit small{display:block;font-size:12px;opacity:.8}.kfsplit b{font-size:20px}.kfsplit .q{border-color:#3b82f6;background:rgba(59,130,246,.12)}.kfsplit .c{border-color:#22c55e;background:rgba(34,197,94,.12)}
 @keyframes sgBlink{0%,100%{opacity:1;filter:brightness(1.25)}50%{opacity:.2;filter:none}}
 .sgm.out i{background:rgba(239,68,68,.25);animation:sgOut 1s ease-in-out infinite}
 @keyframes sgOut{0%,100%{background:rgba(239,68,68,.15)}50%{background:rgba(239,68,68,.55)}}
@@ -4077,16 +4078,17 @@ function viewKnFast(){kfListen();kfOldScan();const cats=curCats(),M=kfMenu().fil
    <div class="kfg">${L.map(m=>{const n=+C[m.id]||0,so=isSoldOut(m);return `<div class="kft${n?' has':''}${so?' so':''}" data-id="${m.id}"><button type="button" class="kfp" data-act="kfAdd" data-id="${m.id}" aria-label="ขาย ${esc(m.name)} 1 ที่">${m.img?`<img src="${esc(m.img)}" alt="" loading="lazy">`:`<span class="kfph">${esc(String(m.name).slice(0,1))}</span>`}<span class="kfnm">${m.special?'⭐ ':''}${esc(m.name)}</span><span class="kfpr">${baht(+m.price||0)}</span><span class="kfn">${n?'×'+num(n):''}</span><span class="kfsn">${SPB[m.id]?'⭐'+num(SPB[m.id]):''}</span></button>${spOn&&kfSpAdd(m)>0?`<button type="button" class="kfspb" data-act="kfAddSp" data-id="${m.id}" aria-label="ขาย ${esc(m.name)} แบบพิเศษ 1 ที่">⭐ พิเศษ <b>${baht(r2((+m.price||0)+kfSpAdd(m)))}</b></button>`:''}<button type="button" class="kfm" data-act="kfSub" data-id="${m.id}" aria-label="ลด 1">−</button></div>`}).join('')||'<div class="empty"><b>ยังไม่มีเมนู</b></div>'}</div></div>`}
 function sheetKnFast(){const s=S.sheet;if(!s.adj){s.adj={...kfTotal().C}}const A=s.adj,rows=Object.entries(A).filter(([,q])=>q>0).map(([id,q])=>{const K=kfK(id),m0=K.m||{name:'(เมนูถูกลบ)',price:0,cost:0},m={...m0,price:K.price};return {id,m,q,sp:K.sp,add:K.add,old:K.m&&K.base!==(+K.m.price||0)}}).sort((a,b)=>String(a.m.name).localeCompare(String(b.m.name),'th')||a.m.price-b.m.price);
   const tot=r2(rows.reduce((a,r)=>a+r.q*(+r.m.price||0),0)),cost=r2(rows.reduce((a,r)=>a+r.q*(+r.m.cost||0),0)),n=rows.reduce((a,r)=>a+r.q,0);
-  const cc=cashCur(kfSh());if(s.cash==null)s.cash=cc&&cc.scanOnly?0:tot;const cash=Math.min(tot,Math.max(0,+s.cash||0)),qr=r2(tot-cash),noCost=rows.filter(r=>!(+r.m.cost>0)).length;
+  const cc=cashCur(kfSh());if(s.cash==null)s.cash=cc&&cc.scanOnly?0:tot;const cash=s.qrIn!=null?r2(Math.max(0,tot-Math.min(tot,+s.qrIn||0))):Math.min(tot,Math.max(0,+s.cash||0)),qr=r2(tot-cash),noCost=rows.filter(r=>!(+r.m.cost>0)).length;
   $('#panel').innerHTML=head(KF.over?'🧾 บันทึกยอดขายด่วน · '+dshort(Date.parse(kfDayOf(KF.over)+'T12:00:00')):s.then?'🔒 ปิดร้าน · ขั้น 1/2 สรุปยอดขายด่วน':'🧾 สรุปยอดขายด่วน',KF.over?'ยอดค้างของวันก่อน · บันทึกเป็นยอดขายของวันนั้น (เวลา '+hm(kfOldAt())+')':s.then?'บันทึกยอด + ตัดสต็อกทีเดียว แล้วไปนับเงินปิดร้านต่อ':'ตรวจตัวเลขแล้วกดบันทึก · บันทึกได้หลายครั้งต่อวัน')+`<div class="sh-body">
    <div class="kfk"><div><small>ขายไป</small><b>${num(n)} ที่</b></div><div><small>ยอดขาย</small><b>${baht(tot)}</b></div><div><small>ทุน</small><b>${baht(cost)}</b></div><div class="hl"><small>กำไร</small><b>${baht(r2(tot-cost))}</b></div></div>
    ${noCost?`<p class="help" style="color:#b45309;margin:0 0 8px">⚠️ ${noCost} เมนูยังไม่มีต้นทุน กำไรจะสูงกว่าจริง (ใส่ต้นทุนได้ที่หน้าเมนู)</p>`:''}
    <div class="list">${rows.map(r=>`<div class="kfr"><div class="grow"><b>${esc(r.m.name)}${r.sp?' <span class="kfspt">⭐ พิเศษ +'+num(r.add)+'</span>':''}${r.old?' <span class="kfold">ราคาเดิม</span>':''}</b><small>${baht(+r.m.price||0)} × ${num(r.q)} = <b>${baht(r2(r.q*(+r.m.price||0)))}</b>${+r.m.cost>0?' · ทุน '+baht(r2(r.q*r.m.cost)):''}</small></div><div class="kfq"><button type="button" class="btn sm" data-act="kfAdj" data-id="${r.id}" data-v="-1">−</button><b>${num(r.q)}</b><button type="button" class="btn sm" data-act="kfAdj" data-id="${r.id}" data-v="1">＋</button></div></div>`).join('')||'<div class="empty"><b>ยังไม่มียอด</b></div>'}</div>
-   <div class="card" style="margin-top:12px"><h3>💵 แยกเงินสด / โอน</h3><div class="field"><label for="kfCash">ได้เงินสดกี่บาท (ที่เหลือนับเป็นโอน/สแกน)</label><input id="kfCash" inputmode="numeric" value="${cash}"></div>
-    <div class="chips"><button type="button" class="chip" data-act="kfCashAll" data-v="cash">💵 เงินสดทั้งหมด</button><button type="button" class="chip" data-act="kfCashAll" data-v="qr">📱 โอนทั้งหมด</button></div>
-    <p class="help" style="margin:8px 0 0">เงินสด <b>${baht(cash)}</b> · โอน/สแกน <b>${baht(qr)}</b> · ไม่แน่ใจ: นับเงินในลิ้นชัก ลบเงินทอนตั้งต้น ${cc?baht(cc.float||0):''} แล้วใส่ตัวเลขนั้น (รวมบิลอื่นที่ขายเงินสดแล้วให้หักออกด้วย)</p></div>
+   <div class="card" style="margin-top:12px"><h3>💵 แยกเงินสด / โอน</h3><div class="field"><label for="kfQr">📱 ยอดเงินโอน / สแกน (ดูจากแอปธนาคาร)</label><input id="kfQr" inputmode="numeric" value="${qr}"></div>
+    <div class="chips"><button type="button" class="chip" data-act="kfCashAll" data-v="qr">📱 โอนทั้งหมด</button><button type="button" class="chip" data-act="kfCashAll" data-v="cash">💵 เงินสดทั้งหมด</button></div>
+    <div class="kfsplit"><div class="q"><small>📱 โอน / สแกน</small><b>${baht(qr)}</b></div><div class="c"><small>💵 เงินสด (คิดให้เอง)</small><b>${baht(cash)}</b></div></div>
+    <p class="help" style="margin:8px 0 0">เงินสด = ยอดขาย ${baht(tot)} − โอน ${baht(qr)} · เงินสดก้อนนี้ควรอยู่ในลิ้นชัก</p></div>
   </div><div class="sh-foot"><button class="btn" data-act="close" type="button">ยังไม่บันทึก</button><button class="btn pri wide" data-act="kfSave" type="button" ${n?'':'disabled'}>✅ บันทึกยอดขาย ${baht(tot)}${s.then?' → ปิดร้าน':''}</button></div>`;
-  const ci=$('#kfCash');if(ci)ci.onchange=()=>{s.cash=Math.max(0,+String(ci.value).replace(/[^0-9.]/g,'')||0);sheetKnFast()}}
+  const qi=$('#kfQr');if(qi)qi.onchange=()=>{s.qrIn=Math.max(0,+String(qi.value).replace(/[^0-9.]/g,'')||0);sheetKnFast()}}
 function sheetKfSp(){const c=kfSpCfg(),P=c.p||{},M=kfMenu().filter(m=>!m.hidden).sort((a,b)=>String(a.cat||'').localeCompare(String(b.cat||''),'th')||String(a.name).localeCompare(String(b.name),'th'));
   const D=S.sheet.d=S.sheet.d||Object.fromEntries(M.map(m=>[m.id,+P[m.id]>0?{on:1,v:+P[m.id]}:{on:0,v:kfSpDef(m)}])),nOn=M.filter(m=>D[m.id]&&D[m.id].on).length;
   $('#panel').innerHTML=head('⭐ เมนูพิเศษ · ขายด่วน','เลือกเฉพาะเมนูที่มีพิเศษ แล้วตั้งราคา · เมนูอื่นไม่มีปุ่มพิเศษ')+`<div class="sh-body">
@@ -4949,10 +4951,10 @@ Object.assign(ACT,{
   kfSum:async()=>{await kfFlush();openSheet({type:'knFast'})},
   kfSumClose:async()=>{await kfFlush();openSheet({type:'knFast',then:kfSh()})},
   kfAdj:d=>{const s=S.sheet;s.adj[d.id]=Math.max(0,(+s.adj[d.id]||0)+(+d.v));s.cash=null;sheetKnFast()},
-  kfCashAll:d=>{const s=S.sheet,tot=Object.entries(s.adj).reduce((a,[id,q])=>a+q*kfK(id).price,0);s.cash=d.v==='cash'?r2(tot):0;sheetKnFast()},
+  kfCashAll:d=>{const s=S.sheet,tot=Object.entries(s.adj).reduce((a,[id,q])=>a+q*kfK(id).price,0);s.qrIn=d.v==='cash'?0:r2(tot);sheetKnFast()},
   kfSave:async()=>{const s=S.sheet;if(s.busy)return;const OV=KF.over;await kfFlush();const A=s.adj,rows=Object.entries(A).filter(([,q])=>q>0);if(!rows.length)return;const SH=kfSh(),TID=kfId();
     const now=KF.over?kfOldAt():Date.now(),items=rows.map(([key,q])=>{const K=kfK(key),id=K.id,m=K.m||{};const nt=K.sp?'พิเศษ':'';return SH==='kn'?{menuId:id,name:m.name||'(เมนูถูกลบ)',price:K.base,extra:K.add,opts:[],note:nt,qty:q,cost:+m.cost||0}:{id:uid(),menuId:id,name:m.name||'(เมนูถูกลบ)',price:K.base,cost:+m.cost||0,qty:q,note:nt,extra:K.add,served:true,by:S.me||'',at:now}});
-    const tot=r2(items.reduce((a,l)=>a+((+l.price||0)+(+l.extra||0))*l.qty,0)),cash=Math.min(tot,Math.max(0,+s.cash||0)),qr=r2(tot-cash),HRS=kfAlloc(Object.fromEntries(rows));
+    const tot=r2(items.reduce((a,l)=>a+((+l.price||0)+(+l.extra||0))*l.qty,0)),cash=s.qrIn!=null?r2(Math.max(0,tot-Math.min(tot,+s.qrIn||0))):Math.min(tot,Math.max(0,+s.cash||0)),qr=r2(tot-cash),HRS=kfAlloc(Object.fromEntries(rows));
     if(!confirm(`บันทึกยอดขายด่วน ${num(items.reduce((a,l)=>a+l.qty,0))} ที่ · ${baht(tot)}\nเงินสด ${baht(cash)} · โอน ${baht(qr)}\n\nระบบจะตัดสต็อกตามสูตร และนับเข้าสรุปยอด`))return;
     s.busy=1;const b=$('[data-act=kfSave]');if(b){b.disabled=true;b.textContent='กำลังบันทึก…'}
     let ref,ok,doc;
