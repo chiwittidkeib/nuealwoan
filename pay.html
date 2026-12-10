@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="app-version" content="0">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#120e0b">
+<meta name="robots" content="noindex">
+<title>สแกนจ่าย</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Kanit:wght@500;600;700;800&family=Sarabun:wght@400;600;800&display=swap">
+<style>
+:root{--f-body:"IBM Plex Sans Thai",system-ui,sans-serif;--f-display:Kanit,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:#f6ecdf;font-family:var(--f-body);background:#120e0b}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:var(--shopbg) center/cover no-repeat}
+body:after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,9,7,.6),rgba(12,9,7,.88))}
+body.noodle{--shopbg:url(images/login-bg-m.jpg)}body.kn{--shopbg:url(images/bg-kn-m.jpg)}
+.wrap{max-width:520px;margin:0 auto;padding:22px 12px calc(30px + env(safe-area-inset-bottom,0px))}
+h1{font-family:Kanit,sans-serif;font-size:22px;text-align:center;margin:0 0 4px}
+.sub{text-align:center;color:#d8c8b2;font-size:13.5px;margin:0 0 14px}
+.btns{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.btns button,.btns a{min-height:52px;border-radius:16px;border:0;font:inherit;font-weight:700;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.b1{color:#1b1200;background:linear-gradient(135deg,#fde68a,#e2b357,#f59e0b);box-shadow:0 10px 30px rgba(226,179,87,.4)}
+.b2{color:#fff;background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.25)!important}
+.tip{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:13.5px;line-height:1.7;color:#efe2cf}
+.msg{text-align:center;padding:60px 20px;color:#d8c8b2}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:12px;z-index:9;font-size:14px}
+.ppc{margin:10px 0;border-radius:20px;overflow:hidden;position:relative;isolation:isolate;-webkit-mask-image:-webkit-radial-gradient(white,black);background:#2a1a10 var(--pc-bg) no-repeat;background-size:var(--pc-size,cover);background-position:var(--pc-pos,center);box-shadow:0 10px 28px rgba(0,0,0,.3);text-align:left;min-height:340px;background-repeat:var(--pc-rep,no-repeat)}
+.ppc::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.28),transparent 45%),linear-gradient(270deg,rgba(0,0,0,.18),transparent 55%);pointer-events:none}
+.ppc-in{position:relative;min-height:340px;box-sizing:border-box;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);padding:12px 10px 10px 12px;gap:8px}
+.ppc-l{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;min-width:0;padding-bottom:4px}.ppc-l h3{margin-top:auto!important}.ppc-l.top h3{margin-top:0!important;margin-bottom:auto;padding-top:4px}
+.ppc-sign{width:100%;max-width:170px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
+.ppc-l h3{margin:0;font-family:Kanit,var(--f-display,system-ui),sans-serif;line-height:1.08;display:flex;flex-direction:column;transform:rotate(-3deg);transform-origin:left bottom}
+.ppc-l h3 em{font-style:normal;white-space:nowrap}
+.ppc-l h3 span,.ppc-l h3 small{color:#fff4dc;-webkit-text-stroke:5px #7a4a24;paint-order:stroke fill;font-weight:900;text-shadow:0 0 0 #fff,0 4px 0 #fff,0 6px 10px rgba(0,0,0,.35)}
+.ppc-l h3 span{font-size:36px;letter-spacing:-.5px}.ppc-l h3 small{font-size:19px;margin-left:1px}
+.ppc-r{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ppc-qr{background:#fff;border-radius:18px;padding:0 10px 6px;box-shadow:0 6px 18px rgba(0,0,0,.3);display:flex;flex-direction:column;align-items:center;overflow:hidden}
+.ppc-qh{width:calc(100% + 20px);background:linear-gradient(180deg,#f7e6c8,#eed3a6);color:#7a4a24;font-weight:900;text-align:center;padding:5px 0;margin-bottom:6px;font-size:15px;font-family:Kanit,var(--f-display,system-ui),sans-serif;display:flex;align-items:center;justify-content:center;gap:6px}
+.ppc-qh i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+.ppc-qr svg{width:100%!important;height:auto!important;display:block;max-width:none!important;margin:0!important}
+.ppc-amt{margin-top:3px;font-size:12.5px;color:#7a4a24;white-space:nowrap;font-weight:600}.ppc-amt b{font-size:19px;color:#3e2410;margin-left:3px}
+.ppc-pill{display:flex;align-items:center;gap:6px;background:linear-gradient(180deg,#fbeed6,#f1dbb5);border:2.5px solid #fff;border-radius:999px;padding:4px 4px 4px 12px;box-shadow:0 3px 10px rgba(0,0,0,.28);min-width:0;line-height:1.2}
+.ppc-pill>div{display:flex;flex-direction:column;min-width:0;flex:1}
+.ppc-pill span{color:#8a5a2b;font-size:10.5px;font-weight:600}.ppc-pill b{color:#5a3216;font-size:clamp(12px,3.5vw,14.5px);font-weight:800;white-space:nowrap;overflow:visible;letter-spacing:-.2px;user-select:all;-webkit-user-select:all}
+.ppc-pill:not(:has(.ppc-cpy)){padding-right:12px}
+.ppc-cpy{flex:none;border:0;border-radius:50%;width:32px;height:32px;padding:0;font:inherit;font-size:15px;font-weight:800;color:#fff;background:linear-gradient(135deg,#d9822b,#7a4a24);box-shadow:0 2px 6px rgba(0,0,0,.25);cursor:pointer}.ppc-cpy.ok{background:linear-gradient(135deg,#22c55e,#15803d)}
+.ppc-ft{margin:auto 0 0;color:#d2691e;font-size:12.5px;font-weight:800;text-align:center;line-height:1.3;-webkit-text-stroke:3px #fff;paint-order:stroke fill;font-family:Kanit,var(--f-display,system-ui),sans-serif}
+@media (max-width:360px){.ppc-l h3 span{font-size:38px}.ppc-l h3 small{font-size:20px}}
+.ppc-l.hasrc{justify-content:center;align-items:stretch}
+.ppc-l{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;min-width:0;padding-bottom:4px}.ppc-l.hasrc{justify-content:center;align-items:stretch}
+.ppc-rc{background:linear-gradient(180deg,#fffaf0,#fbefd9);color:#3a2412;border-radius:14px;padding:10px 10px 8px;box-shadow:0 6px 18px rgba(0,0,0,.35);font-size:12.5px;line-height:1.35;position:relative;-webkit-mask:radial-gradient(circle 5px at 50% 100%,transparent 98%,#000) 0 0/12px 100% repeat-x;mask:radial-gradient(circle 5px at 50% 100%,transparent 98%,#000) 0 0/12px 100% repeat-x;padding-bottom:12px}
+.ppc-rc{font-family:Sarabun,var(--f-body,system-ui),sans-serif}
+.rcx-top{text-align:center;padding-bottom:5px;border-bottom:1.5px dashed #c9a57a;margin-bottom:4px}.rcx-top img{height:34px;width:auto;display:block;margin:0 auto 1px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}.rcx-top>b{display:block;font-size:14px;font-weight:900;color:#5a2d0c;letter-spacing:.2px}
+.rcx-t{display:inline-block;margin:3px 0 2px;padding:2px 10px;border-radius:99px;background:#5a2d0c;color:#fff3dc;font-weight:800;font-size:11.5px}.rcx-t small{font-size:9px;opacity:.75;margin-left:4px;letter-spacing:1px}
+.ppc-rc.rc-po .rcx-t{background:#b91c1c}.ppc-rc.rc-kn .rcx-t{background:#6b3e1f}.ppc-rc.rc-po .rcx-top>b{color:#991b1b}
+.rcx-m{display:flex;justify-content:space-between;font-size:10.5px;color:#8a6a4a;font-weight:700}
+.rcx-th{display:flex;justify-content:space-between;font-size:10.5px;font-weight:800;color:#8a6a4a;letter-spacing:.3px;padding:1px 0 2px;border-bottom:1px solid rgba(138,106,74,.25);margin-bottom:2px}
+.rcx-ft{text-align:center;font-size:10.5px;color:#8a6a4a;margin-top:5px}.rcx-due{display:block;margin:0 auto 3px;width:max-content;max-width:100%;padding:1px 8px;border:1.5px solid #dc2626;color:#dc2626;border-radius:6px;font-weight:800;font-size:10.5px;transform:rotate(-2deg)}
+.ppc-rc.rc-nl{background:linear-gradient(180deg,rgba(255,250,240,.74),rgba(251,239,217,.82)),url(images/rcbg-nl.jpg) center/cover}.ppc-rc.rc-po{background:linear-gradient(180deg,rgba(255,250,244,.72),rgba(253,236,226,.82)),url(images/rcbg-po.jpg) center/cover}.ppc-rc.rc-kn{background:linear-gradient(180deg,rgba(255,249,236,.72),rgba(246,232,206,.82)),url(images/rcbg-kn.jpg) center/cover}
+.ppc-rct{display:flex;justify-content:space-between;align-items:baseline;border-top:1.5px dashed #c9a57a;margin-top:5px;padding-top:5px;font-weight:900}.ppc-rct b{font-size:17px;color:#9a3412}
+.ppc-rc.rc-po .ppc-rct b{color:#b91c1c}.ppc-rc.rc-kn .ppc-rct b{color:#8a4b14}
+.ppc-rch{display:none!important;white-space:nowrap;align-items:baseline;font-weight:800;font-size:13px;border-bottom:1.5px dashed #c9a57a;padding-bottom:5px;margin-bottom:5px;display:flex;justify-content:space-between;gap:6px}.ppc-rch small{font-weight:700;color:#8a6a4a!important;font-size:11px;overflow:hidden;text-overflow:ellipsis}
+.ppc-rcr{display:flex;justify-content:space-between;gap:6px;padding:2px 0}.ppc-rcr span{min-width:0}.ppc-rcr u{text-decoration:none}.ppc-rc .rcx-t{white-space:nowrap;font-size:12px;display:table;margin:4px auto 3px;text-align:center;padding:3px 14px 2px;line-height:1.25}.ppc-rc .rcx-t small{display:block;margin:0!important;font-size:8.5px;letter-spacing:1.5px;opacity:.85}.ppc-rc .rcx-m{justify-content:space-between}.ppc-rc .rcx-m{white-space:nowrap;font-size:9.5px;gap:4px;letter-spacing:-.2px}.ppc-rcr{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto;align-items:start;column-gap:6px}.ppc-rcr span{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;word-break:break-word;line-height:1.35}.ppc-rcr em{white-space:nowrap}.ppc-rcr em.cs{color:#1d4ed8!important;font-size:.85em!important}.ppc-rcnote{font-size:10px;color:#1d4ed8;text-align:center;margin-top:2px}.ppc-rcr>i{text-align:right}.ppc-rcr.sub{grid-template-columns:minmax(0,1fr) auto}.ppc-rcr em{background:none!important;padding:0!important;margin:0!important;font-size:inherit!important;color:#c2410c!important;font-weight:800}.ppc-rcr i{font-style:normal;font-weight:800;color:#9a5a20;white-space:nowrap}.ppc-rcr em{font-style:normal;font-size:10.5px;font-weight:800;color:#b45309;background:#fde68a;border-radius:99px;padding:0 5px;margin-left:3px}.ppc-rcr b{white-space:nowrap}
+.ppc-rcr.sub{color:#7a5a3a;font-size:12px}.ppc-rcm{font-size:11.5px;color:#9a7a5a;text-align:center;padding:2px 0}
+</style>
+</style>
+</head>
+<body>
+<div class="wrap" id="view"><div class="msg">กำลังโหลด…</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const baht=n=>'฿'+(Math.round((+n||0)*100)/100).toLocaleString('th-TH',{maximumFractionDigits:2});
+function crc16(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021):(c<<1);c&=0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
+const pcFmt=n=>{n=String(n||'').replace(/\D/g,'');return n.length===10?n.replace(/(\d{3})(\d{3})(\d{4})/,'$1 $2 $3'):n.length===13?n.replace(/(\d)(\d{4})(\d{5})(\d{2})(\d)/,'$1-$2-$3-$4-$5'):n};
+const rcN=x=>Number(x||0).toLocaleString('en-US',{maximumFractionDigits:2}),rcR=x=>Math.round((+x||0)*100)/100;
+const ppRc=(items,amt,o={})=>{const L=(items||[]).filter(x=>x&&x.q>0),M=6,sh=L.slice(0,M),more=L.length-sh.length;if(!L.length)return '';const rc=o.rc||'nl',
+  LG={nl:'images/logo-nl-t.png?v=20261016b',po:'images/logo-po-t.png?v=20261018',kn:'images/logo-kn.png'}[rc],NM=o.shopName||{nl:'เนื้อล้วนๆ',po:'ข้าวมันไก่',kn:'ล้านฅนเมียง'}[rc],d=new Date(),dt=d.getDate()+'/'+(d.getMonth()+1)+'/'+String(d.getFullYear()+543).slice(2)+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  return `<div class="ppc-rc rc-${rc}"><div class="rcx-top"><img src="${LG}" alt=""><b>${esc(NM)}</b><div class="rcx-t">ใบเสร็จรับเงิน<small>RECEIPT</small></div><div class="rcx-m"><span>${o.no?esc(o.no):'&nbsp;'}</span><span>${dt}</span></div></div>
+   <div class="rcx-th"><span>รายการ</span><span>ราคา</span></div><div class="ppc-rcl">${sh.map(x=>`<div class="ppc-rcr${x.x?' sp':''}"><span>${esc(x.n)}${x.x?` <em>${esc(x.x)}</em>`:''}${x.cs?` <em class="cs">📦 ฝากขาย</em>`:''}</span><i>×${rcN(x.q)}</i><b>${rcN(rcR(x.t))}</b></div>`).join('')}${more>0?`<div class="ppc-rcm">+ อีก ${rcN(more)} รายการ</div>`:''}</div>
+   ${(()=>{const ln=[...(o.lines||[])],df=rcR(amt-L.reduce((a,x)=>a+x.t,0)-ln.reduce((a,[,v])=>a+v,0));if(Math.abs(df)>=.5)ln.push([df<0?'ส่วนลด':'อื่นๆ (VAT/ค่าบริการ)',df]);return ln.map(([k,v])=>`<div class="ppc-rcr sub"><span>${esc(k)}</span><b>${v<0?'−':''}${rcN(Math.abs(rcR(v)))}</b></div>`).join('')})()}<div class="ppc-rct"><span>ยอดชำระ</span><b>${baht(amt)}</b></div>${L.some(x=>x.cs)?'<div class="ppc-rcnote">📦 สินค้าฝากขาย ไม่ร่วมสะสมแต้ม</div>':''}<div class="rcx-ft"><span class="rcx-due">รอชำระ · สแกน QR ด้านขวา</span>ขอบคุณที่อุดหนุนค่ะ</div></div>`};
+const ppPoster=(pp,amt,o={})=>`<div class="ppc" style="--pc-bg:url(${o.bg});--pc-pos:${o.pos||'center'};--pc-size:${o.size||'cover'};--pc-rep:${o.rep||'no-repeat'}"><div class="ppc-in">
+  <div class="ppc-l${o.htop?' top':''}${o.items&&o.items.length?' hasrc':''}">${o.items&&o.items.length?ppRc(o.items,amt,o):o.sign?`<img class="ppc-sign" src="${o.sign}" alt="">`:''}</div>
+  <div class="ppc-r"><div class="ppc-qr"><div class="ppc-qh"><i>🏛️</i>QR CODE</div>${qrSvg(ppPayload(pp,amt))}<div class="ppc-amt">ยอดโอน <b>${baht(amt)}</b></div></div>
+  ${o.name?`<div class="ppc-pill"><div><span>ชื่อบัญชี</span><b>${esc(o.name)}</b></div></div>`:''}
+  ${String(pp).replace(/\D/g,'').length>=10?`<div class="ppc-pill"><div><span>พร้อมเพย์</span><b>${pcFmt(pp)}</b></div><button type="button" class="ppc-cpy" data-pcp="${String(pp).replace(/\D/g,'')}" aria-label="คัดลอกเลขพร้อมเพย์">📋</button></div>`:''}
+  <p class="ppc-ft">${o.foot||'โอนเรียบร้อยแล้ว<br>กรุณาแนบสลิป ขอบคุณค่ะ'}</p></div></div></div>`;
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-pcp]');if(!b)return;e.preventDefault();e.stopPropagation();const t=b.dataset.pcp;let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(_){try{const x=document.createElement('textarea');x.value=t;x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();ok=document.execCommand('copy');x.remove()}catch(__){}}
+  if(ok){b.textContent='✓';b.classList.add('ok');setTimeout(()=>{b.textContent='📋';b.classList.remove('ok')},1800)}},true);
+function emvTlv(s){const o=[];let i=0;s=String(s||'');while(i+4<=s.length){const t=s.slice(i,i+2),l=parseInt(s.slice(i+2,i+4),10);if(isNaN(l)||i+4+l>s.length)return null;o.push([t,s.slice(i+4,i+4+l)]);i+=4+l}return i===s.length&&o.length?o:null}
+const ppQrNm=()=>{try{const T=emvTlv(window.PPQR||'');return T?((T.find(x=>x[0]==='59')||[])[1]||''):''}catch(e){return ''}};
+function emvAmt(p,amount){const T=emvTlv(p);if(!T)return p;const f=(k,v)=>k+String(v.length).padStart(2,'0')+v;const o=T.filter(([t])=>t!=='63'&&t!=='54').map(([t,v])=>t==='01'?[t,amount>0?'12':'11']:[t,v]);if(amount>0){const k=o.findIndex(([t])=>+t>54);o.splice(k<0?o.length:k,0,['54',(+amount).toFixed(2)])}const s=o.map(([t,v])=>f(t,v)).join('')+'6304';return s+crc16(s)}
+function ppPayload(id,amount){if(window.PPQR)return emvAmt(window.PPQR,amount);
+  let t=String(id||'').replace(/\D/g,''),tag;
+  if(t.length===15)tag='03';else if(t.length>=13){tag='02';t=t.slice(0,13)}else{tag='01';t=('0000000000000'+t.replace(/^0/,'66')).slice(-13)}
+  const f=(k,v)=>k+String(v.length).padStart(2,'0')+v;
+  let p=f('00','01')+f('01',amount>0?'12':'11')+f('29',f('00','A000000677010111')+f(tag,t))+f('58','TH')+f('53','764');
+  if(amount>0)p+=f('54',amount.toFixed(2));
+  p+='6304';return p+crc16(p);}
+function qrSvg(text){try{const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(e){return ''}}
+function toast(m){const o=document.querySelector('.toast');if(o)o.remove();const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+const loadScript=src=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
+/* ลิงก์: pay.html#<base64url JSON> {s:shop,a:ยอด,p:payload QR,n:ชื่อบัญชี,pp:เบอร์,i:[[ชื่อ,จำนวน,ยอด,พิเศษ]],no,c:ชื่อลูกค้า} */
+function dec(){try{let h=location.hash.slice(1);if(!h)return null;h=h.replace(/-/g,'+').replace(/_/g,'/');while(h.length%4)h+='=';const bin=atob(h),u=new Uint8Array([...bin].map(c=>c.charCodeAt(0)));return JSON.parse(new TextDecoder().decode(u))}catch(e){return null}}
+const D=dec();
+const OPT={noodle:{bg:'images/bg-m.jpg',pos:'left top',size:'auto 100%',rep:'repeat-x',htop:1,rc:'nl'},kn:{bg:'images/bg-kn.jpg',pos:'100% 0%',size:'auto 108%',rc:'kn'}};
+if(!D||!(+D.a>0)||!D.p){$('#view').innerHTML='<div class="msg"><h2>ลิงก์ไม่ถูกต้อง</h2>ขอลิงก์ใหม่จากร้าน</div>'}
+else{const sh=D.s==='kn'?'kn':'noodle';document.body.classList.add(sh);window.PPQR=D.p;const amt=+D.a;
+  const items=(D.i||[]).map(x=>({n:String(x[0]||''),q:+x[1]||0,t:+x[2]||0,x:x[3]?'พิเศษ':''}));
+  document.title='สแกนจ่าย ฿'+amt.toLocaleString('th-TH');
+  $('#view').innerHTML=`<h1>${D.c?'คุณ'+esc(D.c)+' · ':''}ยอดชำระ ${baht(amt)}</h1><p class="sub">${sh==='kn'?'ร้านล้านฅนเมียง':'ร้านเนื้อล้วนๆ'} · บันทึกรูปแล้วเปิดแอปธนาคารสแกนจ่ายได้เลย</p>
+   <div id="card">${ppPoster(D.pp||'QR',amt,{...OPT[sh],name:D.n||'',foot:'โอนเรียบร้อยแล้ว<br>ส่งสลิปให้ร้านได้เลย'+(sh==='kn'?'เจ้า':'ค่ะ'),...(items.length?{items,no:D.no||''}:{})})}</div>
+   <div class="btns"><button type="button" class="b1" id="sv">🖼️ บันทึกรูป QR ลงเครื่อง</button></div>
+   <div class="tip">📱 <b>วิธีจ่าย:</b> กดบันทึกรูป → เปิดแอปธนาคาร → เลือก <b>สแกน</b> → <b>เลือกรูปจากคลังภาพ</b> → ยอดเงินขึ้นให้อัตโนมัติ</div>`;
+  $('#sv').onclick=async()=>{const b=$('#sv'),el=document.querySelector('#card .ppc');b.disabled=true;b.textContent='กำลังสร้างรูป…';
+    try{if(!window.html2canvas)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+      const cv=await html2canvas(el,{scale:3,backgroundColor:null,useCORS:true}),blob=await new Promise(r=>cv.toBlob(r,'image/png')),f=new File([blob],'qr-'+amt+'baht.png',{type:'image/png'});
+      if(navigator.canShare&&navigator.canShare({files:[f]})&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({files:[f],title:'QR ชำระเงิน'})}catch(e){}}
+      else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();toast('✅ บันทึกรูปแล้ว')}}
+    catch(e){toast('บันทึกรูปไม่ได้ · กดค้างที่ QR หรือแคปหน้าจอแทน')}b.disabled=false;b.textContent='🖼️ บันทึกรูป QR ลงเครื่อง'}}
+</script>
+</body>
+</html>
