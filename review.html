@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="app-version" content="0">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#120e0b">
+<meta name="robots" content="noindex">
+<title>รีวิวร้าน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Kanit:wght@500;600;700;800&display=swap">
+<style>
+:root{--bg:#120e0b;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.1);--ink:#f6ecdf;--mut:#b9a993;--acc:#e2b357;--acc2:#f59e0b;--bad:#f87171;--ok:#34d399}
+body.po{--acc:#ef4444;--acc2:#f97316}
+body.kn{--acc:#e9a54b;--acc2:#c8792a}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:"IBM Plex Sans Thai",system-ui,sans-serif;font-size:15px;line-height:1.5;
+ background:radial-gradient(900px 500px at 50% -10%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 70%),radial-gradient(600px 400px at 100% 100%,rgba(45,212,191,.08),transparent 70%),var(--bg)}
+[hidden]{display:none!important}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:var(--shopbg) center/cover no-repeat;transform:scale(1.04);filter:saturate(1.05)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,9,7,.55) 0%,rgba(12,9,7,.78) 35%,rgba(12,9,7,.9) 100%)}
+body.noodle{--shopbg:url(images/login-bg-m.jpg)}body.po{--shopbg:url(images/bg-po-m.jpg)}body.kn{--shopbg:url(images/bg-kn-m.jpg)}
+@media (min-width:760px){body.noodle{--shopbg:url(images/login-bg.jpg)}body.po{--shopbg:url(images/bg-po.jpg)}body.kn{--shopbg:url(images/bg-kn.jpg)}}
+.hd{padding-top:30px}.hd h1{text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.wrap{max-width:560px;margin:0 auto;padding:18px 14px calc(120px + env(safe-area-inset-bottom,0px))}
+.hd{text-align:center;padding:8px 0 14px}
+.hd img{width:86px;height:86px;object-fit:contain;filter:drop-shadow(0 6px 20px color-mix(in srgb,var(--acc) 45%,transparent))}
+.hd h1{font-family:Kanit,sans-serif;font-weight:800;font-size:26px;margin:4px 0 0;letter-spacing:.3px}
+.hd p{margin:2px 0 0;color:var(--mut);font-size:13px}
+.bonus{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:5px 14px;border-radius:99px;font-weight:700;font-size:13px;color:#1b1200;background:linear-gradient(135deg,#fde68a,var(--acc));box-shadow:0 0 18px color-mix(in srgb,var(--acc) 55%,transparent);animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 30px color-mix(in srgb,var(--acc) 85%,transparent)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.card h2{font-family:Kanit,sans-serif;font-size:17px;font-weight:700;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.card h2 small{font-family:"IBM Plex Sans Thai";font-weight:500;color:var(--mut);font-size:12px}
+.tp{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.tp:last-child{border-bottom:0}
+.tp b{font-weight:600}.tp i{grid-column:1/-1;font-style:normal;font-size:12px;color:var(--acc);min-height:16px;text-align:right}
+.st{display:flex;gap:2px}
+.st button{background:none;border:0;padding:2px;cursor:pointer;font-size:30px;line-height:1;color:rgba(255,255,255,.18);transition:transform .15s,color .15s;-webkit-tap-highlight-color:transparent}
+.st button.on{color:#fbbf24;text-shadow:0 0 14px rgba(251,191,36,.6)}
+.st button:active{transform:scale(1.25)}
+.st.sm button{font-size:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);border-radius:99px;padding:7px 13px;font:inherit;font-size:13.5px;cursor:pointer;transition:.15s}
+.chips button[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 22%,transparent);border-color:var(--acc);box-shadow:0 0 12px color-mix(in srgb,var(--acc) 40%,transparent)}
+textarea,input{width:100%;font:inherit;color:var(--ink);background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:14px;padding:12px 14px;outline:none;transition:.15s;line-height:1.6}
+textarea{min-height:92px;resize:vertical}
+textarea:focus,input:focus{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 30%,transparent)}
+.badw{border-color:var(--bad)!important;box-shadow:0 0 0 3px rgba(248,113,113,.3)!important;animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.bm{color:var(--bad);font-size:12.5px;margin:6px 2px 0;min-height:0}
+.cnt{text-align:right;color:var(--mut);font-size:11.5px;margin-top:4px}
+details.card summary{cursor:pointer;list-style:none;font-family:Kanit,sans-serif;font-weight:700;font-size:16px}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary:after{content:' ▸';color:var(--mut)}details[open].card summary:after{content:' ▾'}
+.mi{padding:10px 0;border-bottom:1px dashed var(--line)}.mi:last-child{border-bottom:0}
+.mi .r{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.mi input{padding:9px 12px;font-size:14px}
+.fld{margin-top:10px}.fld label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--mut);margin-top:10px}.chk input{width:auto;margin-top:3px}
+.memok{padding:10px 12px;border-radius:14px;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4);font-size:14px}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,rgba(10,8,6,.92) 30%)}
+.send{display:block;width:100%;max-width:560px;margin:0 auto;min-height:56px;border:0;border-radius:16px;font:inherit;font-family:Kanit,sans-serif;font-weight:700;font-size:18px;color:#1b1200;cursor:pointer;
+ background:linear-gradient(135deg,#fde68a,var(--acc),var(--acc2));box-shadow:0 10px 30px color-mix(in srgb,var(--acc) 45%,transparent);position:relative;overflow:hidden}
+.send:disabled{filter:grayscale(.8) brightness(.6);box-shadow:none;cursor:not-allowed}
+.send:not(:disabled):after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-100%);animation:sh 2.6s infinite}
+@keyframes sh{60%,100%{transform:translateX(100%)}}
+.msg{text-align:center;padding:60px 20px;color:var(--mut)}.msg h2{color:var(--ink);font-family:Kanit,sans-serif}
+.lk{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.lk a{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:14px;text-decoration:none;color:#fff;font-weight:700;font-size:14px}
+.lk .g{background:linear-gradient(135deg,#4285f4,#34a853)}.lk .f{background:linear-gradient(135deg,#1877f2,#0a58ca)}
+/* ป๊อปอัปขอบคุณ */
+.ty-ov{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(6,4,3,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:fi .3s ease}
+@keyframes fi{from{opacity:0}}
+.ty{position:relative;width:min(420px,100%);padding:34px 22px 22px;border-radius:28px;text-align:center;overflow:hidden;
+ background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.22);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px color-mix(in srgb,var(--acc) 35%,transparent);animation:pop .55s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.6) translateY(30px);opacity:0}}
+.ty:before{content:"";position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent,color-mix(in srgb,var(--acc) 40%,transparent),transparent 30%);animation:spin 6s linear infinite;z-index:-1;opacity:.6}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ty .ring{width:96px;height:96px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 35%,transparent),transparent 70%);position:relative}
+.ty .ring svg{width:96px;height:96px}
+.ty .ring circle{stroke:var(--acc);stroke-width:5;fill:none;stroke-dasharray:283;stroke-dashoffset:283;animation:dr .8s .2s ease forwards;filter:drop-shadow(0 0 8px var(--acc))}
+.ty .ring path{stroke:#fff;stroke-width:7;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:80;stroke-dashoffset:80;animation:dr .45s .85s ease forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.ty h3{font-family:Kanit,sans-serif;font-size:24px;font-weight:800;margin:0;background:linear-gradient(90deg,#fff,#fde68a,var(--acc),#fff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gm 4s linear infinite}
+@keyframes gm{to{background-position:300% 0}}
+.ty p{margin:10px 0 0;color:#efe2cf;font-size:15.5px;line-height:1.7}
+.ty .wai{font-size:34px;margin-top:6px;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.ty .pt{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:8px 16px;border-radius:99px;font-weight:800;color:#1b1200;background:linear-gradient(135deg,#fde68a,#fbbf24);box-shadow:0 0 24px rgba(251,191,36,.6);animation:pop .6s 1s both cubic-bezier(.2,1.6,.4,1)}
+.ty .bt{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+.ty .bt button,.ty .bt a{min-height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px}
+.ty .bt .p{background:linear-gradient(135deg,#fde68a,var(--acc));color:#1b1200;border:0}
+.ty>*:not(.cf){position:relative;z-index:1}.cf{position:absolute;top:-10px;width:8px;height:14px;border-radius:2px;animation:fall linear forwards;opacity:.9;z-index:0}
+@keyframes fall{to{transform:translateY(560px) rotate(720deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.mcard-ov{position:fixed;inset:0;z-index:140;background:rgba(8,5,3,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;animation:mcIn .25s ease-out}
+@keyframes mcIn{from{opacity:0}to{opacity:1}}
+.mcard{position:relative;overflow:hidden;width:min(350px,92vw);aspect-ratio:1.586;border-radius:18px;padding:16px 18px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;
+  background:radial-gradient(circle at 88% 12%,rgba(255,213,138,.38),transparent 46%),radial-gradient(circle at 8% 100%,rgba(200,16,46,.35),transparent 50%),linear-gradient(135deg,#3a1a0c,#120a06 58%,#5a2e14);
+  border:1.5px solid #d9a441;box-shadow:0 18px 50px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.06);animation:mcPop .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes mcPop{from{transform:scale(.85) rotate(-3deg)}to{transform:none}}
+.mc-top{display:flex;align-items:center;justify-content:space-between}
+.mc-logos{display:flex;gap:6px}.mc-logos img{width:38px;height:38px;border-radius:9px;object-fit:cover;border:1px solid rgba(217,164,65,.7)}
+.mc-top span{font-family:Kanit,var(--f-display,system-ui);font-weight:600;letter-spacing:3px;font-size:12px;color:#f2c46d}
+.mc-mid b{display:block;font-family:Kanit,var(--f-display,system-ui);font-weight:600;font-size:20px;line-height:1.2}
+.mc-mid span{display:block;font-size:19px;letter-spacing:2.5px;color:#f6e6c8;font-variant-numeric:tabular-nums}
+.mc-bot{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.mc-bot small{display:block;font-size:12px;color:#e9d3ad}
+.mc-bot strong{font-family:Kanit,var(--f-display,system-ui);font-weight:800;font-size:38px;line-height:1;color:#ffd58a;text-shadow:0 2px 10px rgba(255,190,80,.35)}
+.mc-bot em{font-style:normal;font-size:11px;text-align:right;color:#e9d3ad;line-height:1.35}
+.mcard::before{content:"";position:absolute;inset:0;background:var(--mcbg) center/cover no-repeat;z-index:0;pointer-events:none}
+.mcard::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(100deg,rgba(18,9,4,.9) 0%,rgba(18,9,4,.72) 45%,rgba(18,9,4,.35) 100%)}
+.mcard.mc-po::after{background:linear-gradient(100deg,rgba(45,6,8,.94) 0%,rgba(70,10,14,.82) 45%,rgba(90,14,18,.55) 100%)}
+.mcard>*{position:relative;z-index:1}
+.mcard>.mc-shine{position:absolute;inset:-40% -60%;z-index:2;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.14) 50%,transparent 60%);animation:mcSh 3.2s ease-in-out infinite;pointer-events:none}
+@keyframes mcSh{0%{transform:translateX(-30%)}60%,100%{transform:translateX(30%)}}
+.pexp{color:#c0392b;font-weight:600}
+.mc-warn{margin:0;background:rgba(255,180,60,.16);border:1px solid rgba(255,180,60,.5);color:#ffd58a;border-radius:10px;padding:7px 12px;font-size:13.5px;text-align:center;max-width:340px}
+.mc-note{margin:0;color:#ffd58a;font-weight:600;text-align:center;max-width:340px}
+.mc-act{min-height:48px;padding:0 22px;border-radius:12px;border:0;background:#ffd58a;color:#3a2600;font:inherit;font-weight:700;cursor:pointer}
+.mc-x{min-height:44px;padding:0 26px;border-radius:12px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.mcbtn{display:inline-flex;align-items:center;gap:6px}
+
+/* บัตรสมาชิก 2 ธีม: เนื้อล้วนๆ = ดำ · ข้าวมันไก่ = ขาวนวล · ลายน้ำป้ายร้านเต็มป้าย อยู่กลางบัตร */
+.mcard::after{display:none}
+.mcard::before{background:var(--mcbg) center/auto 70% no-repeat;opacity:.2;}
+.mcard.mc-nl{background:radial-gradient(circle at 85% 10%,rgba(217,164,65,.22),transparent 45%),linear-gradient(135deg,#1a1512,#070605 60%,#14100d);border-color:#c99a4a;color:#fff}
+.mcard.mc-nl::before{opacity:.3}
+.mcard.mc-nl .mc-top span{color:#e6b866}
+.mcard.mc-nl .mc-mid b{color:#fff}
+.mcard.mc-nl .mc-mid span{color:#efe2cc}
+.mcard.mc-nl .mc-bot small,.mcard.mc-nl .mc-bot em{color:#cdb894}
+.mcard.mc-nl .mc-bot strong{color:#f2c46d;text-shadow:0 0 14px rgba(229,56,59,.45)}
+.mcard.mc-po{background:radial-gradient(circle at 85% 10%,rgba(217,164,65,.25),transparent 45%),linear-gradient(135deg,#fffcf4,#f7ecd6 70%,#f2e2c4);border-color:#d9a441;color:#5a2e14;box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.6)}
+.mcard.mc-po::before{opacity:.16}
+.mcard.mc-po .mc-top span{color:#b5121b}
+.mcard.mc-po .mc-mid b{color:#8f0b20}
+.mcard.mc-po .mc-mid span{color:#5a2e14}
+.mcard.mc-po .mc-bot small,.mcard.mc-po .mc-bot em{color:#8a6a4c}
+.mcard.mc-po .mc-bot strong{color:#c8102e;text-shadow:0 2px 0 #f2c46d}
+.mcard.mc-po .mc-logos img{border-color:#d9a441}
+.mcard.mc-po>.mc-shine{background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%)}
+</style>
+</head>
+<body>
+<div class="wrap" id="view"><div class="msg">กำลังโหลด…</div></div>
+<div class="bar" id="bar" hidden><button type="button" class="send" id="send" disabled>ส่งรีวิว</button></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const Q=new URLSearchParams(location.search),SHOP=['po','kn'].includes(Q.get('s'))?Q.get('s'):'noodle',RID=Q.get('r')||'',TOK=Q.get('t')||'';
+document.body.classList.add(SHOP);
+const LOGO={noodle:'images/logo-nl-t.png',po:'images/logo-po-t.png',kn:'images/logo-kn.png'}[SHOP];
+const LAB=['','แย่มาก','พอใช้','ดี','ดีมาก','ยอดเยี่ยม!'];
+let D=null,SB=null;const R={sc:{},it:{},ch:new Set(),cm:'',ph:'',nm:'',ok:false};
+function showMemberCard(m){const o=document.getElementById('mCardOv');if(o)o.remove();if(!m)return;
+  const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const pts=(+m.points||0).toLocaleString('th-TH');
+  const el=document.createElement('div');el.id='mCardOv';el.className='mcard-ov';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','บัตรสมาชิก');
+  const bg=[...String(m.phone||m.name||'')].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7)%2?'po':'nl';
+  el.innerHTML=`<div class="mcard mc-${bg}" style="--mcbg:url(images/card-${bg}.png)"><div class="mc-top"><div class="mc-logos"><img src="images/logo-nl.png?v=20261016b" alt=""><img src="images/logo-po.png" alt=""></div><span>MEMBER CARD</span></div>
+    <div class="mc-mid"><b>${m.name?'คุณ'+e(m.name):'สมาชิก'}</b><span>${e(m.phone||'')}</span></div>
+    <div class="mc-bot"><div><small>แต้มสะสม</small><strong>${pts}</strong></div><em>ใช้ได้ทั้ง 2 ร้าน<br>เนื้อล้วนๆ · ข้าวมันไก่</em></div><i class="mc-shine"></i></div>
+    ${m.note?`<p class="mc-note">${e(m.note)}</p>`:''}
+    ${m.exp&&+m.exp.pts?`<p class="mc-warn">⚠️ ${(+m.exp.pts).toLocaleString('th-TH')} แต้มจะหมดอายุ ${new Date(+m.exp.at).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit',timeZone:'Asia/Bangkok'})} · ใช้ก่อนหมดอายุนะ</p>`:''}
+    ${m.action?`<button type="button" class="mc-act" data-mc="act">${e(m.action)}</button>`:''}
+    <button type="button" class="mc-x" data-mc="x">ปิด</button>`;
+  const close=()=>{el.remove();window.removeEventListener('keydown',k,true)};const k=ev=>{if(ev.key==='Escape'){ev.stopPropagation();close()}};window.addEventListener('keydown',k,true);
+  el.addEventListener('click',ev=>{const b=ev.target.closest('[data-mc]');if(ev.target===el||(b&&b.dataset.mc==='x'))return close();if(b&&b.dataset.mc==='act'){close();m.onAction&&m.onAction()}});
+  document.body.appendChild(el);}
+const norm=t=>String(t||'').toLowerCase().replace(/[^a-z0-9ก-๙]/g,'').replace(/(.)\1+/g,'$1');
+const badOf=t=>{const n=norm(t);if(!n)return '';for(const w of (D&&D.bad)||[]){const x=norm(w);if(x&&n.includes(x))return w}return ''};
+const stars=(k,v,sm)=>`<div class="st${sm?' sm':''}" role="radiogroup">${[1,2,3,4,5].map(i=>`<button type="button" class="${i<=v?'on':''}" data-st="${esc(k)}" data-v="${i}" aria-label="${i} ดาว">★</button>`).join('')}</div>`;
+function render(){const it=D.items||[];
+  $('#view').innerHTML=`<div class="hd"><img src="${LOGO}" alt=""><h1>${esc(D.name)}</h1><p>ให้คะแนนร้านเรา${D.no?' · บิล '+esc(D.no):''}</p>${D.pointsOn?'<span class="bonus">🎁 รีวิวเสร็จรับ +1 แต้ม</span>':''}</div>
+   <div class="card"><h2>⚡ รีวิวด่วน <small>แตะดาวแต่ละหัวข้อ</small></h2>${(D.topics||[]).map(t=>`<div class="tp"><b>${esc(t)}</b>${stars('t:'+t,R.sc[t]||0)}<i>${LAB[R.sc[t]||0]}</i></div>`).join('')}</div>
+   <div class="card"><h2>💬 บอกเราหน่อย <small>เลือกได้หลายข้อ</small></h2><div class="chips">${(D.chips||[]).map(c=>`<button type="button" data-ch="${esc(c)}" aria-pressed="${R.ch.has(c)}">${esc(c)}</button>`).join('')}</div>
+    <div class="fld"><textarea id="cm" maxlength="500" placeholder="ความคิดเห็นเพิ่มเติม (ไม่ใส่ก็ได้)">${esc(R.cm)}</textarea><div class="bm" id="cmB"></div><div class="cnt" id="cmN">${R.cm.length}/500</div></div></div>
+   ${it.length?`<details class="card"><summary>🍽️ รีวิวรายเมนู <small style="font-weight:500;color:var(--mut);font-family:'IBM Plex Sans Thai'">(ไม่ใส่ก็ได้)</small></summary>${it.map((x,i)=>`<div class="mi"><div class="r"><b>${esc(x.n)}</b>${stars('i:'+i,(R.it[i]||{}).s||0,1)}</div><input data-ic="${i}" maxlength="200" placeholder="ความเห็นเมนูนี้" value="${esc((R.it[i]||{}).c||'')}"><div class="bm" data-ib="${i}"></div></div>`).join('')}</details>`:''}
+   ${D.pointsOn?`<div class="card"><h2>⭐ สะสมแต้ม <small>ไม่ใส่ก็ได้ ไม่บังคับ</small></h2>${D.member?`<div class="memok">✅ บิลนี้เป็นของสมาชิก <b>${esc(D.member)}</b> · รีวิวแล้วได้ +1 แต้มอัตโนมัติ</div>`:`
+     <div class="fld"><label for="ph">เบอร์มือถือ</label><input id="ph" inputmode="tel" maxlength="12" placeholder="เช่น 0812345678" value="${esc(R.ph)}"></div>
+     <div class="fld"><label for="nm">ชื่อเล่น (สำหรับสมาชิกใหม่)</label><input id="nm" maxlength="40" placeholder="เช่น ต้น" value="${esc(R.nm)}"><div class="bm" id="nmB"></div></div>
+     <label class="chk"><input type="checkbox" id="cs"> ยินยอมให้ร้านเก็บเบอร์โทรเพื่อสะสมแต้มเท่านั้น (ยังไม่เป็นสมาชิก ระบบสมัครให้อัตโนมัติ)</label>`}</div>`:''}
+   ${(D.g||D.f)?`<p style="text-align:center;color:var(--mut);font-size:12.5px;margin-top:6px">ชอบร้านเรา? ช่วยรีวิวต่อได้ที่</p><div class="lk">${D.g?`<a class="g" href="${esc(D.g)}" target="_blank" rel="noopener">⭐ Google</a>`:''}${D.f?`<a class="f" href="${esc(D.f)}" target="_blank" rel="noopener">👍 Facebook</a>`:''}</div>`:''}`;
+  $('#bar').hidden=false;bind();check()}
+function bind(){
+  $('#view').onclick=e=>{const s=e.target.closest('[data-st]');if(s){const k=s.dataset.st,v=+s.dataset.v;if(k.startsWith('t:'))R.sc[k.slice(2)]=v;else{const i=+k.slice(2);R.it[i]={...(R.it[i]||{}),s:v}}
+      const g=s.parentElement;[...g.children].forEach(b=>b.classList.toggle('on',+b.dataset.v<=v));const lab=g.parentElement.querySelector('i');if(lab&&k.startsWith('t:'))lab.textContent=LAB[v];if(navigator.vibrate)try{navigator.vibrate(8)}catch(_){}check();return}
+    const c=e.target.closest('[data-ch]');if(c){const v=c.dataset.ch;R.ch.has(v)?R.ch.delete(v):R.ch.add(v);c.setAttribute('aria-pressed',R.ch.has(v));check()}};
+  $('#view').oninput=e=>{const t=e.target;if(t.id==='cm'){R.cm=t.value;$('#cmN').textContent=t.value.length+'/500'}else if(t.id==='ph')R.ph=t.value;else if(t.id==='nm')R.nm=t.value;else if(t.dataset.ic!=null){const i=+t.dataset.ic;R.it[i]={...(R.it[i]||{}),c:t.value}}check()};
+  $('#send').onclick=submit}
+function check(){let bad=false;const mark=(el,msgEl,txt)=>{const w=badOf(txt);if(el)el.classList.toggle('badw',!!w);if(msgEl)msgEl.textContent=w?'⚠️ มีถ้อยคำไม่เหมาะสม กรุณาแก้ไขก่อนส่ง':'';if(w)bad=true};
+  mark($('#cm'),$('#cmB'),R.cm);mark($('#nm'),$('#nmB'),R.nm);document.querySelectorAll('[data-ic]').forEach(el=>mark(el,document.querySelector(`[data-ib="${el.dataset.ic}"]`),el.value));
+  const n=Object.keys(R.sc).length,ph=R.ph.replace(/\D/g,''),phBad=ph&&!/^0\d{8,9}$/.test(ph),csNeed=ph&&!D.member&&!($('#cs')&&$('#cs').checked);
+  const b=$('#send');b.disabled=!n||bad||phBad||csNeed;b.textContent=bad?'⚠️ แก้ถ้อยคำก่อนส่ง':!n?'แตะดาวอย่างน้อย 1 หัวข้อ':phBad?'เบอร์มือถือไม่ถูกต้อง':csNeed?'ติ๊กยินยอมก่อนสะสมแต้ม':'ส่งรีวิว'+(D.pointsOn&&(D.member||ph)?' · รับ +1 แต้ม':'')}
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='cs')check()});
+async function submit(){const b=$('#send');b.disabled=true;b.textContent='กำลังส่ง…';
+  const items=(D.items||[]).map((x,i)=>({n:x.n,s:(R.it[i]||{}).s||null,c:((R.it[i]||{}).c||'').trim()})).filter(x=>x.s||x.c);
+  const {data,error}=await SB.rpc('review_submit',{p_shop:SHOP,p_id:RID,p_tok:TOK,p_scores:R.sc,p_items:items,p_chips:[...R.ch],p_comment:R.cm.trim(),p_phone:R.ph.replace(/\D/g,''),p_name:R.nm.trim()});
+  if(error||!data||!data.ok){const er=data&&data.err;if(er==='done'){D.done=true;return done()}
+    b.disabled=false;b.textContent='ส่งรีวิว';return alert(er==='bad'?'มีถ้อยคำไม่เหมาะสม กรุณาแก้ไขก่อนส่ง':'ส่งไม่สำเร็จ ลองใหม่อีกครั้ง')}
+  thanks(data)}
+function thanks(r){const avg=Object.values(R.sc).reduce((a,v)=>a+v,0)/Math.max(1,Object.keys(R.sc).length);
+  const el=document.createElement('div');el.className='ty-ov';const cols=['#fde68a','#fbbf24','#34d399','#60a5fa','#f472b6','#fff'];
+  el.innerHTML=`<div class="ty" role="dialog" aria-modal="true">${Array.from({length:28},(_,i)=>`<i class="cf" style="left:${Math.random()*100}%;background:${cols[i%cols.length]};animation-duration:${1.6+Math.random()*1.8}s;animation-delay:${Math.random()*.6}s"></i>`).join('')}
+    <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45"/><path d="M30 52 l13 13 l27 -28"/></svg></div>
+    <h3>ขอบพระคุณค่ะ</h3>
+    <p>ขอบพระคุณที่แสดงความคิดเห็น<br>เราจะนำความคิดเห็นของท่าน<br>ไปพัฒนาต่อไป</p><div class="wai">🙏</div>
+    ${r.earned?`<div class="pt">🎁 +${r.earned} แต้ม · สะสม ${(+r.points||0).toLocaleString('th-TH')} แต้ม</div>`:''}
+    <div class="bt">${r.earned?'<button type="button" class="p" data-t="card">💳 ดูบัตรสมาชิก</button>':''}${avg>=4&&D.g?`<a href="${esc(D.g)}" target="_blank" rel="noopener">⭐ ช่วยรีวิวต่อใน Google</a>`:''}${avg>=4&&D.f?`<a href="${esc(D.f)}" target="_blank" rel="noopener">👍 รีวิวใน Facebook</a>`:''}<button type="button" data-t="x">ปิด</button></div></div>`;
+  el.addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(!t)return;if(t.dataset.t==='card')showMemberCard({phone:r.phone,name:r.name,points:r.points,note:'ได้รับ +'+r.earned+' แต้มจากการรีวิว 🎉'});if(t.dataset.t==='x'){el.remove();D.done=true;done()}});
+  document.body.appendChild(el);if(navigator.vibrate)try{navigator.vibrate([20,60,20])}catch(_){}}
+function done(){$('#bar').hidden=true;$('#view').innerHTML=`<div class="hd"><img src="${LOGO}" alt=""><h1>${esc(D.name)}</h1></div><div class="msg" style="padding-top:20px"><h2>✅ รีวิวบิลนี้แล้ว</h2>ขอบพระคุณที่แสดงความคิดเห็นค่ะ 🙏${(D.g||D.f)?`<div class="lk">${D.g?`<a class="g" href="${esc(D.g)}" target="_blank" rel="noopener">⭐ รีวิวใน Google</a>`:''}${D.f?`<a class="f" href="${esc(D.f)}" target="_blank" rel="noopener">👍 Facebook</a>`:''}</div>`:''}</div>`}
+async function start(){const cfg=window.APP_CONFIG||{};
+  if(!RID||!TOK)return $('#view').innerHTML='<div class="msg"><h2>ลิงก์ไม่ครบ</h2>เปิดรีวิวจากใบเสร็จอีกครั้ง</div>';
+  if(!window.supabase||!cfg.SUPABASE_URL)return $('#view').innerHTML='<div class="msg"><h2>ระบบยังไม่พร้อม</h2>ลองใหม่อีกครั้ง</div>';
+  SB=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_KEY,{auth:{persistSession:false}});
+  const {data,error}=await SB.rpc('review_get',{p_shop:SHOP,p_id:RID,p_tok:TOK});
+  if(error||!data||!data.ok)return $('#view').innerHTML='<div class="msg"><h2>ไม่พบบิล</h2>ลิงก์อาจไม่ถูกต้อง</div>';
+  D=data;document.title='รีวิว '+D.name;if(D.done)return done();render()}
+window.__T={set:d=>{D=d;render()},thanks};
+start();
+</script>
+</body>
+</html>

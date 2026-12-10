@@ -146,11 +146,12 @@ body.embed{background:transparent}body.embed .wrap{padding:0 0 4px}body.embed .r
 .rc{background-color:var(--paper);background-image:url(images/rcbg-nl.jpg?v=2);background-position:center bottom;background-size:100% auto;background-repeat:no-repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body.theme-po .rc{background-image:url(images/rcbg-po.jpg?v=2)}
 body.theme-kn .rc{background-image:url(images/rcbg-kn.jpg?v=2)}
+.bar{flex-wrap:wrap}body.hasrv .wrap{padding-bottom:calc(170px + env(safe-area-inset-bottom,0px))}.rvb{flex-basis:100%;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;text-decoration:none;font-weight:700;color:#1b1200;background:linear-gradient(135deg,#fde68a,#e2b357,#f59e0b);box-shadow:0 6px 20px rgba(226,179,87,.45);position:relative;overflow:hidden}.rvb:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%);transform:translateX(-100%);animation:rvsh 2.8s infinite}@keyframes rvsh{60%,100%{transform:translateX(100%)}}@media print{.rvb{display:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap"><div id="view"><div class="msg">กำลังโหลดใบเสร็จ…</div></div></div>
-<div class="bar" id="bar" hidden><button type="button" id="bCard" hidden>💳 บัตรสมาชิก</button><button type="button" id="bImg" class="pri">บันทึกเป็นรูป</button><button type="button" id="bPrint">พิมพ์ / PDF</button></div>
+<div class="bar" id="bar" hidden><a id="bRv" hidden class="rvb">💬 รีวิวร้าน · รับ +1 แต้ม</a><button type="button" id="bCard" hidden>💳 บัตรสมาชิก</button><button type="button" id="bImg" class="pri">บันทึกเป็นรูป</button><button type="button" id="bPrint">พิมพ์ / PDF</button></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="js/config.js"></script>
@@ -233,7 +234,7 @@ async function start(){const cfg=window.APP_CONFIG||{};
   const sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_KEY,{auth:{persistSession:false}});
   const {data,error}=await sb.rpc(SHOP==='po'?'public_po_receipt':SHOP==='kn'?'public_kn_receipt':'public_receipt',{p_id:RID,p_tok:TOK});
   if(error||!data)return $('#view').innerHTML='<div class="msg"><h2>ไม่พบใบเสร็จ</h2>ลิงก์อาจไม่ถูกต้อง หรือบิลถูกยกเลิก</div>';
-  render(data)}
+  render(data);if(SHOP!=='po'&&SHOP!=='kn'){const rb=document.getElementById('bRv');if(rb){rb.href='review.html?r='+encodeURIComponent(RID)+'&t='+encodeURIComponent(TOK);rb.hidden=false;document.body.classList.add('hasrv')}}}
 const loadScript=src=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
 async function saveImg(){const b=$('#bImg');b.disabled=true;b.textContent='กำลังสร้างรูป…';
   try{if(!window.html2canvas)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
