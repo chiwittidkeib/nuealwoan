@@ -343,7 +343,8 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]){padding-top:max(8
 .bestb{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:5;white-space:nowrap;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.5px;color:#1b1200;background:linear-gradient(135deg,#fff3c4,#fbbf24,#d97706);box-shadow:0 0 14px rgba(251,191,36,.7);animation:bestP 1.8s ease-in-out infinite}
 @keyframes bestP{50%{box-shadow:0 0 26px rgba(251,191,36,1)}}
 @media (prefers-reduced-motion:reduce){.bestfx,.bestb{animation:none}}
-.item.best{position:relative}.rtb{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:700;color:#f59e0b;margin:2px 0}.rtb small{font-weight:500;opacity:.75}.rtb.big{font-size:14px;margin:4px 0}
+.item.best{position:relative}.rtb{cursor:pointer}.rtb.big small{text-decoration:underline}.rvm-ov{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}.rvm{width:min(560px,100%);max-height:82vh;display:flex;flex-direction:column;background:#fffaf2;color:#2b1a10;border-radius:22px 22px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.35);animation:rvmU .25s ease}@keyframes rvmU{from{transform:translateY(40px);opacity:0}}.rvm-h{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #eadcc8}.rvm-h b{font-size:16px}.rvm-h button{border:0;background:#f1e6d6;width:34px;height:34px;border-radius:50%;cursor:pointer}.rvm-b{overflow:auto;padding:10px 16px calc(16px + env(safe-area-inset-bottom,0px))}.rvm-s{display:flex;align-items:center;gap:10px;padding:8px 0 12px}.rvm-s b{font-size:30px;color:#d97706}.rvm-s span{color:#f59e0b;letter-spacing:2px}.rvm-s small{color:#8a6f5a}.rvm-i{padding:10px 0;border-top:1px dashed #eadcc8}.rvm-t{display:flex;justify-content:space-between;gap:8px}.rvm-t span{color:#f59e0b;letter-spacing:1px}.rvm-t small{color:#8a6f5a}.rvm-i p{margin:6px 0 0;font-size:14px}.rvm-i p.o{color:#6b5644;font-size:13px}.rvm-c{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.rvm-c span{font-size:12px;padding:2px 8px;border-radius:99px;background:#f3e6d2}.rvm-m{color:#8a6f5a;text-align:center;padding:20px 0}
+.rtb{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:700;color:#f59e0b;margin:2px 0}.rtb small{font-weight:500;opacity:.75}.rtb.big{font-size:14px;margin:4px 0}
 </style>
 </head>
 <body>
@@ -358,7 +359,14 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]){padding-top:max(8
 <script>window.APP_CONFIG||document.write('<script src="config.js"><\/script>')</script>
 <script>
 const rtBestOf=RT=>{const M=(RT&&RT.menu)||{};let b=null;Object.entries(M).forEach(([n,x])=>{if(+x.n>=3&&+x.a>=4&&(!b||+x.a>b[1].a||(+x.a===+b[1].a&&+x.n>+b[1].n)))b=[n,{a:+x.a,n:+x.n}]});return b?b[0]:''};
-const rtB=(n,big)=>{const x=window.RT&&RT.menu&&RT.menu[n];return x&&+x.n>0?`<span class="rtb${big?' big':''}">★ ${(+x.a).toFixed(1)} <small>(${+x.n} รีวิว)</small></span>`:''};
+const rtB=(n,big)=>{const x=window.RT&&RT.menu&&RT.menu[n];return x&&+x.n>0?`<span class="rtb${big?' big':''}" data-rvm="${esc(n)}" role="button" tabindex="0">★ ${(+x.a).toFixed(1)} <small>(${+x.n} รีวิว)${big?' · อ่านรีวิว ›':''}</small></span>`:''};
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-rvm]');if(!t)return;e.preventDefault();e.stopPropagation();rvmOpen(t.dataset.rvm)},true);
+async function rvmOpen(n){const ov=document.createElement('div');ov.className='rvm-ov';ov.innerHTML=`<div class="rvm"><div class="rvm-h"><b>💬 รีวิว ${esc(n)}</b><button type="button" data-x aria-label="ปิด">✕</button></div><div class="rvm-b"><p class="rvm-m">กำลังโหลด…</p></div></div>`;
+  ov.addEventListener('click',e=>{if(e.target===ov||e.target.closest('[data-x]'))ov.remove()});document.body.appendChild(ov);
+  let L=[];try{const r=await sb.rpc('public_menu_reviews',{p_menu:n,p_limit:30});L=(r&&r.data)||[]}catch(e){}
+  const x=window.RT&&RT.menu&&RT.menu[n],st=v=>'★★★★★'.slice(0,Math.round(v))+'☆☆☆☆☆'.slice(0,5-Math.round(v)),dt=t=>new Date(t).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'});
+  ov.querySelector('.rvm-b').innerHTML=(x?`<div class="rvm-s"><b>${(+x.a).toFixed(1)}</b><span>${st(+x.a)}</span><small>จาก ${+x.n} รีวิว</small></div>`:'')+(L.length?L.map(r=>`<div class="rvm-i"><div class="rvm-t"><span>${st(r.s||r.avg)}</span><small>👤 ลูกค้า · ${dt(r.at)}</small></div>${r.c?`<p>“${esc(r.c)}”</p>`:''}${r.oc&&r.oc!==r.c?`<p class="o">${esc(r.oc)}</p>`:''}${(r.ch||[]).length?`<div class="rvm-c">${r.ch.map(c=>`<span>${esc(c)}</span>`).join('')}</div>`:''}</div>`).join(''):'<p class="rvm-m">ยังไม่มีรีวิวที่แสดงได้</p>')}
+
 
 "use strict";
 /* ---------- บัตรสมาชิก (ใช้ได้ทั้งร้านเนื้อล้วนๆ และข้าวมันไก่) ---------- */

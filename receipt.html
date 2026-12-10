@@ -234,7 +234,7 @@ async function start(){const cfg=window.APP_CONFIG||{};
   const sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_KEY,{auth:{persistSession:false}});
   const {data,error}=await sb.rpc(SHOP==='po'?'public_po_receipt':SHOP==='kn'?'public_kn_receipt':'public_receipt',{p_id:RID,p_tok:TOK});
   if(error||!data)return $('#view').innerHTML='<div class="msg"><h2>ไม่พบใบเสร็จ</h2>ลิงก์อาจไม่ถูกต้อง หรือบิลถูกยกเลิก</div>';
-  render(data);if(SHOP!=='po'&&SHOP!=='kn'){const rb=document.getElementById('bRv');if(rb){rb.href='review.html?r='+encodeURIComponent(RID)+'&t='+encodeURIComponent(TOK);rb.hidden=false;document.body.classList.add('hasrv')}}}
+  render(data);if(SHOP!=='po'&&SHOP!=='kn'){sb.rpc('public_review_on').then(r=>{if(r&&r.data===true){const rb=document.getElementById('bRv');if(rb){rb.href='review.html?r='+encodeURIComponent(RID)+'&t='+encodeURIComponent(TOK);rb.hidden=false;document.body.classList.add('hasrv')}}},()=>{})}}
 const loadScript=src=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
 async function saveImg(){const b=$('#bImg');b.disabled=true;b.textContent='กำลังสร้างรูป…';
   try{if(!window.html2canvas)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');

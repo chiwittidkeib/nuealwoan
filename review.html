@@ -67,6 +67,14 @@ details.card summary{cursor:pointer;list-style:none;font-family:Kanit,sans-serif
 details.card summary::-webkit-details-marker{display:none}
 details.card summary:after{content:' ▸';color:var(--mut)}details[open].card summary:after{content:' ▾'}
 .mih{margin:14px 0 2px;padding-top:12px;border-top:1px solid var(--line);font-family:Kanit,sans-serif;font-weight:700;font-size:15px}.mih small{font-family:'IBM Plex Sans Thai';font-weight:500;color:var(--mut);font-size:12px;margin-left:4px}.mi b small{color:var(--mut);font-weight:500}
+.tp b{white-space:nowrap}
+.st[data-lv="1"] button.on{color:#9c6b2f;text-shadow:none;opacity:.8}
+.st[data-lv="2"] button.on{color:#c2873a;text-shadow:none;opacity:.9}
+.st[data-lv="3"] button.on{color:#e6a93a;text-shadow:0 0 6px rgba(230,169,58,.35)}
+.st[data-lv="4"] button.on{color:#fbbf24;text-shadow:0 0 12px rgba(251,191,36,.6)}
+.st[data-lv="5"] button.on{color:#ffd84d;text-shadow:0 0 10px #ffe58a,0 0 22px rgba(255,200,40,.95),0 0 36px rgba(255,170,0,.55)}
+.tp.ov{padding:12px 12px;margin:0 -6px 6px;border-radius:14px;background:linear-gradient(135deg,rgba(251,191,36,.14),rgba(251,191,36,.04));border:1px solid rgba(251,191,36,.35)}.tp.ov b{font-size:15.5px}@media(max-width:430px){.tp.ov .st button{font-size:25px;padding:1px}.tp.ov b{font-size:14.5px}.tp .st button{font-size:27px;padding:1px}}.tps.dim{opacity:.5}.need{margin:4px 2px 6px;color:#fbbf24;font-size:13px}
+.mpk{margin:8px 0 4px}.phs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.ph{position:relative;width:84px;height:84px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:rgba(0,0,0,.25)}.ph img{width:100%;height:100%;object-fit:cover}.ph button{position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;cursor:pointer;font-size:12px}.ph.add{display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;border-style:dashed;color:var(--mut)}.ph.add span{font-size:24px}.ph.add small{font-size:11px}.phn{margin:6px 0 0;font-size:11.5px;color:var(--mut)}
 .mi{padding:10px 0;border-bottom:1px dashed var(--line)}.mi:last-child{border-bottom:0}
 .mi .r{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
 .mi input{padding:9px 12px;font-size:14px}
@@ -165,11 +173,11 @@ details.card summary:after{content:' ▸';color:var(--mut)}details[open].card su
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const Q=new URLSearchParams(location.search),SHOP=['po','kn'].includes(Q.get('s'))?Q.get('s'):'noodle',RID=Q.get('r')||'',TOK=Q.get('t')||'';
+const Q=new URLSearchParams(location.search),SHOP=['po','kn'].includes(Q.get('s'))?Q.get('s'):'noodle',RID=Q.get('r')||'',TOK=Q.get('t')||'',GT=Q.get('g')||'';
 document.body.classList.add(SHOP);
 const LOGO={noodle:'images/logo-nl-t.png',po:'images/logo-po-t.png',kn:'images/logo-kn.png'}[SHOP];
-const LAB=['','แย่มาก','พอใช้','ดี','ดีมาก','ยอดเยี่ยม!'];
-let D=null,SB=null;const R={sc:{},it:{},ch:new Set(),cm:'',ph:'',nm:'',ok:false};
+const LAB=['','แย่มาก','พอใช้','ดี','ดีมาก','ยอดเยี่ยม!'],OV='ภาพรวม';const TOP=()=>(D.topics||[]).filter(t=>t!==OV);
+let D=null,SB=null;const R={sc:{},it:{},ch:new Set(),cm:'',ph:'',nm:'',ok:false,pick:new Set(),img:[]};
 function showMemberCard(m){const o=document.getElementById('mCardOv');if(o)o.remove();if(!m)return;
   const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const pts=(+m.points||0).toLocaleString('th-TH');
@@ -187,13 +195,15 @@ function showMemberCard(m){const o=document.getElementById('mCardOv');if(o)o.rem
   document.body.appendChild(el);}
 const norm=t=>String(t||'').toLowerCase().replace(/[^a-z0-9ก-๙]/g,'').replace(/(.)\1+/g,'$1');
 const badOf=t=>{const n=norm(t);if(!n)return '';for(const w of (D&&D.bad)||[]){const x=norm(w);if(x&&n.includes(x))return w}return ''};
-const stars=(k,v,sm)=>`<div class="st${sm?' sm':''}" role="radiogroup">${[1,2,3,4,5].map(i=>`<button type="button" class="${i<=v?'on':''}" data-st="${esc(k)}" data-v="${i}" aria-label="${i} ดาว">★</button>`).join('')}</div>`;
-function render(){const it=D.items||[];
+const stars=(k,v,sm)=>`<div class="st${sm?' sm':''}" data-lv="${v||0}" role="radiogroup">${[1,2,3,4,5].map(i=>`<button type="button" class="${i<=v?'on':''}" data-st="${esc(k)}" data-v="${i}" aria-label="${i} ดาว">★</button>`).join('')}</div>`;
+function render(){const it=D.mode==='g'?(D.menus||[]).filter(x=>R.pick.has(x.n)):(D.items||[]);
   $('#view').innerHTML=`<div class="hd"><img src="${LOGO}" alt=""><h1>${esc(D.name)}</h1><p>ให้คะแนนร้านเรา${D.no?' · บิล '+esc(D.no):''}</p>${D.pointsOn?'<span class="bonus">🎁 รีวิวเสร็จรับ +1 แต้ม</span>':''}</div>
-   <div class="card"><h2>🍽️ รีวิวรายการสั่งวันนี้ <small>แตะดาวแต่ละหัวข้อ</small></h2>${(D.topics||[]).map(t=>`<div class="tp"><b>${esc(t)}</b>${stars('t:'+t,R.sc[t]||0)}<i>${LAB[R.sc[t]||0]}</i></div>`).join('')}
-    ${it.length?`<div class="mih">เมนูที่สั่งวันนี้ <small>ให้ดาว/ความเห็นรายเมนู (ไม่ใส่ก็ได้)</small></div>${it.map((x,i)=>`<div class="mi"><div class="r"><b>${esc(x.n)}${+x.q>1?` <small>×${+x.q}</small>`:''}</b>${stars('i:'+i,(R.it[i]||{}).s||0,1)}</div><input data-ic="${i}" maxlength="200" placeholder="ความเห็นเมนูนี้" value="${esc((R.it[i]||{}).c||'')}"><div class="bm" data-ib="${i}"></div></div>`).join('')}`:''}</div>
+   <div class="card"><h2>🍽️ รีวิวรายการสั่งวันนี้ <small>แตะดาวแต่ละหัวข้อ</small></h2><div class="tp ov"><b>⭐ ภาพรวมทั้งหมด</b>${stars('t:'+OV,R.sc[OV]||0)}<i class="${R.sc[OV]===5?'wow':''}">${LAB[R.sc[OV]||0]}</i></div>${R.sc[OV]&&R.sc[OV]<=3?'<p class="need">ช่วยบอกเราหน่อยว่าควรปรับตรงไหน · ให้คะแนนทุกหัวข้อด้านล่าง</p>':''}<div class="tps${R.sc[OV]?'':' dim'}">${TOP().map(t=>`<div class="tp"><b>${esc(t)}</b>${stars('t:'+t,R.sc[t]||0)}<i class="${R.sc[t]===5?'wow':''}">${LAB[R.sc[t]||0]}</i></div>`).join('')}</div>
+    ${D.mode==='g'?`<div class="mih">วันนี้ทานเมนูไหนบ้าง? <small>แตะเลือก แล้วให้ดาวรายเมนูได้ (ไม่บังคับ)</small></div><div class="chips mpk">${(D.menus||[]).map(x=>`<button type="button" data-pk="${esc(x.n)}" aria-pressed="${R.pick.has(x.n)}">${esc(x.n)}</button>`).join('')}</div>`:''}
+    ${it.length?`${D.mode==='g'?'':'<div class="mih">เมนูที่สั่งวันนี้ <small>ให้ดาว/ความเห็นรายเมนู (ไม่ใส่ก็ได้)</small></div>'}${it.map(x=>`<div class="mi"><div class="r"><b>${esc(x.n)}${+x.q>1?` <small>×${+x.q}</small>`:''}</b>${stars('i:'+x.n,(R.it[x.n]||{}).s||0,1)}</div><input data-ic="${esc(x.n)}" maxlength="200" placeholder="ความเห็นเมนูนี้" value="${esc((R.it[x.n]||{}).c||'')}"><div class="bm" data-ib="${esc(x.n)}"></div></div>`).join('')}`:''}</div>
    <div class="card"><h2>💬 บอกเราหน่อย <small>เลือกได้หลายข้อ</small></h2><div class="chips">${(D.chips||[]).map(c=>`<button type="button" data-ch="${esc(c)}" aria-pressed="${R.ch.has(c)}">${esc(c)}</button>`).join('')}</div>
-    <div class="fld"><textarea id="cm" maxlength="500" placeholder="ความคิดเห็นเพิ่มเติม (ไม่ใส่ก็ได้)">${esc(R.cm)}</textarea><div class="bm" id="cmB"></div><div class="cnt" id="cmN">${R.cm.length}/500</div></div></div>
+    <div class="fld"><textarea id="cm" maxlength="500" placeholder="ความคิดเห็นเพิ่มเติม (ไม่ใส่ก็ได้)">${esc(R.cm)}</textarea><div class="bm" id="cmB"></div><div class="cnt" id="cmN">${R.cm.length}/500</div></div>
+    <div class="phs">${R.img.map((x,i)=>`<div class="ph"><img src="${x.t}" alt=""><button type="button" data-rmimg="${i}" aria-label="ลบรูป">✕</button></div>`).join('')}${R.img.length<3?`<label class="ph add"><input type="file" id="pf" accept="image/*" multiple hidden><span>📷</span><small>แนบรูป ${R.img.length}/3</small></label>`:''}</div><p class="phn">📷 รูปที่แนบ ร้านเห็นเท่านั้น ไม่แสดงให้ลูกค้าคนอื่น</p></div>
    ${D.pointsOn?`<div class="card"><h2>⭐ สะสมแต้ม <small>ไม่ใส่ก็ได้ ไม่บังคับ</small></h2>${D.member?`<div class="memok">✅ บิลนี้เป็นของสมาชิก <b>${esc(D.member)}</b> · รีวิวแล้วได้ +1 แต้มอัตโนมัติ</div>`:`
      <div class="fld"><label for="ph">เบอร์มือถือ</label><input id="ph" inputmode="tel" maxlength="12" placeholder="เช่น 0812345678" value="${esc(R.ph)}"></div>
      <div class="fld"><label for="nm">ชื่อเล่น (สำหรับสมาชิกใหม่)</label><input id="nm" maxlength="40" placeholder="เช่น ต้น" value="${esc(R.nm)}"><div class="bm" id="nmB"></div></div>
@@ -201,24 +211,29 @@ function render(){const it=D.items||[];
    ${(D.g||D.f)?`<p style="text-align:center;color:var(--mut);font-size:12.5px;margin-top:6px">ชอบร้านเรา? ช่วยรีวิวต่อได้ที่</p><div class="lk">${D.g?`<a class="g" href="${esc(D.g)}" target="_blank" rel="noopener">⭐ Google</a>`:''}${D.f?`<a class="f" href="${esc(D.f)}" target="_blank" rel="noopener">👍 Facebook</a>`:''}</div>`:''}`;
   $('#bar').hidden=false;bind();check()}
 function bind(){
-  $('#view').onclick=e=>{const s=e.target.closest('[data-st]');if(s){const k=s.dataset.st,v=+s.dataset.v;if(k.startsWith('t:'))R.sc[k.slice(2)]=v;else{const i=+k.slice(2);R.it[i]={...(R.it[i]||{}),s:v}}
-      const g=s.parentElement;[...g.children].forEach(b=>b.classList.toggle('on',+b.dataset.v<=v));const lab=g.parentElement.querySelector('i');if(lab&&k.startsWith('t:')){lab.classList.toggle('wow',v===5);lab.textContent=LAB[v]}if(v===5)fw(s);if(navigator.vibrate)try{navigator.vibrate(8)}catch(_){}check();return}
+  $('#view').onclick=e=>{const s=e.target.closest('[data-st]');if(s){const k=s.dataset.st,v=+s.dataset.v;if(k===('t:'+OV)){const was=R.sc[OV];R.sc[OV]=v;if(v>=4)TOP().forEach(t=>R.sc[t]=v);else if(was>=4)TOP().forEach(t=>{if(R.sc[t]===was)delete R.sc[t]});const y=scrollY;render();scrollTo(0,y);if(v===5){const nb=document.querySelector(`[data-st="t:${OV}"][data-v="5"]`);if(nb)fw(nb)}return}if(k.startsWith('t:'))R.sc[k.slice(2)]=v;else{const i=k.slice(2);R.it[i]={...(R.it[i]||{}),s:v}}
+      const g=s.parentElement;g.dataset.lv=v;[...g.children].forEach(b=>b.classList.toggle('on',+b.dataset.v<=v));const lab=g.parentElement.querySelector('i');if(lab&&k.startsWith('t:')){lab.classList.toggle('wow',v===5);lab.textContent=LAB[v]}if(v===5)fw(s);if(navigator.vibrate)try{navigator.vibrate(8)}catch(_){}check();return}
+    const pk=e.target.closest('[data-pk]');if(pk){const n=pk.dataset.pk;R.pick.has(n)?R.pick.delete(n):R.pick.add(n);const y=scrollY;render();scrollTo(0,y);return}
+    const rm=e.target.closest('[data-rmimg]');if(rm){R.img.splice(+rm.dataset.rmimg,1);const y=scrollY;render();scrollTo(0,y);return}
     const c=e.target.closest('[data-ch]');if(c){const v=c.dataset.ch;R.ch.has(v)?R.ch.delete(v):R.ch.add(v);c.setAttribute('aria-pressed',R.ch.has(v));check()}};
-  $('#view').oninput=e=>{const t=e.target;if(t.id==='cm'){R.cm=t.value;$('#cmN').textContent=t.value.length+'/500'}else if(t.id==='ph')R.ph=t.value;else if(t.id==='nm')R.nm=t.value;else if(t.dataset.ic!=null){const i=+t.dataset.ic;R.it[i]={...(R.it[i]||{}),c:t.value}}check()};
+  $('#view').oninput=e=>{const t=e.target;if(t.id==='cm'){R.cm=t.value;$('#cmN').textContent=t.value.length+'/500'}else if(t.id==='ph')R.ph=t.value;else if(t.id==='nm')R.nm=t.value;else if(t.dataset.ic!=null){const i=t.dataset.ic;R.it[i]={...(R.it[i]||{}),c:t.value}}check()};
   $('#send').onclick=submit}
 function fw(btn){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;btn.classList.remove('boom');void btn.offsetWidth;btn.classList.add('boom');
   const f=document.createElement('span');f.className='fw';const N=26,ch=['✦','★','✧','•','✨','⭐'];let h='<b></b>';for(let i=0;i<N;i++){const a=i/N*Math.PI*2+Math.random()*.3,d=45+Math.random()*60;h+=`<i style="--x:${(Math.cos(a)*d).toFixed(1)}px;--y:${(Math.sin(a)*d).toFixed(1)}px;--r:${Math.round(Math.random()*360)}deg;font-size:${11+Math.random()*12}px;animation-delay:${(i%2?.18:0)+Math.random()*.08}s">${ch[i%ch.length]}</i>`}
   f.innerHTML=h;btn.appendChild(f);setTimeout(()=>f.remove(),1800);if(navigator.vibrate)try{navigator.vibrate([12,40,18])}catch(_){}}
 function check(){let bad=false;const mark=(el,msgEl,txt)=>{const w=badOf(txt);if(el)el.classList.toggle('badw',!!w);if(msgEl)msgEl.textContent=w?'⚠️ มีถ้อยคำไม่เหมาะสม กรุณาแก้ไขก่อนส่ง':'';if(w)bad=true};
   mark($('#cm'),$('#cmB'),R.cm);mark($('#nm'),$('#nmB'),R.nm);document.querySelectorAll('[data-ic]').forEach(el=>mark(el,document.querySelector(`[data-ib="${el.dataset.ic}"]`),el.value));
-  const n=Object.keys(R.sc).length,ph=R.ph.replace(/\D/g,''),phBad=ph&&!/^0\d{8,9}$/.test(ph),csNeed=ph&&!D.member&&!($('#cs')&&$('#cs').checked);
-  const b=$('#send');b.disabled=!n||bad||phBad||csNeed;b.textContent=bad?'⚠️ แก้ถ้อยคำก่อนส่ง':!n?'แตะดาวอย่างน้อย 1 หัวข้อ':phBad?'เบอร์มือถือไม่ถูกต้อง':csNeed?'ติ๊กยินยอมก่อนสะสมแต้ม':'ส่งรีวิว'+(D.pointsOn&&(D.member||ph)?' · รับ +1 แต้ม':'')}
-document.addEventListener('change',e=>{if(e.target&&e.target.id==='cs')check()});
+  const n=R.sc[OV]?1:0,miss=R.sc[OV]&&R.sc[OV]<=3?TOP().filter(t=>!R.sc[t]).length:0,ph=R.ph.replace(/\D/g,''),phBad=ph&&!/^0\d{8,9}$/.test(ph),csNeed=ph&&!D.member&&!($('#cs')&&$('#cs').checked);
+  const b=$('#send');b.disabled=!n||miss||bad||phBad||csNeed;b.textContent=bad?'⚠️ แก้ถ้อยคำก่อนส่ง':!n?'ให้ดาวภาพรวมก่อน':miss?'ให้คะแนนอีก '+miss+' หัวข้อ':phBad?'เบอร์มือถือไม่ถูกต้อง':csNeed?'ติ๊กยินยอมก่อนสะสมแต้ม':'ส่งรีวิว'+(D.pointsOn&&(D.member||ph)?' · รับ +1 แต้ม':'')}
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='cs')check();if(e.target&&e.target.id==='pf')addImgs([...e.target.files])});
+const shrink=(img,max,q)=>{const k=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q)};
+async function addImgs(fs){for(const f of fs.slice(0,3-R.img.length)){if(!/^image\//.test(f.type))continue;try{const u=URL.createObjectURL(f),img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});
+    let fu=shrink(img,1100,.72);if(fu.length>440000)fu=shrink(img,900,.6);const t=shrink(img,260,.6);URL.revokeObjectURL(u);if(fu.length<=450000)R.img.push({t,f:fu})}catch(e){}}const y=scrollY;render();scrollTo(0,y)}
 async function submit(){const b=$('#send');b.disabled=true;b.textContent='กำลังส่ง…';
-  const items=(D.items||[]).map((x,i)=>({n:x.n,s:(R.it[i]||{}).s||null,c:((R.it[i]||{}).c||'').trim()})).filter(x=>x.s||x.c);
-  const {data,error}=await SB.rpc('review_submit',{p_shop:SHOP,p_id:RID,p_tok:TOK,p_scores:R.sc,p_items:items,p_chips:[...R.ch],p_comment:R.cm.trim(),p_phone:R.ph.replace(/\D/g,''),p_name:R.nm.trim()});
+  const items=(D.mode==='g'?(D.menus||[]).filter(x=>R.pick.has(x.n)):(D.items||[])).map(x=>({n:x.n,s:(R.it[x.n]||{}).s||null,c:((R.it[x.n]||{}).c||'').trim()})).filter(x=>x.s||x.c),imgs=R.img.map(x=>({t:x.t,f:x.f}));
+  const base={p_scores:R.sc,p_items:items,p_chips:[...R.ch],p_comment:R.cm.trim(),p_phone:R.ph.replace(/\D/g,''),p_name:R.nm.trim(),p_imgs:imgs};const {data,error}=GT?await SB.rpc('review_submit_g',{p_tok:GT,...base}):await SB.rpc('review_submit',{p_shop:SHOP,p_id:RID,p_tok:TOK,...base});
   if(error||!data||!data.ok){const er=data&&data.err;if(er==='done'){D.done=true;return done()}
-    b.disabled=false;b.textContent='ส่งรีวิว';return alert(er==='bad'?'มีถ้อยคำไม่เหมาะสม กรุณาแก้ไขก่อนส่ง':'ส่งไม่สำเร็จ ลองใหม่อีกครั้ง')}
+    b.disabled=false;b.textContent='ส่งรีวิว';return alert(er==='bad'?'มีถ้อยคำไม่เหมาะสม กรุณาแก้ไขก่อนส่ง':er==='off'?'ลิงก์รีวิวนี้ปิดอยู่':er==='busy'?'มีรีวิวเข้ามาเยอะ ลองใหม่อีกสักครู่':'ส่งไม่สำเร็จ ลองใหม่อีกครั้ง')}
   thanks(data)}
 function thanks(r){const avg=Object.values(R.sc).reduce((a,v)=>a+v,0)/Math.max(1,Object.keys(R.sc).length);
   const el=document.createElement('div');el.className='ty-ov';const cols=['#fde68a','#fbbf24','#34d399','#60a5fa','#f472b6','#fff'];
@@ -232,11 +247,11 @@ function thanks(r){const avg=Object.values(R.sc).reduce((a,v)=>a+v,0)/Math.max(1
   document.body.appendChild(el);if(navigator.vibrate)try{navigator.vibrate([20,60,20])}catch(_){}}
 function done(){$('#bar').hidden=true;$('#view').innerHTML=`<div class="hd"><img src="${LOGO}" alt=""><h1>${esc(D.name)}</h1></div><div class="msg" style="padding-top:20px"><h2>✅ รีวิวบิลนี้แล้ว</h2>ขอบพระคุณที่แสดงความคิดเห็นค่ะ 🙏${(D.g||D.f)?`<div class="lk">${D.g?`<a class="g" href="${esc(D.g)}" target="_blank" rel="noopener">⭐ รีวิวใน Google</a>`:''}${D.f?`<a class="f" href="${esc(D.f)}" target="_blank" rel="noopener">👍 Facebook</a>`:''}</div>`:''}</div>`}
 async function start(){const cfg=window.APP_CONFIG||{};
-  if(!RID||!TOK)return $('#view').innerHTML='<div class="msg"><h2>ลิงก์ไม่ครบ</h2>เปิดรีวิวจากใบเสร็จอีกครั้ง</div>';
+  if(!GT&&(!RID||!TOK))return $('#view').innerHTML='<div class="msg"><h2>ลิงก์ไม่ครบ</h2>เปิดรีวิวจากใบเสร็จอีกครั้ง</div>';
   if(!window.supabase||!cfg.SUPABASE_URL)return $('#view').innerHTML='<div class="msg"><h2>ระบบยังไม่พร้อม</h2>ลองใหม่อีกครั้ง</div>';
   SB=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_KEY,{auth:{persistSession:false}});
-  const {data,error}=await SB.rpc('review_get',{p_shop:SHOP,p_id:RID,p_tok:TOK});
-  if(error||!data||!data.ok)return $('#view').innerHTML='<div class="msg"><h2>ไม่พบบิล</h2>ลิงก์อาจไม่ถูกต้อง</div>';
+  const {data,error}=GT?await SB.rpc('review_get_g',{p_tok:GT}):await SB.rpc('review_get',{p_shop:SHOP,p_id:RID,p_tok:TOK});
+  if(error||!data||!data.ok)return $('#view').innerHTML=data&&data.err==='off'?'<div class="msg"><h2>⏸ ปิดรับรีวิวชั่วคราว</h2>ขอบคุณที่สนใจรีวิวร้านเราค่ะ</div>':GT?'<div class="msg"><h2>ลิงก์รีวิวหมดอายุ</h2>สแกน QR รีวิวล่าสุดที่ร้าน</div>':'<div class="msg"><h2>ไม่พบบิล</h2>ลิงก์อาจไม่ถูกต้อง</div>';
   D=data;document.title='รีวิว '+D.name;if(D.done)return done();render()}
 window.__T={set:d=>{D=d;render()},thanks};
 start();
