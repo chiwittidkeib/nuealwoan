@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.10-102803">
+<meta name="app-version" content="2026.12.10-104010">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="color-scheme" content="dark">
@@ -1096,6 +1096,7 @@ body.shop-po .sgm i,body.shop-kn .sgm i{background:rgba(0,0,0,.1)}
 .hrlg button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--nx-line,#2c251f);background:transparent;color:inherit;border-radius:99px;padding:3px 10px;font:inherit;font-size:12.5px;cursor:pointer}
 .hrlg button i,.ctip i{display:inline-block;width:10px;height:10px;border-radius:3px}.hrlg button small{opacity:.65}.hrlg button.off{opacity:.35;text-decoration:line-through}
 .cwrap{position:relative}.hrsvg,.dlsvg{display:block;overflow:visible}
+.dlcl{fill:rgba(239,68,68,.10);stroke:rgba(239,68,68,.35);stroke-dasharray:4 4}.dlcl.soft{fill:rgba(148,163,184,.08);stroke:rgba(148,163,184,.25)}.dlct{fill:#f87171;font-size:11.5px;font-weight:800;text-anchor:middle}.dlct.soft{fill:var(--nx-mut,#8a7d6c);font-weight:600}.dlcn{color:#f87171}
 .hrx,.dlx{fill:var(--nx-mut,#8a7d6c);font-size:12px;text-anchor:middle}.dlx.cur{fill:var(--nx-acc,#E2B357);font-weight:800}
 .hrn{fill:var(--nx-ink,#f6eee2);font-size:12px;font-weight:800;text-anchor:middle}.hrg{stroke:var(--nx-line,#2c251f);stroke-width:1}
 .hrb{transform-origin:bottom;transform-box:fill-box;animation:hrUp .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}@keyframes hrUp{from{transform:scaleY(0)}}
@@ -2511,11 +2512,11 @@ function viewBack(){
 }
 
 /* ---------- report ---------- */
-const RANGES={today:'วันนี้',yesterday:'เมื่อวาน',d3:'3 วัน',d5:'5 วัน',d30:'1 เดือน',month:'เดือนนี้',year:'ปี '+(new Date().getFullYear()+543),custom:'📅 กำหนดเอง'};
+const RANGES={today:'วันนี้',yesterday:'เมื่อวาน',d3:'3 วัน',d5:'5 วัน',d7:'7 วัน',d30:'1 เดือน',month:'เดือนนี้',year:'ปี '+(new Date().getFullYear()+543),custom:'📅 กำหนดเอง'};
 const dKey=t=>new Date(t).toLocaleDateString('sv-SE');
 function rangeOf(k){const t0=sod(),d=new Date(t0);
   if(k==='yesterday')return [t0-DAY,t0];
-  if(k==='d3')return [t0-2*DAY,t0+DAY];if(k==='d5')return [t0-4*DAY,t0+DAY];if(k==='d30'||k==='week')return [t0-(k==='week'?6:29)*DAY,t0+DAY];
+  if(k==='d3')return [t0-2*DAY,t0+DAY];if(k==='d5')return [t0-4*DAY,t0+DAY];if(k==='d7')return [t0-6*DAY,t0+DAY];if(k==='d30'||k==='week')return [t0-(k==='week'?6:29)*DAY,t0+DAY];
   if(k==='month')return [new Date(d.getFullYear(),d.getMonth(),1).getTime(),new Date(d.getFullYear(),d.getMonth()+1,1).getTime()];
   if(k==='year')return [new Date(d.getFullYear(),0,1).getTime(),new Date(d.getFullYear()+1,0,1).getTime()];
   if(k==='lastmonth')return [new Date(d.getFullYear(),d.getMonth()-1,1).getTime(),new Date(d.getFullYear(),d.getMonth(),1).getTime()];
@@ -4260,19 +4261,20 @@ function hrCard(HM,R,unit){const mode=(()=>{try{return S.hrMode||localStorage.ge
 function smoothD(pts,lo,hi){const cy=y=>Math.max(lo,Math.min(hi,y));return pts.map((p,i)=>{if(!i)return 'M'+p[0].toFixed(1)+' '+p[1].toFixed(1);const a=pts[i-2]||pts[i-1],b=pts[i-1],c=p,d=pts[i+1]||p,t=.18;return `C${(b[0]+(c[0]-a[0])*t).toFixed(1)} ${cy(b[1]+(c[1]-a[1])*t).toFixed(1)} ${(c[0]-(d[0]-b[0])*t).toFixed(1)} ${cy(c[1]-(d[1]-b[1])*t).toFixed(1)} ${c[0].toFixed(1)} ${c[1].toFixed(1)}`}).join(' ')}
 /* ยอดขายรายวัน 2 เส้น: เงิน + จำนวน · rows [{d:'YYYY-MM-DD',s,q}] */
 const TH_DOW=['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'],TH_MON=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
-function dlChart(rows,from,to,unit){const R={};rows.forEach(r=>{const x=R[r.d]=R[r.d]||{s:0,q:0};x.s+=+r.s||0;x.q+=+r.q||0});const today=toDateInput(Date.now()),ds=[];
+function dlChart(rows,from,to,unit,sh){const SH=sh||cashShop(),CS=(S.cashS||[]).filter(x=>x.shop===SH),opened=d=>{const a=new Date(d+'T00:00:00').getTime(),b=a+DAY;return CS.some(x=>+x.at<b&&(+x.closeAt||Date.now())>=a)};const R={};rows.forEach(r=>{const x=R[r.d]=R[r.d]||{s:0,q:0};x.s+=+r.s||0;x.q+=+r.q||0});const today=toDateInput(Date.now()),ds=[];
   for(let d=from;d<=to&&ds.length<400;d=dAdd(d,1))ds.push(d);let P;const byM=ds.length>62;
   if(byM){const G={};ds.forEach(d=>{const k=d.slice(0,7),g=G[k]=G[k]||{k,s:0,q:0,fut:d>today};if(d<=today)g.fut=false;const r=R[d];if(r){g.s+=r.s;g.q+=r.q}});P=Object.values(G).map(g=>{const m=+g.k.slice(5,7)-1;return {lab:TH_MON[m],full:TH_MON[m]+' '+(+g.k.slice(0,4)+543),s:g.s,q:g.q,fut:g.fut,cur:today.slice(0,7)===g.k}})}
-  else P=ds.map(d=>{const dt=new Date(d+'T12:00:00'),r=R[d]||{s:0,q:0};return {lab:String(dt.getDate()),full:TH_DOW[dt.getDay()]+' '+dt.getDate()+' '+TH_MON[dt.getMonth()],s:r.s,q:r.q,fut:d>today,cur:d===today}});
+  else P=ds.map(d=>{const dt=new Date(d+'T12:00:00'),r=R[d]||{s:0,q:0};const fut=d>today,op=opened(d),st=fut||r.s>0?'':SH==='po'?'ไม่มีรอบส่ง':d===today?(op?'':'ยังไม่เปิดร้าน'):op?'เปิดร้าน · ไม่มียอด':'ปิดร้าน';return {lab:String(dt.getDate()),full:TH_DOW[dt.getDay()]+' '+dt.getDate()+' '+TH_MON[dt.getMonth()],s:r.s,q:r.q,fut,cur:d===today,st}});
   const n=P.length;if(n<2)return '';const DW=chW(),X0=56,X1=DW-50,Y0=22,Y1=210,xs=i=>X0+i/(n-1)*(X1-X0),ms=(()=>{const v=Math.max(1,...P.map(p=>p.s))/4,e=Math.pow(10,Math.floor(Math.log10(v))),f=v/e;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e*4})(),mq=(()=>{const v=Math.max(1,...P.map(p=>p.q))/4,e=Math.pow(10,Math.floor(Math.log10(Math.max(1,v)))),f=v/e;return Math.max(4,Math.ceil((f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e)*4)})(),live=P.map((p,i)=>[i,p]).filter(([,p])=>!p.fut);
   const pS=live.map(([i,p])=>[xs(i),Y1-p.s/ms*(Y1-Y0)]),pQ=live.map(([i,p])=>[xs(i),Y1-p.q/mq*(Y1-Y0)]),step=Math.max(1,Math.ceil(n/Math.max(6,Math.floor((X1-X0)/46))));
   const nice=v=>{const e=Math.pow(10,Math.floor(Math.log10(Math.max(1,v)))),f=v/e;return (f<=1.2?1:f<=2.5?2:f<=6?5:10)*e};
   let g=[0,1,2,3,4].map(k=>{const y=Y1-k*(Y1-Y0)/4;return `<line x1="${X0}" x2="${X1}" y1="${y}" y2="${y}" class="hrg"/><text x="${X0-8}" y="${y+4}" class="dly1">${k?'฿'+num(Math.round(ms*k/4)):'฿0'}</text><text x="${X1+8}" y="${y+4}" class="dly2">${num(Math.round(mq*k/4))}</text>`}).join('');
+  const cw=(X1-X0)/(n-1);g+=P.map((p,i)=>{if(!p.st)return '';const x0=Math.max(X0,xs(i)-cw/2),x1=Math.min(X1,xs(i)+cw/2),cx=(x0+x1)/2,cl=p.st==='ปิดร้าน';return `<rect x="${x0.toFixed(1)}" y="${Y0}" width="${(x1-x0).toFixed(1)}" height="${Y1-Y0}" class="dlcl${cl?'':' soft'}"/>${x1-x0>=50?`<text x="${cx.toFixed(1)}" y="${Y0+16}" class="dlct${cl?'':' soft'}">${cl?'🔒 ':''}${p.st}</text>`:`<text x="${cx.toFixed(1)}" y="${Y0+16}" class="dlct${cl?'':' soft'}">${cl?'🔒':'·'}</text>`}`}).join('');
   if(pS.length>1)g+=`<path d="${smoothD(pS,Y0,Y1)} L${pS[pS.length-1][0].toFixed(1)} ${Y1} L${pS[0][0].toFixed(1)} ${Y1} Z" class="dla"/><path d="${smoothD(pS,Y0,Y1)}" class="dls"/><path d="${smoothD(pQ,Y0,Y1)}" class="dlq"/>`;
   g+=pS.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.4" class="dlds"/>`).join('')+pQ.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.4" class="dldq"/>`).join('');
-  g+=P.map((p,i)=>`${i%step===0||p.cur||i===n-1?`<text x="${xs(i).toFixed(1)}" y="${Y1+18}" class="dlx${p.cur?' cur':''}">${p.lab}</text>`:''}${p.fut?'':`<rect x="${(xs(i)-(X1-X0)/(n-1)/2).toFixed(1)}" y="${Y0}" width="${((X1-X0)/(n-1)).toFixed(1)}" height="${Y1-Y0}" fill="transparent" data-ctip="${esc(`<b>${p.full}</b><br><i style="background:#E2B357"></i>ยอดเงิน ${baht(r2(p.s))}<br><i style="background:#2dd4bf"></i>${num(p.q)} ${unit}`)}"/>`}`).join('');
-  const tS=P.reduce((a,p)=>a+p.s,0),tQ=P.reduce((a,p)=>a+p.q,0),nd=P.filter(p=>!p.fut&&p.s>0).length;
-  return `<div class="dlhead"><div class="prlg"><span><i style="background:#E2B357"></i>ยอดเงิน (แกนซ้าย)</span><span><i class="ln" style="background:#2dd4bf"></i>จำนวน${unit} (แกนขวา)</span></div><span class="muted">รวม ${baht(r2(tS))} · ${num(tQ)} ${unit}${nd?' · เฉลี่ย '+baht(Math.round(tS/nd))+'/'+(byM?'เดือน':'วัน'):''}</span></div>
+  g+=P.map((p,i)=>`${i%step===0||p.cur||i===n-1?`<text x="${xs(i).toFixed(1)}" y="${Y1+18}" class="dlx${p.cur?' cur':''}">${p.lab}</text>`:''}${p.fut?'':`<rect x="${(xs(i)-(X1-X0)/(n-1)/2).toFixed(1)}" y="${Y0}" width="${((X1-X0)/(n-1)).toFixed(1)}" height="${Y1-Y0}" fill="transparent" data-ctip="${esc(`<b>${p.full}</b><br><i style="background:#E2B357"></i>ยอดเงิน ${baht(r2(p.s))}<br><i style="background:#2dd4bf"></i>${num(p.q)} ${unit}${p.st?`<br>${p.st==='ปิดร้าน'?'🔒 ':''}${p.st}`:''}`)}"/>`}`).join('');
+  const tS=P.reduce((a,p)=>a+p.s,0),tQ=P.reduce((a,p)=>a+p.q,0),nd=P.filter(p=>!p.fut&&p.s>0).length,nc=P.filter(p=>p.st==='ปิดร้าน').length;
+  return `<div class="dlhead"><div class="prlg"><span><i style="background:#E2B357"></i>ยอดเงิน (แกนซ้าย)</span><span><i class="ln" style="background:#2dd4bf"></i>จำนวน${unit} (แกนขวา)</span></div><span class="muted">รวม ${baht(r2(tS))} · ${num(tQ)} ${unit}${nd?' · เฉลี่ย '+baht(Math.round(tS/nd))+'/'+(byM?'เดือน':'วัน'):''}${nc?` · <b class="dlcn">🔒 ปิดร้าน ${num(nc)} วัน</b>`:''}</span></div>
    <div class="cwrap"><svg viewBox="0 0 ${DW} 240" width="100%" class="dlsvg">${g}</svg><div class="ctip" hidden></div></div>`}
 
 function knLongData(a){const Y=S.knY;if(Y&&Y.a===a&&Date.now()-Y.t<5*60e3)return Y;if(Y&&Y.a===a&&Y.loading)return Y;
@@ -4779,7 +4781,7 @@ async function poSumImg(day,btn){const L=poSumLive(day),t=poSumTot(L),c=poCfg();
   }catch(e){toast('สร้างรูปไม่สำเร็จ ลองกดพิมพ์หรือคัดลอกแทน','bad')}
   box.remove();if(btn&&btn.isConnected){btn.disabled=false;btn.textContent='🖼 บันทึกเป็นรูป'}}
 /* ===== สรุปยอดข้าวมันไก่ + กราฟ ===== */
-const PR_RANGES=[[1,'เมื่อวาน'],[3,'3 วัน'],[5,'5 วัน'],[30,'1 เดือน']];
+const PR_RANGES=[[1,'เมื่อวาน'],[3,'3 วัน'],[5,'5 วัน'],[7,'7 วัน'],[30,'1 เดือน']];
 const PRC={s:'#2a78d6',c:'#eb6834',p:'#1baf7a'},PRCAT=['#2a78d6','#eb6834','#1baf7a','#eda100','#e87ba4','#6250d6'],PROTH='#a8a29e';
 function stQApply(){const q=String(S.stQ||'').trim().toLowerCase();let n=0,t=0;document.querySelectorAll('[data-sn]').forEach(e=>{const ok=!q||e.dataset.sn.includes(q);e.hidden=!ok;if(e.closest('.list'))t++;if(ok)n++});const c=$('#stQn');if(c)c.textContent=q?(n?'พบ '+n+' รายการ':'ไม่พบ "'+S.stQ+'"'):''}
 if(!window.__mQ){window.__mQ=1;document.addEventListener('input',e=>{if(e.target&&e.target.id==='menuQ'){S.menuQ=e.target.value;const pos=e.target.selectionStart;render();const z=document.getElementById('menuQ');if(z){z.focus();try{z.setSelectionRange(pos,pos)}catch(_){}}}})}
@@ -4921,7 +4923,7 @@ function viewPoReport0(){{const RS=poRounds(),k=RS.map(r=>r.start+':'+roundOrder
      return repHero({label:len<=1?'ยอดขาย ส่ง'+poDayName(to):'ยอดขาย '+len+' วันส่ง',sales:T.s,prev:B.T.s,bills:T.o,pcs:T.q,unit:'ชิ้น',cost:T.c,exp:EX,fast:null,unpaid:T.u,cash,qr,drawer:null,series:A.D.map(r=>r.s),slabs:A.D.map(r=>{const d=new Date(r.d+'T12:00:00');return d.getDate()+' '+TH_MON[d.getMonth()]}),hours:null,top:[...A.I].sort((x,y)=>y.s-x.s)})})()}
    ${cpRoundCard()}
    <div class="prk${anim?' anim':''}"><div class="stat"><span>ยอดขาย</span><b class="num"${anim?cntB(T.s):''}>${baht(T.s)}</b>${cmp?prDelta(T.s,B.T.s):''}${sp(spS)}</div><div class="stat"><span>ต้นทุน</span><b class="num"${anim?cntB(T.c):''}>${baht(T.c)}</b>${cmp?prDelta(T.c,B.T.c,1):''}${sp(spC)}</div><div class="stat"><span>กำไรขั้นต้น</span><b class="num"${anim?cntB(pf):''} style="color:${pf>=0?'var(--ok,#2e7d32)':'var(--chili)'}">${baht(pf)}</b><small class="muted">ส่วนต่าง ${T.s?Math.round(pf/T.s*100):0}%</small>${sp(spP)}</div><div class="stat"><span>ออร์เดอร์</span><b class="num"${anim?cntB(T.o,'i'):''}>${T.o}</b><small class="muted">🍚 ${T.f} กล่อง${T.dr?' · 🥤 น้ำ '+T.dr+' ขวด':''}${T.u?' · ค้าง '+baht(T.u):''}</small></div></div>
-   <div class="card prcard"><div class="prh"><h3>ยอดขายรายวัน</h3></div>${dlChart(A.D.map(r=>({d:r.d,s:r.s,q:r.f})),from,to,'กล่อง')}<p class="help" style="margin:0">แตะ/ชี้ที่วันเพื่อดูตัวเลข${cmp?' · % เทียบกับ'+(len===1?'วันก่อนหน้า':' '+len+' วันก่อนหน้า'):''}</p></div>
+   <div class="card prcard"><div class="prh"><h3>ยอดขายรายวัน</h3></div>${dlChart(A.D.map(r=>({d:r.d,s:r.s,q:r.f})),from,to,'กล่อง','po')}<p class="help" style="margin:0">แตะ/ชี้ที่วันเพื่อดูตัวเลข${cmp?' · % เทียบกับ'+(len===1?'วันก่อนหน้า':' '+len+' วันก่อนหน้า'):''}</p></div>
    <div class="card prcard"><div class="prh"><h3>แยกตามเมนู · ขายดี</h3><div class="prlg"><span><i style="background:${PRC.c}"></i>ต้นทุน</span><span><i class="dsc pro"></i>โปรโมชั่น</span><span><i class="dsc"></i>ส่วนลด</span><span><i style="background:${PRC.p}"></i>กำไร</span></div></div><div class="prsplit${gA?' anim':''}">${itemsDonut}<div>${itemsHtml}</div></div><p class="help" style="margin:0">ความยาวแท่ง = ราคาเต็ม (ต้นทุน + ส่วนลด/โปร + กำไร) · ตัวเลขใหญ่ = ยอดหลังหักส่วนลด · คลิกวงกลมหรือรายการเพื่อดูแต่ละเมนู · คลิกซ้ำ/ที่ว่างเพื่อกลับ</p></div>
    ${wiCard()}${poCashCard(T,t0,t1,len,gg)}${xferCard('po',t0,t1)}${prExp(t0,t1)}${poFinCard(T,t0,t1,len)}${cashHistHtml('po')}
    <details class="card prtbl"><summary><b>ตารางรายวัน</b></summary><div class="list">${[...A.D].reverse().filter(r=>r.o).map(r=>`<div class="row"><div class="grow"><div class="t">ส่ง${poDayName(r.d)}${['วันนี้','พรุ่งนี้','เมื่อวาน'].includes(poDayName(r.d))?' · '+esc(poDate(r.d)):''}</div><div class="s">${r.o} ออร์เดอร์ · ${r.f} กล่อง${r.dr?' · น้ำ '+r.dr+' ขวด':''}${r.u?' · ค้างจ่าย '+baht(r.u):''}</div></div><div style="text-align:right"><b>${baht(r.s)}</b><div class="s muted">ทุน ${baht(r.c)} · กำไร ${baht(r.s-r.c)}</div></div></div>`).join('')||'<div class="empty">ไม่มียอด</div>'}</div></details>`;
