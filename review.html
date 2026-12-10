@@ -252,7 +252,7 @@ async function start(){const cfg=window.APP_CONFIG||{};
   SB=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_KEY,{auth:{persistSession:false}});
   const {data,error}=GT?await SB.rpc('review_get_g',{p_tok:GT}):await SB.rpc('review_get',{p_shop:SHOP,p_id:RID,p_tok:TOK});
   if(error||!data||!data.ok)return $('#view').innerHTML=data&&data.err==='off'?'<div class="msg"><h2>⏸ ปิดรับรีวิวชั่วคราว</h2>ขอบคุณที่สนใจรีวิวร้านเราค่ะ</div>':GT?'<div class="msg"><h2>ลิงก์รีวิวหมดอายุ</h2>สแกน QR รีวิวล่าสุดที่ร้าน</div>':'<div class="msg"><h2>ไม่พบบิล</h2>ลิงก์อาจไม่ถูกต้อง</div>';
-  D=data;document.title='รีวิว '+D.name;if(D.done)return done();render()}
+  D=data;document.title='รีวิว '+D.name;if(D.mode==='g'){const mm=(Q.get('m')||'').split('|').map(x=>x.trim()).filter(Boolean);(D.menus||[]).forEach(x=>{if(mm.includes(x.n))R.pick.add(x.n)})}if(D.done)return done();render()}
 window.__T={set:d=>{D=d;render()},thanks};
 start();
 </script>
