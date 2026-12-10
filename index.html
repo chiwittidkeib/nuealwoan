@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.10-163621">
+<meta name="app-version" content="2026.12.10-164554">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="color-scheme" content="dark">
@@ -4123,13 +4123,13 @@ function kfByMenu(){const o={};Object.entries(kfCounts()).forEach(([k,q])=>{if(q
 function kfCounts(){const id=kfId(),base=(S.knT&&S.knT.id===id&&S.knT.counts)||{},o={...base};Object.entries(KF.pend[id]||{}).forEach(([k,v])=>{o[k]=Math.max(0,(+o[k]||0)+v)});return o}
 function kfTotal(){const C=kfCounts();let n=0,v=0,c=0;Object.entries(C).forEach(([k,q])=>{if(!(q>0))return;const K=kfK(k);n+=q;v+=q*K.price;c+=q*(K.m?+K.m.cost||0:0)});return {n,v:r2(v),c:r2(c),C}}
 function kfListen(){if(!S.db||KF.sub===kfId())return;KF.sub=kfId();if(KF.un)try{KF.un()}catch(e){}
-  const id=kfId();KF.un=S.db.doc('kn_tally/'+id).onSnapshot(d=>{if(kfId()!==id)return;const x=d&&d.exists?d.data():null;S.knT=x?{id,...x}:{id,counts:{}};if(!S.sheet&&kfOn()&&(S.tab==='knsell'||S.tab==='tables')){if(document.getElementById('kfSum'))kfPatch();else renderSoon()}if(S.sheet&&S.sheet.type==='knFast')sheetKnFast()},()=>{})}
+  const id=kfId();KF.un=S.db.doc('kn_tally/'+id).onSnapshot(d=>{if(kfId()!==id)return;const x=d&&d.exists?d.data():null;S.knT=x?{id,...x}:{id,counts:{}};if(!S.sheet&&kfOn()&&(S.tab==='knsell'||S.tab==='tables')){if(document.getElementById('kfSum'))kfPatch();else renderSoon()}if(S.sheet&&S.sheet.type==='knFast')sheetKnFast();try{kfQrBadge()}catch(e){}},()=>{})}
 async function kfFlush(){clearTimeout(KF.t);KF.t=null;if(KF.busy){KF.t=setTimeout(kfFlush,400);return}const ids=Object.keys(KF.pend).filter(k=>Object.keys(KF.pend[k]).length);if(!ids.length)return;KF.busy=true;
   for(const id of ids){const P=KF.pend[id],PH=KF.ph[id]||{};delete KF.pend[id];delete KF.ph[id];const ref=S.db.doc('kn_tally/'+id),back=()=>{const q=KF.pend[id]=KF.pend[id]||{};Object.entries(P).forEach(([k,v])=>q[k]=(q[k]||0)+v);const qh=KF.ph[id]=KF.ph[id]||{};Object.entries(PH).forEach(([h,m])=>{const x=qh[h]=qh[h]||{};Object.entries(m).forEach(([k,v])=>x[k]=(x[k]||0)+v)})};
     const add=d=>{const c={...((d&&d.counts)||{})};Object.entries(P).forEach(([k,v])=>{c[k]=Math.max(0,(+c[k]||0)+v)});const hr={};Object.entries((d&&d.hrs)||{}).forEach(([h,m])=>hr[h]={...m});Object.entries(PH).forEach(([h,m])=>{const x=hr[h]=hr[h]||{};Object.entries(m).forEach(([k,v])=>{x[k]=Math.max(0,(+x[k]||0)+v);if(!x[k])delete x[k]});if(!Object.keys(x).length)delete hr[h]});return {counts:c,hrs:hr,upd:Date.now()}};
     try{await ref.transform(add)}catch(e){if(e&&e.code==='not_found'){try{await ref.set({shop:id[0]==='T'?'kn':'noodle',day:id,at:Date.now(),...add({})})}catch(e2){back();toast('บันทึกยอดไม่สำเร็จ จะลองใหม่','bad')}}else{back();toast('บันทึกยอดไม่สำเร็จ จะลองใหม่','bad')}}}
   KF.busy=false;if(Object.keys(KF.pend).some(k=>Object.keys(KF.pend[k]).length)&&!KF.t)KF.t=setTimeout(kfFlush,1500)}
-function kfPatch(popId){const C=kfByMenu(),SPB=kfSpBy();document.querySelectorAll('.kft[data-id]').forEach(t=>{const n=+C[t.dataset.id]||0,b=t.querySelector('.kfn'),txt=n?'×'+num(n):'';if(b&&b.textContent!==txt)b.textContent=txt;const sb=t.querySelector('.kfsn'),sn=+SPB[t.dataset.id]||0,st=sn?'⭐'+num(sn):'';if(sb&&sb.textContent!==st)sb.textContent=st;if(t.classList.contains('has')!==(n>0))t.classList.toggle('has',n>0);if(!n)kfDisarm(t)});
+function kfPatch(popId){try{kfQrBadge()}catch(e){}const C=kfByMenu(),SPB=kfSpBy();document.querySelectorAll('.kft[data-id]').forEach(t=>{const n=+C[t.dataset.id]||0,b=t.querySelector('.kfn'),txt=n?'×'+num(n):'';if(b&&b.textContent!==txt)b.textContent=txt;const sb=t.querySelector('.kfsn'),sn=+SPB[t.dataset.id]||0,st=sn?'⭐'+num(sn):'';if(sb&&sb.textContent!==st)sb.textContent=st;if(t.classList.contains('has')!==(n>0))t.classList.toggle('has',n>0);if(!n)kfDisarm(t)});
   if(popId){const t=document.querySelector(`.kft[data-id="${popId}"]`);if(t){t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')}}
   const T=kfTotal(),h=document.getElementById('kfSum'),hh=kfHead(T);if(h&&h.innerHTML!==hh)h.innerHTML=hh;const fl=document.getElementById('kfFl');if(fl){fl.hidden=!T.n;const f2=`⚡ ${num(T.n)} ที่ · ${baht(T.v)} <b>สรุป</b>`;if(fl.innerHTML!==f2)fl.innerHTML=f2}}
 function kfDisarm(t){const m=t&&t.querySelector('.kfm');if(m&&m.classList.contains('armed')){m.classList.remove('armed');m.textContent='−';clearTimeout(m._t)}}
@@ -4142,20 +4142,22 @@ function kfBump(id,d,sp){const C=kfCounts(),m=kfMenu().find(x=>x.id===id),add=sp
 window.addEventListener('beforeunload',()=>{kfFlush()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)kfFlush()});
 const kfQrRx=()=>{const t=S.knT;return t&&t.id===kfId()?r2(+t.qrRx||0):0};
-const kfHead=T=>`<div><small>⚡ ขายด่วนวันนี้ (ยังไม่บันทึก)</small><b>${num(T.n)} ที่ · ${baht(T.v)}</b>${kfQrRx()?`<small class="kfqrx">📱 รับโอนแล้ว ${baht(kfQrRx())}</small>`:''}</div><div class="kfhb"><button type="button" class="btn kfqrb" data-act="kfQrOpen">📱 QR รับเงิน${kfDrafts().length?` <span class="kfqn">ค้าง ${kfDrafts().length}</span>`:''}</button><button type="button" class="btn pri" data-act="kfSum" ${T.n?'':'disabled'}>🧾 สรุปยอด · บันทึก</button></div>`;
+const kfHead=T=>`<div><small>⚡ ขายด่วนวันนี้ (ยังไม่บันทึก)</small><b>${num(T.n)} ที่ · ${baht(T.v)}</b>${kfQrRx()?`<small class="kfqrx">📱 รับโอนแล้ว ${baht(kfQrRx())}</small>`:''}</div><div class="kfhb"><button type="button" class="btn kfqrb" data-act="kfQrOpen">${kfQrBtnTxt()}</button><button type="button" class="btn pri" data-act="kfSum" ${T.n?'':'disabled'}>🧾 สรุปยอด · บันทึก</button></div>`;
 const kfPP=()=>isKn()?knPP():String(S.settings.promptpay||'').replace(/\D/g,'')||(ppQr()?'QR':'');
+const kfQrBtnTxt=()=>{const n=kfDrafts().length;return '📱 QR รับเงิน'+(n?` <span class="kfqn">ค้าง ${n}</span>`:'')};
+const kfQrBadge=()=>{const h=kfQrBtnTxt();document.querySelectorAll('.kfqrb').forEach(b=>{if(b.innerHTML!==h)b.innerHTML=h})};
 const kfDrafts=()=>{const t=S.knT;return t&&t.id===kfId()?Object.entries(t.drafts||{}).sort((a,b)=>(a[1].at||0)-(b[1].at||0)):[]};
 const kfQrDirty=s=>!!(s&&(Object.keys(s.cnt||{}).length||+s.amt>0));
 const kfQrLabel=s=>s.dname||(s.mem&&s.mem.found&&s.mem.name?'คุณ'+s.mem.name:'')||(String(s.ph||'').replace(/\D/g,'')?'เบอร์ '+String(s.ph).replace(/\D/g,'').slice(-4):'')||'บิล '+hm(Date.now());
 const kfQrReset=s=>Object.assign(s,{did:null,dname:'',cnt:{},amt:0,ph:'',nm:'',mem:null});
 async function kfDraftSave(s,name){const id=s.did||('d'+Date.now()),old=(kfDrafts().find(x=>x[0]===id)||[])[1],D={name,ph:String(s.ph||''),cnt:{...(s.cnt||{})},amt:r2(+s.amt||0),at:(old&&old.at)||Date.now(),upd:Date.now()},tid=kfId(),ref=S.db.doc('kn_tally/'+tid),f=d=>({drafts:{...((d&&d.drafts)||{}),[id]:D},upd:Date.now()});
   try{await ref.transform(f)}catch(e){if(e&&e.code==='not_found'){try{await ref.set({shop:tid[0]==='T'?'kn':'noodle',day:tid,at:Date.now(),counts:{},hrs:{},...f({})})}catch(e2){toast('พักบิลไม่สำเร็จ','bad');return}}else{toast('พักบิลไม่สำเร็จ','bad');return}}
-  if(S.knT&&S.knT.id===tid)S.knT={...S.knT,...f(S.knT)};s.did=id;s.dname=name}
-async function kfDraftDel(id){const tid=kfId(),f=d=>{const dr={...((d&&d.drafts)||{})};delete dr[id];return {drafts:dr,upd:Date.now()}};try{await S.db.doc('kn_tally/'+tid).transform(f)}catch(e){}if(S.knT&&S.knT.id===tid)S.knT={...S.knT,...f(S.knT)}}
+  if(S.knT&&S.knT.id===tid)S.knT={...S.knT,...f(S.knT)};s.did=id;s.dname=name;kfQrBadge()}
+async function kfDraftDel(id){const tid=kfId(),f=d=>{const dr={...((d&&d.drafts)||{})};delete dr[id];return {drafts:dr,upd:Date.now()}};try{await S.db.doc('kn_tally/'+tid).transform(f)}catch(e){}if(S.knT&&S.knT.id===tid)S.knT={...S.knT,...f(S.knT)};kfQrBadge()}
 async function kfQrPay(how){const s=S.sheet,ai=$('#kqAmt');if(ai)s.amt=Math.max(0,+String(ai.value).replace(/[^0-9.]/g,'')||0);const amt=r2(+s.amt||0);if(!(amt>0)){toast('ใส่ยอดก่อน','bad');return}if(!confirm((how==='cash'?'💵 รับเงินสด ':'📱 ได้รับเงินโอน ')+baht(amt)+' แล้ว?'))return;s.paid=1;const id=kfId(),ref=S.db.doc('kn_tally/'+id);
     const did=s.did,add=d=>{const dr={...((d&&d.drafts)||{})};if(did)delete dr[did];return how==='cash'?{drafts:dr,cashL:[...(((d&&d.cashL)||[])),{at:Date.now(),amt}].slice(-200),upd:Date.now()}:{drafts:dr,qrRx:r2((+((d&&d.qrRx)||0))+amt),qrL:[...(((d&&d.qrL)||[])),{at:Date.now(),amt}].slice(-200),upd:Date.now()}};
     try{await ref.transform(add)}catch(e){if(e&&e.code==='not_found'){try{await ref.set({shop:id[0]==='T'?'kn':'noodle',day:id,at:Date.now(),counts:{},hrs:{},...add({})})}catch(e2){s.paid=0;toast('บันทึกไม่สำเร็จ ลองใหม่','bad');return}}else{s.paid=0;toast('บันทึกไม่สำเร็จ ลองใหม่','bad');return}}
-    if(S.knT&&S.knT.id===id)S.knT={...S.knT,...add(S.knT)};
+    if(S.knT&&S.knT.id===id)S.knT={...S.knT,...add(S.knT)};kfQrBadge();
     const phone=String(s.ph||'').replace(/\D/g,'');closeSheet();toast((how==='cash'?'💵 รับเงินสด ':'📱 รับโอน ')+baht(amt)+' แล้ว');render();
     if(phone&&S.settings.pointsOn&&kfSh()==='noodle'){if(!/^0\d{8,9}$/.test(phone)){toast('เบอร์สมาชิกไม่ถูกต้อง · ไม่ได้ให้แต้ม','bad');return}
       const earned=Math.floor(amt/Math.max(1,+S.settings.pointsPer||50)+1e-9);
