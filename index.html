@@ -2612,24 +2612,14 @@ async function sheetRvSet(){const s=S.sheet;if(!s.cfg){s.cfg={};try{const d=awai
     ${f('rvG','⭐ ลิงก์รีวิว Google (ให้ลูกค้าที่ให้ 4-5 ดาวกดไปรีวิวต่อ)',st.rvG,'https://g.page/r/...')}${f('rvF','👍 ลิงก์รีวิว Facebook',st.rvF,'https://facebook.com/...')}</div>
    <div class="card"><h3>🧾 หัวใบเสร็จ</h3>${f('rcName','ชื่อร้าน',st.rcName)}${f('rcNameEn','ชื่อภาษาอังกฤษ',st.rcNameEn)}${f('rcTag','คำโปรย',st.rcTag)}${f('rcFb','Facebook (ชื่อเพจ)',st.rcFb)}${f('rcFbUrl','ลิงก์ Facebook',st.rcFbUrl)}${f('rcMap','ที่อยู่ / หมุด',st.rcMap)}${f('rcMapUrl','ลิงก์ Google Maps',st.rcMapUrl)}${f('rcThanks','ข้อความขอบคุณ',st.rcThanks)}${f('rcThanks2','ข้อความขอบคุณบรรทัด 2',st.rcThanks2)}</div>
   </div><div class="sh-foot"><button class="btn" data-act="close" type="button">ยกเลิก</button><button class="btn pri wide" data-act="rvSetSave" type="button">💾 บันทึก</button></div>`}
-function sheetRvQk(){const s=S.sheet;rvGLoad();const g=S.rvG,own=effRole()==='owner';
-  if(!g)setTimeout(()=>{if(S.sheet===s&&s.qk)sheetRvQk()},500);
-  const ready=g&&g.tok&&g.on,u=new URL('review.html',location.href),url=ready?u.origin+u.pathname+'?g='+encodeURIComponent(g.tok):'';
-  $('#panel').innerHTML=head('⚡ ลิงก์รีวิวด่วน','ไม่ผูกบิล · ลูกค้าเลือกเมนูที่ทานเองตอนรีวิว')+`<div class="sh-body">
-   ${!g?'<div class="empty"><b>กำลังโหลด…</b></div>':!ready?`<div class="empty"><b>ลิงก์รีวิวทั่วไปยังปิดอยู่</b>ลิงก์ด่วนใช้ระบบเดียวกับลิงก์รีวิวทั่วไป<br>${own?'<button type="button" class="btn pri" data-act="rvQkOn" style="margin-top:10px">เปิดรับรีวิวผ่านลิงก์</button>':'ให้เจ้าของเปิดก่อน'}</div>`:`
-   <div class="card" style="text-align:center"><b>ส่งให้ลูกค้าที่ลืมรีวิว</b><p class="help" style="margin:4px 0 0">ลูกค้าสแกน → เลือกเมนูที่ทาน → ให้ดาว/ความเห็น/แนบรูป</p>
-     <div style="background:#fff;border-radius:16px;padding:12px;width:220px;margin:10px auto">${qrSvg(url)}</div><div class="help" style="word-break:break-all">${esc(url)}</div>
-     <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px"><button type="button" class="btn pri" data-act="knCopy" data-v="${esc(url)}">📋 คัดลอกลิงก์</button><a class="btn" href="https://line.me/R/share?text=${encodeURIComponent('ขอบคุณที่อุดหนุนร้านเนื้อล้วนๆ ค่ะ 🙏 ช่วยรีวิวร้านหน่อยนะคะ\n'+url)}" target="_blank" rel="noopener">💬 ส่ง LINE</a></div>
-     <p class="help" style="margin:8px 0 0">ใส่เบอร์สะสมแต้มได้วันละ 1 แต้มต่อเบอร์</p></div>`}
-  </div><div class="sh-foot"><button class="btn" data-act="rvQkBack" type="button">← เลือกบิล</button><button class="btn wide" data-act="close" type="button">ปิด</button></div>`}
-async function sheetRvLink(){const s=S.sheet;if(s.qk)return sheetRvQk();if(!s.bills){s.bills=[];try{const q=await S.db.collection('orders').where('paidAt','>=',Date.now()-45*DAY).get();s.bills=q.docs.map(d=>({id:d.id,...d.data()})).filter(o=>o.status==='paid').sort((a,b)=>b.paidAt-a.paidAt)}catch(e){toast('โหลดบิลไม่สำเร็จ','bad')}if(S.sheet!==s)return}
+async function sheetRvLink(){const s=S.sheet;if(!s.bills){s.bills=[];try{const q=await S.db.collection('orders').where('paidAt','>=',Date.now()-45*DAY).get();s.bills=q.docs.map(d=>({id:d.id,...d.data()})).filter(o=>o.status==='paid').sort((a,b)=>b.paidAt-a.paidAt)}catch(e){toast('โหลดบิลไม่สำเร็จ','bad')}if(S.sheet!==s)return}
   const done=new Set((S.reviews||[]).map(x=>x.rid)),q=String(s.q||'').trim().toLowerCase(),L=s.bills.filter(o=>!q||[o.orderNo,o.billNo,o.name,o.label,o.memberPhone,'โต๊ะ '+o.table].join(' ').toLowerCase().includes(q)).slice(0,60);
   const sel=s.sel&&s.bills.find(o=>o.id===s.sel);
   $('#panel').innerHTML=head('🔗 ลิงก์รีวิวย้อนหลัง','เลือกบิลที่ลูกค้าลืมรีวิว แล้วส่งลิงก์/QR ให้ · 1 บิลรีวิวได้ครั้งเดียว')+`<div class="sh-body">
    ${sel?(()=>{const url=rvUrl(sel.id,sel.rcptTok||'');return `<div class="card" style="text-align:center"><b>บิล ${esc(sel.orderNo||sel.billNo||'')}</b> · ${baht(+sel.total||0)} · ${dshort(sel.paidAt)} ${hm(sel.paidAt)}${done.has(sel.id)?'<p style="color:#f59e0b;margin:6px 0 0">⚠️ บิลนี้รีวิวแล้ว ลิงก์จะขึ้นว่ารีวิวแล้ว</p>':''}
      <div style="background:#fff;border-radius:16px;padding:12px;width:220px;margin:10px auto">${qrSvg(url)}</div><div class="help" style="word-break:break-all">${esc(url)}</div>
      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px"><button type="button" class="btn pri" data-act="knCopy" data-v="${esc(url)}">📋 คัดลอกลิงก์</button><a class="btn" href="https://line.me/R/share?text=${encodeURIComponent('ขอบคุณที่อุดหนุนร้านเนื้อล้วนๆ ค่ะ 🙏 ช่วยรีวิวร้านหน่อยนะคะ รับ +1 แต้ม\n'+url)}" target="_blank" rel="noopener">💬 ส่ง LINE</a><button type="button" class="btn" data-act="rvLinkSel" data-id="">← เลือกบิลอื่น</button></div></div>`})():`
-   <button type="button" class="btn pri wide" data-act="rvQk" style="margin-bottom:10px">⚡ ลิงก์รีวิวด่วน · ไม่ผูกบิล (ระบุเมนูเอง)</button><div class="field"><input id="rvQ" type="search" placeholder="ค้นเลขบิล / ชื่อ / เบอร์ / โต๊ะ" value="${esc(s.q||'')}"></div>
+   <div class="field"><input id="rvQ" type="search" placeholder="ค้นเลขบิล / ชื่อ / เบอร์ / โต๊ะ" value="${esc(s.q||'')}"></div>
    <div class="list">${L.length?L.map(o=>`<div class="row click" data-act="rvLinkSel" data-id="${o.id}"><div class="grow"><b>${esc(o.orderNo||o.billNo||'-')}</b> ${done.has(o.id)?'<span class="pill ok">รีวิวแล้ว</span>':''}<div class="s">${dshort(o.paidAt)} ${hm(o.paidAt)} · ${esc(o.label||(o.table&&o.table!=='TA'?'โต๊ะ '+o.table:'')||o.name||'')}${o.memberPhone?' · ⭐ '+esc(maskPhone(o.memberPhone)):''}</div></div><b>${baht(+o.total||0)}</b></div>`).join(''):'<div class="empty"><b>ไม่พบบิล</b>ย้อนหลังได้ 45 วัน</div>'}</div>`}
   </div><div class="sh-foot"><button class="btn wide" data-act="close" type="button">ปิด</button></div>`;
   const qi=$('#rvQ');if(qi){qi.oninput=()=>{s.q=qi.value;clearTimeout(s.t);s.t=setTimeout(()=>{sheetRvLink();const q2=$('#rvQ');if(q2){q2.focus();q2.setSelectionRange(99,99)}},250)}}}
@@ -5269,8 +5259,6 @@ Object.assign(ACT,{
     catch(e){return toast(/forbidden/.test(String(e&&e.message))?'ไม่มีสิทธิ์แก้ไข':/rv_cfg_save|function/.test(String(e&&e.message))?'ยังไม่ได้รัน SQL อัปเดต':'บันทึกไม่สำเร็จ','bad')}
     S.settings={...S.settings,...P};closeSheet();toast('✅ บันทึกการตั้งค่ารีวิว & หัวใบเสร็จแล้ว');render()},
   rvLink:()=>{if(effRole()!=='owner')return deny();openSheet({type:'rvLink'})},
-  rvQk:()=>{const s=S.sheet;s.qk=true;sheetRvLink()},rvQkBack:()=>{const s=S.sheet;s.qk=false;sheetRvLink()},
-  rvQkOn:async()=>{await ACT.rvGOn({},null);sheetRvLink()},
   rvLinkSel:async d=>{const s=S.sheet;if(!d.id){s.sel=null;return sheetRvLink()}const o=s.bills.find(x=>x.id===d.id);if(!o)return;
     if(!o.rcptTok){const t=rcTok();if(!(await write('orders/'+o.id,r=>r.update({rcptTok:t}))))return;o.rcptTok=t}s.sel=o.id;sheetRvLink()}
 });
