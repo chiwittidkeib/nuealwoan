@@ -415,11 +415,15 @@ const ppPoster=(pp,amt,o={})=>`<div class="ppc" style="--pc-bg:url(${o.bg});--pc
   <div class="ppc-l${o.htop?' top':''}">${o.sign?`<img class="ppc-sign" src="${o.sign}" alt="">`:''}</div>
   <div class="ppc-r"><div class="ppc-qr"><div class="ppc-qh"><i>🏛️</i>QR CODE</div>${qrSvg(ppPayload(pp,amt))}<div class="ppc-amt">ยอดโอน <b>${baht(amt)}</b></div></div>
   ${o.name?`<div class="ppc-pill"><div><span>ชื่อบัญชี</span><b>${esc(o.name)}</b></div></div>`:''}
-  <div class="ppc-pill"><div><span>พร้อมเพย์</span><b>${pcFmt(pp)}</b></div><button type="button" class="ppc-cpy" data-pcp="${String(pp).replace(/\D/g,'')}" aria-label="คัดลอกเลขพร้อมเพย์">📋</button></div>
+  ${String(pp).replace(/\D/g,'').length>=10?`<div class="ppc-pill"><div><span>พร้อมเพย์</span><b>${pcFmt(pp)}</b></div><button type="button" class="ppc-cpy" data-pcp="${String(pp).replace(/\D/g,'')}" aria-label="คัดลอกเลขพร้อมเพย์">📋</button></div>`:''}
   <p class="ppc-ft">${o.foot||'โอนเรียบร้อยแล้ว<br>กรุณาแนบสลิป ขอบคุณค่ะ'}</p></div></div></div>`;
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-pcp]');if(!b)return;e.preventDefault();e.stopPropagation();const t=b.dataset.pcp;let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(_){try{const x=document.createElement('textarea');x.value=t;x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();ok=document.execCommand('copy');x.remove()}catch(__){}}
   if(ok){b.textContent='✓';b.classList.add('ok');setTimeout(()=>{b.textContent='📋';b.classList.remove('ok')},1800)}},true);
-function ppPayload(id,amount){
+/* QR ร้านค้า (แนบรูปจากธนาคาร) → ใส่ยอดเงินให้อัตโนมัติ */
+window.PPQR=window.PPQR||'';
+function emvTlv(s){const o=[];let i=0;s=String(s||'');while(i+4<=s.length){const t=s.slice(i,i+2),l=parseInt(s.slice(i+2,i+4),10);if(isNaN(l)||i+4+l>s.length)return null;o.push([t,s.slice(i+4,i+4+l)]);i+=4+l}return i===s.length&&o.length?o:null}
+function emvAmt(p,amount){const T=emvTlv(p);if(!T)return p;const f=(k,v)=>k+String(v.length).padStart(2,'0')+v;const o=T.filter(([t])=>t!=='63'&&t!=='54').map(([t,v])=>t==='01'?[t,amount>0?'12':'11']:[t,v]);if(amount>0){const k=o.findIndex(([t])=>+t>54);o.splice(k<0?o.length:k,0,['54',(+amount).toFixed(2)])}const s=o.map(([t,v])=>f(t,v)).join('')+'6304';return s+crc16(s)}
+function ppPayload(id,amount){if(window.PPQR)return emvAmt(window.PPQR,amount);
   let t=String(id||'').replace(/\D/g,''),tag;
   if(t.length===15)tag='03';else if(t.length>=13){tag='02';t=t.slice(0,13)}else{tag='01';t=('0000000000000'+t.replace(/^0/,'66')).slice(-13)}
   const f=(k,v)=>k+String(v.length).padStart(2,'0')+v;
@@ -500,7 +504,7 @@ async function start(){
   const cfg=window.APP_CONFIG||{};
   if(!T||!K)return fail('สแกน QR ที่โต๊ะเพื่อสั่งอาหาร','ลิงก์นี้ไม่มีเลขโต๊ะ');
   if(!window.supabase||!cfg.SUPABASE_URL||!cfg.SUPABASE_KEY)return fail('ระบบยังไม่พร้อม','แจ้งพนักงานได้เลย');
-  sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_KEY,{auth:{persistSession:false}});sb.rpc('public_pp_name').then(r=>{if(r&&r.data)window.PPN=r.data},()=>{});sb.rpc('public_cash_ok',{p_shop:'noodle'}).then(r=>{window.CASHNO=!!r&&r.data===false},()=>{});
+  sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_KEY,{auth:{persistSession:false}});sb.rpc('public_pp_qr',{p_shop:'noodle'}).then(r=>{if(r&&r.data){window.PPQR=String(r.data);try{window.dispatchEvent(new Event('ppqr'))}catch(e){}}},()=>{});sb.rpc('public_pp_name').then(r=>{if(r&&r.data)window.PPN=r.data},()=>{});sb.rpc('public_cash_ok',{p_shop:'noodle'}).then(r=>{window.CASHNO=!!r&&r.data===false},()=>{});
   const {data,error}=await sb.rpc('public_menu',{p_key:K});
   if(error){if(lastOid()&&await tryReceipt())return;const [a,b]=rpcErr(error);return fail(a,b)}
   if(!WALK&&(+T<1||+T>data.tables))return fail('ไม่พบโต๊ะนี้','สแกน QR บนโต๊ะอีกครั้ง หรือแจ้งพนักงาน');
@@ -646,7 +650,7 @@ function render(){
     <p class="err" id="sendErr" role="alert"></p>`;
     ft=`<button class="btn" data-a="view" data-v="menu" type="button">เลือกเพิ่ม</button><button class="btn pri wide" data-a="send" ${cartN()&&!S.sending?'':'disabled'} type="button">${S.sending?'กำลังส่ง…':'ส่งรายการ '+baht(cartT())}</button>`;
   }else if(S.view==='bill'){
-    const st0=S.status||{items:[],total:0},bp=billPromo(st0),st=bp.disc?{...st0,total:r2((+st0.total||0)-bp.disc)}:st0,bc=billCalc(st),pp=String(st.promptpay||'').replace(/\D/g,'');slipLoad();
+    const st0=S.status||{items:[],total:0},bp=billPromo(st0),st=bp.disc?{...st0,total:r2((+st0.total||0)-bp.disc)}:st0,bc=billCalc(st),pp=(String(st.promptpay||'').replace(/\D/g,'')||(window.PPQR?'QR':''));slipLoad();
     h=`<h2>ตรวจสอบยอด${where()}</h2>${st.orderNo?`<p class="muted" style="margin:0">เลขที่ ${esc(st.orderNo)}</p>`:''}`+
       (st.items.length?`<div class="list bill">${st.items.map(l=>`<div class="row"><div class="g">${l.qty}× ${esc(l.name)}${l.opt?`<div class="optx">${esc(l.opt)}</div>`:''}</div><div class="r">${baht(l.amount)}</div></div>`).join('')}
         ${bp.disc?`<div class="row"><div class="g muted">รวมก่อนลด</div><div class="r">${baht(st0.total)}</div></div>${bp.list.filter(x=>x.disc).map(x=>`<div class="row"><div class="g prodisc">🎁 ${esc(x.p.name)}${x.sets>1?' ×'+x.sets:''}</div><div class="r prodisc">−${baht(x.disc)}</div></div>`).join('')}`:''}

@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.10-083330">
+<meta name="app-version" content="2026.12.10-093240">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="color-scheme" content="dark">
@@ -1120,6 +1120,7 @@ body.shop-po .ctip,body.shop-kn .ctip{background:rgba(255,251,243,.97);color:#2e
 input.bad{border-color:var(--chili)!important}
 .kfold-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#4a0f0f,#3d2507);color:#fff;border:2px solid #ef4444;animation:lowPill 1.2s ease-in-out infinite}.kfold-bar small{display:block;opacity:.85;font-size:12.5px;margin-top:2px}
 .kfsplit{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.kfsplit>div{padding:10px 12px;border-radius:12px;border:1.5px solid}.kfsplit small{display:block;font-size:12px;opacity:.8}.kfsplit b{font-size:20px}.kfsplit .q{border-color:#3b82f6;background:rgba(59,130,246,.12)}.kfsplit .c{border-color:#22c55e;background:rgba(34,197,94,.12)}
+.ppqbox{margin-top:10px;padding:12px;border-radius:14px;border:1.5px dashed var(--line,rgba(127,127,127,.4))}.ppqbox.on{border-style:solid;border-color:#16a34a;background:rgba(22,163,74,.08)}.ppqh small{display:block;opacity:.75;font-size:12.5px;margin-top:2px}.ppqv{display:flex;gap:12px;align-items:center;margin-top:10px}.ppqimg{width:110px;flex:0 0 110px;background:#fff;border-radius:10px;padding:4px}.ppqimg svg{width:100%;height:auto;display:block}
 @keyframes sgBlink{0%,100%{opacity:1;filter:brightness(1.25)}50%{opacity:.2;filter:none}}
 .sgm.out i{background:rgba(239,68,68,.25);animation:sgOut 1s ease-in-out infinite}
 @keyframes sgOut{0%,100%{background:rgba(239,68,68,.15)}50%{background:rgba(239,68,68,.55)}}
@@ -2048,7 +2049,7 @@ const ppPoster=(pp,amt,o={})=>`<div class="ppc" style="--pc-bg:url(${o.bg});--pc
   <div class="ppc-l${o.htop?' top':''}">${o.sign?`<img class="ppc-sign" src="${o.sign}" alt="">`:''}</div>
   <div class="ppc-r"><div class="ppc-qr"><div class="ppc-qh"><i>🏛️</i>QR CODE</div>${qrSvg(ppPayload(pp,amt))}<div class="ppc-amt">ยอดโอน <b>${baht(amt)}</b></div></div>
   ${o.name?`<div class="ppc-pill"><div><span>ชื่อบัญชี</span><b>${esc(o.name)}</b></div></div>`:''}
-  <div class="ppc-pill"><div><span>พร้อมเพย์</span><b>${pcFmt(pp)}</b></div><button type="button" class="ppc-cpy" data-pcp="${String(pp).replace(/\D/g,'')}" aria-label="คัดลอกเลขพร้อมเพย์">📋</button></div>
+  ${String(pp).replace(/\D/g,'').length>=10?`<div class="ppc-pill"><div><span>พร้อมเพย์</span><b>${pcFmt(pp)}</b></div><button type="button" class="ppc-cpy" data-pcp="${String(pp).replace(/\D/g,'')}" aria-label="คัดลอกเลขพร้อมเพย์">📋</button></div>`:''}
   <p class="ppc-ft">${o.foot||'โอนเรียบร้อยแล้ว<br>กรุณาแนบสลิป ขอบคุณค่ะ'}</p></div></div></div>`;
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-pcp]');if(!b)return;e.preventDefault();e.stopPropagation();const t=b.dataset.pcp;let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(_){try{const x=document.createElement('textarea');x.value=t;x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();ok=document.execCommand('copy');x.remove()}catch(__){}}
   if(ok){b.textContent='✓';b.classList.add('ok');setTimeout(()=>{b.textContent='📋';b.classList.remove('ok')},1800)}},true);
@@ -2067,7 +2068,14 @@ const ppShopCard=(pp,amt,foot,sh)=>ppPoster(pp,amt,{...ppShopOpt(sh),name:S.sett
    const ids=[...d.row.parentNode.querySelectorAll('.msort-r')].filter(r=>r.dataset.cat===d.cat).map(r=>r.dataset.mid);ACT.menuSortApply(d.cat,ids)};
  document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end)})();
 
-function ppPayload(id,amount){
+/* QR ร้านค้า (แนบรูปจากธนาคาร) → ใส่ยอดเงินให้อัตโนมัติ */
+const ppQr=()=>String((S.settings&&S.settings.ppQr)||'');
+function emvTlv(s){const o=[];let i=0;s=String(s||'');while(i+4<=s.length){const t=s.slice(i,i+2),l=parseInt(s.slice(i+2,i+4),10);if(isNaN(l)||i+4+l>s.length)return null;o.push([t,s.slice(i+4,i+4+l)]);i+=4+l}return i===s.length&&o.length?o:null}
+function emvAmt(p,amount){const T=emvTlv(p);if(!T)return p;const f=(k,v)=>k+String(v.length).padStart(2,'0')+v;const o=T.filter(([t])=>t!=='63'&&t!=='54').map(([t,v])=>t==='01'?[t,amount>0?'12':'11']:[t,v]);if(amount>0){const k=o.findIndex(([t])=>+t>54);o.splice(k<0?o.length:k,0,['54',(+amount).toFixed(2)])}const s=o.map(([t,v])=>f(t,v)).join('')+'6304';return s+crc16(s)}
+function emvInfo(p){const T=emvTlv(p);if(!T||!String(p).startsWith('000201'))return null;const M=Object.fromEntries(T),sub=v=>Object.fromEntries(emvTlv(v)||[]);let kind='QR ร้านค้า',acc='';
+  if(M['29']){const x=sub(M['29']);kind='พร้อมเพย์';acc=x['01']||x['02']||x['03']||'';if(x['01'])acc=acc.replace(/^0066/,'0')}else if(M['30']){const x=sub(M['30']);kind='QR ร้านค้า (Bill Payment)';acc=[x['01'],x['02']].filter(Boolean).join(' · ')}
+  const crcOk=(()=>{const i=p.lastIndexOf('6304');return i>0&&crc16(p.slice(0,i+4))===p.slice(i+4).toUpperCase()})();return {kind,acc,name:M['59']||'',city:M['60']||'',amt:M['54']||'',th:M['58']==='TH',crcOk}}
+function ppPayload(id,amount){if(ppQr())return emvAmt(ppQr(),amount);
   let t=String(id||'').replace(/\D/g,''),tag;
   if(t.length===15)tag='03';else if(t.length>=13){tag='02';t=t.slice(0,13)}else{tag='01';t=('0000000000000'+t.replace(/^0/,'66')).slice(-13)}
   const f=(k,v)=>k+String(v.length).padStart(2,'0')+v;
@@ -2075,7 +2083,7 @@ function ppPayload(id,amount){
   if(amount>0)p+=f('54',amount.toFixed(2));
   p+='6304';return p+crc16(p);}
 function qrSvg(text){try{const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(e){return '<p>สร้าง QR ไม่ได้</p>'}}
-const ppValid=id=>{const d=String(id||'').replace(/\D/g,'');return d.length===10||d.length===13||d.length===15};
+const ppValid=id=>{if(ppQr())return true;const d=String(id||'').replace(/\D/g,'');return d.length===10||d.length===13||d.length===15};
 
 /* ---------- init ---------- */
 const onErr=e=>{toast(errMsg(e),'bad');render()};
@@ -2427,7 +2435,7 @@ function viewMenu(){
     return h+'</div>'}
   if(!list.length&&mq)return h+`<div class="empty"><b>ไม่พบเมนู "${esc(S.menuQ)}"</b>ลองพิมพ์คำอื่น</div>`;
   if(!list.length)return h+`<div class="empty"><b>ยังไม่มีเมนูในหมวดนี้</b>กด "เพิ่มเมนู" แล้วใส่ชื่อ ราคาขาย และต้นทุน</div>`;
-  const canTog=can('menu_edit')||can('menu_toggle'),tog=m=>canTog?`<button class="msw${m.active===false?'':' on'}" role="switch" aria-checked="${m.active!==false}" data-act="menuToggle" data-id="${m.id}" type="button" title="${m.active===false?'ปิดขายอยู่ · แตะเพื่อเปิดขาย':'เปิดขายอยู่ · แตะเพื่อปิดการขาย'}" aria-label="เปิดขาย ${esc(m.name)}"><i></i></button>`:'';
+  const canTog=can('menu_edit')||can('menu_toggle'),tog=m=>canTog?`<button class="msw${(m.active===false||m.hidden)?'':' on'}" role="switch" aria-checked="${(m.active!==false&&!m.hidden)}" data-act="menuToggle" data-id="${m.id}" type="button" title="${(m.active===false||m.hidden)?'ปิดขายอยู่ · แตะเพื่อเปิดขาย':'เปิดขายอยู่ · แตะเพื่อปิดการขาย'}" aria-label="เปิดขาย ${esc(m.name)}"><i></i></button>`:'';
   if(S.menuLay==='grid'){h+='<div class="mtgrid">';
     list.forEach(m=>{const p=+m.price||0,c=+m.cost||0,mg=p?Math.round((p-c)/p*100):0;
       const so=isSoldOut(m)||m.hidden,th=thumb(m,'mg-img');h+=`<div class="mtile${so?' off':''}${pIds.has(m.id)?' haspro':''}${m.special?' sp':''}" data-act="menuEdit" data-id="${m.id}">${pIds.has(m.id)?PSEAL:''}${so?th.replace(/<\/div>$/,(m.hidden?naStampHtml():stampHtml(false))+'</div>'):th}<div class="tags">${m.consign?`<span class="pill info">📦 เหลือ ${consignLeft(m)}</span>`:''}</div>
@@ -3404,7 +3412,11 @@ function sheetSettings(){if(S.role!=='owner')return sheetAccount();const s=S.set
   </section>
   <section class="sg" data-sg="2" ${sh(2)}><h3 class="sg-h">💳 พร้อมเพย์ · เบอร์โทรร้าน (ใช้ทุกร้าน)</h3>
   <div class="card"><h3>การชำระเงิน</h3>
-  <div class="field"><label for="cPP">พร้อมเพย์ของร้าน</label><input id="cPP" inputmode="numeric" value="${esc(s.promptpay)}" placeholder="เบอร์มือถือ 10 หลัก หรือเลขบัตร 13 หลัก"><span class="help">ใช้สร้าง QR พร้อมยอดเงินตอนเก็บเงิน</span></div></div>
+  <div class="field"><label for="cPP">พร้อมเพย์ของร้าน</label><input id="cPP" inputmode="numeric" value="${esc(s.promptpay)}" placeholder="เบอร์มือถือ 10 หลัก หรือเลขบัตร 13 หลัก"><span class="help">ใช้สร้าง QR พร้อมยอดเงินตอนเก็บเงิน</span></div>
+  ${(()=>{const q=String(s.ppQr||''),I=q?emvInfo(q):null;return `<div class="ppqbox${q?' on':''}"><div class="ppqh"><b>📷 QR ร้านค้าจากธนาคาร</b><small>${q?'ใช้ QR นี้แทนเบอร์พร้อมเพย์ทุกร้าน · ระบบใส่ยอดเงินให้เอง':'แนบรูป QR ร้าน (แคปจากแอปธนาคาร / แม่มณี / K SHOP) ระบบอ่านแล้ววาดใหม่ใส่การ์ด QR ของทุกร้าน'}</small></div>
+   ${q?`<div class="ppqv"><div class="ppqimg">${qrSvg(emvAmt(q,0))}</div><div class="grow"><div class="kv"><span>ประเภท</span><b>${esc(I?I.kind:'QR')}</b></div>${I&&I.acc?`<div class="kv"><span>บัญชี / รหัส</span><b>${esc(I.acc)}</b></div>`:''}${I&&I.name?`<div class="kv"><span>ชื่อร้าน</span><b>${esc(I.name)}</b></div>`:''}<div class="kv"><span>ใส่ยอดเงินอัตโนมัติ</span><b style="color:#16a34a">✓ ได้</b></div></div></div>`:''}
+   <div class="inrow" style="gap:8px;margin-top:8px"><label class="btn pri" style="cursor:pointer">📷 ${q?'เปลี่ยนรูป QR':'แนบรูป QR ร้าน'}<input type="file" accept="image/*" id="ppQrFile" hidden></label>${q?'<button class="btn danger" data-act="ppQrDel" data-confirm="1" type="button">🗑 เลิกใช้ QR นี้</button>':''}</div>
+   <p class="help" id="ppQrMsg" style="margin:6px 0 0"></p></div>`})()}</div>
   <div class="field"><label for="cPPN">ชื่อบัญชีพร้อมเพย์ (โชว์ในการ์ด QR ให้ลูกค้าเห็นตอนโอน)</label><input id="cPPN" maxlength="50" value="${esc(s.ppName||'')}" placeholder="เช่น นายสมชาย ใจดี"></div>
   <div class="card"><h3>เบอร์โทรร้าน</h3><div class="field"><label for="cPhone">เบอร์โทรร้าน</label><input id="cPhone" inputmode="tel" value="${esc(s.phone||'')}"></div><p class="help" style="margin:0">ใช้ทุกร้าน: ใบเสร็จ · หน้าสั่งอาหาร · ปุ่มโทรหาร้าน</p></div>
   <p class="help" style="margin:0">พร้อมเพย์ ชื่อบัญชี และเบอร์โทร ใช้ร่วมกันทั้ง 3 ร้าน (เนื้อล้วนๆ · ข้าวมันไก่ · ล้านฅนเมียง) · บันทึกแล้วอัปเดตให้ทุกร้านทันที</p>
@@ -3581,9 +3593,9 @@ function sheetQr(){const s=S.settings,n=Math.max(1,Math.min(60,+s.tables||10));
    <div class="field"><label>ลิงก์โต๊ะ 1 (ไว้ทดสอบ)</label><a href="${esc(tableUrl(1,s.qrKey))}" target="_blank" rel="noopener" style="overflow-wrap:anywhere;color:var(--jade)">${esc(tableUrl(1,s.qrKey))}</a></div>
    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px">${cards.join('')}</div></div>
    <div class="sh-foot"><button class="btn danger" data-act="qrRotate" data-confirm="1" type="button">เปลี่ยนรหัส QR</button><button class="btn pri wide" data-act="qrPrint" type="button">พิมพ์ QR ทั้งหมด</button></div>`;}
-async function syncShared(d){const patch={promptpay:d.promptpay||'',ppName:d.ppName||'',phone:d.phone||''};for(const id of ['po','kn']){const ref=S.db.collection('config').doc(id);try{await ref.update(patch)}catch(e){try{await ref.set(patch)}catch(_){}}}
+async function syncShared(d){const patch={promptpay:d.promptpay||'',ppName:d.ppName||'',phone:d.phone||'',ppQr:d.ppQr||''};for(const id of ['po','kn']){const ref=S.db.collection('config').doc(id);try{await ref.update(patch)}catch(e){try{await ref.set(patch)}catch(_){}}}
   S.po=S.po?{...S.po,...patch}:S.po;S.kn={...(S.kn||{}),...patch}}
-async function saveSettings(){const pp=val('cPP').replace(/\D/g,'');if(pp&&!ppValid(pp))return toast('พร้อมเพย์ต้องเป็นเบอร์ 10 หลัก หรือเลข 13 หลัก','bad');
+async function saveSettings(){const pp=val('cPP').replace(/\D/g,'');if(pp&&![10,13,15].includes(pp.length))return toast('พร้อมเพย์ต้องเป็นเบอร์ 10 หลัก หรือเลข 13 หลัก','bad');
   const split=v=>v.split(/[,，]/).map(x=>x.trim()).filter(Boolean);
   const data={...S.settings,shopName:val('cName')||'NueaLwoan',tables:Math.max(1,Math.min(60,Math.round(nval('cTables'))||10)),extraPrice:nval('cExtra'),promptpay:pp,ppName:val('cPPN').trim().slice(0,50),cats:split(val('cCats')),expCats:S.settings.expCats||DEFAULTS.expCats,qrKey:S.settings.qrKey||newQrKey(),
     logo:rcLogoVal('rcLogo',S.settings.rcLogo||S.settings.logo),address:val('cAddr'),phone:val('cPhone'),taxId:val('cTax'),receiptFooter:val('cFoot'),rcName:val('rcName'),rcNameEn:val('rcNameEn'),rcTag:val('rcTag'),rcFb:val('rcFb'),rcFbUrl:val('rcFbUrl'),rcMap:val('rcMap'),rcMapUrl:val('rcMapUrl'),rcThanks2:val('rcThanks2'),rcLogo:rcLogoVal('rcLogo',S.settings.rcLogo||S.settings.logo),paper:+val('cPaper')||80,
@@ -3710,8 +3722,8 @@ const ACT={
   menuLay:d=>{S.menuLay=d.v==='grid'?'grid':'list';try{localStorage.setItem('nl_menulay',S.menuLay)}catch(e){}render()},
   optBulk:()=>can('menu_edit')?openSheet({type:'optBulk'}):deny(),
   obCat:d=>{const sh=S.sheet,ms=S.menu.filter(m=>(m.cat||'ไม่มีหมวด')===d.v),on=!ms.every(m=>sh.pick[m.id]);ms.forEach(m=>sh.pick[m.id]=on);sheetOptBulk()},
-  menuToggle:async(d,b,e)=>{if(e)e.stopPropagation();if(!can('menu_edit')&&!can('menu_toggle'))return deny();const m=S.menu.find(x=>x.id===d.id);if(!m)return;const on=m.active===false;
-    if(await write('menu/'+m.id,r=>r.update({active:on}))){m.active=on;render();toast(on?'เปิดขาย "'+m.name+'" แล้ว':'"'+m.name+'" ขึ้นตรา หมดแล้ว')}},
+  menuToggle:async(d,b,e)=>{if(e)e.stopPropagation();if(!can('menu_edit')&&!can('menu_toggle'))return deny();const m=S.menu.find(x=>x.id===d.id);if(!m)return;const on=m.active===false||!!m.hidden;
+    if(await write('menu/'+m.id,r=>r.update(on?{active:true,hidden:false}:{active:false}))){m.active=on;if(on)m.hidden=false;render();toast(on?'เปิดขาย "'+m.name+'" แล้ว':'"'+m.name+'" ขึ้นตรา หมดแล้ว')}},
   imgv:(d,b,e)=>{if(e)e.stopPropagation();viewImg(d.src,d.cap)},
   obSave:optBulkSave,
   catOpen:()=>{if(S.role!=='owner'&&!(isPo()&&poAdmin()))return deny();openSheet({type:'cats',back:S.sheet&&S.sheet.type==='optBulk'?{...S.sheet}:null})},
@@ -4015,7 +4027,7 @@ const knToday=()=>(S.knSales||[]).filter(o=>+o.at>=sod());
 const knSold=mid=>knToday().filter(knLive).reduce((a,o)=>a+(o.items||[]).filter(l=>l.menuId===mid).reduce((b,l)=>b+(+l.qty||0),0),0);
 const knWaiting=()=>knToday().filter(o=>o.status!=='void'&&['wait','pay'].includes(o.q||'wait'));
 const knCartTot=()=>S.knCart.reduce((a,l)=>a+((+l.price||0)+(+l.extra||0))*l.qty,0);
-const knPP=()=>String(knCfg().promptpay||S.settings.promptpay||'').replace(/\D/g,'');
+const knPP=()=>String(knCfg().promptpay||S.settings.promptpay||'').replace(/\D/g,'')||(ppQr()?'QR':'');
 function knAdd(m,sel){const extra=(sel.opts||[]).reduce((a,o)=>a+(+o.p||0),0),key=m.id+'|'+(sel.opts||[]).map(o=>o.cid).join(',')+'|'+(sel.note||'');
   const ex=S.knCart.find(l=>l.key===key);if(ex)ex.qty+=sel.qty||1;else S.knCart.push({key,menuId:m.id,name:m.name,price:+m.price||0,extra,opts:sel.opts||[],note:sel.note||'',qty:sel.qty||1,cost:+m.cost||0});render()}
 /* ======================= ⚡ ขายด่วน (ล้านฅนเมียง) — แตะนับยอด แล้วสรุปบันทึกทีเดียว ======================= */
@@ -4971,6 +4983,18 @@ Object.assign(ACT,{
     if(SH==='kn'){S.knSales=[{id:ref.id,...doc},...(S.knSales||[]).filter(x=>x.id!==ref.id)];knStockCut(items,1)}
     else{S.today=[...(S.today||[]).filter(o=>o.id!==ref.id),{id:ref.id,...doc}];deductStock(items,S.nMenu);if(typeof consignSell==='function')consignSell(items);if(S.report)S.report.data=null}
     const TH=OV?null:s.then;closeSheet();if(OV){KF.over=null;KF.sub=null;KF.oldKey=null;kfListen();kfOldScan();toast('✅ บันทึกยอดวันที่ '+dshort(Date.parse(kfDayOf(OV)+'T12:00:00'))+' แล้ว')}render();if(TH)setTimeout(()=>{if(TH==='kn')openSheet({type:cashCur('kn')?'cashClose':'cashOpen'});else{KF.skip=1;Promise.resolve(ACT.shopSession()).finally(()=>{KF.skip=0})}},350);toast(`✅ บันทึกยอดขายด่วน ${baht(tot)} แล้ว · ตัดสต็อกให้แล้ว`)}});
+async function ppQrRead(file){const msg=t=>{const e=$('#ppQrMsg');if(e)e.innerHTML=t};msg('⏳ กำลังอ่าน QR…');
+  try{const img=await new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=u});let text='';
+    if('BarcodeDetector' in window){try{const r=await new BarcodeDetector({formats:['qr_code']}).detect(img);if(r&&r[0])text=r[0].rawValue}catch(e){}}
+    if(!text){if(!window.jsQR)await loadScript('https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js');for(const sc of [1,.6,1.6,.35]){const w=Math.round(img.naturalWidth*sc),h=Math.round(img.naturalHeight*sc);if(w<60||w>4000)continue;const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);const r=jsQR(x.getImageData(0,0,w,h).data,w,h,{inversionAttempts:'attemptBoth'});if(r&&r.data){text=r.data;break}}}
+    if(!text)return msg('<span style="color:var(--chili)">❌ อ่าน QR ไม่ได้ · ลองแคปหน้าจอให้เห็น QR ชัดๆ เต็มกรอบ แล้วแนบใหม่</span>');
+    const I=emvInfo(text);if(!I)return msg('<span style="color:var(--chili)">❌ QR นี้ไม่ใช่ QR รับเงินมาตรฐานไทย (Thai QR) · ใช้ไม่ได้</span>');
+    if(!I.th)msg('⚠️ QR นี้ไม่ได้ระบุประเทศไทย ตรวจสอบก่อนใช้');
+    if(!confirm(`ใช้ QR นี้รับเงินทุกร้าน?\n\nประเภท: ${I.kind}${I.acc?'\nบัญชี/รหัส: '+I.acc:''}${I.name?'\nชื่อร้าน: '+I.name:''}\n\nแนะนำ: ทดลองสแกนโอน 1 บาทก่อนใช้จริง`))return msg('');
+    const q=String(text).trim(),ok=await write('config/settings',r=>r.update({ppQr:q}));if(!ok)return;S.settings={...S.settings,ppQr:q};await syncShared(S.settings);toast('✅ ใช้ QR ร้านค้าแล้ว · ลองสแกนโอน 1 บาททดสอบ');renderSheet()}
+  catch(e){msg('<span style="color:var(--chili)">❌ เปิดรูปไม่ได้</span>')}}
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='ppQrFile'&&e.target.files&&e.target.files[0]){if(S.role!=='owner')return deny();ppQrRead(e.target.files[0]);e.target.value=''}});
+Object.assign(ACT,{ppQrDel:async()=>{if(S.role!=='owner')return deny();const ok=await write('config/settings',r=>r.update({ppQr:''}));if(!ok)return;S.settings={...S.settings,ppQr:''};await syncShared(S.settings);toast('เลิกใช้ QR ร้านค้าแล้ว · กลับไปใช้เบอร์พร้อมเพย์');renderSheet()}});
 Object.assign(ACT,{kfOldOpen:async d=>{const id=d.id;try{const x=await S.db.doc('kn_tally/'+id).get();const v=x&&x.exists?x.data():null;if(!v)return toast('ไม่พบยอด','bad');KF.over=id;S.knT={id,...v};KF.sub=null;openSheet({type:'knFast'});kfListen()}catch(e){toast(errMsg(e),'bad')}}});
 Object.assign(ACT,{procOpen:()=>{if(!wdOK())return deny();procLoad(true);openSheet({type:'stProc'})},procSave:()=>procSave(),procUndo:d=>procUndo(d.id),lotOpen:()=>{if(!wdOK())return deny();procLoad(true);openSheet({type:'stLot'})},
   lotCount:async()=>{const s=S.sheet;if(!s||!s.from||!s.to)return;let a=Date.parse(s.from+'T00:00:00'),b=Date.parse(s.to+'T00:00:00')+DAY;if(a>=b)[a,b]=[b-DAY,a+DAY];const bt=$('[data-act=lotCount]');if(bt){bt.disabled=true;bt.textContent='กำลังนับ…'}s.cnt=await lotCount(s.mids||[],a,b);sheetStLot()},lotSave:()=>lotSave()});

@@ -484,7 +484,11 @@ function optPick(m,cfg){cfg=cfg||{};const G=optGroups(m);const pick={};G.forEach
 const hm=t=>new Date(t).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
 const r2=n=>Math.round((+n||0)*100)/100;
 function crc16(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021):(c<<1);c&=0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
-function ppPayload(id,amount){
+/* QR ร้านค้า (แนบรูปจากธนาคาร) → ใส่ยอดเงินให้อัตโนมัติ */
+window.PPQR=window.PPQR||'';
+function emvTlv(s){const o=[];let i=0;s=String(s||'');while(i+4<=s.length){const t=s.slice(i,i+2),l=parseInt(s.slice(i+2,i+4),10);if(isNaN(l)||i+4+l>s.length)return null;o.push([t,s.slice(i+4,i+4+l)]);i+=4+l}return i===s.length&&o.length?o:null}
+function emvAmt(p,amount){const T=emvTlv(p);if(!T)return p;const f=(k,v)=>k+String(v.length).padStart(2,'0')+v;const o=T.filter(([t])=>t!=='63'&&t!=='54').map(([t,v])=>t==='01'?[t,amount>0?'12':'11']:[t,v]);if(amount>0){const k=o.findIndex(([t])=>+t>54);o.splice(k<0?o.length:k,0,['54',(+amount).toFixed(2)])}const s=o.map(([t,v])=>f(t,v)).join('')+'6304';return s+crc16(s)}
+function ppPayload(id,amount){if(window.PPQR)return emvAmt(window.PPQR,amount);
   let t=String(id||'').replace(/\D/g,''),tag;
   if(t.length===15)tag='03';else if(t.length>=13){tag='02';t=t.slice(0,13)}else{tag='01';t=('0000000000000'+t.replace(/^0/,'66')).slice(-13)}
   const f=(k,v)=>k+String(v.length).padStart(2,'0')+v;
@@ -596,7 +600,7 @@ async function start(){
   const cfg=window.APP_CONFIG||{};
   if(!window.supabase||!cfg.SUPABASE_URL||!cfg.SUPABASE_KEY)return fail('ระบบยังไม่พร้อม','ติดต่อร้านได้เลย');
   const STAFF=P.get('staff')==='1';
-  sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_KEY,{auth:STAFF?{persistSession:true,autoRefreshToken:true}:{persistSession:false}});
+  sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_KEY,{auth:STAFF?{persistSession:true,autoRefreshToken:true}:{persistSession:false}});sb.rpc('public_pp_qr',{p_shop:'po'}).then(r=>{if(r&&r.data){window.PPQR=String(r.data);try{window.dispatchEvent(new Event('ppqr'))}catch(e){}}},()=>{});
   if(STAFF){try{const {data}=await sb.rpc('my_role');if(['owner','chef'].includes(data))S.staff=data}catch(e){}}
   const ok=await loadShop(true);if(!ok)return;loadMy();
   if(!o0()&&S.cfg&&S.cfg.state&&S.cfg.state.reason==='after'&&!S.staff){S.view='board';if(!S.bq){const me=lsGet(ME_KEY,{})||{};if(me.phone)S.bq=me.phone}loadBoard();loadMy()}
@@ -613,7 +617,7 @@ const ppPoster=(pp,amt,o={})=>`<div class="ppc" style="--pc-bg:url(${o.bg});--pc
   <div class="ppc-l${o.htop?' top':''}">${o.sign?`<img class="ppc-sign" src="${o.sign}" alt="">`:''}</div>
   <div class="ppc-r"><div class="ppc-qr"><div class="ppc-qh"><i>🏛️</i>QR CODE</div>${qrSvg(ppPayload(pp,amt))}<div class="ppc-amt">ยอดโอน <b>${baht(amt)}</b></div></div>
   ${o.name?`<div class="ppc-pill"><div><span>ชื่อบัญชี</span><b>${esc(o.name)}</b></div></div>`:''}
-  <div class="ppc-pill"><div><span>พร้อมเพย์</span><b>${pcFmt(pp)}</b></div><button type="button" class="ppc-cpy" data-pcp="${String(pp).replace(/\D/g,'')}" aria-label="คัดลอกเลขพร้อมเพย์">📋</button></div>
+  ${String(pp).replace(/\D/g,'').length>=10?`<div class="ppc-pill"><div><span>พร้อมเพย์</span><b>${pcFmt(pp)}</b></div><button type="button" class="ppc-cpy" data-pcp="${String(pp).replace(/\D/g,'')}" aria-label="คัดลอกเลขพร้อมเพย์">📋</button></div>`:''}
   <p class="ppc-ft">${o.foot||'โอนเรียบร้อยแล้ว<br>กรุณาแนบสลิป ขอบคุณค่ะ'}</p></div></div></div>`;
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-pcp]');if(!b)return;e.preventDefault();e.stopPropagation();const t=b.dataset.pcp;let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(_){try{const x=document.createElement('textarea');x.value=t;x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();ok=document.execCommand('copy');x.remove()}catch(__){}}
   if(ok){b.textContent='✓';b.classList.add('ok');setTimeout(()=>{b.textContent='📋';b.classList.remove('ok')},1800)}},true);
@@ -736,7 +740,7 @@ function render(){
     if(!S.point)S.point=pts.some(p=>p.id===me.point)?me.point:(pts[0]&&pts[0].id);
     if(!S.pay)S.pay=c.payBefore?(me.pay==='after'&&c.payAfter?'after':'before'):'after';
     const rows=Object.entries(S.cart).map(([k,e])=>{const m=S.menu.find(x=>x.id===e.menuId);return m?`<div class="row">${m.img?`<div class="mini"><img src="${esc(m.img)}" alt=""></div>`:''}<div class="g">${esc(m.name)}${optLine(e)}${e.note?`<div class="who">${esc(e.note)}</div>`:''}</div><div class="stepper"><button data-a="qty" data-k="${esc(k)}" data-d="-1" type="button" aria-label="ลด">−</button><span>${e.qty}</span><button data-a="qty" data-k="${esc(k)}" data-d="1" type="button" aria-label="เพิ่ม">+</button></div><div class="r" style="min-width:60px;text-align:right">${baht(eUnit(e)*e.qty)}</div></div>`:''}).join('');
-    const pp=String(c.promptpay||'').replace(/\D/g,'');
+    const pp=(String(c.promptpay||'').replace(/\D/g,'')||(window.PPQR?'QR':''));
     h=`<h2>สรุปออร์เดอร์</h2>
     ${(()=>{const ex=myOrders().find(x=>x.d===st.deliverDate);return ex?`<div class="notice">➕ คุณมีออร์เดอร์รอบนี้แล้ว (${esc(ex.no||'')}) · สั่งด้วยเบอร์เดิม รายการจะรวมเข้าออร์เดอร์เดิมและสรุปยอดใหม่ให้</div>`:''})()}
     <div class="pobar on"><b>ได้รับ${esc((thDate(st.deliverDate)+tmW(st.deliverDate)))}</b><span>สั่งได้ถึง ${esc(closeTxt(st))}</span></div>
@@ -765,7 +769,7 @@ function render(){
     const o=S.order;
     if(!o)h='<div class="msg"><p class="muted">กำลังโหลดออร์เดอร์…</p></div>';
     else if(o.err)h=`<div class="msg"><h2>${esc(o.err)}</h2></div>`;
-    else{const cx=o.status==='cancelled',idx=STEPS.findIndex(s=>s[0]===o.status),pp=String(o.promptpay||'').replace(/\D/g,'');
+    else{const cx=o.status==='cancelled',idx=STEPS.findIndex(s=>s[0]===o.status),pp=(String(o.promptpay||'').replace(/\D/g,'')||(window.PPQR?'QR':''));
       const pay=o.payStatus==='paid'?'<span class="pill ok">ชำระแล้ว ✓</span>':o.payStatus==='slip'?'<span class="pill warn">⏳ รอตรวจสอบยอดชำระ</span>':o.slipBad?'<span class="pill bad">❌ สลิปไม่ถูกต้อง</span>'
         :o.pay==='after'?'<span class="pill warn">ชำระเงินตอนรับของ</span>':'<span class="pill bad">ยังไม่ได้โอน</span>';
       h=`${S.justSent?`<div class="msg" style="padding:12px 8px 0"><h2>${S.justMerged?'เพิ่มรายการในออร์เดอร์เดิมแล้ว':'สั่งเรียบร้อย ขอบคุณครับ'}</h2>${S.justMerged?`<p class="muted" style="margin:0">รวมเป็นออร์เดอร์เดียว ยอดสรุปใหม่ด้านล่าง · ${poDue(o)>0?'โอนเพิ่ม '+baht(poDue(o))+' แล้วแนบสลิปเพิ่มได้':''}</p>`:''}<p class="muted" style="margin:0">บันทึกหน้านี้ไว้ หรือกลับมาดูได้ที่ "ออร์เดอร์ของฉัน"</p></div>`:''}

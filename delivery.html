@@ -298,11 +298,15 @@ const ppPoster=(pp,amt,o={})=>`<div class="ppc" style="--pc-bg:url(${o.bg});--pc
   <div class="ppc-l${o.htop?' top':''}">${o.sign?`<img class="ppc-sign" src="${o.sign}" alt="">`:''}</div>
   <div class="ppc-r"><div class="ppc-qr"><div class="ppc-qh"><i>🏛️</i>QR CODE</div>${qrSvg(ppPayload(pp,amt))}<div class="ppc-amt">ยอดโอน <b>${baht(amt)}</b></div></div>
   ${o.name?`<div class="ppc-pill"><div><span>ชื่อบัญชี</span><b>${esc(o.name)}</b></div></div>`:''}
-  <div class="ppc-pill"><div><span>พร้อมเพย์</span><b>${pcFmt(pp)}</b></div><button type="button" class="ppc-cpy" data-pcp="${String(pp).replace(/\D/g,'')}" aria-label="คัดลอกเลขพร้อมเพย์">📋</button></div>
+  ${String(pp).replace(/\D/g,'').length>=10?`<div class="ppc-pill"><div><span>พร้อมเพย์</span><b>${pcFmt(pp)}</b></div><button type="button" class="ppc-cpy" data-pcp="${String(pp).replace(/\D/g,'')}" aria-label="คัดลอกเลขพร้อมเพย์">📋</button></div>`:''}
   <p class="ppc-ft">${o.foot||'โอนเรียบร้อยแล้ว<br>กรุณาแนบสลิป ขอบคุณค่ะ'}</p></div></div></div>`;
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-pcp]');if(!b)return;e.preventDefault();e.stopPropagation();const t=b.dataset.pcp;let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(_){try{const x=document.createElement('textarea');x.value=t;x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();ok=document.execCommand('copy');x.remove()}catch(__){}}
   if(ok){b.textContent='✓';b.classList.add('ok');setTimeout(()=>{b.textContent='📋';b.classList.remove('ok')},1800)}},true);
-function ppPayload(id,amount){let t=String(id||'').replace(/\D/g,''),tag;if(t.length===15)tag='03';else if(t.length>=13){tag='02';t=t.slice(0,13)}else{tag='01';t=('0000000000000'+t.replace(/^0/,'66')).slice(-13)}
+/* QR ร้านค้า (แนบรูปจากธนาคาร) → ใส่ยอดเงินให้อัตโนมัติ */
+window.PPQR=window.PPQR||'';
+function emvTlv(s){const o=[];let i=0;s=String(s||'');while(i+4<=s.length){const t=s.slice(i,i+2),l=parseInt(s.slice(i+2,i+4),10);if(isNaN(l)||i+4+l>s.length)return null;o.push([t,s.slice(i+4,i+4+l)]);i+=4+l}return i===s.length&&o.length?o:null}
+function emvAmt(p,amount){const T=emvTlv(p);if(!T)return p;const f=(k,v)=>k+String(v.length).padStart(2,'0')+v;const o=T.filter(([t])=>t!=='63'&&t!=='54').map(([t,v])=>t==='01'?[t,amount>0?'12':'11']:[t,v]);if(amount>0){const k=o.findIndex(([t])=>+t>54);o.splice(k<0?o.length:k,0,['54',(+amount).toFixed(2)])}const s=o.map(([t,v])=>f(t,v)).join('')+'6304';return s+crc16(s)}
+function ppPayload(id,amount){if(window.PPQR)return emvAmt(window.PPQR,amount);let t=String(id||'').replace(/\D/g,''),tag;if(t.length===15)tag='03';else if(t.length>=13){tag='02';t=t.slice(0,13)}else{tag='01';t=('0000000000000'+t.replace(/^0/,'66')).slice(-13)}
   const f=(k,v)=>k+String(v.length).padStart(2,'0')+v;let p=f('00','01')+f('01',amount>0?'12':'11')+f('29',f('00','A000000677010111')+f(tag,t))+f('58','TH')+f('53','764');if(amount>0)p+=f('54',amount.toFixed(2));p+='6304';return p+crc16(p)}
 function qrSvg(text){try{const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(e){return ''}}
 
@@ -334,7 +338,7 @@ const statusUrl=(id,tok)=>{const u=new URL(location.href);return u.origin+u.path
 function fail(t,s){$('#view').innerHTML=`<div class="card" style="text-align:center"><h2>${esc(t)}</h2><p class="muted" style="margin:0">${esc(s||'')}</p></div>`;$('#foot').hidden=true}
 async function start(){const c=window.APP_CONFIG||{};
   if(!window.supabase||!c.SUPABASE_URL)return fail('ระบบยังไม่พร้อม','ลองใหม่อีกครั้งในอีกสักครู่');
-  SB=window.supabase.createClient(c.SUPABASE_URL,c.SUPABASE_KEY,{auth:{persistSession:false}});SB.rpc('public_pp_name').then(r=>{if(r&&r.data)window.PPN=r.data},()=>{});
+  SB=window.supabase.createClient(c.SUPABASE_URL,c.SUPABASE_KEY,{auth:{persistSession:false}});SB.rpc('public_pp_qr',{p_shop:'noodle'}).then(r=>{if(r&&r.data){window.PPQR=String(r.data);try{window.dispatchEvent(new Event('ppqr'))}catch(e){}}},()=>{});SB.rpc('public_pp_name').then(r=>{if(r&&r.data)window.PPN=r.data},()=>{});
   if(S.id&&S.tok){S.view='status';render();await loadStatus(true);loadPub();return}
   await loadPub(true)}
 async function loadPub(first){const {data,error}=await SB.rpc('dl_public');
@@ -601,7 +605,7 @@ function pop(em,title,msg){const o=document.getElementById('srvPop');if(o)o.remo
   el.innerHTML=`<div class="sc"><div class="em">${em}</div><h2>${esc(title)}</h2>${msg?`<p>${esc(msg)}</p>`:''}<button class="btn pri" type="button" style="margin-top:8px">รับทราบ</button></div>`;
   el.addEventListener('click',e=>{if(e.target===el||e.target.closest('button'))el.remove()});document.body.appendChild(el)}
 function renderStatus(){const d=S.st,v=$('#view');$('#footIn').innerHTML='';$('#foot').hidden=true;if(!d){v.innerHTML='<div class="card"><p class="muted" style="margin:0">กำลังโหลดสถานะ…</p></div>';return}
-  const stg=stageOf(d),k=d.kitchen||{},dv=d.dlv||{},amt=+d.amount||+d.total||0,pp=String(d.promptpay||'').replace(/\D/g,''),now=+d.now||Date.now();
+  const stg=stageOf(d),k=d.kitchen||{},dv=d.dlv||{},amt=+d.amount||+d.total||0,pp=(String(d.promptpay||'').replace(/\D/g,'')||(window.PPQR?'QR':'')),now=+d.now||Date.now();
   const si=STEPI[stg]??0,bad=['rejected','cancelled','dlvcancel'].includes(stg);
   const steps=['สั่งแล้ว','ร้านรับ','ชำระเงิน','ทำอาหาร','กำลังส่ง','ส่งสำเร็จ'].map((t,i)=>`<div class="${i<si||stg==='done'?'on':i===si&&!bad?'on cur':''}"><i></i>${t}</div>`).join('');
   const sc={new:['⏳','<span class="pulse"></span>รอร้านยืนยันออร์เดอร์','ร้านจะกดรับและแจ้งยอดให้โอน · ปกติไม่เกิน 5 นาที'],
