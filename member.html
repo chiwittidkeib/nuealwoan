@@ -81,19 +81,50 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]){padding-top:max(8
 
 .pdpa-note{margin:8px 0 0;font-size:12px;line-height:1.5;color:#7a6a5a;opacity:.9}
 .pdpa-ck{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.5;margin:6px 0 10px;text-align:left}.pdpa-ck input{width:18px;height:18px;flex:none;margin-top:2px}
+.stp{display:flex;gap:6px}.stp i{flex:1;height:5px;border-radius:9px;background:#eadfce}.stp i.on{background:linear-gradient(90deg,var(--gold),var(--brown))}
+.rdp{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--brown)}.rbar{flex:1;height:6px;border-radius:9px;background:#efe4d4;overflow:hidden}.rbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#14b8a6,var(--gold));transition:width .2s}
+.pdoc{margin-top:6px;max-height:min(48vh,360px);overflow-y:auto;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;font-size:13.5px;line-height:1.65;-webkit-overflow-scrolling:touch}
+.pdoc h4{margin:8px 0 2px;font-family:Kanit,sans-serif;color:var(--brown);font-size:14.5px}.pdoc h4:first-child{margin-top:0}.pdoc p{margin:0}
+.skip{display:block;text-align:center;color:var(--muted);font-size:14px;margin-top:4px}
+.pdpa-ck{font-weight:400!important;color:var(--ink)!important}
 </style>
 </head>
 <body>
 <form class="card" id="f" novalidate>
   <img class="logo" src="images/logo-nl-t.png?v=20261016b" alt="">
   <h1>สมัครสมาชิก<br>สะสมแต้ม</h1>
-  <div class="perk" id="perk">สมัครฟรี · ซื้อครบทุก <b id="per">50</b> บาท ได้ 1 แต้ม · ใช้แต้มแทนเงินสดได้<br><small>แต้มเริ่มสะสมในการซื้อครั้งถัดไป (ไม่นับย้อนหลัง)</small></div>
-  <div><label for="ph">เบอร์โทรศัพท์</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" maxlength="12" placeholder="08x-xxx-xxxx" required></div>
-  <div><label for="nm">ชื่อเล่น (ไม่บังคับ)</label><input id="nm" maxlength="40" autocomplete="nickname" placeholder="กรุณากรอกชื่อลูกค้า"></div>
-  <p class="err" id="err" role="alert"></p>
-  <label class="pdpa-ck"><input type="checkbox" id="pdpaOk"> <span>ยินยอมให้ร้านเก็บเบอร์โทรและชื่อ เพื่อสะสมแต้มและแจ้งสิทธิพิเศษ · ขอลบข้อมูลได้ทุกเมื่อที่ร้าน</span></label>
-  <button type="submit" id="go">สมัครสมาชิก</button>
-  <p class="muted">ใช้เบอร์โทรเพื่อสะสมแต้มกับร้านเท่านั้น</p>
+  <div class="stp"><i class="on"></i><i id="st2"></i><i id="st3"></i></div>
+  <div id="s1">
+    <div class="perk" id="perk">สมัครฟรี · ซื้อครบทุก <b id="per">50</b> บาท ได้ 1 แต้ม · ใช้แต้มแทนเงินสดได้<br><small>แต้มเริ่มสะสมในการซื้อครั้งถัดไป (ไม่นับย้อนหลัง)</small></div>
+    <div style="margin-top:12px"><label for="ph">เบอร์โทรศัพท์</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" maxlength="12" placeholder="08x-xxx-xxxx" required></div>
+    <div style="margin-top:10px"><label for="nm">ชื่อเล่น (ไม่บังคับ)</label><input id="nm" maxlength="40" autocomplete="nickname" placeholder="กรุณากรอกชื่อลูกค้า"></div>
+    <button type="button" id="n1" style="width:100%;margin-top:12px">ถัดไป · อ่านประกาศความเป็นส่วนตัว ›</button>
+  </div>
+  <div id="s2" hidden>
+    <p class="muted" style="text-align:left;margin:0 0 6px">ขั้นที่ 2/3 · กรุณาอ่านให้จบก่อนกดยอมรับ</p>
+    <div class="rdp"><span>📖 อ่านแล้ว</span><div class="rbar"><i id="rbar"></i></div><b id="rpct">0%</b></div>
+    <div class="pdoc" id="pdoc">
+      <h4>1. ข้อมูลที่เราเก็บ</h4><p>เบอร์โทรศัพท์ ชื่อเล่น (ถ้าใส่) ประวัติการซื้อ แต้มสะสม และการแลกของรางวัล</p>
+      <h4>2. นำไปใช้เพื่อ</h4><p>สะสม/ใช้แต้ม แจ้งแต้มใกล้หมดอายุ และติดต่อเรื่องออร์เดอร์ (ฐานสัญญาสมาชิก) · แสดงชื่อแบบย่อในรีวิว และส่งโปรโมชัน <b>เฉพาะเมื่อคุณติ๊กยินยอม</b></p>
+      <h4>3. ใครได้รับข้อมูล</h4><p>เฉพาะร้าน (พนักงานเห็นเบอร์แบบย่อ ชื่อ-เบอร์เต็มเห็นได้เฉพาะเจ้าของร้าน) และผู้ให้บริการระบบ เช่น Supabase, LINE, Google ซึ่งอาจเก็บข้อมูลนอกประเทศไทย · <b>เราไม่ขายข้อมูลของคุณ</b></p>
+      <h4>4. เก็บนานแค่ไหน</h4><p>ตลอดที่เป็นสมาชิก และลบเมื่อคุณขอยกเลิก · ข้อมูลในบิลเก่าถูกปิดบังอัตโนมัติตามกำหนด</p>
+      <h4>5. สิทธิ์ของคุณ</h4><p>ขอดู ขอแก้ไข ขอลบข้อมูล ถอนความยินยอม หรือร้องเรียนต่อ สคส. ได้ทุกเมื่อ ผ่านหน้าประกาศความเป็นส่วนตัวหรือแจ้งพนักงาน</p>
+      <h4>6. ไม่บังคับ</h4><p>การสมัครสมาชิกเป็นทางเลือกของคุณ · ไม่สมัครก็สั่งอาหารและชำระเงินได้ตามปกติ ราคาเท่ากัน</p>
+      <p class="muted" style="text-align:left">อ่านฉบับเต็มได้ที่ <a href="privacy.html" target="_blank" rel="noopener">ประกาศความเป็นส่วนตัว</a></p>
+      <p id="pend" style="text-align:center;color:var(--brown);font-weight:600">— จบประกาศ —</p>
+    </div>
+    <button type="button" id="n2" disabled style="width:100%;margin-top:10px">🔒 อ่านให้จบก่อน</button>
+  </div>
+  <div id="s3" hidden>
+    <p class="muted" style="text-align:left;margin:0 0 6px">ขั้นที่ 3/3 · เลือกการยินยอม</p>
+    <label class="pdpa-ck"><input type="checkbox" id="c1"> <span><b style="color:var(--red)">จำเป็น</b> ฉันได้อ่านและรับทราบ <a href="privacy.html" target="_blank" rel="noopener">ประกาศความเป็นส่วนตัว</a> และยินยอมให้ร้านใช้เบอร์เพื่อสะสมแต้มและติดต่อเรื่องออร์เดอร์</span></label>
+    <label class="pdpa-ck"><input type="checkbox" id="c2"> <span><b style="color:#0f766e">ไม่บังคับ</b> แสดงชื่อแบบย่อ (เช่น ต*น) ในรีวิวของฉัน · ไม่ติ๊ก = "ลูกค้าทั่วไป"</span></label>
+    <label class="pdpa-ck"><input type="checkbox" id="c3"> <span><b style="color:#0f766e">ไม่บังคับ</b> รับข่าวสารและโปรโมชันทาง LINE / SMS · ยกเลิกได้ทุกเมื่อ</span></label>
+    <label class="pdpa-ck"><input type="checkbox" id="c4"> <span>ฉันอายุ 20 ปีขึ้นไป หรือได้รับความยินยอมจากผู้ปกครองแล้ว</span></label>
+    <p class="err" id="err" role="alert"></p>
+    <button type="submit" id="go" style="width:100%">⭐ สมัครสมาชิก</button>
+  </div>
+  <a class="skip" id="skip" href="#">ไม่สมัคร · ขอซื้ออย่างเดียว</a>
 </form>
 <div class="card ok" id="done" hidden>
   <h1 id="dt">🎉 สมัครสำเร็จ!</h1>
@@ -114,17 +145,29 @@ function cardHtml(m){const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;
 const $=s=>document.querySelector(s);
 const cfg=window.APP_CONFIG||{};let sb=null;{const per=+(new URLSearchParams(location.search).get('per')||0);if(per>0)$('#per').textContent=per;else $('#perk').innerHTML='สมัครฟรี · ซื้อครบตามยอดที่ร้านกำหนด ได้แต้มสะสม ใช้แทนเงินสดได้<br><small>แต้มเริ่มสะสมในการซื้อครั้งถัดไป (ไม่นับย้อนหลัง)</small>'}
 try{sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_KEY,{auth:{persistSession:false}})}catch(e){}
+const PV='2569-12';
+const show=n=>{['s1','s2','s3'].forEach((k,i)=>$('#'+k).hidden=i!==n-1);$('#st2').classList.toggle('on',n>=2);$('#st3').classList.toggle('on',n>=3);scrollTo(0,0)};
+let READ=false;
+$('#n1').onclick=()=>{const ph=$('#ph').value.replace(/\D/g,'');if(!/^0\d{8,9}$/.test(ph)){alert('เบอร์โทรไม่ถูกต้อง (ตัวเลข 9–10 หลัก ขึ้นต้นด้วย 0)');return}show(2);chkRead()};
+function chkRead(){const d=$('#pdoc'),max=Math.max(1,d.scrollHeight-d.clientHeight),pc=d.scrollHeight<=d.clientHeight+4?100:Math.min(100,Math.round(d.scrollTop/max*100));
+  $('#rbar').style.width=pc+'%';$('#rpct').textContent=pc+'%';if(pc>=97)READ=true;const b=$('#n2');b.disabled=!READ;b.textContent=READ?'✅ อ่านแล้ว · ถัดไป ›':'🔒 อ่านให้จบก่อน ('+pc+'%)'}
+$('#pdoc').addEventListener('scroll',chkRead,{passive:true});
+$('#n2').onclick=()=>{if(READ)show(3)};
+$('#skip').onclick=e=>{e.preventDefault();if(history.length>1)history.back();else location.href='delivery.html'};
 $('#f').addEventListener('submit',async e=>{e.preventDefault();const ph=$('#ph').value.replace(/\D/g,''),err=$('#err');
-  if(!/^0\d{8,9}$/.test(ph))return err.textContent='เบอร์โทรไม่ถูกต้อง (ตัวเลข 9–10 หลัก ขึ้นต้นด้วย 0)';
-  if(!$('#pdpaOk').checked)return err.textContent='กรุณากดยินยอมการเก็บข้อมูลก่อนสมัคร';
+  if(!/^0\d{8,9}$/.test(ph)){show(1);return}
+  if(!$('#c1').checked)return err.textContent='ติ๊กช่อง "จำเป็น" ก่อนสมัคร (หรือกด "ไม่สมัคร" ด้านล่าง)';
+  if(!$('#c4').checked)return err.textContent='กรุณายืนยันอายุ / ความยินยอมผู้ปกครอง';
   if(!sb)return err.textContent='ระบบยังไม่พร้อม ลองใหม่อีกครั้ง';
   err.textContent='';$('#go').disabled=true;$('#go').textContent='กำลังสมัคร…';
   try{const {data,error}=await sb.rpc('member_signup',{p_phone:ph,p_name:$('#nm').value.trim()});
     if(error){const m=String(error.message||'');err.textContent=/points_off/.test(m)?'ร้านปิดระบบสะสมแต้มอยู่':/busy/.test(m)?'มีคนสมัครพร้อมกันเยอะ ลองใหม่ในอีกสักครู่':/bad_phone/.test(m)?'เบอร์โทรไม่ถูกต้อง':'สมัครไม่สำเร็จ ลองอีกครั้ง';return}
+    try{await sb.rpc('consent_record',{p_phone:ph,p_p:{points:true,showName:$('#c2').checked,marketing:$('#c3').checked,adult:true},p_ver:PV,p_src:'member',p_read:READ})}catch(x){}
     $('#f').hidden=true;$('#done').hidden=false;$('#dph').textContent=data.phone;$('#dph').hidden=true;$('#dcard').innerHTML=cardHtml({phone:data.phone,name:$('#nm').value.trim(),points:data.exists?null:0});
-    if(data.exists){$('#dt').textContent='เป็นสมาชิกอยู่แล้ว';$('#dmsg').textContent='เบอร์นี้สมัครไว้แล้ว ใช้สะสมแต้มได้เลย บอกเบอร์กับพนักงานตอนชำระเงิน'}
+    if(data.exists){$('#dt').textContent='เป็นสมาชิกอยู่แล้ว';$('#dmsg').textContent='เบอร์นี้สมัครไว้แล้ว ใช้สะสมแต้มได้เลย บอกเบอร์กับพนักงานตอนชำระเงิน · อัปเดตการยินยอมให้แล้ว'}
     else $('#dmsg').innerHTML='แต้มจะเริ่มสะสมใน<b>การซื้อครั้งถัดไป</b><br>ครั้งหน้าบอกเบอร์นี้กับพนักงาน หรือใส่ในหน้าตรวจสอบยอด';
-  }catch(x){err.textContent='เชื่อมต่อไม่ได้ ลองอีกครั้ง'}finally{$('#go').disabled=false;$('#go').textContent='สมัครสมาชิก'}});
+  }catch(x){err.textContent='เชื่อมต่อไม่ได้ ลองอีกครั้ง'}finally{$('#go').disabled=false;$('#go').textContent='⭐ สมัครสมาชิก'}});
+{const p0=new URLSearchParams(location.search).get('p');if(p0&&/^0\d{8,9}$/.test(p0))$('#ph').value=p0}
 </script>
 </body>
 </html>

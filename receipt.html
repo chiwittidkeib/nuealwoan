@@ -82,7 +82,7 @@ tr.prow td.i{color:#c2410c;font-weight:600}
 .ov p{color:#fff;margin:0;text-align:center;font-weight:500}
 .ov button{min-height:46px;padding:0 22px;border-radius:12px;border:0;background:#fff;color:var(--brown);font:inherit;font-weight:600}
 @media (max-width:380px){.title .rno b{white-space:normal;word-break:break-all}.nm{font-size:38px}.en{font-size:20px}.title h1{font-size:24px}thead th{font-size:12px}table{font-size:12.5px}}
-@media print{body{background:#fff}.bar{display:none}.wrap{padding:0;max-width:none}.rc{box-shadow:none;border-radius:0}@page{margin:10mm}}
+@media print{.noprint{display:none!important}body{background:#fff}.bar{display:none}.wrap{padding:0;max-width:none}.rc{box-shadow:none;border-radius:0}@page{margin:10mm}}
 body.theme-po{--brown:#9e1020;--brown2:#b5121b;--gold:#d9a441;--red:#c8102e;--line:#f0dcc4}
 body.theme-po .en{color:#b5121b}
 body.theme-kn{--brown:#6b3e1f;--brown2:#8a5a2b;--gold:#c8792a;--red:#a0561c;--line:#ead7bd}body.theme-kn .en{color:#8a5a2b}body.theme-kn .logo{width:150px;border-radius:50%}
@@ -155,6 +155,7 @@ body.theme-kn .rc{background-image:url(images/rcbg-kn.jpg?v=2)}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="js/config.js"></script>
+<script src="js/shopinfo.js"></script>
 <script>
 "use strict";
 /* ---------- บัตรสมาชิก (ใช้ได้ทั้งร้านเนื้อล้วนๆ และข้าวมันไก่) ---------- */
@@ -226,7 +227,7 @@ function render(d){JOIN_PER=+(d.shop&&d.shop.pointsPer)||0;const s=d.shop,b=d.bi
    <div class="paid">ชำระโดย ${esc(METHOD[b.method]||b.method||'-')}${b.method==='cash'&&+b.received?` · รับ ${num(b.received)} · ทอน ${num(b.change)}`:''}</div>
    ${b.member?`<div class="pts">⭐ สมาชิก <b>${esc(b.member)}</b>${b.memberName?' · คุณ'+esc(b.memberName):''}<br>${+b.ptsEarned?`บิลนี้ได้ +${+b.ptsEarned} แต้ม · `:''}${+b.ptsUsed?`ใช้ ${+b.ptsUsed} แต้ม · `:''}แต้มสะสมล่าสุด <b>${b.ptsBalance!=null?+b.ptsBalance:'-'}</b> แต้ม${Array.isArray(b.rewards)&&b.rewards.length?`<br>🎁 แลกแต้ม: ${b.rewards.map(x=>esc(x.name)+' ('+(+x.pts)+' แต้ม)').join(', ')}`:''}${b.ptsExp&&+b.ptsExp.pts?`<br><span class="pexp">⚠️ ${+b.ptsExp.pts} แต้มจะหมดอายุ ${new Date(+b.ptsExp.at).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit',timeZone:'Asia/Bangkok'})}</span>`:''}</div>`
      :s.pointsOn&&s.theme!=='po'?`<div class="join"><img alt="QR สมัครสมาชิก" src="${joinQr()}"><div><b>ยังไม่เป็นสมาชิก?</b><span>สแกนสมัครสะสมแต้มฟรี ทุก ${+s.pointsPer||50} บาท ได้ 1 แต้ม</span><small>แต้มเริ่มสะสมในการซื้อครั้งถัดไป (ไม่นับย้อนหลังบิลนี้)</small><a href="${esc(joinUrl())}">สมัครเลย ›</a></div></div>`:''}
-   <div class="foot"><div class="ty">${esc(s.thanks)}</div>${s.thanks2?`<small>${esc(s.thanks2)}</small>`:''}<div class="hrt">♡</div></div></div>`;
+   <div class="foot"><div class="ty">${esc(s.thanks)}</div>${s.thanks2?`<small>${esc(s.thanks2)}</small>`:''}<div class="hrt">♡</div>${window.SI&&!EMBED?`<div class="noprint" data-html2canvas-ignore="true" style="margin-top:6px">${SI.btn()} <a class="sibtn" href="privacy.html?s=${SHOP}">🔒 ความเป็นส่วนตัว</a></div>`:''}</div></div>`;
   document.title='ใบเสร็จ '+(b.billNo||'')+' · '+s.name;{const bc=$('#bCard');bc.hidden=!b.member;bc.onclick=()=>showMemberCard({phone:b.member,name:b.memberName,points:b.ptsBalance,exp:b.ptsExp,note:+b.ptsEarned?`ได้รับ +${+b.ptsEarned} แต้มจากบิลนี้`:''})}$('#bar').hidden=EMBED;if(EMBED){document.body.classList.add('embed');try{parent.postMessage({rcH:document.documentElement.scrollHeight},'*')}catch(e){}}}
 async function start(){const cfg=window.APP_CONFIG||{};
   if(!RID||!TOK)return $('#view').innerHTML='<div class="msg"><h2>ไม่พบใบเสร็จ</h2>ลิงก์ไม่ครบ ขอลิงก์ใหม่จากพนักงาน</div>';
@@ -234,7 +235,7 @@ async function start(){const cfg=window.APP_CONFIG||{};
   const sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_KEY,{auth:{persistSession:false}});
   const {data,error}=await sb.rpc(SHOP==='po'?'public_po_receipt':SHOP==='kn'?'public_kn_receipt':'public_receipt',{p_id:RID,p_tok:TOK});
   if(error||!data)return $('#view').innerHTML='<div class="msg"><h2>ไม่พบใบเสร็จ</h2>ลิงก์อาจไม่ถูกต้อง หรือบิลถูกยกเลิก</div>';
-  render(data);if(SHOP!=='po'&&SHOP!=='kn'){sb.rpc('public_review_on').then(r=>{if(r&&r.data===true){const rb=document.getElementById('bRv');if(rb){rb.href='review.html?r='+encodeURIComponent(RID)+'&t='+encodeURIComponent(TOK);rb.hidden=false;document.body.classList.add('hasrv')}}},()=>{})}}
+  try{SI.shop(SHOP==='nl'?'noodle':SHOP)}catch(e){}render(data);if(SHOP!=='po'&&SHOP!=='kn'){sb.rpc('public_review_on').then(r=>{if(r&&r.data===true){const rb=document.getElementById('bRv');if(rb){rb.href='review.html?r='+encodeURIComponent(RID)+'&t='+encodeURIComponent(TOK);rb.hidden=false;document.body.classList.add('hasrv')}}},()=>{})}}
 const loadScript=src=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
 async function saveImg(){const b=$('#bImg');b.disabled=true;b.textContent='กำลังสร้างรูป…';
   try{if(!window.html2canvas)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');

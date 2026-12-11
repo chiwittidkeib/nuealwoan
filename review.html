@@ -169,7 +169,7 @@ details.card summary:after{content:' ▸';color:var(--mut)}details[open].card su
 </head>
 <body>
 <div class="wrap" id="view"><div class="msg">กำลังโหลด…</div></div>
-<div class="bar" id="bar" hidden><button type="button" class="send" id="send" disabled>ส่งรีวิว</button></div>
+<p style="text-align:center;margin:0 0 110px;font-size:12px"><a href="privacy.html" id="pvLink" style="color:#b9a993">🔒 ประกาศความเป็นส่วนตัว</a></p><div class="bar" id="bar" hidden><button type="button" class="send" id="send" disabled>ส่งรีวิว</button></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js"></script>
 <script src="js/config.js"></script>
 <script>
@@ -179,7 +179,7 @@ const Q=new URLSearchParams(location.search),SHOP=['po','kn'].includes(Q.get('s'
 document.body.classList.add(SHOP);
 const LOGO={noodle:'images/logo-nl-t.png',po:'images/logo-po-t.png',kn:'images/logo-kn.png'}[SHOP];
 const LAB=['','แย่มาก','พอใช้','ดี','ดีมาก','ยอดเยี่ยม!'],OV='ภาพรวม';const TOP=()=>(D.topics||[]).filter(t=>t!==OV);
-let D=null,SB=null;const R={sc:{},it:{},ch:new Set(),cm:'',ph:'',nm:'',ok:false,pick:new Set(),img:[]};
+let D=null,SB=null;const PV='2569-12';const R={pub:false,sc:{},it:{},ch:new Set(),cm:'',ph:'',nm:'',ok:false,pick:new Set(),img:[]};
 function showMemberCard(m){const o=document.getElementById('mCardOv');if(o)o.remove();if(!m)return;
   const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const pts=(+m.points||0).toLocaleString('th-TH');
@@ -213,7 +213,8 @@ function render(){const it=D.mode==='g'?(D.menus||[]).filter(x=>R.pick.has(x.n))
    ${D.pointsOn?`<div class="card"><h2>⭐ สะสมแต้ม <small>ไม่ใส่ก็ได้ ไม่บังคับ</small></h2>${D.member?`<div class="memok">✅ บิลนี้เป็นของสมาชิก <b>${esc(D.member)}</b> · รีวิวแล้วได้ +1 แต้มอัตโนมัติ</div>`:`
      <div class="fld"><label for="ph">เบอร์มือถือ</label><input id="ph" inputmode="tel" maxlength="12" placeholder="เช่น 0812345678" value="${esc(R.ph)}"></div>
      <div class="fld"><label for="nm">ชื่อเล่น (สำหรับสมาชิกใหม่)</label><input id="nm" maxlength="40" placeholder="เช่น ต้น" value="${esc(R.nm)}"><div class="bm" id="nmB"></div></div>
-     <label class="chk"><input type="checkbox" id="cs"> ยินยอมให้ร้านเก็บเบอร์โทรเพื่อสะสมแต้มเท่านั้น (ยังไม่เป็นสมาชิก ระบบสมัครให้อัตโนมัติ)</label>`}</div>`:''}
+     <label class="chk"><input type="checkbox" id="cs"> <span>ยินยอมให้ร้านเก็บเบอร์โทรเพื่อสะสมแต้ม (ยังไม่เป็นสมาชิก ระบบสมัครให้อัตโนมัติ) · อ่าน<a href="privacy.html?s=${SHOP==='noodle'?'nl':SHOP}" target="_blank" rel="noopener" style="color:var(--acc)">ประกาศความเป็นส่วนตัว</a></span></label>`}
+     <label class="chk"><input type="checkbox" id="pub" ${R.pub?'checked':''}> <span>แสดงชื่อแบบย่อ (เช่น ต*น) ในรีวิวของฉัน · ไม่ติ๊ก = แสดงเป็น "ลูกค้าทั่วไป"</span></label></div>`:''}
    ${(D.g||D.f)?`<p style="text-align:center;color:var(--mut);font-size:12.5px;margin-top:6px">ชอบร้านเรา? ช่วยรีวิวต่อได้ที่</p><div class="lk">${D.g?`<a class="g" href="${esc(D.g)}" target="_blank" rel="noopener">⭐ Google</a>`:''}${D.f?`<a class="f" href="${esc(D.f)}" target="_blank" rel="noopener">👍 Facebook</a>`:''}</div>`:''}`;
   $('#bar').hidden=false;bind();check()}
 function bind(){
@@ -231,15 +232,16 @@ function check(){let bad=false;const mark=(el,msgEl,txt)=>{const w=badOf(txt);if
   mark($('#cm'),$('#cmB'),R.cm);mark($('#nm'),$('#nmB'),R.nm);document.querySelectorAll('[data-ic]').forEach(el=>mark(el,document.querySelector(`[data-ib="${el.dataset.ic}"]`),el.value));
   const n=R.sc[OV]?1:0,miss=R.sc[OV]&&R.sc[OV]<=3?TOP().filter(t=>!R.sc[t]).length:0,ph=R.ph.replace(/\D/g,''),phBad=ph&&!/^0\d{8,9}$/.test(ph),csNeed=ph&&!D.member&&!($('#cs')&&$('#cs').checked);
   const b=$('#send');b.disabled=!n||miss||bad||phBad||csNeed;b.textContent=bad?'⚠️ แก้ถ้อยคำก่อนส่ง':!n?'ให้ดาวภาพรวมก่อน':miss?'ให้คะแนนอีก '+miss+' หัวข้อ':phBad?'เบอร์มือถือไม่ถูกต้อง':csNeed?'ติ๊กยินยอมก่อนสะสมแต้ม':'ส่งรีวิว'+(D.pointsOn&&(D.member||ph)?' · รับ +1 แต้ม':'')}
-document.addEventListener('change',e=>{if(e.target&&e.target.id==='cs')check();if(e.target&&e.target.id==='pf')addImgs([...e.target.files])});
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='pub')R.pub=e.target.checked;if(e.target&&e.target.id==='cs')check();if(e.target&&e.target.id==='pf')addImgs([...e.target.files])});
 const shrink=(img,max,q)=>{const k=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q)};
 async function addImgs(fs){for(const f of fs.slice(0,3-R.img.length)){if(!/^image\//.test(f.type))continue;try{const u=URL.createObjectURL(f),img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});
     let fu=shrink(img,1100,.72);if(fu.length>440000)fu=shrink(img,900,.6);const t=shrink(img,260,.6);URL.revokeObjectURL(u);if(fu.length<=450000)R.img.push({t,f:fu})}catch(e){}}const y=scrollY;render();scrollTo(0,y)}
 async function submit(){const b=$('#send');if(GT&&devDone()){D.done=true;return done()}b.disabled=true;b.textContent='กำลังส่ง…';
   const items=(D.mode==='g'?(D.menus||[]).filter(x=>R.pick.has(x.n)):(D.items||[])).map(x=>({n:x.n,s:(R.it[x.n]||{}).s||null,c:((R.it[x.n]||{}).c||'').trim()})).filter(x=>x.s||x.c),imgs=R.img.map(x=>({t:x.t,f:x.f}));
-  const base={p_scores:R.sc,p_items:items,p_chips:[...R.ch],p_comment:R.cm.trim(),p_phone:R.ph.replace(/\D/g,''),p_name:R.nm.trim(),p_imgs:imgs};const {data,error}=GT?await SB.rpc('review_submit_g',{p_tok:GT,p_dev:devId(),...base}):await SB.rpc('review_submit',{p_shop:SHOP,p_id:RID,p_tok:TOK,...base});
+  const base={p_scores:R.pub?{...R.sc,_pub:1}:R.sc,p_items:items,p_chips:[...R.ch],p_comment:R.cm.trim(),p_phone:R.ph.replace(/\D/g,''),p_name:R.nm.trim(),p_imgs:imgs};const {data,error}=GT?await SB.rpc('review_submit_g',{p_tok:GT,p_dev:devId(),...base}):await SB.rpc('review_submit',{p_shop:SHOP,p_id:RID,p_tok:TOK,...base});
   if(error||!data||!data.ok){const er=data&&data.err;if(er==='done'||er==='dup'){D.done=true;if(er==='dup')devMark();return done()}
     b.disabled=false;b.textContent='ส่งรีวิว';return alert(er==='bad'?'มีถ้อยคำไม่เหมาะสม กรุณาแก้ไขก่อนส่ง':er==='off'?'ลิงก์รีวิวนี้ปิดอยู่':er==='busy'?'มีรีวิวเข้ามาเยอะ ลองใหม่อีกสักครู่':'ส่งไม่สำเร็จ ลองใหม่อีกครั้ง')}
+  {const ph=R.ph.replace(/\D/g,'');if(/^0\d{8,9}$/.test(ph)&&($('#cs')&&$('#cs').checked))SB.rpc('consent_record',{p_phone:ph,p_p:{points:true,showName:!!R.pub},p_ver:PV,p_src:'review',p_read:false}).then(()=>{},()=>{})}
   if(GT)devMark();thanks(data)}
 function thanks(r){const avg=Object.values(R.sc).reduce((a,v)=>a+v,0)/Math.max(1,Object.keys(R.sc).length);
   const el=document.createElement('div');el.className='ty-ov';const cols=['#fde68a','#fbbf24','#34d399','#60a5fa','#f472b6','#fff'];

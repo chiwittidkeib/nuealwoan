@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0907">
+<title>ประกาศความเป็นส่วนตัว</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#0b0907;--card:#16120e;--gold:#d9a441;--gold2:#f2c46d;--fg:#f6efe4;--muted:#b7a68f;--line:rgba(217,164,65,.25);--ok:#5eead4}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#2a1d12,#0b0907 62%);color:var(--fg);font-family:"IBM Plex Sans Thai",system-ui,sans-serif;font-size:15px;line-height:1.7}
+.wrap{max-width:680px;margin:0 auto;padding:18px 16px calc(40px + env(safe-area-inset-bottom,0px))}
+.hd{display:flex;align-items:center;gap:12px;margin-bottom:8px}.hd img{width:56px;height:56px;object-fit:contain}
+h1{font-family:Kanit,sans-serif;font-size:24px;margin:0;color:var(--gold2);line-height:1.25}.sub{color:var(--muted);font-size:13px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:12px 0}
+h2{font-family:Kanit,sans-serif;font-size:17px;color:var(--gold2);margin:16px 0 4px}h2:first-child{margin-top:0}
+p,li{color:#e9dccb}ul{margin:4px 0;padding-left:20px}
+.tl{font-size:13px;color:var(--muted)}
+.act{display:grid;gap:10px}
+.field label{display:block;font-size:13px;color:var(--gold);font-weight:600;margin-bottom:4px}
+input,select,textarea{width:100%;font:inherit;color:var(--fg);background:#0e0b09;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+button{min-height:48px;border-radius:14px;border:0;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1d1307}
+.msg{min-height:1em;font-size:14px;color:var(--ok)}.msg.bad{color:#ff8a8c}
+a{color:var(--gold2)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="hd"><img id="logo" src="images/logo-nl-t.png?v=20261016b" alt=""><div><h1>ประกาศความเป็นส่วนตัว</h1><div class="sub"><span id="shop">ร้านเนื้อล้วนๆ</span> · ฉบับ <span id="ver"></span> · ตาม พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562</div></div></div>
+
+  <div class="box" id="doc">
+    <h2>1. ใครเป็นผู้ดูแลข้อมูลของคุณ</h2>
+    <p><b class="sn">ร้านเนื้อล้วนๆ</b> (รวมถึงร้านในเครือ ข้าวมันไก่ และ ล้านฅนเมียง) เป็น "ผู้ควบคุมข้อมูลส่วนบุคคล" ของข้อมูลที่เก็บผ่านเว็บสั่งอาหาร ใบเสร็จออนไลน์ บัตรสมาชิก และหน้ารีวิว</p>
+
+    <h2>2. ข้อมูลที่เราเก็บ</h2>
+    <ul>
+      <li><b>เมื่อสั่งอาหาร / ชำระเงิน:</b> ชื่อเล่น เบอร์โทร (ถ้าใส่) รายการที่สั่ง ยอดเงิน รูปสลิปโอนเงิน</li>
+      <li><b>เมื่อสั่งเดลิเวอรี่:</b> ชื่อ เบอร์โทร ที่อยู่จัดส่ง และพิกัดบนแผนที่ที่คุณปักหมุด</li>
+      <li><b>เมื่อสมัครสมาชิก:</b> เบอร์โทร ชื่อเล่น (ไม่บังคับ) ประวัติแต้มและการแลกของรางวัล</li>
+      <li><b>เมื่อรีวิว:</b> คะแนน ความเห็น รูปที่แนบ (ถ้ามี) และเบอร์โทรถ้าต้องการรับแต้ม</li>
+      <li>เราไม่เก็บเลขบัตรประชาชน ข้อมูลบัตรเครดิต หรือข้อมูลอ่อนไหว</li>
+    </ul>
+
+    <h2>3. เราใช้ข้อมูลเพื่ออะไร และใช้ฐานทางกฎหมายใด</h2>
+    <ul>
+      <li><b>ทำและส่งออร์เดอร์ ตรวจสลิป ออกใบเสร็จ ติดต่อเรื่องออร์เดอร์</b>: จำเป็นต่อการให้บริการตามที่คุณสั่ง (ฐานสัญญา)</li>
+      <li><b>สะสม/ใช้แต้ม แจ้งแต้มใกล้หมดอายุ</b>: ตามข้อตกลงสมาชิกที่คุณสมัคร (ฐานสัญญา)</li>
+      <li><b>ทำบัญชี ภาษี และป้องกันการทุจริต</b>: ตามกฎหมาย / ประโยชน์อันชอบธรรมของร้าน</li>
+      <li><b>แสดงชื่อแบบย่อ (เช่น ต*น) ในรีวิว</b>: เฉพาะเมื่อคุณยินยอม (ฐานความยินยอม) · ถ้าไม่ยินยอม จะแสดงเป็น "ลูกค้าทั่วไป"</li>
+      <li><b>ส่งข่าวสาร/โปรโมชัน</b>: เฉพาะเมื่อคุณยินยอม (ฐานความยินยอม)</li>
+    </ul>
+    <p class="tl">คุณไม่จำเป็นต้องสมัครสมาชิกหรือให้ความยินยอมใดๆ เพื่อสั่งอาหารและชำระเงิน · ถ้าไม่ให้เบอร์ จะไม่ได้รับแต้มเท่านั้น ราคาและบริการเหมือนเดิม</p>
+
+    <h2>4. ใครได้รับข้อมูลของคุณ</h2>
+    <ul>
+      <li>พนักงานร้านเฉพาะส่วนที่จำเป็นต่อหน้าที่ (เช่น พนักงานเห็นเบอร์แบบย่อ ชื่อ-เบอร์เต็มเห็นได้เฉพาะเจ้าของร้าน)</li>
+      <li>ไรเดอร์ที่ส่งออร์เดอร์ของคุณ: ชื่อ เบอร์ และที่อยู่จัดส่ง เฉพาะงานนั้น</li>
+      <li>ผู้ให้บริการระบบ: Supabase (ฐานข้อมูล), LINE (การแจ้งเตือน/LINE OA), Google Maps (แผนที่), GitHub (โฮสต์หน้าเว็บ) ซึ่งอาจเก็บข้อมูลบนเซิร์ฟเวอร์นอกประเทศไทย ภายใต้มาตรการคุ้มครองตามมาตรฐานของผู้ให้บริการ</li>
+      <li>หน่วยงานรัฐเมื่อกฎหมายกำหนด · <b>เราไม่ขายหรือให้เช่าข้อมูลของคุณ</b></li>
+    </ul>
+
+    <h2>5. เก็บนานแค่ไหน</h2>
+    <ul>
+      <li>รูปสลิปโอนเงิน: ลบอัตโนมัติเมื่อครบกำหนด (ค่าเริ่มต้น 60 วัน)</li>
+      <li>ชื่อ เบอร์ ที่อยู่ในบิล: ปิดบังอัตโนมัติเมื่อครบกำหนด (ค่าเริ่มต้น 365 วัน) · ยอดขายที่ไม่ระบุตัวตนเก็บไว้ทำบัญชี</li>
+      <li>ข้อมูลสมาชิก: ตลอดที่เป็นสมาชิก และลบเมื่อคุณขอยกเลิก</li>
+      <li>หลักฐานการยินยอม: เก็บไว้ตามที่จำเป็นเพื่อแสดงว่าเราได้รับความยินยอมจริง</li>
+    </ul>
+
+    <h2>6. เราดูแลข้อมูลอย่างไร</h2>
+    <p>ใช้การเชื่อมต่อแบบเข้ารหัส (HTTPS) · จำกัดสิทธิ์ตามตำแหน่งในฐานข้อมูล · ลิงก์ใบเสร็จ/ติดตามออร์เดอร์ใช้รหัสสุ่มที่เดายาก · บันทึกการแก้ไขข้อมูลสำคัญ · หากเกิดเหตุข้อมูลรั่วไหล ร้านจะแจ้งสำนักงานคณะกรรมการคุ้มครองข้อมูลส่วนบุคคล (สคส.) ภายใน 72 ชั่วโมง และแจ้งคุณเมื่อมีความเสี่ยงสูง</p>
+
+    <h2>7. สิทธิ์ของคุณ</h2>
+    <p>คุณมีสิทธิ์ขอดู ขอสำเนา ขอแก้ไข ขอลบ ขอระงับ หรือคัดค้านการใช้ข้อมูล ถอนความยินยอมได้ทุกเมื่อ (ไม่กระทบสิ่งที่ทำไปก่อนถอน) และร้องเรียนต่อ สคส. ได้ · ส่งคำขอได้ที่ฟอร์มด้านล่าง หรือแจ้งพนักงานที่ร้าน ร้านจะดำเนินการภายใน 30 วัน</p>
+
+    <h2>8. ผู้เยาว์</h2>
+    <p>ผู้มีอายุต่ำกว่า 20 ปี ควรได้รับความยินยอมจากผู้ปกครองก่อนสมัครสมาชิก</p>
+
+    <h2>9. ติดต่อร้าน</h2>
+    <p id="contact">ติดต่อพนักงานที่หน้าร้าน</p>
+
+    <h2>10. การแก้ไขประกาศนี้</h2>
+    <p>หากมีการเปลี่ยนแปลงสาระสำคัญ ร้านจะแจ้งบนหน้านี้ และขอความยินยอมใหม่ในส่วนที่ต้องใช้ความยินยอม</p>
+  </div>
+
+  <div class="box" id="req">
+    <h2>📮 ส่งคำขอเกี่ยวกับข้อมูลของฉัน</h2>
+    <div class="act">
+      <div class="field"><label for="rph">เบอร์โทรที่ใช้กับร้าน</label><input id="rph" type="tel" inputmode="tel" maxlength="12" placeholder="0812345678"></div>
+      <div class="field"><label for="rk">ต้องการ</label><select id="rk"><option value="delete">ลบข้อมูลของฉัน / ยกเลิกสมาชิก</option><option value="withdraw">ถอนความยินยอม (ไม่แสดงชื่อในรีวิว / ไม่รับโปรโมชัน)</option><option value="access">ขอดู/ขอสำเนาข้อมูลของฉัน</option><option value="fix">ขอแก้ไขข้อมูล</option></select></div>
+      <div class="field"><label for="rn">รายละเอียด (ไม่บังคับ)</label><textarea id="rn" rows="2" maxlength="300"></textarea></div>
+      <button type="button" id="rs">ส่งคำขอ</button><p class="msg" id="rm"></p>
+      <p class="tl">ร้านอาจติดต่อกลับทางเบอร์นี้เพื่อยืนยันตัวตนก่อนดำเนินการ</p>
+    </div>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script>
+"use strict";
+const PV='2569-12';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SH=(new URLSearchParams(location.search).get('s')||'nl').replace(/[^a-z]/g,'');
+$('#ver').textContent=PV;
+if(SH==='po')$('#logo').src='images/logo-po-t.png?v=20261018';if(SH==='kn')$('#logo').src='images/logo-kn.png?v=20261022';
+let sb=null;try{const c=window.APP_CONFIG||{};sb=window.supabase.createClient(c.SUPABASE_URL,c.SUPABASE_KEY,{auth:{persistSession:false}})}catch(e){}
+if(sb)sb.rpc('public_shop_info',{p_shop:SH==='po'||SH==='kn'?SH:'noodle'}).then(r=>{const d=r&&r.data;if(!d)return;
+  $('#shop').textContent=d.name||'';document.querySelectorAll('.sn').forEach(e=>e.textContent=d.name||'');
+  const t=[d.phone?`📞 <a href="tel:${esc(String(d.phone).replace(/[^\d+]/g,''))}">${esc(d.phone)}</a>`:'',d.addr?'📍 '+esc(d.addr):'','หรือแจ้งพนักงานที่หน้าร้าน'].filter(Boolean).join('<br>');$('#contact').innerHTML=t},()=>{});
+$('#rs').onclick=async()=>{const ph=$('#rph').value.replace(/\D/g,''),m=$('#rm');m.className='msg';
+  if(!/^0\d{8,9}$/.test(ph)){m.className='msg bad';m.textContent='ใส่เบอร์โทร 10 หลัก';return}
+  if(!sb){m.className='msg bad';m.textContent='ระบบยังไม่พร้อม ลองใหม่';return}
+  $('#rs').disabled=true;const {error}=await sb.rpc('privacy_request',{p_phone:ph,p_kind:$('#rk').value,p_note:$('#rn').value.trim()});$('#rs').disabled=false;
+  if(error){m.className='msg bad';m.textContent=/busy/.test(error.message)?'ส่งคำขอไปแล้ว รอร้านติดต่อกลับ':'ส่งไม่สำเร็จ ลองใหม่ หรือแจ้งพนักงานที่ร้าน';return}
+  m.textContent='✅ ส่งคำขอแล้ว ร้านจะดำเนินการภายใน 30 วัน';$('#rn').value=''};
+</script>
+</body>
+</html>

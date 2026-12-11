@@ -128,6 +128,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]){padding-top:max(8
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="js/config.js"></script>
+<script src="js/shopinfo.js"></script>
 <script>
 "use strict";
 const $=s=>document.querySelector(s);
@@ -173,7 +174,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
   if(ok){b.textContent='✓';b.classList.add('ok');setTimeout(()=>{b.textContent='📋';b.classList.remove('ok')},1800)}},true);
 const ppCard=(pp,amt,foot,items,no)=>ppPoster(pp,amt,{bg:'images/bg-kn.jpg',pos:'100% 0%',size:'auto 108%',name:(S.shop&&S.shop.ppName)||ppQrNm(),foot,rc:'kn',items,no});
 const knRc=L=>(L||[]).map(l=>({n:l.name,q:+l.qty||0,t:(l.unit!=null?+l.unit:+l.price||0)*(+l.qty||0),x:/พิเศษ/.test(String(l.note||'')+' '+String(l.opt||l.optN||'')+' '+(l.opts||[]).map(o=>o&&o.n||'').join(' '))?'พิเศษ':''}));
-const hdr=()=>`<div class="hd"><img src="images/logo-kn.png?v=20261022" alt=""><div><h1>${esc((S.shop&&S.shop.shopName)||'ล้านฅนเมียง')}</h1><small>อาหารเหนือ · สั่งเองผ่านมือถือ</small></div></div>`;
+const hdr=()=>`<div class="hd"><img src="images/logo-kn.png?v=20261022" alt=""><div><h1>${esc((S.shop&&S.shop.shopName)||'ล้านฅนเมียง')}</h1><small>อาหารเหนือ · สั่งเองผ่านมือถือ</small><br>${window.SI?SI.btn():''}</div></div>`;
 function render(){const a=$('#app');
   if(S.view==='status')return renderStatus();
   if(!S.shop)return;
@@ -212,7 +213,7 @@ function renderCart(){const a=$('#app'),pp=((S.shop.promptpay||'').replace(/\D/g
   a.innerHTML=hdr()+`<div class="card"><h2>🧺 ตะกร้าของคุณ${S.name?esc(S.name):''}</h2>${S.cart.map((l,i)=>`<div class="row"><div class="t"><b>${esc(l.name)}</b>${l.optN?`<small>${esc(l.optN)}</small>`:''}${l.note?`<small>📝 ${esc(l.note)}</small>`:''}</div><div class="st"><button data-i="${i}" data-d="-1">−</button><span>${l.qty}</span><button data-i="${i}" data-d="1">+</button></div><b>${baht(l.unit*l.qty)}</b></div>`).join('')||'<p>ตะกร้าว่าง</p>'}
    <div class="tot"><span>รวม ${cN()} รายการ</span><b>${baht(cTot())}</b></div></div>
    <div class="card"><label class="name"><span>ชื่อลูกค้า คุณ</span><input id="nm" maxlength="40" value="${esc(S.name)}" placeholder="ชื่อเล่น (ไว้เรียกคิว)"></label></div>
-   <p class="pdpa-note" style="margin:-4px 4px 10px">🔒 ร้านเก็บชื่อและเบอร์โทรไว้ใช้ทำออร์เดอร์และติดต่อกลับเท่านั้น ไม่เปิดเผยให้ผู้อื่น · รูปสลิปลบอัตโนมัติ · ขอดูหรือลบข้อมูลได้ที่ร้าน</p><div class="card"><h2>ชำระเงิน</h2><div class="pays">${pp?`<button class="pay${S.pay==='qr'?' on':''}" data-p="qr">📱 โอน / สแกนจ่าย<small>สแกน QR แล้วแนบสลิป</small></button>`:''}${S.shop.cashOk===false?'':`<button class="pay${S.pay==='cash'?' on':''}" data-p="cash">💵 จ่ายเงินสด<small>ที่เคาน์เตอร์หน้าร้าน</small></button>`}</div>
+   <p class="pdpa-note" style="margin:-4px 4px 10px">🔒 ร้านเก็บชื่อและเบอร์โทรไว้ใช้ทำออร์เดอร์และติดต่อกลับเท่านั้น ไม่เปิดเผยให้ผู้อื่น · รูปสลิปลบอัตโนมัติ · ขอดูหรือลบข้อมูลได้ที่ร้าน · <a href="privacy.html?s=kn" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">ประกาศความเป็นส่วนตัว</a></p><div class="card"><h2>ชำระเงิน</h2><div class="pays">${pp?`<button class="pay${S.pay==='qr'?' on':''}" data-p="qr">📱 โอน / สแกนจ่าย<small>สแกน QR แล้วแนบสลิป</small></button>`:''}${S.shop.cashOk===false?'':`<button class="pay${S.pay==='cash'?' on':''}" data-p="cash">💵 จ่ายเงินสด<small>ที่เคาน์เตอร์หน้าร้าน</small></button>`}</div>
    ${S.pay==='qr'&&pp?(cTot()>0?`${ppCard(pp,cTot(),'โอนเรียบร้อยแล้ว แนบสลิป<br>ด้านล่างได้เลยเจ้า',knRc(S.cart))}
    ${S.slipImg?`<div class="slipok"><img src="${S.slipImg}" alt="สลิป"><div><b>✅ แนบสลิปแล้ว</b><small>ตรวจดูว่าเป็นสลิปที่ถูกต้อง</small><label class="lnk">เปลี่ยนสลิป<input type="file" accept="image/*" id="cslip" hidden></label></div></div>`:`<label class="btn pri" style="margin-top:10px">📎 ② แนบสลิปการโอน<input type="file" accept="image/*" id="cslip" hidden></label>`}`:'<div class="msg warn" style="margin-top:10px">เมนูนี้ร้านยังไม่ได้ตั้งราคา (฿0) · กรุณาแจ้งพนักงาน หรือเลือกจ่ายเงินสดที่เคาน์เตอร์</div>'):''}</div>
    <button class="btn pri" id="go" ${!S.cart.length||S.busy||needSlip?'disabled':''}>${S.busy?'⏳ กำลังส่ง…':needSlip?'📎 แนบสลิปก่อน จึงกดยืนยันได้':'✅ ยืนยันสั่ง '+baht(cTot())}</button>
@@ -251,5 +252,6 @@ async function load(){const {data,error}=await sb.rpc('public_kn',{p_k:QK||null}
   sb=window.supabase.createClient(c.SUPABASE_URL,c.SUPABASE_KEY,{auth:{persistSession:false}});sb.rpc('public_pp_qr',{p_shop:'kn'}).then(r=>{if(r&&r.data){window.PPQR=String(r.data);try{window.dispatchEvent(new Event('ppqr'))}catch(e){}}},()=>{});
   if(!await load())return;if(S.ord&&new URLSearchParams(location.search).get('v')!=='menu'){S.view='status';poll()}else render()})();
 </script>
+<script>try{SI.shop('kn')}catch(e){}</script>
 </body>
 </html>
