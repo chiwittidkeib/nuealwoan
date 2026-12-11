@@ -213,9 +213,9 @@ button.hint{border:1px solid var(--line);background:rgba(217,164,65,.08);border-
 .open-st{font-size:12.5px;color:#5eead4;border:1px solid rgba(94,234,212,.4);padding:3px 12px;border-radius:99px}
 .open-st.off{color:#fca5a5;border-color:rgba(252,165,165,.4)}
 /* รายการเมนู: แถว รูปซ้าย ข้อความขวา */
-.mrow{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid rgba(217,164,65,.15);position:relative}
+.mrow{display:flex;gap:12px;align-items:center;padding:16px 0;border-top:1px solid rgba(217,164,65,.15);position:relative}
 .mrow:first-child{border-top:0}
-.gfr{position:relative;flex:none;width:42%;max-width:170px;aspect-ratio:4/3;padding:5px;border-radius:6px;background:linear-gradient(145deg,#fff3c4,#b8862e 40%,#f2c46d 60%,#7a5518);box-shadow:0 8px 20px rgba(0,0,0,.6);cursor:zoom-in}
+.gfr{position:relative;flex:none;width:46%;max-width:210px;aspect-ratio:4/3;padding:5px;border-radius:6px;background:linear-gradient(145deg,#fff3c4,#b8862e 40%,#f2c46d 60%,#7a5518);box-shadow:0 8px 20px rgba(0,0,0,.6);cursor:zoom-in}
 .gfr:before{content:"";position:absolute;inset:2px;border:1px solid rgba(40,25,8,.7);border-radius:4px;pointer-events:none;z-index:2}
 .gfr img{width:100%;height:100%;object-fit:contain;display:block;background:#120d09;border-radius:2px}
 .gfr i.k{position:absolute;width:16px;height:16px;z-index:3;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 15V1H15V8H8V5H11' fill='none' stroke='%23fff3c4' stroke-width='1.6'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 0 2px #000)}
@@ -247,7 +247,7 @@ button.hint{border:1px solid var(--line);background:rgba(217,164,65,.08);border-
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const baht=n=>(Math.round((+n||0)*100)/100).toLocaleString('th-TH',{maximumFractionDigits:2});
-const PER=4;try{SI.shop('noodle')}catch(e){} // รายการต่อหน้า (จัดแบบจานวางบนโต๊ะ)
+const PER=3;try{SI.shop('noodle')}catch(e){} // รายการต่อหน้า (จัดแบบจานวางบนโต๊ะ)
 let D=null,PAGES=[];
 const BOOK_NAME='ร้านเนื้อล้วนๆ',BOOK_EN='NUEA LWOAN';
 const LOGO='images/logo-nl-t.png?v=20261016b';
@@ -270,8 +270,8 @@ const rtBest=()=>{const M=(window.RT&&RT.menu)||{};let b=null;Object.entries(M).
 function build(d){D=d;PAGES=[];const all=d.menu||[],combos=all.filter(m=>m.combo&&!m.soldOut),menu=all.filter(m=>!m.combo);
   $('#shop').textContent=BOOK_NAME;document.title='เมนู · '+BOOK_NAME;
   const order=[...(d.cats||[]).filter(c=>menu.some(m=>m.cat===c)),...new Set(menu.map(m=>m.cat||'').filter(c=>!(d.cats||[]).includes(c)))];
-  const catPages=[];order.forEach(c=>{const L=menu.filter(m=>(m.cat||'')===c).sort((a,b)=>(b.rec?1:0)-(a.rec?1:0));for(let i=0;i<L.length;i+=PER)catPages.push({c:c||'เมนูอื่นๆ',items:L.slice(i,i+PER),cont:i>0})});
-  PAGES.push({k:'cover'});for(let i=0;i<combos.length;i+=3)PAGES.push({k:'cat',c:'โปรโมชั่น',en:'COMBO SET',items:combos.slice(i,i+3),promo:true,cont:i>0});PAGES.push({k:'toc'});{const R=menu.filter(m=>m.rec&&!m.soldOut).slice(0,4);if(R.length)PAGES.push({k:'cat',c:'เมนูแนะนำ',en:'RECOMMENDED',items:R,rec:true})}catPages.forEach(p=>PAGES.push({k:'cat',...p}));PAGES.push({k:'back'});
+  const catPages=[];order.forEach(c=>{const MO=window.MO||{},hasO=Object.keys(MO).length>0,L=menu.filter(m=>(m.cat||'')===c).sort(hasO?((a,b)=>(MO[a.id]??1e9)-(MO[b.id]??1e9)):((a,b)=>(b.rec?1:0)-(a.rec?1:0)));for(let i=0;i<L.length;i+=PER)catPages.push({c:c||'เมนูอื่นๆ',items:L.slice(i,i+PER),cont:i>0})});
+  PAGES.push({k:'cover'});for(let i=0;i<combos.length;i+=3)PAGES.push({k:'cat',c:'โปรโมชั่น',en:'COMBO SET',items:combos.slice(i,i+3),promo:true,cont:i>0});PAGES.push({k:'toc'});{const R=menu.filter(m=>m.rec&&!m.soldOut).slice(0,3);if(R.length)PAGES.push({k:'cat',c:'เมนูแนะนำ',en:'RECOMMENDED',items:R,rec:true})}catPages.forEach(p=>PAGES.push({k:'cat',...p}));PAGES.push({k:'back'});
   const firstOf={};PAGES.forEach((p,i)=>{if(p.k==='cat'&&!p.rec&&!(p.c in firstOf))firstOf[p.c]=i});
   const upd=new Date().toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Bangkok'});
   const html=PAGES.map((p,i)=>{let h='';
@@ -306,7 +306,7 @@ async function load(){const c=window.APP_CONFIG||{};let cached=null;try{cached=J
   if(cached){build(cached);let p=0;try{p=+sessionStorage.getItem('nl_book_pg')||0}catch(e){}setTimeout(()=>go(p,true),30)}
   if(!window.supabase||!c.SUPABASE_URL){if(!cached)$('#book').innerHTML='<div class="pg"><div class="sheet"><div class="inner msg">ระบบยังไม่พร้อม ลองใหม่อีกครั้ง</div></div></div>';return}
   const sb=window.supabase.createClient(c.SUPABASE_URL,c.SUPABASE_KEY,{auth:{persistSession:false}});
-  Promise.all([sb.rpc('public_ratings',{p_shop:'noodle'}).then(r=>{if(r&&r.data)window.RT=r.data},()=>{}),sb.rpc('public_sales').then(r=>{if(r&&r.data)window.SL=r.data},()=>{})]).then(()=>{if(D)build(D)});
+  Promise.all([sb.rpc('public_ratings',{p_shop:'noodle'}).then(r=>{if(r&&r.data)window.RT=r.data},()=>{}),sb.rpc('public_sales').then(r=>{if(r&&r.data)window.SL=r.data},()=>{}),sb.rpc('public_menu_order').then(r=>{if(r&&r.data)window.MO=r.data},()=>{})]).then(()=>{if(D)build(D)});
   const {data,error}=await sb.rpc('menu_book');
   if(error){if(!cached)$('#book').innerHTML=`<div class="pg"><div class="sheet"><div class="inner msg">${/function|PGRST20/i.test(error.message)?'ร้านกำลังจัดเตรียมเมนู E-book':'เชื่อมต่อไม่ได้ ตรวจอินเทอร์เน็ต'}</div></div></div>`;return}
   try{localStorage.setItem('nl_book',JSON.stringify(data))}catch(e){}
