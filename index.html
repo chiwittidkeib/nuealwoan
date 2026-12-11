@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.11-111304">
+<meta name="app-version" content="2026.12.11-113006">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="color-scheme" content="dark">
@@ -3087,6 +3087,7 @@ function sheetBill(){const o=(S.report.data?.orders||[]).find(x=>x.id===S.sheet.
   $('#panel').innerHTML=head('บิล '+esc(tableLabel(o)),(o.orderNo?esc(o.orderNo)+' · ':'')+dlong(o.paidAt)+' '+hm(o.paidAt))+
   `<div class="sh-body"><div class="list">${(o.items||[]).map(l=>`<div class="row"><div class="grow"><div class="t">${l.qty}× ${esc(l.name)}</div>${optLine(l)}${l.note?`<div class="note">${esc(l.note)}</div>`:''}</div><div class="r">${baht(lineAmt(l))}</div></div>`).join('')}</div>
   <div class="card"><div class="kv"><span>รวม</span><span>${baht(o.subtotal??o.total)}</span></div>${o.discount?`<div class="kv"><span>ส่วนลด</span><span>${baht(-o.discount)}</span></div>`:''}${o.redeem?`<div class="kv"><span>ใช้แต้ม ${o.ptsUsed}</span><span>${baht(-o.redeem)}</span></div>`:''}<div class="kv tot"><span>ชำระ (${methodName(o.method)})</span><span>${baht(o.total)}</span></div>${o.gp?`<div class="kv"><span>GP แพลตฟอร์ม</span><span>${baht(-o.gp)}</span></div>`:''}${o.method==='cash'?`<div class="kv"><span>รับมา / ทอน</span><span>${baht(o.received)} / ${baht(o.change)}</span></div>`:''}<div class="kv"><span>ต้นทุนอาหาร</span><span>${baht(o.cost)}</span></div></div>
+  ${o.fast&&(effRole()==='owner'||can('void'))?(()=>{const tot=+o.total||0,qr=o.method==='promptpay'?tot:r2(+o.qrPart||0);return `<div class="card"><h3>✏️ แก้ยอดเงินสด / โอน <small class="muted" style="font-weight:500">บิลขายด่วน</small></h3><div class="kv"><span>ตอนนี้</span><span>💵 ${baht(r2(tot-qr))} · 📱 ${baht(qr)}</span></div><div class="field"><label for="bsQr">ยอดเงินโอน / สแกน ที่ถูกต้อง (ดูจากแอปธนาคาร)</label><div class="inrow"><input id="bsQr" inputmode="decimal" value="${qr}"><button type="button" class="btn sm pri" data-act="billSplit" data-id="${o.id}">บันทึก</button></div></div><p class="help" style="margin:0">ยอดรวม ${baht(tot)} เท่าเดิม · เงินสด = ยอดรวม − ยอดโอน · ระบบบันทึกประวัติการแก้ไว้</p></div>`})():''}
   <p class="help" style="margin:0">ยกเลิกบิลจะตัดยอดนี้ออกจากรายงาน แต่จะไม่คืนวัตถุดิบเข้าสต็อก</p></div>
   <div class="sh-foot">${can('void')?`<button class="btn danger" data-act="voidPaid" data-id="${o.id}" data-confirm="1" type="button">ยกเลิกบิลนี้</button>`:''}<button class="btn pri wide" data-act="billReceipt" data-id="${o.id}" type="button">ดูใบเสร็จ</button></div>`;}
 
@@ -4176,6 +4177,9 @@ Object.assign(ACT,{
     const ok=await write('cash_sessions/'+id,r=>r.set(doc));if(!ok)return;S.cashS=[{id,...doc},...(S.cashS||[])];
     if(sh==='kn'&&$('#cfReact')&&$('#cfReact').checked){for(const m of S.knMenu.filter(m=>m.active===false)){m.active=true;write('menu/'+m.id,r=>r.update({active:true}))}}
     closeSheet();render();toast('🔓 เปิดร้านแล้ว · เงินทอน '+baht(f))},
+  billSplit:async d=>{if(!(effRole()==='owner'||can('void')))return deny();const o=(S.report.data?.orders||[]).find(x=>x.id===d.id);if(!o)return;const tot=+o.total||0,q=r2(Math.min(tot,Math.max(0,+String(val('bsQr')).replace(/[^0-9.]/g,'')||0))),c=r2(tot-q);
+    if(!confirm('แก้บิล '+(o.orderNo||'')+'\nเงินสด '+baht(c)+' · โอน '+baht(q)+' ?'))return;const upd={method:c>0?'cash':'promptpay',qrPart:c>0&&q>0?q:0,splitEditAt:Date.now(),splitEditBy:S.me||''};
+    const ok=await write('orders/'+o.id,r=>r.update(upd));if(!ok)return;Object.assign(o,upd);[S.today||[]].forEach(L=>{const x=L.find(y=>y.id===o.id);if(x)Object.assign(x,upd)});toast('✅ แก้ยอดแล้ว · เงินสด '+baht(c)+' · โอน '+baht(q));sheetBill();render()},
   ccBack:(d,b)=>{S.sheet.back=!!(b&&b.checked);sheetCashClose()},
   cfLeft:d=>{const s=S.sheet;s.left=s.left||{};s.left[d.id]={st:d.v,q:d.v==='left'?((s.left[d.id]||{}).q||''):0};sheetCashClose()},
   ccSave:async()=>{const sh=cashShop(),c=cashCur(sh);if(!c)return closeSheet();const s=S.sheet,bk=ccOld(c)&&s.back!==false,X=cashSales(ccView(c,s)),exp=r2((+c.float||0)+X.cash),cnt=s.cnt===''||s.cnt==null?null:+s.cnt;
