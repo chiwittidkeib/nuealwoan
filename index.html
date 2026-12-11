@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.11-130053">
+<meta name="app-version" content="2026.12.11-153344">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="color-scheme" content="dark">
@@ -1833,6 +1833,7 @@ body.app[data-tab$="report"] .prrange .chip{border-radius:99px}body.app[data-tab
 .ccback{margin:0 0 12px;padding:10px 12px;border-radius:14px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.5)}.ccback small{display:block;margin-top:4px;color:var(--muted);font-size:12px}
 .kfmode{display:inline-flex;gap:4px;margin:6px 0 2px;padding:3px;border-radius:99px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.12)}.kfmode button{border:0;border-radius:99px;padding:6px 14px;font:inherit;font-weight:800;font-size:14px;cursor:pointer;background:transparent;color:#d6c3a0}.kfmode button[aria-pressed=true]{background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;box-shadow:0 2px 8px rgba(234,88,12,.4)}.kfmode button[data-v=qr][aria-pressed=true]{background:linear-gradient(135deg,#3b82f6,#14b8a6);box-shadow:0 0 14px rgba(20,184,166,.6)}.kftq{display:inline-block;font-size:11px;padding:0 7px;border-radius:99px;background:linear-gradient(90deg,#3b82f6,#14b8a6);color:#fff}
 .kfpk-ov{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;animation:kfpkIn .12s ease}@keyframes kfpkIn{from{opacity:0}}.kfpk{width:min(280px,86vw);background:#1c1612;color:#fff;border-radius:18px;padding:12px;border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 50px rgba(0,0,0,.55);text-align:center;animation:kfpkPop .16s cubic-bezier(.2,1.4,.4,1)}@keyframes kfpkPop{from{transform:scale(.9)}}.kfpk>b{display:block;font-size:15.5px}.kfpk>small{display:block;color:#d6c3a0;font-size:12px;margin:1px 0 8px}.kfpk-b{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kfpk-b button{min-height:64px;border:0;border-radius:14px;font:inherit;font-size:22px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.kfpk-b button span{font-size:14.5px;font-weight:800}.kfpk-b [data-v=cash]{background:linear-gradient(135deg,#f59e0b,#ea580c);box-shadow:0 6px 18px rgba(234,88,12,.4)}.kfpk-b [data-v=qr]{background:linear-gradient(135deg,#3b82f6,#14b8a6);box-shadow:0 6px 18px rgba(20,184,166,.45)}.kfpk-b button:active{transform:scale(.96)}.kfpk-x{margin-top:8px;width:100%;min-height:34px;border-radius:10px;font-size:13px!important;border:1px solid rgba(255,255,255,.2);background:transparent;color:#d6c3a0;font:inherit;cursor:pointer}
+.rvcard .rvbt{margin:0 0 12px}
 </style>
 </head>
 <body>
@@ -2608,15 +2609,15 @@ function rvCard(a,b,withG){if(!rvCanSee())return '';rvListen();const own=effRole
   const T={};V.forEach(x=>Object.entries(x.scores||{}).forEach(([k,v])=>{const t=T[k]=T[k]||{s:0,n:0};t.s+=+v||0;t.n++}));const C={};V.forEach(x=>(x.chips||[]).forEach(c=>C[c]=(C[c]||0)+1));const low=V.filter(x=>x.low).length;
   const L=(own?A:V).slice(0,S.rvAll?60:8);
   const btn=`<div class="rvbt">${ed?'<button type="button" class="btn sm" data-act="rvSet">⚙️ ตั้งค่ารีวิว &amp; หัวใบเสร็จ</button>':''}${own?'<button type="button" class="btn sm" data-act="rvLink">🔗 สร้างลิงก์รีวิวย้อนหลัง</button>':''}</div>`;
-  if(!A.length)return `<div class="card prcard rvcard"><div class="prh"><h3>💬 รีวิวลูกค้า</h3></div>${withG&&own?rvGBlock():''}<div class="empty" style="margin:0"><b>ช่วงนี้ยังไม่มีรีวิว</b>ลูกค้ากดรีวิวได้จากใบเสร็จออนไลน์ (ได้ +1 แต้ม)</div>${btn}</div>`;
-  return `<div class="card prcard rvcard"><div class="prh"><h3>💬 รีวิวลูกค้า</h3><span class="muted">${num(n)} รีวิว${low?` · <b style="color:#f87171">⚠️ คะแนนต่ำ ${num(low)}</b>`:''}</span></div>${withG&&own?rvGBlock():''}
+  if(!A.length)return `<div class="card prcard rvcard"><div class="prh"><h3>💬 รีวิวลูกค้า</h3></div>${withG&&own?rvGBlock():''}${btn}<div class="empty" style="margin:0"><b>ช่วงนี้ยังไม่มีรีวิว</b>ลูกค้ากดรีวิวได้จากใบเสร็จออนไลน์ (ได้ +1 แต้ม)</div></div>`;
+  return `<div class="card prcard rvcard"><div class="prh"><h3>💬 รีวิวลูกค้า</h3><span class="muted">${num(n)} รีวิว${low?` · <b style="color:#f87171">⚠️ คะแนนต่ำ ${num(low)}</b>`:''}</span></div>${btn}${withG&&own?rvGBlock():''}
    <div class="rvtop"><div class="rvbig"><b>${avg.toFixed(1)}</b>${rvStars(avg)}<small>เฉลี่ยจาก ${num(n)} รีวิว</small></div>
     <div class="rvtp">${Object.entries(T).map(([k,t])=>{const v=t.s/t.n;return `<div class="rvtr"><span>${esc(k)}</span><i><em style="width:${v/5*100}%"></em></i><b>${v.toFixed(1)}</b></div>`}).join('')}</div></div>
    ${Object.keys(C).length?`<div class="rvch">${Object.entries(C).sort((x,y)=>y[1]-x[1]).slice(0,10).map(([c,k])=>`<span>${esc(c)} <b>${num(k)}</b></span>`).join('')}</div>`:''}
    <div class="rvl">${L.map(x=>`<div class="rvi${x.hidden?' hid':''}${x.low?' low':''}"><div class="rvih">${rvStars(x.avg)}<b>${(+x.avg||0).toFixed(1)}</b><small>${dshort(+x.at)} ${hm(+x.at)}${x.src==='g'?' · 🔗 ลิงก์ทั่วไป':x.no?' · '+esc(x.no):''}${(()=>{const P=own&&S.rvPii&&S.rvPii[x.id];const nm=P&&P.name?P.name:x.name,ph=P&&P.phone?P.phone:x.phone;return (nm?' · คุณ'+esc(nm):'')+(ph?' · ⭐ '+esc(own&&P?String(ph).replace(/^(\d{3})(\d{3})(\d+)$/,'$1-$2-$3'):/x/.test(ph)?ph:maskPhone(ph)):'')+(x.pub?' · 🙋 ยินยอมแสดงชื่อ':'')})()}${x.hidden?' · ซ่อนอยู่':''}${+x.avg<3?' · 🔒 ลูกค้าไม่เห็น':''}</small>${own?`<button type="button" class="chip" data-act="rvHide" data-id="${esc(x.id)}">${x.hidden?'👁 แสดง':'🙈 ซ่อน'}</button>`:''}</div>
      ${x.comment?`<p>“${esc(x.comment)}”</p>`:''}${(x.chips||[]).length?`<div class="rvic">${x.chips.map(c=>`<span>${esc(c)}</span>`).join('')}</div>`:''}
      ${(x.th||[]).length?`<div class="rvth">${x.th.map((t,i)=>`<img src="${t}" alt="" data-act="rvImg" data-id="${esc(x.id)}" data-i="${i}">`).join('')}</div>`:''}${(x.items||[]).length?`<div class="rvim">${x.items.map(i=>`<span>🍽️ ${esc(i.n)}${i.s?' ★'+i.s:''}${i.c?' · '+esc(i.c):''}</span>`).join('')}</div>`:''}</div>`).join('')}</div>
-   ${(own?A:V).length>8?`<button type="button" class="btn sm ghost" data-act="rvAll">${S.rvAll?'ย่อ':'ดูทั้งหมด '+num((own?A:V).length)+' รีวิว'}</button>`:''}${btn}</div>`}
+   ${(own?A:V).length>8?`<button type="button" class="btn sm ghost" data-act="rvAll">${S.rvAll?'ย่อ':'ดูทั้งหมด '+num((own?A:V).length)+' รีวิว'}</button>`:''}</div>`}
 async function sheetRvSet(){const s=S.sheet;if(!s.cfg){s.cfg={};try{const d=await S.db.doc('config/review').get();s.cfg=(d&&d.exists&&d.data())||{}}catch(e){}if(S.sheet!==s)return}
   const c=s.cfg,st=S.settings,T=c.topics||['ความรวดเร็ว','รสชาติอาหาร','ปริมาณอาหาร','หน้าตาอาหาร'],CH=c.chips||['👍 อร่อยมาก','⚡ ได้ของไว','😊 บริการดี','💰 คุ้มค่า','⏱ รอนาน','🧂 เค็มไป','🍬 หวานไป','🍜 ปริมาณน้อย'];
   const f=(id,lab,v,ph)=>`<div class="field"><label for="${id}">${lab}</label><input id="${id}" maxlength="200" value="${esc(v||'')}" placeholder="${esc(ph||'')}"></div>`;
