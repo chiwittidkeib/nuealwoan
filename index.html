@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.11-105029">
+<meta name="app-version" content="2026.12.11-111304">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="color-scheme" content="dark">
@@ -1830,6 +1830,7 @@ body.app[data-tab$="report"] .prrange .chip{border-radius:99px}body.app[data-tab
 .kfqb{position:absolute;top:50px;right:8px;padding:2px 8px;border-radius:99px;background:linear-gradient(90deg,#3b82f6,#14b8a6);color:#fff;font-size:13px;font-weight:900;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}.kfqb:empty{display:none}.kft .kfqb:not(:empty)~.kfsn,.kft .kfsn:has(~.kfqb:not(:empty)){top:84px}.kft.qo .kfm{display:none}.kfh2{display:block;font-size:12px;opacity:.9}.kfqd{color:#0f766e;font-weight:700}.kfqbox{margin:0 0 12px;padding:10px 12px;border-radius:14px;background:rgba(59,130,246,.08);border:1px solid rgba(56,189,248,.45)}.kfqbox h3{margin:0 0 6px;font-size:14.5px;color:#0369a1}.kfqbox .r{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:2px 0}.kfqbox .t{border-top:1px dashed rgba(56,189,248,.5);margin-top:4px;padding-top:4px;font-weight:700}
 .kqcs{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;margin-top:8px;line-height:1.45}.kqcs input{width:18px;height:18px;flex:none;margin-top:1px}
 .locpin{padding:8px 10px;border-radius:10px;background:var(--sunk,rgba(0,0,0,.05));font-size:13.5px}.pvq{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}.pvq small{display:block;color:var(--muted)}.pvq.done{opacity:.55}.badge-n{display:inline-block;min-width:22px;padding:0 7px;border-radius:99px;background:#dc2626;color:#fff;font-size:12px;text-align:center}
+.ccback{margin:0 0 12px;padding:10px 12px;border-radius:14px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.5)}.ccback small{display:block;margin-top:4px;color:var(--muted);font-size:12px}
 </style>
 </head>
 <body>
@@ -4146,16 +4147,20 @@ function knPotHtml(t0,t1,edit,left){const R=knPotRows(t0,t1);if(!R.length)return
    <div class="kpr-k"><span>ขาย <b>${num(r.q)}</b> ถุง</span><span>ทุนหม้อ <b>${baht(r.pot)}</b>${r.pack?` + บรรจุภัณฑ์ ${baht(r.pack)}`:''}</span><span>ทุน/ถุง <b>${r.q?baht(r2(r.per)):'-'}</b></span><span class="${r.pf>=0?'up':'dn'}">กำไร <b>${baht(r2(r.pf))}</b></span></div>
    ${!r.pot?'<small class="muted">ยังไม่ได้ตัดสต็อกหม้อของเมนูนี้ (✂️ ตัดสต็อก → เลือกเมนู) · ทุนคิดแค่บรรจุภัณฑ์</small>':''}
    ${edit?`<div class="kpr-l" data-lm="${r.m.id}"><span>ของที่เหลือ:</span><button type="button" class="chip" aria-pressed="${lf.st==='out'}" data-act="cfLeft" data-id="${r.m.id}" data-v="out">หมดพอดี</button><button type="button" class="chip" aria-pressed="${lf.st==='left'}" data-act="cfLeft" data-id="${r.m.id}" data-v="left">เหลือ</button>${lf.st==='left'?`<input class="kpr-q" data-lq="${r.m.id}" inputmode="decimal" value="${lf.q??''}" placeholder="กี่ถุง"><small>ถุง</small>`:''}</div>`:lf.st?`<small class="muted">${lf.st==='out'?'หมดพอดี':'เหลือ '+num(lf.q||0)+' ถุง'}</small>`:''}</div>`}).join('')}</div>`}
+/* ลิ้นชักเปิดค้างข้ามวัน (ลืมปิดร้าน) → ปิดย้อนหลังเป็นยอดของวันนั้น ตัดถึง 23:59:59 */
+const ccOld=c=>c&&+c.at<sod();
+const ccEnd=c=>Date.parse(toDateInput(+c.at)+'T23:59:59+07:00');
+const ccView=(c,s)=>ccOld(c)&&s.back!==false?{...c,closeAt:ccEnd(c)}:c;
 function sheetCashClose(){const s=S.sheet,sh=cashShop(),c=cashCur(sh);if(!c){$('#panel').innerHTML=head('💵 ปิดร้าน · นับเงิน')+`<div class="sh-body"><div class="empty"><b>ยังไม่ได้เปิดลิ้นชักวันนี้</b>ไม่มีเงินทอนตั้งต้นให้หัก</div></div><div class="sh-foot"><button class="btn wide" data-act="close" type="button">ปิด</button></div>`;return}
-  const X=cashSales(c),exp=r2((+c.float||0)+X.cash),cnt=s.cnt===''||s.cnt==null?null:+s.cnt,diff=cnt==null?null:r2(cnt-exp);if(!s.left)s.left={};
-  const fpN=sh===kfSh()?kfTotal().n:0;
-  $('#panel').innerHTML=head('💵 ปิดร้าน · นับเงินสด',shopNm(sh)+' · เปิดตั้งแต่ '+hm(c.at))+`<div class="sh-body">${fpN?`<div class="kfwarn">⚡ ยังมียอดขายด่วน <b>${num(fpN)} ที่</b> ที่ยังไม่ได้บันทึก — ตัวเลขด้านล่างยังไม่รวม<button type="button" class="btn sm pri" data-act="kfSumClose" type="button">🧾 สรุป + บันทึกก่อน</button></div>`:''}
+  const old=ccOld(c),bk=old&&s.back!==false,cv=ccView(c,s),X=cashSales(cv),exp=r2((+c.float||0)+X.cash),cnt=s.cnt===''||s.cnt==null?null:+s.cnt,diff=cnt==null?null:r2(cnt-exp);if(!s.left)s.left={};
+  const fpN=sh===kfSh()&&!bk?kfTotal().n:0;
+  $('#panel').innerHTML=head(bk?'💵 ปิดลิ้นชักย้อนหลัง · '+dshort(+c.at):'💵 ปิดร้าน · นับเงินสด',shopNm(sh)+' · เปิดตั้งแต่ '+dshort(+c.at)+' '+hm(c.at))+`<div class="sh-body">${old?`<div class="ccback"><b>⏰ ลิ้นชักนี้เปิดค้างตั้งแต่ ${esc(dshort(+c.at))} (ลืมปิดร้าน)</b><label class="kqcs" style="margin:6px 0 0"><input type="checkbox" data-act="ccBack" ${bk?'checked':''}> ปิดเป็นยอดของวันที่ ${esc(dshort(+c.at))} · นับเฉพาะยอดขายถึง 23:59 น. ของวันนั้น</label><small>${bk?'นับเฉพาะเงินกองของวันนั้น · หลังบันทึก ระบบจะให้เปิดลิ้นชักใหม่ของวันนี้ (ร้านยังเปิดขายต่อ)':'ไม่ติ๊ก = รวมยอดตั้งแต่วันนั้นถึงตอนนี้ แล้วปิดร้าน'}</small></div>`:''}${fpN?`<div class="kfwarn">⚡ ยังมียอดขายด่วน <b>${num(fpN)} ที่</b> ที่ยังไม่ได้บันทึก — ตัวเลขด้านล่างยังไม่รวม<button type="button" class="btn sm pri" data-act="kfSumClose" type="button">🧾 สรุป + บันทึกก่อน</button></div>`:''}
    <div class="cash-k"><div><small>เงินทอนตั้งต้น</small><b>${baht(c.float||0)}</b></div><div><small>ขายเงินสด</small><b>${baht(X.cash)}</b></div><div><small>โอน / สแกน</small><b>${baht(X.qr)}</b></div><div class="hl"><small>ควรมีเงินในลิ้นชัก</small><b>${baht(exp)}</b></div></div>
    ${c.scanOnly&&!X.cash?'<p class="help" style="margin:0">📱 วันนี้รับสแกนอย่างเดียว · ไม่ต้องนับเงินสด</p><input type="hidden" id="ccIn" value="">':`<div class="field"><label for="ccIn">นับเงินสดในลิ้นชักได้ (บาท)</label><input id="ccIn" inputmode="decimal" value="${s.cnt??''}" placeholder="${num(exp)}"></div>`}
    <div class="cash-r" id="ccRes">${cashResHtml(c,X,cnt,diff)}</div>
-   ${sh==='kn'?knPotHtml(+c.at,Infinity,1,s.left):''}
+   ${sh==='kn'?knPotHtml(+c.at,bk?ccEnd(c):Infinity,1,s.left):''}
    <div class="field"><label for="ccNote">หมายเหตุ (ไม่บังคับ)</label><input id="ccNote" maxlength="80" value="${esc(s.note||'')}" placeholder="เช่น ทอนผิด 20 บาท"></div></div>
-   <div class="sh-foot"><button class="btn" data-act="close" type="button">ยังไม่ปิด</button><button class="btn pri wide" data-act="ccSave" type="button">🔒 ปิดร้าน · บันทึกยอด</button></div>`;
+   <div class="sh-foot"><button class="btn" data-act="close" type="button">ยังไม่ปิด</button><button class="btn pri wide" data-act="ccSave" type="button">${bk?'🔒 บันทึกยอดวันที่ '+esc(dshort(+c.at)):'🔒 ปิดร้าน · บันทึกยอด'}</button></div>`;
   const i=$('#ccIn');i.addEventListener('input',()=>{s.cnt=i.value.replace(/[^0-9.]/g,'');const v=s.cnt===''?null:+s.cnt;$('#ccRes').innerHTML=cashResHtml(c,X,v,v==null?null:r2(v-exp))});
   $('#ccNote').addEventListener('input',e=>s.note=e.target.value);document.querySelectorAll('[data-lq]').forEach(e=>e.addEventListener('input',()=>{s.left[e.dataset.lq]={st:'left',q:e.value.replace(/[^0-9.]/g,'')}}))}
 function cashResHtml(c,X,cnt,diff){const net=cnt==null?X.cash:r2(cnt-(+c.float||0));
@@ -4171,12 +4176,14 @@ Object.assign(ACT,{
     const ok=await write('cash_sessions/'+id,r=>r.set(doc));if(!ok)return;S.cashS=[{id,...doc},...(S.cashS||[])];
     if(sh==='kn'&&$('#cfReact')&&$('#cfReact').checked){for(const m of S.knMenu.filter(m=>m.active===false)){m.active=true;write('menu/'+m.id,r=>r.update({active:true}))}}
     closeSheet();render();toast('🔓 เปิดร้านแล้ว · เงินทอน '+baht(f))},
+  ccBack:(d,b)=>{S.sheet.back=!!(b&&b.checked);sheetCashClose()},
   cfLeft:d=>{const s=S.sheet;s.left=s.left||{};s.left[d.id]={st:d.v,q:d.v==='left'?((s.left[d.id]||{}).q||''):0};sheetCashClose()},
-  ccSave:async()=>{const sh=cashShop(),c=cashCur(sh);if(!c)return closeSheet();const s=S.sheet,X=cashSales(c),exp=r2((+c.float||0)+X.cash),cnt=s.cnt===''||s.cnt==null?null:+s.cnt;
+  ccSave:async()=>{const sh=cashShop(),c=cashCur(sh);if(!c)return closeSheet();const s=S.sheet,bk=ccOld(c)&&s.back!==false,X=cashSales(ccView(c,s)),exp=r2((+c.float||0)+X.cash),cnt=s.cnt===''||s.cnt==null?null:+s.cnt;
     if(cnt==null&&!confirm('ยังไม่ได้ใส่ยอดเงินที่นับได้ ปิดร้านเลยไหม?'))return;
-    const now=Date.now(),upd={closeAt:now,closedBy:S.me||'',cashSales:X.cash,qrSales:X.qr,bills:X.n,expected:exp,...(cnt!=null?{counted:r2(cnt),diff:r2(cnt-exp),net:r2(cnt-(+c.float||0))}:{net:X.cash}),...(s.note?{note:String(s.note).slice(0,80)}:{}),...(sh==='kn'?{left:s.left||{},pots:knPotRows(+c.at,now).map(r=>({mid:r.m.id,n:r.m.name,q:r.q,s:r2(r.s),pot:r2(r.pot),pack:r2(r.pack)}))}:{})};
+    const now=bk?ccEnd(c):Date.now(),upd={closeAt:now,...(bk?{lateClose:Date.now()}:{}),closedBy:S.me||'',cashSales:X.cash,qrSales:X.qr,bills:X.n,expected:exp,...(cnt!=null?{counted:r2(cnt),diff:r2(cnt-exp),net:r2(cnt-(+c.float||0))}:{net:X.cash}),...(s.note?{note:String(s.note).slice(0,80)}:{}),...(sh==='kn'?{left:s.left||{},pots:knPotRows(+c.at,now).map(r=>({mid:r.m.id,n:r.m.name,q:r.q,s:r2(r.s),pot:r2(r.pot),pack:r2(r.pack)}))}:{})};
     const ok=await write('cash_sessions/'+c.id,r=>r.update(upd));if(!ok)return;Object.assign(c,upd);
-    if(sh!=='kn'&&!shopClosed(sh)&&s.alsoClose!==false){await SB.rpc('shop_session',{p_closed:true,p_shop:sh});const key=sh==='po'?'shopSessionPo':'shopSession';S.lists=S.lists||{};S.lists[key]={...(S.lists[key]||{}),closed:true,closedAt:now}}
+    if(!bk&&sh!=='kn'&&!shopClosed(sh)&&s.alsoClose!==false){await SB.rpc('shop_session',{p_closed:true,p_shop:sh});const key=sh==='po'?'shopSessionPo':'shopSession';S.lists=S.lists||{};S.lists[key]={...(S.lists[key]||{}),closed:true,closedAt:now}}
+    if(bk){closeSheet();render();toast('✅ บันทึกยอดลิ้นชักวันที่ '+dshort(+c.at)+' แล้ว · เงินสดสุทธิ '+baht(upd.net)+(upd.diff!=null&&Math.abs(upd.diff)>=.01?(upd.diff>0?' · เกิน ':' · ขาด ')+baht(Math.abs(upd.diff)):'')+' · เปิดลิ้นชักของวันนี้ต่อได้เลย');setTimeout(()=>openSheet({type:'cashOpen'}),700);return}
     closeSheet();render();toast('🔒 ปิดร้านแล้ว · เงินสดสุทธิ '+baht(upd.net)+(upd.diff!=null&&Math.abs(upd.diff)>=.01?(upd.diff>0?' · เกิน ':' · ขาด ')+baht(Math.abs(upd.diff)):''))},
   cashFloat:async()=>{const c=cashCur();if(!c)return;const v=prompt(c.scanOnly?'ตอนนี้รับสแกนอย่างเดียว · ใส่เงินทอนเพื่อเปิดรับเงินสด (บาท)':'แก้เงินทอนตั้งต้น (บาท)',String(c.float||0));if(v==null)return;const f=r2(+String(v).replace(/[^0-9.]/g,'')||0);c.float=f;c.scanOnly=false;render();await write('cash_sessions/'+c.id,r=>r.update({float:f,scanOnly:false}));toast('เงินทอน '+baht(f)+' · รับเงินสดได้แล้ว')},
   cashSet:()=>{if(!can('pay'))return deny();openSheet({type:'cashOpen'})},
