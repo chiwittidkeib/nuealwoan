@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.11-113302">
+<meta name="app-version" content="2026.12.11-113841">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="color-scheme" content="dark">
@@ -4226,9 +4226,9 @@ const kfDayOf=id=>{const d=String(id).slice(1);return d.slice(0,4)+'-'+d.slice(4
 function kfOldAt(){const id=KF.over;if(!id)return Date.now();const end=Date.parse(kfDayOf(id)+'T23:59:00'),T=S.knT&&S.knT.id===id?S.knT:null,u=T&&+T.upd;return u&&u<=end+60e3?u:end}
 async function kfOldScan(){if(!S.db||!kfOn&&false)return;const sh=kfSh(),pre=sh==='kn'?'T':'N',key=sh+kfDay();if(KF.oldKey===key)return;KF.oldKey=key;const out=[];
   for(let i=1;i<=7;i++){const id=pre+toDateInput(Date.now()-i*DAY).replace(/-/g,'');try{const d=await S.db.doc('kn_tally/'+id).get();const x=d&&d.exists?d.data():null;if(x&&x.counts){const C=x.counts,n=Object.values(C).reduce((a,q)=>a+(q>0?+q:0),0);if(n>0){const v=Object.entries(C).reduce((a,[k,q])=>a+(q>0?q*kfK(k).price:0),0);out.push({id,day:kfDayOf(id),n,v:r2(v),x})}}}catch(e){}}
-  KF.old=out;if(out.length)renderSoon()}
+  const ch=JSON.stringify((KF.old||[]).map(x=>[x.id,x.n]))!==JSON.stringify(out.map(x=>[x.id,x.n]));KF.old=out;if(ch||out.length)renderSoon()}
 function kfOldBar(){if(!KF.old||!KF.old.length||!(kfSh()==='kn'?canPo():['owner','chef'].includes(S.viewAs||S.role)||can('pay')))return '';
-  return KF.old.map(o=>`<div class="kfold-bar"><div class="grow"><b>⚠️ ยอดขายด่วนวันที่ ${esc(dshort(Date.parse(o.day+'T12:00:00')))} ยังไม่บันทึก</b><small>${num(o.n)} ที่ · ${baht(o.v)} · ลืมปิดร้าน/สรุปยอด — ยอดยังอยู่ครบ กดบันทึกเป็นยอดของวันนั้นได้</small></div><button class="btn pri" data-act="kfOldOpen" data-id="${o.id}" type="button">🧾 บันทึกยอดวันนั้น</button></div>`).join('')}
+  return KF.old.map(o=>`<div class="kfold-bar"><div class="grow"><b>⚠️ ยอดขายด่วนวันที่ ${esc(dshort(Date.parse(o.day+'T12:00:00')))} ยังไม่บันทึก</b><small>${num(o.n)} ที่ · ${baht(o.v)} · ลืมปิดร้าน/สรุปยอด — ยอดยังอยู่ครบ กดบันทึกเป็นยอดของวันนั้นได้</small></div><button class="btn pri" data-act="kfOldOpen" data-id="${o.id}" type="button">🧾 บันทึกยอด วันที่ ${esc(new Date(Date.parse(o.day+'T12:00:00')).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'}))}</button></div>`).join('')}
 function kfAlloc(C,H){H=H||kfHrs();const out={},pad=h=>String(h).padStart(2,'0'),nowH=new Date(KF.over?kfOldAt():Date.now()).getHours();
   /* ยอดที่แตะก่อนมีระบบจดชั่วโมง: กระจายตั้งแต่ชั่วโมงที่เริ่มแตะครั้งแรกของวัน ถึงก่อนชั่วโมงที่เริ่มจดจริง (ประมาณ) */
   const T=S.knT&&S.knT.id===kfId()?S.knT:null,hk=Object.keys(H).map(Number).sort((a,b)=>a-b),a0=(h=>h>=6?h:(hrEst(KF.over?kfOldAt():Date.now(),cashShop())[0]||10))(T&&T.at?new Date(+T.at).getHours():nowH),b0=Math.max(a0,hk.length?Math.max(a0,hk[0]-1):nowH),LH=[];for(let h=a0;h<=b0;h++)LH.push(h);
@@ -5274,7 +5274,7 @@ Object.assign(ACT,{
     await write('kn_tally/'+TID,r=>r.transform(d=>{const c={...((d&&d.counts)||{})};Object.entries(used).forEach(([k,v])=>{c[k]=Math.max(0,(+c[k]||0)-v)});Object.keys(c).forEach(k=>{if(!(c[k]>0))delete c[k]});const hr={};Object.entries((d&&d.hrs)||{}).forEach(([h,m])=>{const x={...m};Object.entries((HRS[h]||{})).forEach(([k,v])=>{x[k]=Math.max(0,(+x[k]||0)-v);if(!x[k])delete x[k]});if(Object.keys(x).length)hr[h]=x});return {counts:c,hrs:hr,commits:[...((d&&d.commits)||[]),{at:Date.now(),sale:ref.id,total:tot,n:Object.values(used).reduce((a,v)=>a+v,0)}].slice(-30),qrRx:r2(Math.max(0,(+((d&&d.qrRx)||0))-qr)),...(Math.max(0,(+((d&&d.qrRx)||0))-qr)>0?{}:{qrL:[]}),upd:Date.now()}}));
     if(SH==='kn'){S.knSales=[{id:ref.id,...doc},...(S.knSales||[]).filter(x=>x.id!==ref.id)];knStockCut(items,1)}
     else{S.today=[...(S.today||[]).filter(o=>o.id!==ref.id),{id:ref.id,...doc}];deductStock(items,S.nMenu);if(typeof consignSell==='function')consignSell(items);if(S.report)S.report.data=null}
-    const TH=OV?null:s.then;closeSheet();if(OV){KF.over=null;KF.sub=null;KF.oldKey=null;kfListen();kfOldScan();toast('✅ บันทึกยอดวันที่ '+dshort(Date.parse(kfDayOf(OV)+'T12:00:00'))+' แล้ว')}render();if(TH)setTimeout(()=>{if(TH==='kn')openSheet({type:cashCur('kn')?'cashClose':'cashOpen'});else{KF.skip=1;Promise.resolve(ACT.shopSession()).finally(()=>{KF.skip=0})}},350);toast(`✅ บันทึกยอดขายด่วน ${baht(tot)} แล้ว · ตัดสต็อกให้แล้ว`)}});
+    const TH=OV?null:s.then;closeSheet();if(OV){KF.over=null;KF.sub=null;KF.oldKey=null;KF.old=(KF.old||[]).filter(x=>x.id!==OV);kfListen();kfOldScan();toast('✅ บันทึกยอดวันที่ '+dshort(Date.parse(kfDayOf(OV)+'T12:00:00'))+' แล้ว')}render();if(TH)setTimeout(()=>{if(TH==='kn')openSheet({type:cashCur('kn')?'cashClose':'cashOpen'});else{KF.skip=1;Promise.resolve(ACT.shopSession()).finally(()=>{KF.skip=0})}},350);toast(`✅ บันทึกยอดขายด่วน ${baht(tot)} แล้ว · ตัดสต็อกให้แล้ว`)}});
 async function ppQrRead(file){const msg=t=>{const e=$('#ppQrMsg');if(e)e.innerHTML=t};msg('⏳ กำลังอ่าน QR…');
   try{const img=await new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=u});let text='';
     if('BarcodeDetector' in window){try{const r=await new BarcodeDetector({formats:['qr_code']}).detect(img);if(r&&r[0])text=r[0].rawValue}catch(e){}}
@@ -5297,7 +5297,7 @@ function sheetPpQrPrev(){const s=S.sheet,sh=s.sh||'noodle',amt=+s.amt||0,SH=[['n
   const a=$('#pqAmt');if(a)a.onchange=()=>{s.amt=Math.max(0,+String(a.value).replace(/[^0-9.]/g,'')||0);sheetPpQrPrev()}}
 Object.assign(ACT,{ppQrPrev:()=>{const back={...S.sheet};openSheet({type:'ppQrPrev',amt:1,sh:S.shop||'noodle',back})},ppQrPrevSh:d=>{S.sheet.sh=d.v;sheetPpQrPrev()},ppQrPrevAmt:d=>{S.sheet.amt=+d.v;sheetPpQrPrev()},ppQrPrevBack:()=>{const b=S.sheet&&S.sheet.back;if(b)openSheet(b);else closeSheet()}});
 Object.assign(ACT,{ppQrDel:async()=>{if(S.role!=='owner')return deny();const ok=await write('config/settings',r=>r.update({ppQr:''}));if(!ok)return;S.settings={...S.settings,ppQr:''};await syncShared(S.settings);toast('เลิกใช้ QR ร้านค้าแล้ว · กลับไปใช้เบอร์พร้อมเพย์');renderSheet()}});
-Object.assign(ACT,{kfOldOpen:async d=>{const id=d.id;try{const x=await S.db.doc('kn_tally/'+id).get();const v=x&&x.exists?x.data():null;if(!v)return toast('ไม่พบยอด','bad');KF.over=id;S.knT={id,...v};KF.sub=null;openSheet({type:'knFast'});kfListen()}catch(e){toast(errMsg(e),'bad')}}});
+Object.assign(ACT,{kfOldOpen:async d=>{const id=d.id;try{const x=await S.db.doc('kn_tally/'+id).get();const v=x&&x.exists?x.data():null;if(!v||!Object.values(v.counts||{}).some(q=>+q>0)){KF.old=(KF.old||[]).filter(o=>o.id!==id);render();return toast('✅ ยอดวันนั้นบันทึกไปแล้ว · ไม่มียอดค้าง')}KF.over=id;S.knT={id,...v};KF.sub=null;openSheet({type:'knFast'});kfListen()}catch(e){toast(errMsg(e),'bad')}}});
 Object.assign(ACT,{procOpen:()=>{if(!wdOK())return deny();procLoad(true);openSheet({type:'stProc'})},procSave:()=>procSave(),procUndo:d=>procUndo(d.id),lotOpen:()=>{if(!wdOK())return deny();procLoad(true);openSheet({type:'stLot'})},
   lotCount:async()=>{const s=S.sheet;if(!s||!s.from||!s.to)return;let a=Date.parse(s.from+'T00:00:00'),b=Date.parse(s.to+'T00:00:00')+DAY;if(a>=b)[a,b]=[b-DAY,a+DAY];const bt=$('[data-act=lotCount]');if(bt){bt.disabled=true;bt.textContent='กำลังนับ…'}s.cnt=await lotCount(s.mids||[],a,b);sheetStLot()},lotSave:()=>lotSave()});
 Object.assign(ACT,{hrMode:d=>{S.hrMode=d.v;try{localStorage.setItem('nl_hrm',d.v)}catch(e){}render()},hrHide:d=>{if((S.hrMode||(()=>{try{return localStorage.getItem('nl_hrm')}catch(e){}})()||'a')==='a')return;S.hrHide={...(S.hrHide||{})};S.hrHide[d.v]=!S.hrHide[d.v];render()}});
