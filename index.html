@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.14-194344">
+<meta name="app-version" content="2026.12.14-195224">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="color-scheme" content="dark">
@@ -2097,7 +2097,7 @@ const deny=()=>{toast('ตำแหน่งของคุณไม่มีส
 const S={shop:(()=>{try{const v=localStorage.getItem('nl_shop');return v==='po'||v==='kn'?v:'noodle'}catch(e){return 'noodle'}})(),nMenu:[],poMenu:[],knMenu:[],knSales:[],knCart:[],kn:null,po:null,poOrders:[],poDay:null,poF:'',floor:(()=>{try{return localStorage.getItem('nl_floor')||'tables'}catch(e){return 'tables'}})(),tab:'tables',perms:null,backTab:'stock',menuCat:'all',settings:{...DEFAULTS},
   stock:[],members:[],open:{},today:[],calls:[],voice:{},purch:[],exp:[],
   db:null,state:'loading',sheet:null,cust:null,
-  report:{range:'d7',data:null,loading:false}};
+  report:{range:'today',data:null,loading:false}};
 
 Object.defineProperty(S,'menu',{get(){return S.shop==='po'?S.poMenu:S.shop==='kn'?S.knMenu:S.nMenu},set(v){S.nMenu=v}});
 try{S.menuLay=localStorage.getItem('nl_menulay')==='grid'?'grid':'list'}catch(e){S.menuLay='list'}
