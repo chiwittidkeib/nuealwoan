@@ -2,7 +2,8 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.10.18-2300">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<meta name="app-version" content="2026.12.15-181909">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#14110f">
 <title>สั่งเดลิเวอรี่ · เนื้อล้วนๆ</title>
@@ -612,7 +613,8 @@ const mapBlock=()=>`<div class="georow"><button class="btn sm gold" data-a="gps"
   <div class="map" id="map"></div><span class="help" id="mapHelp">${gOn()?'เลื่อนแผนที่ให้หมุดแดงตรงบ้าน (ซูมให้ใกล้ ๆ) ไรเดอร์จะนำทางตามหมุดนี้':'แตะแผนที่หรือลากหมุดแดงให้ตรงบ้าน ไรเดอร์จะนำทางตามหมุดนี้'}</span>`;
 function render(){const v=$('#view'),f=$('#footIn');let h='',ft='';const pub=S.pub||{};
   if(S.view==='status')return renderStatus();
-  if(S.view==='menu'&&pub.open&&!pinOk()&&!(S.pty&&S.pty.mid))S.view='pin';
+  if(S.view==='pjoin'&&S.pty&&S.pty.mid&&S.pty.d&&S.pty.d.me)S.view='menu';
+  if(S.view==='menu'&&pub.open&&!pinOk()&&!S.pty)S.view='pin';
   if(S.view==='pin'){
     h=mineBar()+(pub.notice?`<div class="notice">📢 ${esc(pub.notice)}</div>`:'')+`<div class="card"><h2>ส่งถึงบ้านคุณไหม?</h2><p class="help">ปักหมุดบ้านก่อน ระบบเช็กระยะทางและบอกค่าส่งให้ แล้วค่อยเลือกเมนู</p>${mapBlock()}<div id="feeBox"></div></div>${riderNote()}`;
     ft=`${S.pinBack?'<button class="btn" data-a="pinCancel" type="button">กลับ</button>':''}<button class="btn pri wide" id="pinGo" data-a="pinGo" type="button" disabled>${S.pinBack?'ใช้หมุดนี้':'ส่งถึงได้ · เลือกเมนู'}</button>`;
@@ -679,7 +681,7 @@ const PTY_LS='nl_pty';
 const ptyAll=()=>LSget(PTY_LS,{})||{};
 const ptyMe=c=>ptyAll()[c]||null;
 function ptySave(c,o){const A=ptyAll();Object.keys(A).forEach(k=>{if(Date.now()-(+A[k].at||0)>2*864e5)delete A[k]});A[c]={...(A[c]||{}),...o,at:(A[c]&&A[c].at)||Date.now()};LSset(PTY_LS,A)}
-const ptyUrl=c=>{const u=new URL(location.href);return u.origin+u.pathname+'?party='+c};
+const ptyUrl=c=>{const u=new URL(location.href);return u.origin+u.pathname+'?party='+c+(APP_VER?'&v='+encodeURIComponent(APP_VER.replace(/\D/g,'').slice(-6)):'')};
 const ptyIsLead=()=>!!(S.pty&&S.pty.ltok);
 const ptyOpen=()=>!!(S.pty&&S.pty.d&&S.pty.d.status==='open'&&(+S.pty.d.exp||0)>(+S.pty.d.now||Date.now()));
 const pFood=m=>(m.items||[]).reduce((a,x)=>a+(+x.p||0)*(+x.qty||0),0);
@@ -748,7 +750,7 @@ function ptyFoot(){const d=S.pty&&S.pty.d;if(!d)return '';const lead=ptyIsLead()
   if(d.status==='closed'&&lead)return `<button class="btn" data-a="ptyReopen" type="button">เปิดรับต่อ</button><button class="btn pri wide" data-a="ptyGoAddr" type="button">ใส่ที่อยู่ & ส่งออร์เดอร์</button>`;
   return ''}
 function ptyJoinView(){const d=S.pty&&S.pty.d;return `<div class="phd"><div class="phi">🎉</div><div><b>${d?esc(d.name):'ปาร์ตี้สั่งรวม'}</b><small>${d?'หัวหน้า: '+esc(((d.members||[]).find(m=>m.mid===d.lead)||{}).name||'')+' · '+(d.members||[]).length+' คนแล้ว':''}</small></div></div>
-  ${d&&!ptyOpen()?`<div class="card"><b>ปาร์ตี้นี้ปิดรับแล้ว</b><p class="help" style="margin:4px 0 0">ขอลิงก์ใหม่จากหัวหน้า หรือสั่งเองได้</p></div>`:`<div class="card"><div class="field"><label for="pName">ชื่อเล่นของคุณ (ให้เพื่อนรู้ว่าใครสั่งอะไร)</label><input id="pName" maxlength="30" placeholder="เช่น นัท" value="${esc(String(S.cust.name||'').split(' ')[0]||'')}"></div><p class="help" style="margin:0">ไม่ต้องใส่เบอร์ · ร้านส่งไปที่อยู่ของหัวหน้า</p></div>`}`}
+  ${d&&!ptyOpen()?`<div class="card"><b>ปาร์ตี้นี้ปิดรับแล้ว</b><p class="help" style="margin:4px 0 0">ขอลิงก์ใหม่จากหัวหน้า หรือสั่งเองได้</p></div>`:`<div class="card"><div class="field"><label for="pName">ชื่อเล่นของคุณ (ให้เพื่อนรู้ว่าใครสั่งอะไร)</label><input id="pName" maxlength="30" placeholder="เช่น นัท" value="${esc(String(S.cust.name||'').split(' ')[0]||'')}"></div><p class="help" style="margin:0">ไม่ต้องใส่เบอร์ · ร้านส่งไปที่อยู่ของหัวหน้า · เคยเข้าแล้วแต่หลุด ใส่ชื่อเดิม รายการเดิมจะกลับมา</p></div>`}`}
 function ptyNewView(){return `<h2>🎉 สั่งเป็นกลุ่ม (ปาร์ตี้)</h2><div class="card"><div class="field"><label for="pTitle">ชื่อปาร์ตี้</label><input id="pTitle" maxlength="40" placeholder="เช่น ข้าวเที่ยงออฟฟิศ" value=""></div><div class="field"><label for="pLead">ชื่อเล่นของคุณ (หัวหน้า)</label><input id="pLead" maxlength="30" value="${esc(String(S.cust.name||'').split(' ')[0]||'')}"></div></div>
   <div class="card pinfo"><b>ทำงานยังไง</b><ol><li>สร้างปาร์ตี้ แล้วแชร์ลิงก์ให้เพื่อนใน LINE</li><li>เพื่อนใส่ชื่อ แล้วเลือกเมนูเอง ทุกคนเห็นตะกร้ารวม</li><li>คุณกดปิดรับ ใส่ที่อยู่ แล้วส่งเป็นออร์เดอร์เดียว ไรเดอร์ไปส่งครั้งเดียว</li><li>ร้านแจ้งค่าส่ง ระบบหารบิลให้ · ทุกคนโอนส่วนตัวเอง · ยอดรวมถึงเกณฑ์ได้ส่วนลดทั้งกลุ่ม</li></ol><p class="help" style="margin:0">แต้มสะสมเข้าเบอร์หัวหน้า · เพื่อนเข้าร่วมได้ภายใน 3 ชม.</p></div>`}
 async function ptyAct(a,d){const me=S.pty&&ptyMe(S.pty.code)||{},ltok=me.ltok,code=S.pty&&S.pty.code;
@@ -759,7 +761,7 @@ async function ptyAct(a,d){const me=S.pty&&ptyMe(S.pty.code)||{},ltok=me.ltok,co
     ptySave(data.code,{mid:data.mid,mtok:data.mtok,ltok:data.ltok,name:n});S.pty={code:data.code,mid:data.mid,ltok:data.ltok,d:null};ptyLastSync='';history.replaceState(null,'',ptyUrl(data.code));S.view='party';render();await ptyLoad();if(cartN())ptySync()}
   else if(a==='ptyJoin'){const n=String(($('#pName')||{}).value||'').trim();if(!n)return toast('ใส่ชื่อเล่นก่อน');const {data,error}=await SB.rpc('party_join',{p_code:code,p_name:n});
     if(error)return toast(/closed|expired/.test(error.message)?'ปาร์ตี้ปิดรับแล้ว':/full/.test(error.message)?'ปาร์ตี้เต็มแล้ว (30 คน)':'เข้าร่วมไม่สำเร็จ');
-    ptySave(code,{mid:data.mid,mtok:data.mtok,name:n});S.pty.mid=data.mid;S.cart={};ptyLastSync='';await ptyLoad(true);S.view='menu';render();window.scrollTo(0,0);toast('เข้าร่วมแล้ว · เลือกเมนูได้เลย')}
+    try{document.activeElement&&document.activeElement.blur()}catch(e){}ptySave(code,{mid:data.mid,mtok:data.mtok,name:n});S.pty.mid=data.mid;S.pty.d=null;S.cart={};ptyLastSync='';S.view='menu';await ptyLoad(true);ptyLastSync=JSON.stringify(ptyCartItems());S.view='menu';render();window.scrollTo(0,0);toast(data.back?'ยินดีต้อนรับกลับ · รายการเดิมของคุณกลับมาแล้ว':'เข้าร่วมแล้ว · เลือกเมนูได้เลย')}
   else if(a==='ptyCopy'){try{await navigator.clipboard.writeText(ptyUrl(code));toast('✓ คัดลอกลิงก์แล้ว')}catch(e){prompt('คัดลอกลิงก์นี้',ptyUrl(code))}}
   else if(a==='ptyKick'){const m=(S.pty.d.members||[]).find(x=>x.mid===d.m);if(m&&confirm('ลบ '+m.name+' และรายการของเขาออกจากปาร์ตี้?'))await lead('remove',d.m,'ลบแล้ว')}
   else if(a==='ptyClose'){clearTimeout(ptySyncT);if(S.pty.mid&&ptyOpen()){const it=ptyCartItems();const r=await SB.rpc('party_set_items',{p_code:code,p_tok:me.mtok,p_items:it});if(!r.error)ptyLastSync=JSON.stringify(it)}
@@ -926,9 +928,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
 const APP_VER=(document.querySelector('meta[name="app-version"]')||{}).content||'';
 async function checkUpdate(){try{const r=await fetch(location.pathname+'?vcheck='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/name="app-version" content="([^"]+)"/);
   if(!m||!APP_VER||m[1]===APP_VER||document.getElementById('updBar'))return;
-  if((S.view==='status'&&!S.slipDraft&&!S.slipBusy)||(S.view==='menu'&&!cartN())){const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.href);return}
+  if((S.view==='status'&&!S.slipDraft&&!S.slipBusy)||(S.view==='menu'&&!cartN())||(['party','pjoin','pin','boot'].includes(S.view)&&!S.pSlip&&!S.pSlipBusy)||(S.pty&&S.pty.mid&&S.view==='menu'&&ptyOpen())){const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.href);return}
   const b=document.createElement('div');b.id='updBar';b.className='updbar';b.innerHTML='มีเวอร์ชันใหม่ <button type="button">อัปเดต</button>';b.querySelector('button').onclick=()=>{const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.href)};document.body.appendChild(b)}catch(e){}}
-setTimeout(checkUpdate,4000);setInterval(checkUpdate,5*60000);
+setTimeout(checkUpdate,1500);setInterval(checkUpdate,3*60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkUpdate();if(S.pty&&SB)ptyLoad(true)}});
 start();
 </script>
 <script>try{SI.shop('noodle');SI.mount('header.top .in > div',true)}catch(e){}</script>
