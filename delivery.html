@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="app-version" content="2026.12.15-181909">
+<meta name="app-version" content="2026.12.15-182555">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#14110f">
 <title>สั่งเดลิเวอรี่ · เนื้อล้วนๆ</title>
@@ -278,9 +278,9 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]){padding-top:max(8
 .ptag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}.ptag.ok{background:#dcfce7;color:#15803d}.ptag.wt{background:#fef3c7;color:#b45309}.ptag.sl{background:#ede9fe;color:#6d28d9}.ptag.lz{background:#e0f2fe;color:#0369a1}
 .pinfo ol{margin:6px 0 8px;padding-left:20px;font-size:13.5px;line-height:1.6}.ok-note{color:#15803d;font-size:13px;text-align:center}
 .pfree{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px;padding:10px 14px;border-radius:14px;background:rgba(26,159,216,.1);border:1.5px dashed rgba(26,159,216,.55);font-size:14px}.pfree b{color:#0c7f8b}.pfree.ok{background:rgba(31,174,106,.14);border:1.5px solid rgba(31,174,106,.6)}.pfree.ok b{color:#15803d}.pdots{display:flex;gap:2px;margin-left:auto}.pdots svg{width:24px;height:24px;fill:none;stroke:rgba(100,120,125,.55);stroke-width:1.6;stroke-dasharray:3 2}.pdots svg.f{fill:#1aa6c8;stroke:#0c7f8b;stroke-dasharray:none;filter:drop-shadow(0 0 4px rgba(63,224,208,.7))}.pfree.ok .pdots svg.f{fill:#16a34a;stroke:#15803d}
-.qbar{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 10px;padding:2px}.qbar::-webkit-scrollbar{display:none}
-.qp{flex:0 0 auto;display:flex;align-items:center;gap:7px;border:1px solid #e3dccf;background:#fff;color:var(--fg);border-radius:14px;padding:7px 12px 7px 11px;font:inherit;font-size:13px;line-height:1.25;cursor:pointer;box-shadow:0 2px 8px rgba(40,30,10,.05);text-align:left}
-.qp .qi{font-size:20px;line-height:1}.qp>span:last-child{display:flex;flex-direction:column}.qp b{font-size:13.5px;font-weight:700;white-space:nowrap}.qp small{white-space:nowrap}.qp small{font-size:11px;opacity:.65}.qp.loc{background:linear-gradient(135deg,#0c5f6b,#1a9fd8);color:#fff;border-color:transparent}.qp.loc small{opacity:.85}.qp.lm{border-color:#9be3b8;background:#ecfbf2}.qp.pty{border-color:#a7e3ea;background:#effafb}
+.qbar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin:0 0 10px;padding:2px 0}.qbar::-webkit-scrollbar{display:none}
+.qp{min-width:0;display:flex;align-items:center;gap:5px;border:1px solid #e3dccf;background:#fff;color:var(--fg);border-radius:14px;padding:7px 7px;font:inherit;font-size:12.5px;line-height:1.25;cursor:pointer;box-shadow:0 2px 8px rgba(40,30,10,.05);text-align:left}
+.qp .qi{font-size:17px;line-height:1;flex:none}.qp>span:last-child{display:flex;flex-direction:column;min-width:0}.qp b{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qp small{font-size:10.5px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qp small{font-size:11px;opacity:.65}.qp.loc{background:linear-gradient(135deg,#0c5f6b,#1a9fd8);color:#fff;border-color:transparent}.qp.loc small{opacity:.85}.qp.lm{border-color:#9be3b8;background:#ecfbf2}.qp.pty{border-color:#a7e3ea;background:#effafb}
 .chips.stk{position:sticky;top:0;z-index:20;background:var(--bg);margin:0 -16px 6px;padding:8px 16px;box-shadow:0 6px 10px -8px rgba(0,0,0,.18)}
 .cpo{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;width:100%;margin:0 0 10px;padding:12px 14px;border:0;border-radius:18px;font:inherit;text-align:left;cursor:pointer;color:#3a1d00;background:linear-gradient(120deg,#ffd166,#ffb020 45%,#ff8a3d);box-shadow:0 8px 20px rgba(255,140,40,.35)}
 .cpo::before{content:'';position:absolute;top:0;bottom:0;width:40%;left:-50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:cpoSh 2.8s ease-in-out infinite}
@@ -428,7 +428,7 @@ async function loadPub(first){const {data,error}=await SB.rpc('dl_public');
   const b=$('#stBadge');b.hidden=false;b.className='st '+(data.open?'on':'off');b.textContent=data.open?'● เปิดรับออร์เดอร์':'● ปิดอยู่';
   for(const k of Object.keys(S.cart)){if(!S.menu.some(m=>m.id===S.cart[k].menuId))delete S.cart[k]}
   if(first&&S.cust.lat)roadFetch();
-  if(first||S.view==='boot')S.view='menu';if(['menu','cart'].includes(S.view)&&!typing())render()}
+  if(first||S.view==='boot')S.view=S.pty?(S.pty.mid?'party':'pjoin'):'menu';if(['menu','cart'].includes(S.view)&&!typing())render()}
 const typing=()=>{const a=document.activeElement;return a&&/INPUT|TEXTAREA/.test(a.tagName)&&a.closest('#view')};
 setInterval(()=>{if(SB&&!document.hidden&&['menu','cart'].includes(S.view))loadPub()},45000);
 
@@ -600,7 +600,7 @@ const cpoLbl=c=>(c.type==='fee'?'ลดค่าส่ง ':'ลด ')+(c.kind==
 function cpoBanner(){const L=S.cpo||[];if(!L.length)return '';const cl=L.filter(c=>c.mode==='claim'),top=L[0];
   return `<button class="cpo" data-a="go" data-v="coupons" type="button"><span class="cpo-t"><i>🎟️</i></span><span class="grow"><small>${cl.length?'แจกคูปองอยู่ตอนนี้! กดเก็บก่อนหมด':'มีคูปองส่วนลดใช้ได้ตอนนี้'}</small><b>${esc(L.length>1?'คูปอง '+L.length+' ใบ · สูงสุด '+cpoLbl(top):cpoLbl(top)+(top.name&&!/ลด/.test(top.name)?' · '+top.name:''))}</b>${+top.minOrder?`<em>เมื่อสั่งครบ ${baht(+top.minOrder)}</em>`:''}</span><span class="cpo-go">${cl.length?'เก็บเลย':'ดูคูปอง'} ›</span></button>`}
 function qbar(){const c=S.cust,r=c.lat?feeCalc(c.lat,c.lng,cartT()):null,st=riderState();
-  return `<div class="qbar">${r&&!r.over?`<button class="qp loc" data-a="pinEdit" type="button"><span class="qi">📍</span><span><b>${r.km} กม.</b><small>${(()=>{const fo=+((S.pub.fee||{}).freeOver)||0;return fo>0&&cartT()>=fo?'ส่งฟรี 🎉':st?'ค่าส่งตามแอป':r.fee?'ส่ง '+baht(r.fee):'ส่งฟรี 🎉'})()}</small></span></button>`:''}${st?`<button class="qp lm" data-a="lmInfo" type="button"><span class="qi">🛵</span><span><b>${st==='off'?'ส่งโดย LINE MAN':'ไรเดอร์ติดงาน'}</b><small>ร้านแจ้งค่าส่งก่อนโอน</small></span></button>`:''}<button class="qp pty" data-a="ptyNew" type="button"><span class="qi">🎉</span><span><b>สั่งกลุ่ม</b><small>หารบิลอัตโนมัติ</small></span></button></div>`}
+  return `<div class="qbar">${r&&!r.over?`<button class="qp loc" data-a="pinEdit" type="button"><span class="qi">📍</span><span><b>${r.km} กม.</b><small>${(()=>{const fo=+((S.pub.fee||{}).freeOver)||0;return fo>0&&cartT()>=fo?'ส่งฟรี 🎉':st?'ส่งได้':r.fee?'ส่ง '+baht(r.fee):'ส่งฟรี 🎉'})()}</small></span></button>`:''}${st?`<button class="qp lm" data-a="lmInfo" type="button"><span class="qi">🛵</span><span><b>${st==='off'?'LINE MAN':'ไรเดอร์ติดงาน'}</b><small>ร้านแจ้งค่าส่ง</small></span></button>`:''}${S.pty?'':`<button class="qp pty" data-a="ptyNew" type="button"><span class="qi">🎉</span><span><b>สั่งกลุ่ม</b><small>หารบิลให้</small></span></button>`}</div>`}
 const riderState=()=>{const r=S.pub&&S.pub.riders;if(!r||!S.pub.open)return '';if(!r.on||(+r.free===0&&+r.busy===0))return 'off';if(+r.free===0)return 'busy';return ''};
 const riderNote=()=>{const st=riderState();if(!st)return '';
   return `<div class="rnote"><span class="ic">${st==='off'?'🛵💤':'🛵⏳'}</span><div><b>${st==='off'?'ไรเดอร์ร้าน (Raptor Rider) ไม่ว่างตอนนี้':'ไรเดอร์ร้าน (Raptor Rider) ติดงานส่งอยู่'}</b>
@@ -614,6 +614,7 @@ const mapBlock=()=>`<div class="georow"><button class="btn sm gold" data-a="gps"
 function render(){const v=$('#view'),f=$('#footIn');let h='',ft='';const pub=S.pub||{};
   if(S.view==='status')return renderStatus();
   if(S.view==='pjoin'&&S.pty&&S.pty.mid&&S.pty.d&&S.pty.d.me)S.view='menu';
+  if(['menu','cart'].includes(S.view)&&S.pty&&!S.pty.mid)S.view='pjoin';
   if(S.view==='menu'&&pub.open&&!pinOk()&&!S.pty)S.view='pin';
   if(S.view==='pin'){
     h=mineBar()+(pub.notice?`<div class="notice">📢 ${esc(pub.notice)}</div>`:'')+`<div class="card"><h2>ส่งถึงบ้านคุณไหม?</h2><p class="help">ปักหมุดบ้านก่อน ระบบเช็กระยะทางและบอกค่าส่งให้ แล้วค่อยเลือกเมนู</p>${mapBlock()}<div id="feeBox"></div></div>${riderNote()}`;
@@ -646,7 +647,7 @@ function render(){const v=$('#view'),f=$('#footIn');let h='',ft='';const pub=S.p
     ft=`<button class="btn" data-a="go" data-v="cart" type="button">กลับ</button><button class="btn pri wide" id="sendBtn" data-a="send" type="button">ส่งออร์เดอร์</button>`;
   }
   else if(S.view==='party'){h=ptyView();ft=ptyFoot()}
-  else if(S.view==='pjoin'){h=ptyJoinView();ft=S.pty&&S.pty.d&&ptyOpen()?`<button class="btn pri wide" data-a="ptyJoin" type="button">เข้าร่วมปาร์ตี้</button>`:`<button class="btn wide" data-a="ptyLeave" type="button">สั่งเองคนเดียว</button>`}
+  else if(S.view==='pjoin'){h=ptyJoinView();ft=S.pty&&(!S.pty.d||ptyOpen())?`<button class="btn pri wide" data-a="ptyJoin" type="button">เข้าร่วมปาร์ตี้</button>`:`<button class="btn wide" data-a="ptyLeave" type="button">สั่งเองคนเดียว</button>`}
   else if(S.view==='pnew'){h=ptyNewView();ft=`<button class="btn" data-a="go" data-v="menu" type="button">กลับ</button><button class="btn pri wide" data-a="ptyCreate" type="button">สร้างปาร์ตี้ & รับลิงก์</button>`}
   if(S.view==='addr'&&S.ptySending&&S.pty)h=`<div class="notice">🎉 ส่งออร์เดอร์รวมของปาร์ตี้ "${esc((S.pty.d&&S.pty.d.name)||'')}" · ${cartN()} รายการ · ใส่ชื่อ/เบอร์/ที่อยู่ของหัวหน้า</div>`+h;
   v.innerHTML=h;f.innerHTML=ft;$('#foot').hidden=!ft;
@@ -750,8 +751,8 @@ function ptyFoot(){const d=S.pty&&S.pty.d;if(!d)return '';const lead=ptyIsLead()
   if(d.status==='closed'&&lead)return `<button class="btn" data-a="ptyReopen" type="button">เปิดรับต่อ</button><button class="btn pri wide" data-a="ptyGoAddr" type="button">ใส่ที่อยู่ & ส่งออร์เดอร์</button>`;
   return ''}
 function ptyJoinView(){const d=S.pty&&S.pty.d;return `<div class="phd"><div class="phi">🎉</div><div><b>${d?esc(d.name):'ปาร์ตี้สั่งรวม'}</b><small>${d?'หัวหน้า: '+esc(((d.members||[]).find(m=>m.mid===d.lead)||{}).name||'')+' · '+(d.members||[]).length+' คนแล้ว':''}</small></div></div>
-  ${d&&!ptyOpen()?`<div class="card"><b>ปาร์ตี้นี้ปิดรับแล้ว</b><p class="help" style="margin:4px 0 0">ขอลิงก์ใหม่จากหัวหน้า หรือสั่งเองได้</p></div>`:`<div class="card"><div class="field"><label for="pName">ชื่อเล่นของคุณ (ให้เพื่อนรู้ว่าใครสั่งอะไร)</label><input id="pName" maxlength="30" placeholder="เช่น นัท" value="${esc(String(S.cust.name||'').split(' ')[0]||'')}"></div><p class="help" style="margin:0">ไม่ต้องใส่เบอร์ · ร้านส่งไปที่อยู่ของหัวหน้า · เคยเข้าแล้วแต่หลุด ใส่ชื่อเดิม รายการเดิมจะกลับมา</p></div>`}`}
-function ptyNewView(){return `<h2>🎉 สั่งเป็นกลุ่ม (ปาร์ตี้)</h2><div class="card"><div class="field"><label for="pTitle">ชื่อปาร์ตี้</label><input id="pTitle" maxlength="40" placeholder="เช่น ข้าวเที่ยงออฟฟิศ" value=""></div><div class="field"><label for="pLead">ชื่อเล่นของคุณ (หัวหน้า)</label><input id="pLead" maxlength="30" value="${esc(String(S.cust.name||'').split(' ')[0]||'')}"></div></div>
+  ${d&&!ptyOpen()?`<div class="card"><b>${d.status==='cancel'?'ปาร์ตี้นี้ถูกยกเลิกแล้ว':'ปาร์ตี้นี้ปิดรับแล้ว'}</b><p class="help" style="margin:4px 0 0">ขอลิงก์ใหม่จากหัวหน้า หรือสั่งเองได้</p></div>`:`<div class="card"><div class="field"><label for="pName">ชื่อเล่นของคุณ (ให้เพื่อนรู้ว่าใครสั่งอะไร)</label><input id="pName" maxlength="30" autocomplete="off" value=""></div><p class="help" style="margin:0">ไม่ต้องใส่เบอร์ · ร้านส่งไปที่อยู่ของหัวหน้า · เคยเข้าแล้วแต่หลุด ใส่ชื่อเดิม รายการเดิมจะกลับมา</p></div>`}`}
+function ptyNewView(){return `<h2>🎉 สั่งเป็นกลุ่ม (ปาร์ตี้)</h2><div class="card"><div class="field"><label for="pTitle">ชื่อปาร์ตี้</label><input id="pTitle" maxlength="40" placeholder="เช่น ข้าวเที่ยงออฟฟิศ" value=""></div><div class="field"><label for="pLead">ชื่อเล่นของคุณ (หัวหน้า)</label><input id="pLead" maxlength="30" autocomplete="off" value=""></div></div>
   <div class="card pinfo"><b>ทำงานยังไง</b><ol><li>สร้างปาร์ตี้ แล้วแชร์ลิงก์ให้เพื่อนใน LINE</li><li>เพื่อนใส่ชื่อ แล้วเลือกเมนูเอง ทุกคนเห็นตะกร้ารวม</li><li>คุณกดปิดรับ ใส่ที่อยู่ แล้วส่งเป็นออร์เดอร์เดียว ไรเดอร์ไปส่งครั้งเดียว</li><li>ร้านแจ้งค่าส่ง ระบบหารบิลให้ · ทุกคนโอนส่วนตัวเอง · ยอดรวมถึงเกณฑ์ได้ส่วนลดทั้งกลุ่ม</li></ol><p class="help" style="margin:0">แต้มสะสมเข้าเบอร์หัวหน้า · เพื่อนเข้าร่วมได้ภายใน 3 ชม.</p></div>`}
 async function ptyAct(a,d){const me=S.pty&&ptyMe(S.pty.code)||{},ltok=me.ltok,code=S.pty&&S.pty.code;
   const lead=async(act,arg,msg)=>{const {data,error}=await SB.rpc('party_lead',{p_code:code,p_ltok:ltok,p_act:act,p_arg:arg||null});if(error){toast(/bad_state/.test(error.message)?'สถานะปาร์ตี้เปลี่ยนแล้ว':'ทำรายการไม่สำเร็จ');ptyLoad(true);return null}S.pty.d={...data,dl:S.pty.d&&S.pty.d.dl,pp:S.pty.d&&S.pty.d.pp};if(msg)toast(msg);render();return data};
