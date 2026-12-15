@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="app-version" content="2026.12.15-183219">
+<meta name="app-version" content="2026.12.15-184357">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#14110f">
 <title>สั่งเดลิเวอรี่ · เนื้อล้วนๆ</title>
@@ -290,6 +290,8 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]){padding-top:max(8
 .cpo .grow{display:flex;flex-direction:column;padding-left:10px;min-width:0}.cpo small{font-size:12px;font-weight:600;opacity:.85}.cpo b{font-size:17px;font-weight:800;line-height:1.2}.cpo em{font-style:normal;font-size:11.5px;opacity:.8}
 .cpo-go{flex:none;background:#3a1d00;color:#ffd166;font-weight:800;font-size:13px;padding:7px 12px;border-radius:99px;z-index:1}
 @media (prefers-reduced-motion:reduce){.cpo::before{animation:none;display:none}}
+.pclk line.on,.pclk line.lead{filter:drop-shadow(0 0 2.5px var(--pc))}.pclk line.lead{animation:pclkB .9s ease-in-out infinite}.pclk svg{animation:pclkG 2.4s ease-in-out infinite}@keyframes pclkB{50%{opacity:.15}}@keyframes pclkG{50%{filter:drop-shadow(0 0 5px var(--pc))}}@media (prefers-reduced-motion:reduce){.pclk line.lead,.pclk svg,.pclk.hot{animation:none}}
+.pclk{position:relative;flex:none;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}.pclk svg{position:absolute;inset:0}.pclk b{position:relative;font-size:15px;font-weight:800}.pclk small{position:relative;font-size:9.5px;opacity:.8;margin-top:1px}.phd .pclk{background:rgba(255,255,255,.92);border-radius:50%}.phd .pclk small{color:#334}.pbar .pclk{background:#fff;border-radius:50%}.pbar .pclk b{font-size:12px}.pbar .pclk small{display:none}.pclk.hot{animation:pclkH 1s ease-in-out infinite}@keyframes pclkH{50%{transform:scale(1.07)}}
 </style>
 </head>
 <body>
@@ -647,7 +649,7 @@ function render(){const v=$('#view'),f=$('#footIn');let h='',ft='';const pub=S.p
     ft=`<button class="btn" data-a="go" data-v="cart" type="button">กลับ</button><button class="btn pri wide" id="sendBtn" data-a="send" type="button">ส่งออร์เดอร์</button>`;
   }
   else if(S.view==='party'){h=ptyView();ft=ptyFoot()}
-  else if(S.view==='pjoin'){h=ptyJoinView();ft=S.pty&&(!S.pty.d||ptyOpen())?`<button class="btn pri wide" data-a="ptyJoin" type="button">เข้าร่วมปาร์ตี้</button>`:`<button class="btn wide" data-a="ptyLeave" type="button">สั่งเองคนเดียว</button>`}
+  else if(S.view==='pjoin'){h=ptyJoinView();ft=S.pty&&S.pty.mid?`<button class="btn" data-a="go" data-v="party" type="button">🎉 ดูปาร์ตี้</button><button class="btn pri wide" data-a="go" data-v="menu" type="button">🍜 ไปเลือกเมนู</button>`:S.pty&&(!S.pty.d||ptyOpen())?`<button class="btn pri wide" data-a="ptyJoin" type="button">เข้าร่วมปาร์ตี้</button>`:`<button class="btn wide" data-a="ptyLeave" type="button">สั่งเองคนเดียว</button>`}
   else if(S.view==='pnew'){h=ptyNewView();ft=`<button class="btn" data-a="go" data-v="menu" type="button">กลับ</button><button class="btn pri wide" data-a="ptyCreate" type="button">สร้างปาร์ตี้ & รับลิงก์</button>`}
   if(S.view==='addr'&&S.ptySending&&S.pty)h=`<div class="notice">🎉 ส่งออร์เดอร์รวมของปาร์ตี้ "${esc((S.pty.d&&S.pty.d.name)||'')}" · ${cartN()} รายการ · ใส่ชื่อ/เบอร์/ที่อยู่ของหัวหน้า</div>`+h;
   v.innerHTML=h;f.innerHTML=ft;$('#foot').hidden=!ft;
@@ -703,7 +705,9 @@ let ptyT=null,ptySyncT=null,ptyLastSync='';
 async function ptyLoad(quiet){if(!S.pty)return;clearTimeout(ptyT);const me=ptyMe(S.pty.code)||{};
   const {data,error}=await SB.rpc('party_get',{p_code:S.pty.code,p_tok:me.mtok||null,p_ltok:me.ltok||null});
   if(error){if(!quiet)toast(/not_found/.test(error.message)?'ไม่พบปาร์ตี้นี้ ลิงก์อาจผิดหรือหมดอายุ':'เชื่อมต่อไม่ได้');if(/not_found/.test(error.message)){S.pty=null;history.replaceState(null,'',location.pathname);S.view='menu';render();return}}
-  else{const old=S.pty.d;S.pty.d=data;if(!TIERS.length&&Array.isArray(data.tiers))TIERS=data.tiers.filter(x=>+x.min>0&&+x.pct>0).sort((a,b)=>a.min-b.min);S.pty.mid=data.me||null;S.pty.ltok=data.isLead?me.ltok:null;
+  else if(!data.me&&me.mtok&&me.name&&!S.pty.reclaim&&data.status==='open'){S.pty.reclaim=1;const r=await SB.rpc('party_join',{p_code:S.pty.code,p_name:me.name});
+    if(!r.error&&r.data){ptySave(S.pty.code,{mid:r.data.mid,mtok:r.data.mtok});S.pty.mid=r.data.mid;return ptyLoad(true)}}
+  if(!error&&data){const old=S.pty.d;S.pty.d=data;if(+data.now)PTY_OFF=(+data.now)-Date.now();if(!TIERS.length&&Array.isArray(data.tiers))TIERS=data.tiers.filter(x=>+x.min>0&&+x.pct>0).sort((a,b)=>a.min-b.min);S.pty.mid=data.me||null;S.pty.ltok=data.isLead?me.ltok:null;
     if(!old&&data.me){const mm=(data.members||[]).find(m=>m.mid===data.me);if(mm&&mm.items&&mm.items.length&&!cartN())S.cart=ptyCartFrom(mm.items)}
     if(data.status==='ordered'&&old&&old.status!=='ordered'&&!ptyIsLead())toast('🎉 หัวหน้าสั่งแล้ว · รอร้านแจ้งยอดหารบิล');
     if(!typing()&&['party','menu','pjoin'].includes(S.view))render()}
@@ -728,14 +732,22 @@ function ptyMeter(tot){if(!TIERS.length)return '';const max=Math.max(...TIERS.ma
 const PCOL=['#0c9fae','#f97316','#8b5cf6','#ec4899','#16a34a','#2563eb','#d97706','#dc2626'];
 const pAv=(m,i)=>`<span class="pav" style="background:${PCOL[i%PCOL.length]}">${esc(Array.from(String(m.name||'?').trim())[0]||'?')}</span>`;
 function ptyBar(){const d=S.pty&&S.pty.d;if(!d)return '';const me=(d.members||[]).find(m=>m.mid===d.me);
-  return `<button class="pbar" data-a="go" data-v="party" type="button">🎉 <span class="grow"><b>ปาร์ตี้ "${esc(d.name)}"</b><small>${(d.members||[]).length} คน · ยอดรวม ${baht(ptyTot(d))}${me?' · ของฉัน '+baht(pFood(me)):''}${d.status==='open'?' · ปิดรับใน '+ptyLeft(d):''}</small></span><span>ดูปาร์ตี้ ›</span></button>`}
-function ptyLeft(d){const ms=Math.max(0,(+d.exp||0)-(+d.now||Date.now()));const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);return h?h+' ชม. '+m+' นาที':m+' นาที'}
+  return `<button class="pbar" data-a="go" data-v="party" type="button">${d.status==='open'?ptyClock(d,46):'🎉'} <span class="grow"><b>ปาร์ตี้ "${esc(d.name)}"</b><small>${(d.members||[]).length} คน · ยอดรวม ${baht(ptyTot(d))}${me?' · ของฉัน '+baht(pFood(me)):''}${d.status==='open'?' · ปิดรับใน '+ptyLeft(d):''}</small></span><span>ดูปาร์ตี้ ›</span></button>`}
+/* ⏱ นาฬิกานับถอยหลังแบบวงกลม (ขีดค่อยๆ หาย · เขียว→เหลือง→ส้ม→แดง) */
+let PTY_OFF=0;
+function ptyClock(d,sz){const tot=Math.max(1,(+d.exp||0)-(+d.at||0)),now=Date.now()+PTY_OFF,left=Math.max(0,(+d.exp||0)-now),f=left/tot,N=40,on=Math.ceil(f*N);
+  const col=f>.5?'#16a34a':f>.25?'#eab308':f>.1?'#f97316':'#dc2626',R=sz/2,r1=R-(sz>50?3:1.5),r2=R-(sz>70?13:sz>50?10:6);
+  const ticks=Array.from({length:N},(_,i)=>{const a=(i/N)*2*Math.PI-Math.PI/2,x1=R+r1*Math.cos(a),y1=R+r1*Math.sin(a),x2=R+r2*Math.cos(a),y2=R+r2*Math.sin(a);return `<line${i<on?` class="${i===on-1?'lead':'on'}"`:''} x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${i<on?col:'rgba(127,127,127,.25)'}" stroke-width="${sz>70?3.2:sz>50?2.6:1.8}" stroke-linecap="round"/>`}).join('');
+  const h=Math.floor(left/36e5),m=Math.floor(left%36e5/6e4);
+  return `<span class="pclk${f<=.1?' hot':''}" data-ptyclk style="width:${sz}px;height:${sz}px;--pc:${col}"><svg viewBox="0 0 ${sz} ${sz}" width="${sz}" height="${sz}" aria-hidden="true"><circle cx="${R}" cy="${R}" r="${r2-4}" fill="${col}" opacity=".14"/>${ticks}</svg><b style="color:${col}">${left<=0?'หมด':h?h+':'+String(m).padStart(2,'0'):m+"'"}</b><small>${left<=0?'เวลา':h?'ชม.':'นาที'}</small></span>`}
+setInterval(()=>{if(!S.pty||!S.pty.d||S.pty.d.status!=='open')return;document.querySelectorAll('[data-ptyclk]').forEach(el=>{const sz=+el.style.width.replace('px','')||46;el.outerHTML=ptyClock(S.pty.d,sz)})},15000);
+function ptyLeft(d){const ms=Math.max(0,(+d.exp||0)-(+d.now||Date.now()));const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);void ms;return h?h+' ชม. '+m+' นาที':m+' นาที'}
 function ptyStage(d){const dl=d.dl;if(d.status==='cancel')return ['❌','ปาร์ตี้ถูกยกเลิก',''];if(d.status==='open')return ['🛒','กำลังรวมรายการ','ทุกคนเลือกเมนูได้จนกว่าหัวหน้าจะปิดรับ'];if(d.status==='closed')return ['🔒','หัวหน้าปิดรับแล้ว','กำลังส่งออร์เดอร์ให้ร้าน'];
   if(!dl)return ['📨','ส่งออร์เดอร์แล้ว',''];const st=dl.status;if(st==='new')return ['⏳','รอร้านเช็กค่าส่ง','ร้านจะแจ้งยอดรวมค่าส่ง แล้วระบบหารบิลให้ทุกคน'];if(st==='accepted'||st==='slip')return ['💸','โอนส่วนของตัวเองได้เลย','แนบสลิปของตัวเอง · ร้านตรวจทีละคน'];
   if(['rejected','cancelled'].includes(st))return ['❌','ร้านยกเลิกออร์เดอร์นี้',''];if(st==='done')return ['✅','ส่งถึงแล้ว','ขอบคุณที่สั่งเป็นกลุ่มนะคะ'];return ['🍳','ร้านได้รับเงินครบแล้ว','กำลังทำอาหาร / จัดส่ง']}
 function ptyView(){const d=S.pty&&S.pty.d;if(!d)return `<div class="card"><p class="muted" style="margin:0">กำลังโหลดปาร์ตี้…</p></div>`;const lead=ptyIsLead(),meId=d.me,SH=ptyShares(d),tot=ptyTot(d),[ic,tt,ts]=ptyStage(d),open=ptyOpen();
-  let h=`<div class="phd"><div class="phi">${ic}</div><div><b>${esc(d.name)}</b><small>${esc(tt)}${ts?' · '+esc(ts):''}</small></div></div>`;
-  if(open&&lead)h+=`<div class="card pshare"><b>ชวนเพื่อนมาสั่งด้วยกัน</b><div class="pqr">${qrSvg(ptyUrl(d.code))}</div><div class="help" style="text-align:center;margin:0">รหัส ${esc(d.code)} · ปิดรับอัตโนมัติใน ${ptyLeft(d)}</div><div class="row2"><a class="btn line" href="https://line.me/R/share?text=${encodeURIComponent('🎉 มาสั่ง "'+d.name+'" ร้านเนื้อล้วนๆ ด้วยกัน กดลิงก์ ใส่ชื่อ แล้วเลือกเมนูได้เลย\n'+ptyUrl(d.code))}" target="_blank" rel="noopener">แชร์ใน LINE</a><button class="btn" data-a="ptyCopy" type="button">📋 คัดลอกลิงก์</button></div></div>`;
+  let h=`<div class="phd">${d.status==='open'?ptyClock(d,62):`<div class="phi">${ic}</div>`}<div><b>${esc(d.name)}</b><small>${esc(tt)}${ts?' · '+esc(ts):''}</small></div></div>`;
+  if(open&&lead)h+=`<div class="card pshare"><b>ชวนเพื่อนมาสั่งด้วยกัน</b><div class="pqr">${qrSvg(ptyUrl(d.code))}</div><div class="help" style="text-align:center;margin:0">รหัส ${esc(d.code)} · ปิดรับอัตโนมัติใน ${ptyLeft(d)} · หมดเวลาแล้วหัวหน้ายังกดสั่งได้</div><div class="row2"><a class="btn line" href="https://line.me/R/share?text=${encodeURIComponent('🎉 มาสั่ง "'+d.name+'" ร้านเนื้อล้วนๆ ด้วยกัน กดลิงก์ ใส่ชื่อ แล้วเลือกเมนูได้เลย\n'+ptyUrl(d.code))}" target="_blank" rel="noopener">แชร์ใน LINE</a><button class="btn" data-a="ptyCopy" type="button">📋 คัดลอกลิงก์</button></div></div>`;
   if(d.status==='open'||d.status==='closed')h+=ptyFree(d)+ptyMeter(tot);
   if(SH){h+=`<div class="card"><div class="li"><div class="g">ค่าอาหารรวม</div><div class="r">${baht(SH.F)}</div></div>${SH.disc>0?`<div class="li"><div class="g">🏷️ ส่วนลด (เฉลี่ยตามยอดแต่ละคน)</div><div class="r neg">−${baht(SH.disc)}</div></div>`:''}<div class="li"><div class="g">🛵 ค่าส่ง${d.dl&&d.dl.via==='lineman'?' LINE MAN':''}${SH.fee>0?` (หาร ${SH.n} คน)`:''}</div><div class="r">${SH.fee>0?baht(SH.fee):'ส่งฟรี 🎉'}</div></div><div class="li sum"><div class="g"><b>รวมทั้งปาร์ตี้</b></div><b>${baht(SH.amt)}</b></div></div>`}
   h+=`<div class="card"><h3 class="pst">คนในปาร์ตี้ (${(d.members||[]).length}) · เรียงตามคนเข้าร่วม</h3>${(d.members||[]).map((m,i)=>{const r=SH&&SH.R[m.mid],isMe=m.mid===meId;
@@ -757,11 +769,12 @@ function ptyFoot(){const d=S.pty&&S.pty.d;if(!d)return '';const lead=ptyIsLead()
   if(d.status==='open'&&d.me){const me=(d.members||[]).find(m=>m.mid===d.me);return `<button class="btn" data-a="go" data-v="menu" type="button">🍜 เลือกเมนู${me&&pCnt(me)?' ('+pCnt(me)+')':''}</button>${lead?`<button class="btn pri wide" data-a="ptyClose" type="button" ${ptyTot(d)>0?'':'disabled'}>ปิดรับ & สั่ง ${baht(ptyTot(d))}</button>`:`<div class="tot"><small>ของฉัน</small><b>${baht(me?pFood(me):0)}</b></div>`}`}
   if(d.status==='closed'&&lead)return `<button class="btn" data-a="ptyReopen" type="button">เปิดรับต่อ</button><button class="btn pri wide" data-a="ptyGoAddr" type="button">ใส่ที่อยู่ & ส่งออร์เดอร์</button>`;
   return ''}
-function ptyJoinView(){const d=S.pty&&S.pty.d;return `<div class="phd"><div class="phi">🎉</div><div><b>${d?esc(d.name):'ปาร์ตี้สั่งรวม'}</b><small>${d?'หัวหน้า: '+esc(((d.members||[]).find(m=>m.mid===d.lead)||{}).name||'')+' · '+(d.members||[]).length+' คนแล้ว':''}</small></div></div>
-  ${d&&!ptyOpen()?`<div class="card"><b>${d.status==='cancel'?'ปาร์ตี้นี้ถูกยกเลิกแล้ว':'ปาร์ตี้นี้ปิดรับแล้ว'}</b><p class="help" style="margin:4px 0 0">ขอลิงก์ใหม่จากหัวหน้า หรือสั่งเองได้</p></div>`:`<div class="card"><div class="field"><label for="pName">ชื่อเล่นของคุณ (ให้เพื่อนรู้ว่าใครสั่งอะไร)</label><input id="pName" maxlength="30" autocomplete="off" value=""></div><p class="help" style="margin:0">ไม่ต้องใส่เบอร์ · ร้านส่งไปที่อยู่ของหัวหน้า · เคยเข้าแล้วแต่หลุด ใส่ชื่อเดิม รายการเดิมจะกลับมา</p></div>`}`}
+function ptyJoinView(){const d=S.pty&&S.pty.d;if(S.pty&&S.pty.mid){const nm=((ptyMe(S.pty.code)||{}).name)||'';return `<div class="phd"><div class="phi">✅</div><div><b>เข้าร่วมแล้ว${nm?' · '+esc(nm):''}</b><small>${d?esc(d.name):''} · กดปุ่มด้านล่างเพื่อเลือกเมนู</small></div></div>`}return `<div class="phd"><div class="phi">🎉</div><div><b>${d?esc(d.name):'ปาร์ตี้สั่งรวม'}</b><small>${d?'หัวหน้า: '+esc(((d.members||[]).find(m=>m.mid===d.lead)||{}).name||'')+' · '+(d.members||[]).length+' คนแล้ว':''}</small></div></div>
+  ${d&&!ptyOpen()?`<div class="card"><b>${d.status==='cancel'?'ปาร์ตี้นี้ถูกยกเลิกแล้ว':'ปาร์ตี้นี้ปิดรับแล้ว'}</b><p class="help" style="margin:4px 0 0">ขอลิงก์ใหม่จากหัวหน้า หรือสั่งเองได้</p></div>`:`<div class="card"><div class="field"><label for="pName">ชื่อเล่นของคุณ (ให้เพื่อนรู้ว่าใครสั่งอะไร)</label><input id="pName" maxlength="30" autocomplete="off" value=""></div><p class="help" style="margin:0">ไม่ต้องใส่เบอร์ · ร้านส่งไปที่อยู่ของหัวหน้า · เคยเข้าแล้วแต่หลุด ใส่ชื่อเดิม รายการเดิมจะกลับมา</p></div>`}<p class="help" style="text-align:center;opacity:.45;font-size:11px">เวอร์ชัน ${esc(typeof APP_VER==='string'?APP_VER:'')}</p>`}
 function ptyNewView(){return `<h2>🎉 สั่งเป็นกลุ่ม (ปาร์ตี้)</h2><div class="card"><div class="field"><label for="pTitle">ชื่อปาร์ตี้</label><input id="pTitle" maxlength="40" placeholder="เช่น ข้าวเที่ยงออฟฟิศ" value=""></div><div class="field"><label for="pLead">ชื่อเล่นของคุณ (หัวหน้า)</label><input id="pLead" maxlength="30" autocomplete="off" value=""></div></div>
-  <div class="card pinfo"><b>ทำงานยังไง</b><ol><li>สร้างปาร์ตี้ แล้วแชร์ลิงก์ให้เพื่อนใน LINE</li><li>เพื่อนใส่ชื่อ แล้วเลือกเมนูเอง ทุกคนเห็นตะกร้ารวม</li><li>คุณกดปิดรับ ใส่ที่อยู่ แล้วส่งเป็นออร์เดอร์เดียว ไรเดอร์ไปส่งครั้งเดียว</li><li>ร้านแจ้งค่าส่ง ระบบหารบิลให้ · ทุกคนโอนส่วนตัวเอง · ยอดรวมถึงเกณฑ์ได้ส่วนลดทั้งกลุ่ม</li></ol><p class="help" style="margin:0">แต้มสะสมเข้าเบอร์หัวหน้า · เพื่อนเข้าร่วมได้ภายใน 3 ชม.</p></div>`}
-async function ptyAct(a,d){const me=S.pty&&ptyMe(S.pty.code)||{},ltok=me.ltok,code=S.pty&&S.pty.code;
+  <div class="card pinfo"><b>ทำงานยังไง</b><ol><li>สร้างปาร์ตี้ แล้วแชร์ลิงก์ให้เพื่อนใน LINE</li><li>เพื่อนใส่ชื่อ แล้วเลือกเมนูเอง ทุกคนเห็นตะกร้ารวม</li><li>คุณกดปิดรับ ใส่ที่อยู่ แล้วส่งเป็นออร์เดอร์เดียว ไรเดอร์ไปส่งครั้งเดียว</li><li>ร้านแจ้งค่าส่ง ระบบหารบิลให้ · ทุกคนโอนส่วนตัวเอง · ยอดรวมถึงเกณฑ์ได้ส่วนลดทั้งกลุ่ม</li></ol><p class="help" style="margin:0">แต้มสะสมเข้าเบอร์หัวหน้า · เพื่อนเข้าร่วมได้ภายใน 1 ชม.</p></div>`}
+async function ptyAct(a,d){try{return await ptyAct0(a,d)}catch(e){console.error(e);toast('เกิดข้อผิดพลาด: '+String(e&&e.message||e).slice(0,80))}}
+async function ptyAct0(a,d){const me=S.pty&&ptyMe(S.pty.code)||{},ltok=me.ltok,code=S.pty&&S.pty.code;
   const lead=async(act,arg,msg)=>{const {data,error}=await SB.rpc('party_lead',{p_code:code,p_ltok:ltok,p_act:act,p_arg:arg||null});if(error){toast(/bad_state/.test(error.message)?'สถานะปาร์ตี้เปลี่ยนแล้ว':'ทำรายการไม่สำเร็จ');ptyLoad(true);return null}S.pty.d={...data,dl:S.pty.d&&S.pty.d.dl,pp:S.pty.d&&S.pty.d.pp};if(msg)toast(msg);render();return data};
   if(a==='ptyNew'){S.view='pnew';render();window.scrollTo(0,0)}
   else if(a==='ptyCreate'){const t=($('#pTitle')||{}).value||'',n=String(($('#pLead')||{}).value||'').trim();if(!n)return toast('ใส่ชื่อเล่นของคุณ');
