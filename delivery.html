@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="app-version" content="2026.12.15-185942">
+<meta name="app-version" content="2026.12.15-190622">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#14110f">
 <title>สั่งเดลิเวอรี่ · เนื้อล้วนๆ</title>
@@ -421,7 +421,8 @@ function fail(t,s){$('#view').innerHTML=`<div class="card" style="text-align:cen
 async function start(){const c=window.APP_CONFIG||{};
   if(!window.supabase||!c.SUPABASE_URL)return fail('ระบบยังไม่พร้อม','ลองใหม่อีกครั้งในอีกสักครู่');
   SB=window.supabase.createClient(c.SUPABASE_URL,c.SUPABASE_KEY,{auth:{persistSession:false}});loadTiers();SB.rpc('public_cpn_offer',{p_ch:'dl'}).then(r=>{S.cpo=r&&!r.error&&Array.isArray(r.data)?r.data:[];if(S.cpo.length&&S.view==='menu'&&!typing())render()},()=>{S.cpo=[]});SB.rpc('public_sales').then(r=>{if(r&&r.data){window.SL=r.data;try{if(typeof render==='function')render()}catch(e){}}},()=>{});SB.rpc('public_ratings',{p_shop:'noodle'}).then(r=>{if(r&&r.data){window.RT=r.data;try{if(typeof render==='function')render()}catch(e){}}},()=>{});SB.rpc('public_pp_qr',{p_shop:'noodle'}).then(r=>{if(r&&r.data){window.PPQR=String(r.data);try{window.dispatchEvent(new Event('ppqr'))}catch(e){}}},()=>{});SB.rpc('public_pp_name').then(r=>{if(r&&r.data)window.PPN=r.data},()=>{});
-  {const pc=String(P.get('party')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12);if(pc){const me=ptyMe(pc);S.pty={code:pc,mid:me&&me.mid||null,ltok:me&&me.ltok||null,d:null}}}
+  {let pc=String(P.get('party')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12);
+   if(!pc&&!S.id){const A=ptyAll(),L=Object.entries(A).filter(([k,v])=>v&&v.mtok&&Date.now()-(+v.at||0)<2*3600e3&&!v.order).sort((a,b)=>(+b[1].at||0)-(+a[1].at||0));if(L.length){pc=L[0][0];history.replaceState(null,'',ptyUrl(pc))}}if(pc){const me=ptyMe(pc);S.pty={code:pc,mid:me&&me.mid||null,ltok:me&&me.ltok||null,d:null}}}
   if(S.id&&S.tok){S.view='status';render();await loadStatus(true);loadPub();if(S.pty)ptyLoad(true);return}
   await loadPub(true);if(S.pty){await ptyLoad();S.view=S.pty&&S.pty.d&&S.pty.d.me?'party':'pjoin';render()}}
 async function loadPub(first){const {data,error}=await SB.rpc('dl_public');
@@ -682,10 +683,12 @@ const saveCust=()=>{const c=S.cust;LSset('nl_dl_cust',{name:String(c.name||'').t
    หัวหน้าปิดรับ → รวมตะกร้าทุกคน (โน้ต 👤ชื่อ) → ส่งออร์เดอร์เดลิเวอรี่ปกติ 1 ออร์เดอร์ → ผูกกับปาร์ตี้
    ร้านแจ้งค่าส่ง → หารบิล: ส่วนลดเฉลี่ยตามยอด + ค่าส่งหารเท่ากัน · แต่ละคนโอนส่วนตัวเอง แนบสลิปเอง · แต้มเข้าเบอร์หัวหน้า */
 const PTY_LS='nl_pty';
-const ptyAll=()=>LSget(PTY_LS,{})||{};
+const ckGet=()=>{try{const m=document.cookie.match(/(?:^|; )nlpty=([^;]*)/);return m?JSON.parse(decodeURIComponent(m[1])):{}}catch(e){return {}}};
+const ckSet=A=>{try{const o={};Object.entries(A).sort((a,b)=>(+b[1].at||0)-(+a[1].at||0)).slice(0,3).forEach(([k,v])=>o[k]={mid:v.mid,mtok:v.mtok,ltok:v.ltok,name:v.name,at:v.at});document.cookie='nlpty='+encodeURIComponent(JSON.stringify(o))+';path=/;max-age='+(3*3600)+';SameSite=Lax'}catch(e){}};
+const ptyAll=()=>({...ckGet(),...(LSget(PTY_LS,{})||{})});
 const PTY_MEM={};/* สำรองในหน่วยความจำ เผื่อเบราว์เซอร์ในแอป (LINE ฯลฯ) เก็บ localStorage ไม่ได้ */
 const ptyMe=c=>{const a=ptyAll()[c],m=PTY_MEM[c];return a||m?{...(a||{}),...(m||{})}:null};
-function ptySave(c,o){PTY_MEM[c]={...(PTY_MEM[c]||{}),...o};const A=ptyAll();Object.keys(A).forEach(k=>{if(Date.now()-(+A[k].at||0)>2*864e5)delete A[k]});A[c]={...(A[c]||{}),...o,at:(A[c]&&A[c].at)||Date.now()};LSset(PTY_LS,A)}
+function ptySave(c,o){PTY_MEM[c]={...(PTY_MEM[c]||{}),...o};const A=ptyAll();Object.keys(A).forEach(k=>{if(Date.now()-(+A[k].at||0)>2*864e5)delete A[k]});A[c]={...(A[c]||{}),...o,at:(A[c]&&A[c].at)||Date.now()};LSset(PTY_LS,A);ckSet(A)}
 const ptyUrl=c=>{const u=new URL(location.href);return u.origin+u.pathname+'?party='+c+(APP_VER?'&v='+encodeURIComponent(APP_VER.replace(/\D/g,'').slice(-6)):'')};
 const ptyIsLead=()=>!!(S.pty&&S.pty.ltok);
 const ptyOpen=()=>!!(S.pty&&S.pty.d&&S.pty.d.status==='open'&&(+S.pty.d.exp||0)>(+S.pty.d.now||Date.now()));
@@ -772,15 +775,16 @@ function ptyFoot(){const d=S.pty&&S.pty.d;if(!d)return '';const lead=ptyIsLead()
   if(d.status==='closed'&&lead)return `<button class="btn" data-a="ptyReopen" type="button">เปิดรับต่อ</button><button class="btn pri wide" data-a="ptyGoAddr" type="button">ใส่ที่อยู่ & ส่งออร์เดอร์</button>`;
   return ''}
 function ptyJoinView(){const d=S.pty&&S.pty.d;if(S.pty&&S.pty.mid){const nm=((ptyMe(S.pty.code)||{}).name)||'';return `<div class="phd"><div class="phi">✅</div><div><b>เข้าร่วมแล้ว${nm?' · '+esc(nm):''}</b><small>${d?esc(d.name):''} · กดปุ่มด้านล่างเพื่อเลือกเมนู</small></div></div>`}return `<div class="phd"><div class="phi">🎉</div><div><b>${d?esc(d.name):'ปาร์ตี้สั่งรวม'}</b><small>${d?'หัวหน้า: '+esc(((d.members||[]).find(m=>m.mid===d.lead)||{}).name||'')+' · '+(d.members||[]).length+' คนแล้ว':''}</small></div></div>
-  ${d&&!ptyOpen()?`<div class="card"><b>${d.status==='cancel'?'ปาร์ตี้นี้ถูกยกเลิกแล้ว':'ปาร์ตี้นี้ปิดรับแล้ว'}</b><p class="help" style="margin:4px 0 0">ขอลิงก์ใหม่จากหัวหน้า หรือสั่งเองได้</p></div>`:`<div class="card"><div class="field"><label for="pName">ชื่อเล่นของคุณ (ให้เพื่อนรู้ว่าใครสั่งอะไร)</label><input id="pName" maxlength="30" autocomplete="off" value=""></div><p class="help" style="margin:0">ไม่ต้องใส่เบอร์ · ร้านส่งไปที่อยู่ของหัวหน้า · เคยเข้าแล้วแต่หลุด ใส่ชื่อเดิม รายการเดิมจะกลับมา</p></div>`}<p class="help" style="text-align:center;opacity:.45;font-size:11px">เวอร์ชัน ${esc(typeof APP_VER==='string'?APP_VER:'')}</p>`}
-function ptyNewView(){return `<h2>🎉 สั่งเป็นกลุ่ม (ปาร์ตี้)</h2><div class="card"><div class="field"><label for="pTitle">ชื่อปาร์ตี้</label><input id="pTitle" maxlength="40" placeholder="เช่น ข้าวเที่ยงออฟฟิศ" value=""></div><div class="field"><label for="pLead">ชื่อเล่นของคุณ (หัวหน้า)</label><input id="pLead" maxlength="30" autocomplete="off" value=""></div></div>
+  ${d&&!ptyOpen()?`<div class="card"><b>${d.status==='cancel'?'ปาร์ตี้นี้ถูกยกเลิกแล้ว':'ปาร์ตี้นี้ปิดรับแล้ว'}</b><p class="help" style="margin:4px 0 0">ขอลิงก์ใหม่จากหัวหน้า หรือสั่งเองได้</p></div>`:`<div class="card"><div class="field"><label for="pName">ชื่อเล่นของคุณ (ให้เพื่อนรู้ว่าใครสั่งอะไร)</label><input id="pName" maxlength="30" autocomplete="off" value=""></div><p class="help" style="margin:0">ไม่ต้องใส่เบอร์ · ร้านส่งไปที่อยู่ของหัวหน้า · เคยเข้าแล้วแต่หลุด ใส่ชื่อเดิม รายการเดิมจะกลับมา</p></div>`}<p style="text-align:center;margin:6px 0"><button class="btn sm ghost" data-a="ptyLeadBack" type="button">👑 ฉันเป็นหัวหน้าปาร์ตี้นี้ · กลับเข้าด้วยเบอร์โทร</button></p><p class="help" style="text-align:center;opacity:.45;font-size:11px">เวอร์ชัน ${esc(typeof APP_VER==='string'?APP_VER:'')}</p>`}
+function ptyNewView(){return `<h2>🎉 สั่งเป็นกลุ่ม (ปาร์ตี้)</h2><div class="card"><div class="field"><label for="pTitle">ชื่อปาร์ตี้</label><input id="pTitle" maxlength="40" placeholder="เช่น ข้าวเที่ยงออฟฟิศ" value=""></div><div class="field"><label for="pLead">ชื่อเล่นของคุณ (หัวหน้า)</label><input id="pLead" maxlength="30" autocomplete="off" value=""></div><div class="field"><label for="pPh">เบอร์โทรหัวหน้า (ใช้กลับเข้าปาร์ตี้ถ้าหลุด)</label><input id="pPh" type="tel" inputmode="tel" maxlength="12" value="${esc(S.cust.phone||'')}"></div></div>
   <div class="card pinfo"><b>ทำงานยังไง</b><ol><li>สร้างปาร์ตี้ แล้วแชร์ลิงก์ให้เพื่อนใน LINE</li><li>เพื่อนใส่ชื่อ แล้วเลือกเมนูเอง ทุกคนเห็นตะกร้ารวม</li><li>คุณกดปิดรับ ใส่ที่อยู่ แล้วส่งเป็นออร์เดอร์เดียว ไรเดอร์ไปส่งครั้งเดียว</li><li>ร้านแจ้งค่าส่ง ระบบหารบิลให้ · ทุกคนโอนส่วนตัวเอง · ยอดรวมถึงเกณฑ์ได้ส่วนลดทั้งกลุ่ม</li></ol><p class="help" style="margin:0">แต้มสะสมเข้าเบอร์หัวหน้า · เพื่อนเข้าร่วมได้ภายใน 1 ชม.</p></div>`}
 async function ptyAct(a,d){try{return await ptyAct0(a,d)}catch(e){console.error(e);toast('เกิดข้อผิดพลาด: '+String(e&&e.message||e).slice(0,80))}}
 async function ptyAct0(a,d){const me=S.pty&&ptyMe(S.pty.code)||{},ltok=me.ltok,code=S.pty&&S.pty.code;
   const lead=async(act,arg,msg)=>{const {data,error}=await SB.rpc('party_lead',{p_code:code,p_ltok:ltok,p_act:act,p_arg:arg||null});if(error){toast(/bad_state/.test(error.message)?'สถานะปาร์ตี้เปลี่ยนแล้ว':'ทำรายการไม่สำเร็จ');ptyLoad(true);return null}S.pty.d={...data,dl:S.pty.d&&S.pty.d.dl,pp:S.pty.d&&S.pty.d.pp};if(msg)toast(msg);render();return data};
   if(a==='ptyNew'){S.view='pnew';render();window.scrollTo(0,0)}
   else if(a==='ptyCreate'){const t=($('#pTitle')||{}).value||'',n=String(($('#pLead')||{}).value||'').trim();if(!n)return toast('ใส่ชื่อเล่นของคุณ');
-    const {data,error}=await SB.rpc('party_create',{p_name:t,p_leader:n});if(error)return toast(/busy/.test(error.message)?'มีคนสร้างปาร์ตี้เยอะ ลองใหม่อีกสักครู่':'สร้างปาร์ตี้ไม่สำเร็จ');
+    const ph=String(($('#pPh')||{}).value||'').replace(/\D/g,'');if(!/^0\d{8,9}$/.test(ph))return toast('ใส่เบอร์โทรหัวหน้า 10 หลัก');S.cust.phone=ph;
+    let {data,error}=await SB.rpc('party_create',{p_name:t,p_leader:n,p_phone:ph});if(error&&/function|PGRST/i.test(error.message))({data,error}=await SB.rpc('party_create',{p_name:t,p_leader:n}));if(error)return toast(/busy/.test(error.message)?'มีคนสร้างปาร์ตี้เยอะ ลองใหม่อีกสักครู่':'สร้างปาร์ตี้ไม่สำเร็จ');
     ptySave(data.code,{mid:data.mid,mtok:data.mtok,ltok:data.ltok,name:n});S.pty={code:data.code,mid:data.mid,ltok:data.ltok,d:null};ptyLastSync='';history.replaceState(null,'',ptyUrl(data.code));S.view='party';render();await ptyLoad();if(cartN())ptySync()}
   else if(a==='ptyJoin'){const n=String(($('#pName')||{}).value||'').trim();if(!n)return toast('ใส่ชื่อเล่นก่อน');const {data,error}=await SB.rpc('party_join',{p_code:code,p_name:n});
     if(error)return toast(/closed|expired/.test(error.message)?'ปาร์ตี้ปิดรับแล้ว':/full/.test(error.message)?'ปาร์ตี้เต็มแล้ว (30 คน)':'เข้าร่วมไม่สำเร็จ');
@@ -789,6 +793,8 @@ async function ptyAct0(a,d){const me=S.pty&&ptyMe(S.pty.code)||{},ltok=me.ltok,c
   else if(a==='ptyKick'){const m=(S.pty.d.members||[]).find(x=>x.mid===d.m);if(m&&confirm('ลบ '+m.name+' และรายการของเขาออกจากปาร์ตี้?'))await lead('remove',d.m,'ลบแล้ว')}
   else if(a==='ptyClose'){clearTimeout(ptySyncT);if(S.pty.mid&&ptyOpen()){const it=ptyCartItems();const r=await SB.rpc('party_set_items',{p_code:code,p_tok:me.mtok,p_items:it});if(!r.error)ptyLastSync=JSON.stringify(it)}
     {const D=S.pty.d||{},nd=(D.members||[]).filter(m=>m.mid!==D.lead&&!m.done&&pFood(m)>0).map(m=>m.name);if(!confirm((nd.length?'⚠️ ยังไม่กดยืนยันสั่งเสร็จ: '+nd.join(', ')+'\n\n':'')+'ปิดรับปาร์ตี้แล้วไปใส่ที่อยู่ส่ง?\nเพื่อนจะแก้รายการไม่ได้แล้ว (เปิดรับต่อได้ถ้ายังไม่ส่ง)'))return}const r=await lead('close',null,'ปิดรับแล้ว');if(r)ptyAct('ptyGoAddr',{})}
+  else if(a==='ptyLeadBack'){const ph=String(prompt('ใส่เบอร์โทรที่ใช้ตอนสร้างปาร์ตี้')||'').replace(/\D/g,'');if(!ph)return;const {data,error}=await SB.rpc('party_lead_back',{p_code:code,p_phone:ph});
+    if(error)return toast(/bad_phone/.test(error.message)?'เบอร์ไม่ตรงกับหัวหน้าปาร์ตี้นี้':'ทำรายการไม่สำเร็จ');ptySave(code,{mid:data.mid,mtok:data.mtok,ltok:data.ltok,name:data.name});S.pty.mid=data.mid;S.pty.ltok=data.ltok;S.pty.d=null;S.cart={};ptyLastSync='';S.cust.phone=ph;await ptyLoad(true);ptyLastSync=JSON.stringify(ptyCartItems());S.view='party';render();toast('👑 กลับเข้าเป็นหัวหน้าแล้ว · รายการเดิมครบ')}
   else if(a==='ptyDone'){clearTimeout(ptySyncT);const it=ptyCartItems(),sig=JSON.stringify(it);if(sig!==ptyLastSync){const r=await SB.rpc('party_set_items',{p_code:code,p_tok:me.mtok,p_items:it});if(r.error)return toast('บันทึกรายการไม่สำเร็จ ลองอีกครั้ง');ptyLastSync=sig}
     const {data,error}=await SB.rpc('party_done',{p_code:code,p_tok:me.mtok,p_done:d.v==='1'});if(error)return toast(/function|PGRST/i.test(error.message)?'ร้านยังไม่ได้อัปเดตระบบ (SQL)':'ทำรายการไม่สำเร็จ');
     S.pty.d={...data,isLead:S.pty.d&&S.pty.d.isLead,dl:S.pty.d&&S.pty.d.dl,pp:S.pty.d&&S.pty.d.pp,tiers:S.pty.d&&S.pty.d.tiers};toast(d.v==='1'?'✅ ยืนยันแล้ว · หัวหน้าเห็นว่าคุณสั่งเสร็จ':'แก้รายการได้เลย');S.view='party';render()}
