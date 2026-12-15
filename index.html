@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.15-194327">
+<meta name="app-version" content="2026.12.15-195512">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="color-scheme" content="dark">
@@ -4298,7 +4298,7 @@ function knAdd(m,sel){const extra=(sel.opts||[]).reduce((a,o)=>a+(+o.p||0),0),ke
   const ex=S.knCart.find(l=>l.key===key);if(ex)ex.qty+=sel.qty||1;else S.knCart.push({key,menuId:m.id,name:m.name,price:+m.price||0,extra,opts:sel.opts||[],note:sel.note||'',qty:sel.qty||1,cost:+m.cost||0});render()}
 /* ======================= ⚡ ขายด่วน (ล้านฅนเมียง) — แตะนับยอด แล้วสรุปบันทึกทีเดียว ======================= */
 const nlFast=()=>!!(S.lists&&S.lists.fastNl&&S.lists.fastNl.on);
-const kfDay=()=>toDateInput(Date.now()).replace(/-/g,''),kfSh=()=>isKn()?'kn':'noodle',kfId=()=>{if(KF.over&&!(S.sheet&&S.sheet.type==='knFast'))KF.over=null;return KF.over||(kfSh()==='kn'?'T':'N')+kfDay()},kfMenu=()=>kfSh()==='kn'?(S.knMenu||[]):(S.nMenu||[]).filter(m=>!m.consign),kfOn=()=>kfSh()==='kn'?!!knCfg().fast:!!nlFast();
+const kfDay=()=>toDateInput(Date.now()).replace(/-/g,''),kfSh=()=>isKn()?'kn':'noodle',kfId=()=>{if(KF.over&&!(S.sheet&&S.sheet.type==='knFast'))KF.over=null;return KF.over||(kfSh()==='kn'?'T':'N')+kfDay()},kfMenu=()=>kfSh()==='kn'?(S.knMenu||[]):(S.nMenu||[]),kfOn=()=>kfSh()==='kn'?!!knCfg().fast:!!nlFast();
 const KF={pend:{},ph:{},t:null,busy:false};
 /* ชั่วโมงที่แตะขาย: tally.hrs = {HH:{key:n}} */
 function kfHrs(){const id=kfId(),b=(S.knT&&S.knT.id===id&&S.knT.hrs)||{},o={};Object.entries(b).forEach(([h,m])=>o[h]={...m});Object.entries(KF.ph[id]||{}).forEach(([h,m])=>{const x=o[h]=o[h]||{};Object.entries(m).forEach(([k,v])=>x[k]=Math.max(0,(+x[k]||0)+v))});return o}
@@ -4383,7 +4383,7 @@ async function kfQrBill(s,how,BL){const SH=kfSh(),now=Date.now(),fee=kfFee(s),it
   else{no='';try{no=await nextOrderNo('TX')}catch(e){}ref=S.db.collection('orders').doc();doc={status:'paid',table:'TA',channel:'walkin',label:'⚡ ขายด่วน'+(nm?' · '+nm:''),openedAt:now,paidAt:now,orderNo:no,billNo:no,method:how==='cash'?'cash':'promptpay',subtotal:tot,discount:0,total:tot,cost:r2(linesCost(items)),received:tot,change:0,ref:'',gp:0,net:tot,vat:0,roundOff:0,rcptTok:rcTok(),items,fast:true,fastQr:true,hrs:HRS,...mem,by:S.me||''};ok=await write('orders/'+ref.id,r=>r.set(doc))}
   if(!ok){toast('ออกบิลไม่สำเร็จ ลองใหม่','bad');return null}
   if(SH==='kn'){S.knSales=[{id:ref.id,...doc},...(S.knSales||[]).filter(x=>x.id!==ref.id)];knStockCut(items,1)}
-  else{S.today=[...(S.today||[]).filter(o=>o.id!==ref.id),{id:ref.id,...doc}];deductStock(items,S.nMenu);if(S.report)S.report.data=null}
+  else{S.today=[...(S.today||[]).filter(o=>o.id!==ref.id),{id:ref.id,...doc}];deductStock(items,S.nMenu);if(typeof consignSell==='function')consignSell(items);if(S.report)S.report.data=null}
   return {id:ref.id,no:no||doc.no||'',doc:{id:ref.id,...doc},used}}
 function kfQrRcpt(b,show){const url=kfSh()==='kn'?knRcUrl(b.doc):rcptLink(b.doc);const el=document.createElement('div');el.className='mcard-ov';el.id='kqRc';
   el.innerHTML=`<div class="kqrc"><h3>🧾 ใบเสร็จ ${esc(b.no)}</h3><p>ให้ลูกค้าสแกนรับใบเสร็จออนไลน์${kfSh()==='noodle'?' · รีวิวร้านรับ +1 แต้ม':''}</p><div class="kqrq">${qrSvg(url)}</div><div class="kqrb"><button type="button" data-k="copy">📋 คัดลอกลิงก์</button><a href="${esc(url)}" target="_blank" rel="noopener">เปิดใบเสร็จ</a><button type="button" data-k="x">ปิด</button></div></div>`;
@@ -4396,7 +4396,8 @@ async function kfQrPay(how){const s=S.sheet,ai=$('#kqAmt');if(ai&&!Object.keys(s
     if(S.knT&&S.knT.id===id)S.knT={...S.knT,...add(S.knT)};kfQrBadge();
     const phone=String(s.ph||'').replace(/\D/g,'');closeSheet();toast((how==='cash'?'💵 รับเงินสด ':'📱 รับโอน ')+baht(amt)+' แล้ว'+(bill?' · ออกบิล '+bill.no:''));render();if(bill)kfQrRcpt(bill,!(phone&&S.settings.pointsOn&&kfSh()==='noodle'));
     if(phone&&S.settings.pointsOn&&kfSh()==='noodle'){if(!/^0\d{8,9}$/.test(phone)){toast('เบอร์สมาชิกไม่ถูกต้อง · ไม่ได้ให้แต้ม','bad');return}
-      const earned=Math.floor(food/Math.max(1,+S.settings.pointsPer||50)+1e-9);
+      const consV=kfSh()==='noodle'?r2(Object.entries(s.cnt||{}).reduce((a,[k,q])=>{const sp=k.endsWith('+'),m=(S.nMenu||[]).find(x=>x.id===(sp?k.slice(0,-1):k));return a+(m&&m.consign?q*((+m.price||0)+(sp?kfSpAdd(m):0)):0)},0)):0;
+      const earned=Math.floor(Math.max(0,food-consV)/Math.max(1,+S.settings.pointsPer||50)+1e-9);
       try{const pts=await applyPoints(phone,'',0,earned,amt,'⚡ ขายด่วน');let nm='';try{const d=await S.db.doc('members/'+phone).get();nm=(d&&d.data&&d.data().name)||''}catch(e){}
         try{await S.db.doc('kn_tally/'+id).transform(d=>({mem:[...((d&&d.mem)||[]),{at:Date.now(),phone,amt,earned}].slice(-200)}))}catch(e){}
         showMemberCard({phone:maskPhone(phone),name:nm,points:pts,earned,note:earned?'ได้ +'+num(earned)+' แต้ม จากยอด '+baht(amt):'ยอดยังไม่ถึง ฿'+num(+S.settings.pointsPer||50)+' · ไม่ได้แต้ม'})}
