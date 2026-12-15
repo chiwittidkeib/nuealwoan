@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.15-193647">
+<meta name="app-version" content="2026.12.15-194327">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="color-scheme" content="dark">
@@ -6605,7 +6605,7 @@ function rdSettingsCard(){const c=rdCfg();const n=(id,v,lab,help)=>`<div class="
    <div class="grid2">${n('rdBase',c.base,'ค่าส่งเริ่มต้น (บาท)')}${n('rdBaseKm',c.baseKm,'ครอบคลุมกี่ กม.แรก')}</div>
    <div class="grid2">${n('rdPerKm',c.perKm,'เกินแล้ว กม.ละ (บาท)')}${n('rdMaxKm',c.maxKm,'ส่งไกลสุด (กม.)','0 = ไม่จำกัด')}</div>
    <div class="grid2">${n('rdMinOrder',c.minOrder,'ยอดอาหารขั้นต่ำ (บาท)','ต่ำกว่านี้บวกค่าบริการ')}${n('rdSmall',c.smallFee,'ค่าบริการยอดน้อย (บาท)')}</div>
-   <div class="grid2">${n('rdFree',c.freeOver,'ส่งฟรีเมื่อยอดถึง (บาท)','0 = ไม่มีส่งฟรี')}${n('rdPartyN',c.partyFreeN??3,'🎉 ปาร์ตี้ครบกี่คน ส่งฟรี','นับคนที่สั่งอาหาร · 0 = ปิด · ใช้กับ LINE MAN ด้วย (ร้านจ่ายค่าส่งเอง)')}${n('rdRainFee',c.rainFee,'บวกช่วงฝนตก (บาท)','พนักงานกดเปิดในแผง Raptor Rider')}</div>
+   <div class="grid2">${n('rdFree',c.freeOver,'ส่งฟรีเมื่อยอดถึง (บาท)','0 = ไม่มีส่งฟรี')}${n('rdLmBase',c.lmBase??55,'🟢 LINE MAN (ประมาณ) เริ่มต้น (บาท)','ใช้แสดงลูกค้าตอนไรเดอร์ร้านไม่ว่าง')}${n('rdLmBaseKm',c.lmBaseKm??3,'🟢 LINE MAN ราคาเริ่มต้นครอบคลุม (กม.)','')}${n('rdLmPerKm',c.lmPerKm??10,'🟢 LINE MAN กม.ถัดไป (บาท/กม.)','ดูจากแอป LINE MAN แล้วปรับให้ใกล้เคียง')}${n('rdPartyN',c.partyFreeN??3,'🎉 ปาร์ตี้ครบกี่คน ส่งฟรี','นับคนที่สั่งอาหาร · 0 = ปิด · ใช้กับ LINE MAN ด้วย (ร้านจ่ายค่าส่งเอง)')}${n('rdRainFee',c.rainFee,'บวกช่วงฝนตก (บาท)','พนักงานกดเปิดในแผง Raptor Rider')}</div>
    <div class="grid2">${n('rdMinFee',c.minFee,'ค่าส่งต่ำสุด (บาท)','0 = ไม่กำหนด')}${n('rdMaxFee',c.maxFee,'ค่าส่งสูงสุด (บาท)','0 = ไม่กำหนด')}</div>
    <div class="grid2">${n('rdFactor',c.factor,'ตัวคูณระยะถนน','ระยะเส้นตรง × ตัวนี้ (ปกติ 1.3 · ถนนอ้อมเยอะใช้ 1.4)')}${n('rdTimeout',c.timeout,'เวลากดรับงาน (วินาที)','ไม่กดรับ ส่งต่อคิวถัดไป')}</div>
    ${n('rdSpeed',c.speed,'ความเร็วเฉลี่ยไรเดอร์ (กม./ชม.)','ใช้ประมาณเวลาถึงที่ลูกค้าเห็น (ปกติ 20–30)')}
@@ -6624,7 +6624,7 @@ function rdSettingsCard(){const c=rdCfg();const n=(id,v,lab,help)=>`<div class="
    <div class="inrow"><input readonly value="${esc(dlUrl())}" aria-label="ลิงก์สั่งเดลิเวอรี่"><button class="btn sm" data-act="rdCopyLink" data-v="${esc(dlUrl())}" type="button">คัดลอก</button><button class="btn sm" data-act="dlLink" type="button">QR</button></div></div>`}
 function rdReadCfg(){const g=id=>{const e=$('#'+id);return e?Math.max(0,parseFloat(e.value)||0):0};const sh=S.sheet.rdShop||{};const c=rdCfg();
   if(!$('#rdOn'))return S.settings.rider||null;
-  return {on:$('#rdOn').checked,lat:sh.lat??c.lat,lng:sh.lng??c.lng,base:g('rdBase'),baseKm:g('rdBaseKm'),perKm:g('rdPerKm'),maxKm:g('rdMaxKm'),minOrder:g('rdMinOrder'),smallFee:g('rdSmall'),freeOver:g('rdFree'),partyFreeN:Math.max(0,Math.round(g('rdPartyN'))),rainFee:g('rdRainFee'),minFee:g('rdMinFee'),maxFee:g('rdMaxFee'),factor:g('rdFactor')||1.3,speed:g('rdSpeed')||25,timeout:Math.max(20,g('rdTimeout')||60),auto:$('#rdAuto').checked,selfOn:!!$('#rdSelf')?.checked,selfNote:($('#rdSelfNote')?.value||'').trim().slice(0,200),gOn:!!$('#rdGOn')?.checked,gKey:($('#rdGKey')?.value||'').trim().slice(0,100),gRoad:!!$('#rdGRoad')?.checked,gCap:Math.max(1,Math.round(g('rdGCap')||300)),gWarn:Math.max(1,Math.round(g('rdGWarn')||8000)),gMax:Math.max(1,Math.round(g('rdGMax')||9500)),gAutoOff:!!$('#rdGAuto')?.checked}}
+  return {on:$('#rdOn').checked,lat:sh.lat??c.lat,lng:sh.lng??c.lng,base:g('rdBase'),baseKm:g('rdBaseKm'),perKm:g('rdPerKm'),maxKm:g('rdMaxKm'),minOrder:g('rdMinOrder'),smallFee:g('rdSmall'),freeOver:g('rdFree'),lmBase:g('rdLmBase'),lmBaseKm:g('rdLmBaseKm'),lmPerKm:g('rdLmPerKm'),partyFreeN:Math.max(0,Math.round(g('rdPartyN'))),rainFee:g('rdRainFee'),minFee:g('rdMinFee'),maxFee:g('rdMaxFee'),factor:g('rdFactor')||1.3,speed:g('rdSpeed')||25,timeout:Math.max(20,g('rdTimeout')||60),auto:$('#rdAuto').checked,selfOn:!!$('#rdSelf')?.checked,selfNote:($('#rdSelfNote')?.value||'').trim().slice(0,200),gOn:!!$('#rdGOn')?.checked,gKey:($('#rdGKey')?.value||'').trim().slice(0,100),gRoad:!!$('#rdGRoad')?.checked,gCap:Math.max(1,Math.round(g('rdGCap')||300)),gWarn:Math.max(1,Math.round(g('rdGWarn')||8000)),gMax:Math.max(1,Math.round(g('rdGMax')||9500)),gAutoOff:!!$('#rdGAuto')?.checked}}
 function rdShopTxt(){const sh=S.sheet.rdShop||rdCfg();const t=$('#rdShopTxt');if(t)t.textContent=sh.lat?`ร้านอยู่ที่ ${sh.lat}, ${sh.lng} · ลากหมุดสีทองให้ตรงหน้าร้าน แล้วกด "บันทึกการตั้งค่า"`:'ยังไม่ได้ปักหมุดร้าน · กดใช้ตำแหน่งปัจจุบันตอนอยู่ที่ร้าน หรือแตะแผนที่'}
 function rdExample(){const box=$('#rdEx');if(!box)return;const c=rdReadCfg();if(!c)return;
   box.innerHTML='ตัวอย่างค่าส่ง (ยอดอาหาร ฿150 ไม่มีฝน): '+[1.5,3,4.2,6,8.5].map(k=>{const r=rdFee(k,150,c,false);return `${k} กม. = ${r.over?'ไม่รับ':baht(r.fee)}`}).join(' · ')}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="app-version" content="2026.12.15-193647">
+<meta name="app-version" content="2026.12.15-194327">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#14110f">
 <title>สั่งเดลิเวอรี่ · เนื้อล้วนๆ</title>
@@ -422,7 +422,7 @@ const statusUrl=(id,tok)=>{const u=new URL(location.href);return u.origin+u.path
 function fail(t,s){$('#view').innerHTML=`<div class="card" style="text-align:center"><h2>${esc(t)}</h2><p class="muted" style="margin:0">${esc(s||'')}</p></div>`;$('#foot').hidden=true}
 async function start(){const c=window.APP_CONFIG||{};
   if(!window.supabase||!c.SUPABASE_URL)return fail('ระบบยังไม่พร้อม','ลองใหม่อีกครั้งในอีกสักครู่');
-  SB=window.supabase.createClient(c.SUPABASE_URL,c.SUPABASE_KEY,{auth:{persistSession:false}});loadTiers();SB.rpc('public_cpn_offer',{p_ch:'dl'}).then(r=>{S.cpo=r&&!r.error&&Array.isArray(r.data)?r.data:[];if(S.cpo.length&&S.view==='menu'&&!typing())render()},()=>{S.cpo=[]});SB.rpc('public_sales').then(r=>{if(r&&r.data){window.SL=r.data;try{if(typeof render==='function')render()}catch(e){}}},()=>{});SB.rpc('public_ratings',{p_shop:'noodle'}).then(r=>{if(r&&r.data){window.RT=r.data;try{if(typeof render==='function')render()}catch(e){}}},()=>{});SB.rpc('public_pp_qr',{p_shop:'noodle'}).then(r=>{if(r&&r.data){window.PPQR=String(r.data);try{window.dispatchEvent(new Event('ppqr'))}catch(e){}}},()=>{});SB.rpc('public_pp_name').then(r=>{if(r&&r.data)window.PPN=r.data},()=>{});
+  SB=window.supabase.createClient(c.SUPABASE_URL,c.SUPABASE_KEY,{auth:{persistSession:false}});loadTiers();SB.rpc('public_lm_fee').then(r=>{if(r&&!r.error&&r.data){LMF={...LMF,...r.data};if(['menu','cart','addr'].includes(S.view)&&!typing())render()}},()=>{});SB.rpc('public_cpn_offer',{p_ch:'dl'}).then(r=>{S.cpo=r&&!r.error&&Array.isArray(r.data)?r.data:[];if(S.cpo.length&&S.view==='menu'&&!typing())render()},()=>{S.cpo=[]});SB.rpc('public_sales').then(r=>{if(r&&r.data){window.SL=r.data;try{if(typeof render==='function')render()}catch(e){}}},()=>{});SB.rpc('public_ratings',{p_shop:'noodle'}).then(r=>{if(r&&r.data){window.RT=r.data;try{if(typeof render==='function')render()}catch(e){}}},()=>{});SB.rpc('public_pp_qr',{p_shop:'noodle'}).then(r=>{if(r&&r.data){window.PPQR=String(r.data);try{window.dispatchEvent(new Event('ppqr'))}catch(e){}}},()=>{});SB.rpc('public_pp_name').then(r=>{if(r&&r.data)window.PPN=r.data},()=>{});
   {let pc=String(P.get('party')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12);
    if(!pc&&!S.id){const A=ptyAll(),L=Object.entries(A).filter(([k,v])=>v&&v.mtok&&Date.now()-(+v.at||0)<2*3600e3&&!v.order).sort((a,b)=>(+b[1].at||0)-(+a[1].at||0));if(L.length){pc=L[0][0];S.ptyAuto=1;history.replaceState(null,'',ptyUrl(pc))}}if(pc){const me=ptyMe(pc);S.pty={code:pc,mid:me&&me.mid||null,ltok:me&&me.ltok||null,d:null}}}
   if(S.id&&S.tok){S.view='status';render();await loadStatus(true);loadPub();if(S.pty)ptyLoad(true);return}
@@ -447,10 +447,13 @@ function putCart(m,sel){const k=m.id+'|'+optKey(sel.opts)+'|'+sel.note;if(S.cart
 
 /* ---------- ค่าส่ง (สูตรเดียวกับร้าน ร้านยืนยันอีกครั้งตอนกดรับ) ---------- */
 function hav(a,b){const R=6371,t=x=>x*Math.PI/180,dLa=t(b.lat-a.lat),dLo=t(b.lng-a.lng);const h=Math.sin(dLa/2)**2+Math.cos(t(a.lat))*Math.cos(t(b.lat))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+let LMF={base:55,baseKm:3,perKm:10};
 function feeCalc(lat,lng,food){const c=(S.pub&&S.pub.fee)||{};if(!(c.lat&&c.lng&&lat&&lng))return null;
   const rk=S.road&&S.road.k===pinKey(lat,lng)&&S.road.km;
   const km=rk?+rk:Math.round(hav({lat:+c.lat,lng:+c.lng},{lat:+lat,lng:+lng})*(+c.factor||1.3)*10)/10;
   if(+c.maxKm&&km>+c.maxKm)return {km,over:true,max:+c.maxKm};
+  const lm=!!riderState();if(lm){let f=+LMF.base||0;const ex=km-(+LMF.baseKm||0);if(ex>0)f+=Math.ceil(ex-1e-9)*(+LMF.perKm||0);const why=['ประมาณตามแอป LINE MAN · ร้านแจ้งยอดจริงก่อนโอน'];
+    if(+c.freeOver&&food>=+c.freeOver){f=0;why.unshift('ส่งฟรี ยอดถึง '+baht(c.freeOver))}return {km,fee:Math.round(f),why:why.join(' · '),road:!!rk,lm:true}}
   let f=+c.base||0;const ex=km-(+c.baseKm||0);if(ex>0)f+=Math.ceil(ex-1e-9)*(+c.perKm||0);const why=[];
   if(+c.minOrder&&food<+c.minOrder&&+c.smallFee){f+=+c.smallFee;why.push('ยอดไม่ถึง '+baht(c.minOrder)+' +'+baht(c.smallFee))}
   if(c.rain&&+c.rainFee){f+=+c.rainFee;why.push('ช่วงฝนตก +'+baht(c.rainFee))}
@@ -543,7 +546,7 @@ function feeView(){const box=$('#feeBox');if(!box)return;roadFetch();const c=S.c
     :`<b style="color:#0d6b3b;font-size:17px">✅ ส่งถึงได้</b><div class="kv"><span>${busy?'กำลังคำนวณระยะตามถนน…':r.road?'ระยะทางตามถนน':'ระยะทางโดยประมาณ'}</span><b>${r.km} กม.</b></div><div class="kv"><span>ค่าส่ง${cartN()?'':'เริ่มต้น'}</span><b>${baht(r.fee)}</b></div>${r.why?`<span class="help">${esc(r.why)}</span>`:''}`;
   const b=$('#pinGo');if(b)b.disabled=!(r&&!r.over)||busy}
 const pinOk=()=>{const c=S.cust;if(!c.lat)return false;const r=feeCalc(c.lat,c.lng,cartT());return !!(r&&!r.over)};
-const pinBar=()=>{const c=S.cust,r=c.lat?feeCalc(c.lat,c.lng,cartT()):null;return r&&!r.over?`<div class="pinbar"><span style="font-size:20px">📍</span><div class="grow"><b>ส่งถึงได้ · ${r.km} กม. · ค่าส่ง ${baht(r.fee)}</b><small>${esc(c.addr||'ตามหมุดที่ปักไว้')}</small></div><button class="btn sm" data-a="pinEdit" type="button">เปลี่ยน</button></div>`:''};
+const pinBar=()=>{const c=S.cust,r=c.lat?feeCalc(c.lat,c.lng,cartT()):null;return r&&!r.over?`<div class="pinbar"><span style="font-size:20px">📍</span><div class="grow"><b>ส่งถึงได้ · ${r.km} กม. · ค่าส่ง ${r.lm&&r.fee?'~':''}${baht(r.fee)}</b><small>${esc(c.addr||'ตามหมุดที่ปักไว้')}</small></div><button class="btn sm" data-a="pinEdit" type="button">เปลี่ยน</button></div>`:''};
 
 /* ---------- สมาชิก + คูปอง (ตอนสั่ง) ---------- */
 const cpDisc=(c,base)=>{base=+base||0;let d=c.kind==='pct'?Math.floor(base*(+c.value||0)/100):(+c.value||0);if(c.kind==='pct'&&+c.maxDisc)d=Math.min(d,+c.maxDisc);return Math.max(0,Math.min(base,d))};
@@ -586,7 +589,7 @@ function memView(){const box=$('#memBox');if(!box)return;autoPick();const cl=S.c
   const u=$('#usePts');if(u)u.addEventListener('change',()=>{S.usePts=u.checked;memView()});sumView()}
 function sumView(){const box=$('#sumBox');if(!box)return;const k=sumCalc();
   box.innerHTML=`<div class="li"><div class="g">ค่าอาหาร</div><div class="r">${baht(k.food)}</div></div>${k.dF?`<div class="li"><div class="g">🎟️ คูปองค่าอาหาร</div><div class="r neg">−${baht(k.dF)}</div></div>`:''}${k.dT?`<div class="li"><div class="g">🏷️ ยอดครบ ${baht(k.tr.min)} ลด ${k.tr.pct}%</div><div class="r neg">−${baht(k.dT)}</div></div>`:''}${k.pDisc?`<div class="li"><div class="g">⭐ ใช้ ${k.pts} แต้ม</div><div class="r neg">−${baht(k.pDisc)}</div></div>`:''}
-   <div class="li"><div class="g">ค่าส่ง ${S.fee?'('+S.fee.km+' กม.)':''}</div><div class="r">${baht(k.fee)}</div></div>${k.dE?`<div class="li"><div class="g">🎟️ คูปองค่าส่ง</div><div class="r neg">−${baht(k.dE)}</div></div>`:''}
+   <div class="li"><div class="g">${S.fee&&S.fee.lm?'ค่าส่ง LINE MAN (ประมาณ)':'ค่าส่ง'} ${S.fee?'('+S.fee.km+' กม.)':''}${S.fee&&S.fee.lm&&k.fee?'<div class="note">ร้านแจ้งยอดจริงตามแอป LINE MAN ก่อนให้โอน</div>':''}</div><div class="r">${S.fee&&S.fee.lm&&k.fee?'~':''}${baht(k.fee)}</div></div>${k.dE?`<div class="li"><div class="g">🎟️ คูปองค่าส่ง</div><div class="r neg">−${baht(k.dE)}</div></div>`:''}
    <div class="li sum"><div class="g"><b>รวมทั้งหมด</b></div><b>${baht(k.total)}</b></div>${tierHint(k.food)}`;
   const b=$('#sendBtn');if(b){b.disabled=S.sending;b.textContent=S.sending?'กำลังส่ง…':'ส่งออร์เดอร์ · '+baht(k.total)}}
 
@@ -606,12 +609,16 @@ const cpoLbl=c=>(c.type==='fee'?'ลดค่าส่ง ':'ลด ')+(c.kind==
 function cpoBanner(){const L=S.cpo||[];if(!L.length)return '';const cl=L.filter(c=>c.mode==='claim'),top=L[0];
   return `<button class="cpo" data-a="go" data-v="coupons" type="button"><span class="cpo-t"><i>🎟️</i></span><span class="grow"><small>${cl.length?'แจกคูปองอยู่ตอนนี้! กดเก็บก่อนหมด':'มีคูปองส่วนลดใช้ได้ตอนนี้'}</small><b>${esc(L.length>1?'คูปอง '+L.length+' ใบ · สูงสุด '+cpoLbl(top):cpoLbl(top)+(top.name&&!/ลด/.test(top.name)?' · '+top.name:''))}</b>${+top.minOrder?`<em>เมื่อสั่งครบ ${baht(+top.minOrder)}</em>`:''}</span><span class="cpo-go">${cl.length?'เก็บเลย':'ดูคูปอง'} ›</span></button>`}
 function qbar(){const c=S.cust,r=c.lat?feeCalc(c.lat,c.lng,cartT()):null,st=riderState();
-  return `<div class="qbar">${r&&!r.over?`<button class="qp loc" data-a="pinEdit" type="button"><span class="qi">📍</span><span><b>${r.km} กม.</b><small>${(()=>{const fo=+((S.pub.fee||{}).freeOver)||0;return fo>0&&cartT()>=fo?'ส่งฟรี 🎉':st?'ส่งได้':r.fee?'ส่ง '+baht(r.fee):'ส่งฟรี 🎉'})()}</small></span></button>`:''}${st?`<button class="qp lm" data-a="lmInfo" type="button"><span class="qi">🛵</span><span><b>${st==='off'?'LINE MAN':'ไรเดอร์ติดงาน'}</b><small>ร้านแจ้งค่าส่ง</small></span></button>`:''}${S.pty?'':`<button class="qp pty" data-a="ptyNew" type="button"><span class="qi">🎉</span><span><b>สั่งกลุ่ม</b><small>หารบิลให้</small></span></button>`}</div>`}
+  return `<div class="qbar">${r&&!r.over?`<button class="qp loc" data-a="pinEdit" type="button"><span class="qi">📍</span><span><b>${r.km} กม.</b><small>${(()=>{const fo=+((S.pub.fee||{}).freeOver)||0;return fo>0&&cartT()>=fo?'ส่งฟรี 🎉':st?'ส่ง ~'+baht(r.fee):r.fee?'ส่ง '+baht(r.fee):'ส่งฟรี 🎉'})()}</small></span></button>`:''}${st?`<button class="qp lm" data-a="lmInfo" type="button"><span class="qi">🛵</span><span><b>${st==='off'?'LINE MAN':'ไรเดอร์ติดงาน'}</b><small>ร้านแจ้งค่าส่ง</small></span></button>`:''}${S.pty?'':`<button class="qp pty" data-a="ptyNew" type="button"><span class="qi">🎉</span><span><b>สั่งกลุ่ม</b><small>หารบิลให้</small></span></button>`}</div>`}
 const riderState=()=>{const r=S.pub&&S.pub.riders;if(!r||!S.pub.open)return '';if(!r.on||(+r.free===0&&+r.busy===0))return 'off';if(+r.free===0)return 'busy';return ''};
 const riderNote=()=>{const st=riderState();if(!st)return '';
   return `<div class="rnote"><span class="ic">${st==='off'?'🛵💤':'🛵⏳'}</span><div><b>${st==='off'?'ไรเดอร์ร้าน (Raptor Rider) ไม่ว่างตอนนี้':'ไรเดอร์ร้าน (Raptor Rider) ติดงานส่งอยู่'}</b>
     <span>${st==='off'?'ร้านจะเรียกไรเดอร์จากแอป (เช่น LINE MAN) ไปส่งแทน':'อาจรอนานขึ้นเล็กน้อย หรือร้านอาจเรียกไรเดอร์จากแอป (เช่น LINE MAN) ไปส่งแทน'} · ค่าส่งอาจเปลี่ยนตามแอป ร้านจะแจ้งยอดจริงก่อนให้โอนทุกครั้ง</span></div></div>`};
-const mineBar=()=>{const L=mine().filter(x=>x.id!==S.id);return L.length?L.slice(0,3).map(x=>`<a class="mine" href="${esc(statusUrl(x.id,x.tok))}"><span style="font-size:22px">🛵</span><div class="grow"><b>ออร์เดอร์ของคุณ ${esc(shortNo(x.no))}</b><div style="font-size:13px;color:#d9cbb8">สั่งเมื่อ ${hm(x.at)} · แตะเพื่อดูสถานะ</div></div><span>›</span></a>`).join(''):''};
+const MINE_END=['cancelled','rejected','done','dlvcancel'];
+const mineDrop=id=>{try{LSset('nl_dl_mine',LSget('nl_dl_mine',[]).filter(x=>x&&x.id!==id))}catch(e){}};
+let mineChecked=false;
+async function mineCheck(){if(mineChecked||!SB)return;mineChecked=true;let ch=false;for(const x of mine().slice(0,5)){try{const {data,error}=await SB.rpc('dl_status',{p_id:x.id,p_tok:x.tok});if(error&&/not_found/.test(error.message)||(data&&MINE_END.includes(data.status))){mineDrop(x.id);ch=true}}catch(e){}}if(ch&&S.view==='menu'&&!typing())render()}
+const mineBar=()=>{mineCheck();const L=mine().filter(x=>x.id!==S.id);return L.length?L.slice(0,3).map(x=>`<a class="mine" href="${esc(statusUrl(x.id,x.tok))}"><span style="font-size:22px">🛵</span><div class="grow"><b>ออร์เดอร์ของคุณ ${esc(shortNo(x.no))}</b><div style="font-size:13px;color:#d9cbb8">สั่งเมื่อ ${hm(x.at)} · แตะเพื่อดูสถานะ</div></div><span>›</span></a>`).join(''):''};
 const mapBlock=()=>`<div class="georow"><button class="btn sm gold" data-a="gps" type="button">📍 ใช้ตำแหน่งปัจจุบัน</button></div>
   <div class="georow"><input id="gQ" placeholder="${gOn()?'พิมพ์ชื่อคอนโด หมู่บ้าน ร้าน สถานที่ใกล้บ้าน':'ค้นหา เช่น ชื่อหมู่บ้าน คอนโด ถนน'}" autocomplete="off" enterkeyhint="search"><button class="btn sm" data-a="gSearch" type="button">ค้นหา</button></div>
   <div class="geores" id="gRes"></div>
@@ -640,7 +647,7 @@ function render(){const v=$('#view'),f=$('#footIn');let h='',ft='';const pub=S.p
   }else if(S.view==='cart'){
     const rows=Object.entries(S.cart).map(([k,e])=>{const m=S.menu.find(x=>x.id===e.menuId);return m?`<div class="li"><div class="mini"><img src="${esc(m.img||MENU_PH)}" alt=""${m.img?'':' class="noimg"'}></div><div class="g">${esc(m.name)}${optLine(e)}${e.note?`<div class="note">${esc(e.note)}</div>`:''}</div><div class="stepper"><button data-a="qty" data-k="${esc(k)}" data-d="-1" type="button" aria-label="ลด">−</button><span>${e.qty}</span><button data-a="qty" data-k="${esc(k)}" data-d="1" type="button" aria-label="เพิ่ม">+</button></div><div class="r" style="min-width:62px;text-align:right">${baht(eUnit(e)*e.qty)}</div></div>`:''}).join('');
     const r=S.cust.lat?feeCalc(S.cust.lat,S.cust.lng,cartT()):null;
-    h=`<h2>ตะกร้าของคุณ</h2>${S.pty?'':tierMeter(cartT())}${rows?`<div class="list">${rows}<div class="li"><div class="g">ค่าอาหาร</div><div class="r">${baht(cartT())}</div></div>${r&&!r.over?`<div class="li"><div class="g">ค่าส่ง (${r.km} กม.)${riderState()?' <small class="muted">· อาจเปลี่ยนถ้าใช้ไรเดอร์แอป</small>':''}</div><div class="r">${baht(r.fee)}</div></div><div class="li sum"><div class="g"><b>รวม</b></div><b>${baht(cartT()+r.fee)}</b></div>`:''}</div>${r&&r.why?`<p class="help">${esc(r.why)}</p>`:''}<p class="help">ใช้คูปองและแต้มสมาชิกได้ในขั้นถัดไป</p>`:'<p class="muted">ยังไม่ได้เลือกเมนู</p>'}`;
+    h=`<h2>ตะกร้าของคุณ</h2>${S.pty?'':tierMeter(cartT())}${rows?`<div class="list">${rows}<div class="li"><div class="g">ค่าอาหาร</div><div class="r">${baht(cartT())}</div></div>${r&&!r.over?`<div class="li"><div class="g">${r.lm?'ค่าส่ง LINE MAN (ประมาณ)':'ค่าส่ง'} (${r.km} กม.)${r.lm?' <small class="muted">· ร้านแจ้งยอดจริงก่อนโอน</small>':''}</div><div class="r">${baht(r.fee)}</div></div><div class="li sum"><div class="g"><b>รวม</b></div><b>${baht(cartT()+r.fee)}</b></div>`:''}</div>${r&&r.why?`<p class="help">${esc(r.why)}</p>`:''}<p class="help">ใช้คูปองและแต้มสมาชิกได้ในขั้นถัดไป</p>`:'<p class="muted">ยังไม่ได้เลือกเมนู</p>'}`;
     ft=S.pty&&S.pty.mid&&ptyOpen()?`<button class="btn" data-a="go" data-v="menu" type="button">เลือกเพิ่ม</button><button class="btn pri wide" data-a="go" data-v="party" type="button">🎉 กลับไปหน้าปาร์ตี้</button>`:`<button class="btn" data-a="go" data-v="menu" type="button">เลือกเพิ่ม</button><button class="btn pri wide" data-a="go" data-v="addr" type="button" ${cartN()?'':'disabled'}>ต่อไป: ข้อมูลผู้รับ</button>`;
   }else if(S.view==='addr'){const c=S.cust;S.fee=c.lat?feeCalc(c.lat,c.lng,cartT()):null;
     h=`<h2>ข้อมูลผู้รับ</h2>${pinBar()}${riderNote()}
@@ -828,7 +835,7 @@ document.addEventListener('change',async e=>{const i=e.target;if(i.id!=='pSlipIn
 let stT=null;
 async function loadStatus(first){clearTimeout(stT);const {data,error}=await SB.rpc('dl_status',{p_id:S.id,p_tok:S.tok});
   if(error){if(first||!S.st)fail(/not_found/.test(error.message)?'ไม่พบออร์เดอร์นี้':'เชื่อมต่อไม่ได้',/not_found/.test(error.message)?'ลิงก์ไม่ถูกต้อง หรือออร์เดอร์ถูกลบแล้ว':'ตรวจอินเทอร์เน็ตแล้วลองใหม่');stT=setTimeout(loadStatus,15000);return}
-  const prev=S.st;S.st=data;if(data.shopName)$('#shop').textContent=data.shopName;
+  const prev=S.st;S.st=data;if(MINE_END.includes(data.status))mineDrop(S.id);if(data.shopName)$('#shop').textContent=data.shopName;
   if(!mine().some(x=>x.id===S.id))addMine({id:S.id,tok:S.tok,no:data.orderNo,at:+data.at||Date.now()});
   stagePop(stageOf(data),data,!prev);
   if(data.dlv&&data.dlv.status==='done'&&data.dlv.proofAt&&!S.proof)loadProof();
