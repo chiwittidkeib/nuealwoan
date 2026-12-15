@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="app-version" content="2026.12.15-193155">
+<meta name="app-version" content="2026.12.15-193647">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#14110f">
 <title>สั่งเดลิเวอรี่ · เนื้อล้วนๆ</title>
@@ -424,7 +424,7 @@ async function start(){const c=window.APP_CONFIG||{};
   if(!window.supabase||!c.SUPABASE_URL)return fail('ระบบยังไม่พร้อม','ลองใหม่อีกครั้งในอีกสักครู่');
   SB=window.supabase.createClient(c.SUPABASE_URL,c.SUPABASE_KEY,{auth:{persistSession:false}});loadTiers();SB.rpc('public_cpn_offer',{p_ch:'dl'}).then(r=>{S.cpo=r&&!r.error&&Array.isArray(r.data)?r.data:[];if(S.cpo.length&&S.view==='menu'&&!typing())render()},()=>{S.cpo=[]});SB.rpc('public_sales').then(r=>{if(r&&r.data){window.SL=r.data;try{if(typeof render==='function')render()}catch(e){}}},()=>{});SB.rpc('public_ratings',{p_shop:'noodle'}).then(r=>{if(r&&r.data){window.RT=r.data;try{if(typeof render==='function')render()}catch(e){}}},()=>{});SB.rpc('public_pp_qr',{p_shop:'noodle'}).then(r=>{if(r&&r.data){window.PPQR=String(r.data);try{window.dispatchEvent(new Event('ppqr'))}catch(e){}}},()=>{});SB.rpc('public_pp_name').then(r=>{if(r&&r.data)window.PPN=r.data},()=>{});
   {let pc=String(P.get('party')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12);
-   if(!pc&&!S.id){const A=ptyAll(),L=Object.entries(A).filter(([k,v])=>v&&v.mtok&&Date.now()-(+v.at||0)<2*3600e3&&!v.order).sort((a,b)=>(+b[1].at||0)-(+a[1].at||0));if(L.length){pc=L[0][0];history.replaceState(null,'',ptyUrl(pc))}}if(pc){const me=ptyMe(pc);S.pty={code:pc,mid:me&&me.mid||null,ltok:me&&me.ltok||null,d:null}}}
+   if(!pc&&!S.id){const A=ptyAll(),L=Object.entries(A).filter(([k,v])=>v&&v.mtok&&Date.now()-(+v.at||0)<2*3600e3&&!v.order).sort((a,b)=>(+b[1].at||0)-(+a[1].at||0));if(L.length){pc=L[0][0];S.ptyAuto=1;history.replaceState(null,'',ptyUrl(pc))}}if(pc){const me=ptyMe(pc);S.pty={code:pc,mid:me&&me.mid||null,ltok:me&&me.ltok||null,d:null}}}
   if(S.id&&S.tok){S.view='status';render();await loadStatus(true);loadPub();if(S.pty)ptyLoad(true);return}
   await loadPub(true);if(S.pty){await ptyLoad();S.view=S.pty&&S.pty.d&&S.pty.d.me?'party':'pjoin';render()}}
 async function loadPub(first){const {data,error}=await SB.rpc('dl_public');
@@ -694,6 +694,8 @@ const ptyAll=()=>({...ckGet(),...(LSget(PTY_LS,{})||{})});
 const PTY_MEM={};/* สำรองในหน่วยความจำ เผื่อเบราว์เซอร์ในแอป (LINE ฯลฯ) เก็บ localStorage ไม่ได้ */
 const ptyMe=c=>{const a=ptyAll()[c],m=PTY_MEM[c];return a||m?{...(a||{}),...(m||{})}:null};
 function ptySave(c,o){PTY_MEM[c]={...(PTY_MEM[c]||{}),...o};const A=ptyAll();Object.keys(A).forEach(k=>{if(Date.now()-(+A[k].at||0)>2*864e5)delete A[k]});A[c]={...(A[c]||{}),...o,at:(A[c]&&A[c].at)||Date.now()};LSset(PTY_LS,A);ckSet(A)}
+function ptyForget(c){delete PTY_MEM[c];try{const A=LSget(PTY_LS,{})||{};delete A[c];LSset(PTY_LS,A)}catch(e){}try{const C=ckGet();delete C[c];document.cookie='nlpty='+encodeURIComponent(JSON.stringify(C))+';path=/;max-age='+(3*3600)+';SameSite=Lax'}catch(e){}}
+function ptyExit(msg){const c=S.pty&&S.pty.code;clearTimeout(ptyT);clearTimeout(ptySyncT);if(c)ptyForget(c);S.pty=null;S.cart={};S.ptyOwn=null;S.ptySending=false;ptyLastSync='';history.replaceState(null,'',location.pathname);S.view='menu';render();window.scrollTo(0,0);if(msg)toast(msg)}
 const ptyUrl=c=>{const u=new URL(location.href);return u.origin+u.pathname+'?party='+c+(APP_VER?'&v='+encodeURIComponent(APP_VER.replace(/\D/g,'').slice(-6)):'')};
 const ptyIsLead=()=>!!(S.pty&&S.pty.ltok);
 const ptyOpen=()=>!!(S.pty&&S.pty.d&&S.pty.d.status==='open'&&(+S.pty.d.exp||0)>(+S.pty.d.now||Date.now()));
@@ -718,6 +720,8 @@ async function ptyLoad(quiet){if(!S.pty)return;clearTimeout(ptyT);const me=ptyMe
     if(!r.error&&r.data){ptySave(S.pty.code,{mid:r.data.mid,mtok:r.data.mtok});S.pty.mid=r.data.mid;return ptyLoad(true)}}
   if(!error&&data){const old=S.pty.d;S.pty.d=data;if(+data.now)PTY_OFF=(+data.now)-Date.now();if(Array.isArray(data.tiers)&&data.tiers.length)TIERS=data.tiers.filter(x=>+x.min>0&&+x.pct>0).sort((a,b)=>a.min-b.min);S.pty.mid=data.me||null;S.pty.ltok=data.isLead?me.ltok:null;
     if(!old&&data.me){const mm=(data.members||[]).find(m=>m.mid===data.me);if(mm&&mm.items&&mm.items.length&&!cartN())S.cart=ptyCartFrom(mm.items)}
+    if(data.status==='cancel'&&S.ptyAuto){S.ptyAuto=0;return ptyExit()}
+    if(data.status==='cancel'&&old&&old.status!=='cancel'){S.view='party';toast('หัวหน้ายกเลิกปาร์ตี้แล้ว')}
     if(data.status==='ordered'&&old&&old.status!=='ordered'&&!ptyIsLead())toast('🎉 หัวหน้าสั่งแล้ว · รอร้านแจ้งยอดหารบิล');
     if(!typing()&&['party','menu','pjoin'].includes(S.view))render()}
   const d=S.pty&&S.pty.d;const slow=!d||['cancel'].includes(d.status)||(d.dl&&['done','rejected','cancelled'].includes(d.dl.status));
@@ -777,6 +781,7 @@ function ptyView(){const d=S.pty&&S.pty.d;if(!d)return `<div class="card"><p cla
   if(lead&&d.status==='ordered'&&S.id)h+=`<button class="btn" data-a="ptyStatus" type="button" style="width:100%">📦 ดูสถานะออร์เดอร์ (หัวหน้า)</button>`;
   return h}
 function ptyFoot(){const d=S.pty&&S.pty.d;if(!d)return '';const lead=ptyIsLead();
+  if(d.status==='cancel')return `<button class="btn pri wide" data-a="ptyLeave" type="button">🍜 ออกจากปาร์ตี้ · สั่งเองคนเดียว</button>`;
   if(d.status==='open'&&d.me){const me=(d.members||[]).find(m=>m.mid===d.me);return `<button class="btn" data-a="go" data-v="menu" type="button">🍜 เลือกเมนู${me&&pCnt(me)?' ('+pCnt(me)+')':''}</button>${lead?`<button class="btn pri wide" data-a="ptyClose" type="button" ${ptyTot(d)>0?'':'disabled'}>ปิดรับ & สั่ง ${baht(ptyTot(d))}</button>`:me&&me.done?`<button class="btn wide" data-a="ptyDone" data-v="0" type="button">✓ สั่งเสร็จแล้ว ${baht(pFood(me))} · แก้ไข</button>`:`<button class="btn pri wide" data-a="ptyDone" data-v="1" type="button" ${me&&pFood(me)>0?'':'disabled'}>✅ ยืนยันสั่งเสร็จ ${baht(me?pFood(me):0)}</button>`}`}
   if(d.status==='closed'&&lead)return `<button class="btn" data-a="ptyReopen" type="button">เปิดรับต่อ</button><button class="btn pri wide" data-a="ptyGoAddr" type="button">ใส่ที่อยู่ & ส่งออร์เดอร์</button>`;
   return ''}
@@ -809,7 +814,7 @@ async function ptyAct0(a,d){const me=S.pty&&ptyMe(S.pty.code)||{},ltok=me.ltok,c
     (D.members||[]).forEach(m=>(m.items||[]).forEach(x=>{const one=ptyCartFrom([{...x,note:((x.note?x.note+' · ':'')+'👤 '+m.name).slice(0,140)}]);Object.entries(one).forEach(([k,v])=>{if(C[k])C[k].qty+=v.qty;else C[k]=v})}));
     if(!Object.keys(C).length)return toast('ยังไม่มีใครเลือกเมนู');S.cart=C;S.ptySending=true;S.view=S.cust.lat&&pinOk()?'addr':'pin';S.pinBack=S.view==='pin'?'addr':null;render();window.scrollTo(0,0);toast('ตรวจที่อยู่แล้วกดส่งออร์เดอร์ได้เลย')}
   else if(a==='ptyPayFor')await lead('payfor',d.m,'อัปเดตแล้ว')
-  else if(a==='ptyCancel'){if(confirm('ยกเลิกปาร์ตี้นี้? เพื่อนจะเห็นว่าปาร์ตี้ถูกยกเลิก'))await lead('cancel',null,'ยกเลิกปาร์ตี้แล้ว')}
+  else if(a==='ptyCancel'){if(confirm('ยกเลิกปาร์ตี้นี้? เพื่อนจะเห็นว่าปาร์ตี้ถูกยกเลิก')){const r=await lead('cancel',null,'');if(r)ptyExit('ยกเลิกปาร์ตี้แล้ว · สั่งเองได้ตามปกติ')}}
   else if(a==='ptyStatus'){S.view='status';render();loadStatus(true)}
   else if(a==='ptySlipDel'){S.pSlip=null;render()}
   else if(a==='ptySlipSend'){if(!S.pSlip||S.pSlipBusy)return;S.pSlipBusy=true;render();const {error}=await SB.rpc('party_slip',{p_code:code,p_tok:me.mtok,p_img:S.pSlip});S.pSlipBusy=false;
@@ -930,7 +935,7 @@ async function pushOn(b){if(b)b.disabled=true;try{const sub=await PUSH.subscribe
 
 /* ---------- ปุ่ม ---------- */
 async function act(a,b){const d=(b&&b.dataset)||{};
-  if(a&&a.startsWith('pty')){if(a==='ptyLeave'){S.pty=null;history.replaceState(null,'',location.pathname);S.view='menu';render();return}return ptyAct(a,d)}
+  if(a&&a.startsWith('pty')){if(a==='ptyLeave'){ptyExit();return}return ptyAct(a,d)}
   if(a==='cat'){S.cat=d.v;render()}
   else if(a==='add'){const m=S.menu.find(x=>x.id===d.m);if(!m||m.soldOut)return;optPick(m,{onAdd:sel=>putCart(m,sel)})}
   else if(a==='qty'){const e=S.cart[d.k];if(!e)return;e.qty+= +d.d;if(e.qty<1)delete S.cart[d.k];render()}
