@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="app-version" content="2026.12.15-191237">
+<meta name="app-version" content="2026.12.15-193155">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#14110f">
 <title>สั่งเดลิเวอรี่ · เนื้อล้วนๆ</title>
@@ -293,6 +293,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]){padding-top:max(8
 .pclk line.on,.pclk line.lead{filter:drop-shadow(0 0 2.5px var(--pc))}.pclk line.lead{animation:pclkB .9s ease-in-out infinite}.pclk svg{animation:pclkG 2.4s ease-in-out infinite}@keyframes pclkB{50%{opacity:.15}}@keyframes pclkG{50%{filter:drop-shadow(0 0 5px var(--pc))}}@media (prefers-reduced-motion:reduce){.pclk line.lead,.pclk svg,.pclk.hot{animation:none}}
 .pclk{position:relative;flex:none;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}.pclk svg{position:absolute;inset:0}.pclk b{position:relative;font-size:15px;font-weight:800}.pclk small{position:relative;font-size:9.5px;opacity:.8;margin-top:1px}.phd .pclk{background:rgba(255,255,255,.92);border-radius:50%}.phd .pclk small{color:#334}.pbar .pclk{background:#fff;border-radius:50%}.pbar .pclk b{font-size:12px}.pbar .pclk small{display:none}.pclk.hot{animation:pclkH 1s ease-in-out infinite}@keyframes pclkH{50%{transform:scale(1.07)}}
 .okc{color:#15803d}.plv{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;font-size:12px;opacity:.85}.plv .ok{color:#5ff5a0;font-weight:700}
+.prepay{border:2px solid rgba(31,174,106,.55)!important;background:linear-gradient(180deg,rgba(31,174,106,.08),transparent)}.pph{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}.pph b{font-size:17px;color:#15803d}.pph small{font-size:12.5px;opacity:.8}
 </style>
 </head>
 <body>
@@ -413,6 +414,7 @@ let SB=null;
 const LSget=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v??d}catch(e){return d}};
 const LSset=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const mine=()=>LSget('nl_dl_mine',[]).filter(x=>x&&Date.now()-x.at<24*3600e3);
+const preOf=id=>{const x=mine().find(y=>y.id===id);return x&&x.pf?x:null};
 function addMine(o){LSset('nl_dl_mine',[o,...mine().filter(x=>x.id!==o.id)].slice(0,8))}
 S.cust=LSget('nl_dl_cust',{})||{};
 const statusUrl=(id,tok)=>{const u=new URL(location.href);return u.origin+u.pathname+'?o='+encodeURIComponent(id)+'&t='+encodeURIComponent(tok)};
@@ -674,7 +676,10 @@ async function send(){if(S.sending||!cartN())return;const c=S.cust,e=$('#sendErr
   const {data,error}=await SB.rpc('dl_order_add',{p:{items,name:String(c.name).trim(),phone:ph,addr:String(c.addr).trim(),note:c.note||'',lat:c.lat,lng:c.lng,cpns:k.cpns,usePts:k.pts,ua:navigator.userAgent.slice(0,80)}});
   S.sending=false;
   if(error){const m=String(error.message||'');say(ERR(m));sumView();if(/sold_out|empty|need_option/.test(m))loadPub();if(/cpn_/.test(m)){S.cl=null;S.clPh=null;S.pickTouched=false;loadCl()}return}
-  addMine({id:data.id,tok:data.tok,no:data.orderNo,at:Date.now()});if(S.pty&&S.ptySending)ptyLinked(data.id);S.cart={};S.id=data.id;S.tok=data.tok;S.usePts=false;S.pickTouched=false;S.cl=null;S.clPh=null;
+  const fo=+((S.pub&&S.pub.fee||{}).freeOver)||0,pf=(fo>0&&cartT()>=fo)||(!!S.pty&&S.ptySending&&!!S.pty.d&&(()=>{const N=+(S.pty.d.freeN??3)||0;return N>0&&(S.pty.d.members||[]).filter(m=>pFood(m)>0).length>=N})()),pAmt=Math.max(0,k.total-(k.fee||0));
+  addMine({id:data.id,tok:data.tok,no:data.orderNo,at:Date.now(),...(pf?{pf:1,amt:pAmt}:{})});
+  if(pf){try{const r=await SB.rpc('dl_prepay_mark',{p_id:data.id,p_tok:data.tok,p_amt:pAmt});if(r.error){addMine({id:data.id,tok:data.tok,no:data.orderNo,at:Date.now()})}}catch(e){}}
+  if(S.pty&&S.ptySending)ptyLinked(data.id);S.cart={};S.id=data.id;S.tok=data.tok;S.usePts=false;S.pickTouched=false;S.cl=null;S.clPh=null;
   history.replaceState(null,'',statusUrl(data.id,data.tok)+(S.pty?'&party='+S.pty.code:''));S.view='status';S.st=null;render();window.scrollTo(0,0);loadStatus(true)}
 const saveCust=()=>{const c=S.cust;LSset('nl_dl_cust',{name:String(c.name||'').trim(),phone:String(c.phone||'').replace(/\D/g,''),addr:String(c.addr||'').trim(),note:c.note||'',lat:c.lat,lng:c.lng})};
 
@@ -699,7 +704,7 @@ const ptyCartItems=()=>Object.values(S.cart).map(e=>{const m=S.menu.find(x=>x.id
 function ptyCartFrom(items){const C={};(items||[]).forEach(x=>{const m=S.menu.find(y=>y.id===x.menuId);if(!m)return;const G=optGroups(m),opts=[];(x.opts||[]).forEach(cid=>G.forEach(g=>g.choices.forEach(c=>{if(c.id===cid)opts.push({gid:g.id,cid:c.id,g:g.name,n:c.name,p:+c.price||0})})));
   const k=m.id+'|'+optKey(opts)+'|'+(x.note||'');if(C[k])C[k].qty+=+x.qty||0;else C[k]={menuId:m.id,opts,note:x.note||'',qty:+x.qty||0}});return C}
 /* หารบิล: ส่วนลดทั้งออร์เดอร์เฉลี่ยตามสัดส่วนค่าอาหาร · ค่าส่งหารเท่ากันทุกคนที่มีรายการ · เศษสตางค์ไปอยู่ที่หัวหน้า */
-function ptyShares(d){const dl=d&&d.dl;if(!dl||dl.amount==null||['new'].includes(dl.status))return null;const M=(d.members||[]).filter(m=>pFood(m)>0);if(!M.length)return null;
+function ptyShares(d){const dl0=d&&d.dl;if(!dl0)return null;const pre=dl0.status==='new'&&dl0.payFirst&&dl0.prepayAmt!=null;const dl=pre?{...dl0,amount:+dl0.prepayAmt,fee:0,cpnFee:0}:dl0;if(dl.amount==null||(dl.status==='new'&&!pre))return null;const M=(d.members||[]).filter(m=>pFood(m)>0);if(!M.length)return null;
   const F=M.reduce((a,m)=>a+pFood(m),0),fee=Math.max(0,(+dl.fee||0)-(+dl.cpnFee||0)),amt=+dl.amount||0,net=Math.max(0,amt-fee),ratio=F>0?net/F:1,per=fee/M.length;
   const R={};let sum=0;M.forEach(m=>{const v=Math.round((pFood(m)*ratio+per)*100)/100;R[m.mid]={own:v,food:pFood(m),disc:Math.round((pFood(m)-pFood(m)*ratio)*100)/100,fee:Math.round(per*100)/100};sum+=v});
   const diff=Math.round((amt-sum)*100)/100;if(R[d.lead])R[d.lead].own=Math.round((R[d.lead].own+diff)*100)/100;else{const k=Object.keys(R)[0];R[k].own+=diff}
@@ -748,7 +753,7 @@ function ptyClock(d,sz){const tot=Math.max(1,(+d.exp||0)-(+d.at||0)),now=Date.no
 setInterval(()=>{if(!S.pty||!S.pty.d||S.pty.d.status!=='open')return;document.querySelectorAll('[data-ptyclk]').forEach(el=>{const sz=+el.style.width.replace('px','')||46;el.outerHTML=ptyClock(S.pty.d,sz)})},15000);
 function ptyLeft(d){const ms=Math.max(0,(+d.exp||0)-(+d.now||Date.now()));const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);void ms;return h?h+' ชม. '+m+' นาที':m+' นาที'}
 function ptyStage(d){const dl=d.dl;if(d.status==='cancel')return ['❌','ปาร์ตี้ถูกยกเลิก',''];if(d.status==='open')return ['🛒','กำลังรวมรายการ','ทุกคนเลือกเมนูได้จนกว่าหัวหน้าจะปิดรับ'];if(d.status==='closed')return ['🔒','หัวหน้าปิดรับแล้ว','กำลังส่งออร์เดอร์ให้ร้าน'];
-  if(!dl)return ['📨','ส่งออร์เดอร์แล้ว',''];const st=dl.status;if(st==='new')return ['⏳','รอร้านเช็กค่าส่ง','ร้านจะแจ้งยอดรวมค่าส่ง แล้วระบบหารบิลให้ทุกคน'];if(st==='accepted'||st==='slip')return ['💸','โอนส่วนของตัวเองได้เลย','แนบสลิปของตัวเอง · ร้านตรวจทีละคน'];
+  if(!dl)return ['📨','ส่งออร์เดอร์แล้ว',''];const st=dl.status;if(st==='new'&&dl.payFirst)return ['💸','ส่งฟรี! โอนส่วนของตัวเองได้เลย','ทุกคนโอนครบแล้ว ร้านจะกดรับออร์เดอร์และเริ่มทำอาหาร'];if(st==='new')return ['⏳','รอร้านเช็กค่าส่ง','ร้านจะแจ้งยอดรวมค่าส่ง แล้วระบบหารบิลให้ทุกคน'];if(st==='accepted'||st==='slip')return ['💸','โอนส่วนของตัวเองได้เลย','แนบสลิปของตัวเอง · ร้านตรวจทีละคน'];
   if(['rejected','cancelled'].includes(st))return ['❌','ร้านยกเลิกออร์เดอร์นี้',''];if(st==='done')return ['✅','ส่งถึงแล้ว','ขอบคุณที่สั่งเป็นกลุ่มนะคะ'];return ['🍳','ร้านได้รับเงินครบแล้ว','กำลังทำอาหาร / จัดส่ง']}
 function ptyView(){const d=S.pty&&S.pty.d;if(!d)return `<div class="card"><p class="muted" style="margin:0">กำลังโหลดปาร์ตี้…</p></div>`;const lead=ptyIsLead(),meId=d.me,SH=ptyShares(d),tot=ptyTot(d),[ic,tt,ts]=ptyStage(d),open=ptyOpen();
   let h=`<div class="phd">${d.status==='open'?ptyClock(d,62):`<div class="phi">${ic}</div>`}<div><b>${esc(d.name)}</b><small>${esc(tt)}${ts?' · '+esc(ts):''}</small></div></div>`;
@@ -763,7 +768,7 @@ function ptyView(){const d=S.pty&&S.pty.d;if(!d)return `<div class="card"><p cla
       ${r&&r.pay>0?`<div class="pmsub">อาหาร ${baht(r.food)}${r.disc>0?' − ส่วนลด '+baht(r.disc):''}${r.fee>0?' + ค่าส่ง '+baht(r.fee):' · ส่งฟรี'}${r.pay!==r.own?' + จ่ายแทนเพื่อน '+baht(Math.round((r.pay-r.own)*100)/100):''}</div>`:''}
       ${lead&&SH&&m.mid!==d.lead&&!m.ok&&!m.slip&&r?`<button class="btn sm" data-a="ptyPayFor" data-m="${esc(m.mid)}" type="button">${m.payBy==='lead'?'↩️ ยกเลิกจ่ายแทน':'💳 หัวหน้าจ่ายแทนคนนี้'}</button>`:''}</div>`}).join('')}</div>`;
   const me=(d.members||[]).find(m=>m.mid===meId),r=SH&&me&&SH.R[me.mid];
-  if(SH&&me&&r&&r.pay>0&&!me.ok&&d.dl&&['accepted','slip'].includes(d.dl.status)){const pp=d.pp||(window.PPQR?'QR':'');
+  if(SH&&me&&r&&r.pay>0&&!me.ok&&d.dl&&(['accepted','slip'].includes(d.dl.status)||(d.dl.status==='new'&&d.dl.payFirst))){const pp=d.pp||(window.PPQR?'QR':'');
     h+=`<div class="card" id="pPay"><h3 class="pst">💸 ส่วนของคุณ ${baht(r.pay)}</h3>${pp?`<div class="pqr big">${qrSvg(ppPayload(pp,r.pay))}</div><p class="help" style="text-align:center">สแกนจ่ายด้วยแอปธนาคาร หรือแคปหน้าจอไปสแกน · ยอด ${baht(r.pay)}</p>`:'<p class="help">ร้านยังไม่ได้ตั้งพร้อมเพย์ · ติดต่อหัวหน้าปาร์ตี้</p>'}
       ${me.slip&&!S.pSlip?'<p class="ok-note">✓ ส่งสลิปแล้ว ร้านกำลังตรวจ · ส่งใหม่ได้ถ้าผิด</p>':''}${S.pSlip?`<div class="slipbox"><b>ตรวจสลิปก่อนส่ง</b><img src="${S.pSlip}" alt="สลิป" class="slipimg"><div class="row2"><button class="btn" data-a="ptySlipDel" type="button">เลือกรูปใหม่</button><button class="btn pri wide" data-a="ptySlipSend" type="button" ${S.pSlipBusy?'disabled':''}>${S.pSlipBusy?'กำลังส่ง…':'ยืนยันส่งสลิป'}</button></div></div>`:`<label class="btn pri" for="pSlipIn" style="width:100%">📎 โอนแล้ว แนบสลิปของฉัน</label>`}</div>`}
   if(SH&&me&&r&&r.byLead)h+=`<p class="help" style="text-align:center">หัวหน้าจ่ายส่วนของคุณแทนแล้ว ไม่ต้องโอน</p>`;
@@ -851,7 +856,7 @@ function renderStatus(){const d=S.st,v=$('#view');$('#footIn').innerHTML='';$('#
   const stg=stageOf(d),k=d.kitchen||{},dv=d.dlv||{},amt=+d.amount||+d.total||0,pp=(String(d.promptpay||'').replace(/\D/g,'')||(window.PPQR?'QR':'')),now=+d.now||Date.now();
   const si=STEPI[stg]??0,bad=['rejected','cancelled','dlvcancel'].includes(stg);
   const steps=['สั่งแล้ว','ร้านรับ','ชำระเงิน','ทำอาหาร','กำลังส่ง','ส่งสำเร็จ'].map((t,i)=>`<div class="${i<si||stg==='done'?'on':i===si&&!bad?'on cur':''}"><i></i>${t}</div>`).join('');
-  const sc={new:['⏳','<span class="pulse"></span>รอร้านยืนยันออร์เดอร์','ร้านจะกดรับและแจ้งยอดให้โอน · ปกติไม่เกิน 5 นาที'],
+  const sc={new:preOf(S.id)&&!S.pty?(S.preSent===S.id||d.prepaid?['🔎','<span class="pulse"></span>โอนแล้ว · รอร้านกดรับออร์เดอร์','ร้านตรวจยอดแล้วจะเริ่มทำอาหารทันที']:['💳','ส่งฟรี! โอนเงินได้เลย','โอนแล้วแนบสลิปด้านล่าง ร้านจะกดรับออร์เดอร์หลังได้รับเงิน']):['⏳','<span class="pulse"></span>รอร้านยืนยันออร์เดอร์','ร้านจะกดรับและแจ้งยอดให้โอน · ปกติไม่เกิน 5 นาที'],
     accepted:['💳','ร้านรับออร์เดอร์แล้ว',`โอนเงิน <b style="color:#ffd58a">${baht(amt)}</b> แล้วแนบสลิปด้านล่าง`],
     slipbad:['⚠️','สลิปยังไม่ถูกต้อง',esc(d.slipBad||'')+' · แนบสลิปใหม่ด้านล่าง'],
     slip:['🔎','<span class="pulse"></span>ร้านกำลังตรวจยอดโอน','รอสักครู่ ยืนยันแล้วอาหารจะเข้าคิวทันที'],
@@ -870,7 +875,10 @@ function renderStatus(){const d=S.st,v=$('#view');$('#footIn').innerHTML='';$('#
   let h=`<div class="card stage${stg==='done'?' ok':bad?' bad':''}"><div class="em">${sc[0]}</div><h2>${sc[1]}</h2><div class="sub">${sc[2]}</div></div>
    ${bad?'':`<div class="card"><div class="steps">${steps}</div></div>`}`;
   if((stg==='accepted'||stg==='slipbad')&&d.via==='lineman')h+=`<div class="rnote lm"><span class="ic">🟢</span><div><b>ส่งโดยไรเดอร์ LINE MAN</b><span>ไรเดอร์ร้านไม่ว่างตอนนี้ ร้านจะเรียก LINE MAN ไปส่งให้ · ค่าส่ง ${baht(d.fee)} ตามแอป LINE MAN</span></div></div>`;
-  if(S.pty&&(stg==='accepted'||stg==='slipbad'))h+=`<button class="cpbar pnew" data-a="go" data-v="party" type="button">🎉 <span class="grow"><b>หารบิลปาร์ตี้</b><small>ทุกคนโอนส่วนของตัวเองในหน้าปาร์ตี้ · ร้านตรวจทีละคน</small></span><span>›</span></button>`;
+  {const pre=preOf(S.id);if(pre&&d.status==='new'&&!S.pty){const pp=(String(d.promptpay||'').replace(/\D/g,'')||(window.PPQR?'QR':''));
+    h+=`<div class="card prepay"><div class="pph">🛵 <b>ส่งฟรี! โอนได้เลย</b><small>ยอดถึงเกณฑ์ส่งฟรี ไม่ต้องรอร้านแจ้งค่าส่ง · โอนแล้วร้านจะกดรับออร์เดอร์และเริ่มทำอาหาร</small></div>${S.preSent===S.id||d.prepaid?'<p class="ok-note">✓ ส่งสลิปแล้ว · รอร้านกดรับออร์เดอร์</p>':''}
+      ${pp?`<div class="pqr big">${qrSvg(ppPayload(pp,pre.amt))}</div><p class="help" style="text-align:center">ยอดโอน <b>${baht(pre.amt)}</b> · สแกนด้วยแอปธนาคาร หรือแคปหน้าจอไปสแกน</p>`:''}${slipBox()}</div>`}}
+  if(S.pty&&(stg==='accepted'||stg==='slipbad'||(stg==='new'&&preOf(S.id))))h+=`<button class="cpbar pnew" data-a="go" data-v="party" type="button">🎉 <span class="grow"><b>หารบิลปาร์ตี้</b><small>ทุกคนโอนส่วนของตัวเองในหน้าปาร์ตี้ · ร้านตรวจทีละคน</small></span><span>›</span></button>`;
   else if(stg==='accepted'||stg==='slipbad'){
     h+=`<div class="card">${stg==='slipbad'?`<div class="warn">⚠️ ร้านแจ้ง: <b>${esc(d.slipBad||'')}</b></div>`:''}
       ${pp?`<p class="pdpa-note">🔒 ร้านเก็บชื่อ เบอร์โทร และที่อยู่ไว้ใช้ทำออร์เดอร์และจัดส่งเท่านั้น ไม่เปิดเผยให้ผู้อื่น · รูปสลิปลบอัตโนมัติ · ขอดูหรือลบข้อมูลได้ที่ร้าน · <a href="privacy.html?s=nl" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">ประกาศความเป็นส่วนตัว</a></p>${ppPoster(pp,amt,{rc:'nl',no:d.orderNo||'',items:(d.items||[]).map(l=>({n:l.name,q:+l.qty||0,t:((+l.price||0)+(+l.extra||0))*(+l.qty||0),x:/พิเศษ/.test(String(l.note||'')+' '+String(l.opt||l.optN||'')+' '+(l.opts||[]).map(o=>o&&o.n||'').join(' '))?'พิเศษ':''})),name:window.PPN||ppQrNm(),bg:'images/bg-m.jpg',pos:'left top',size:'auto 100%',rep:'repeat-x',htop:1,foot:'ค่าอาหาร '+baht(d.food)+' + ค่าส่ง'+(d.via==='lineman'?' LINE MAN':'')+' '+baht(d.fee)})}<p class="help" style="text-align:center">กดค้างที่ QR เพื่อบันทึกรูป แล้วเปิดในแอปธนาคาร</p>`:`<div class="warn">ร้านยังไม่ได้ตั้งพร้อมเพย์ โทรถามเลขบัญชีกับร้าน${d.shopPhone?` <a href="tel:${esc(d.shopPhone)}">${esc(d.shopPhone)}</a>`:''}</div>`}
@@ -907,7 +915,7 @@ document.addEventListener('change',async e=>{const i=e.target;if(i.id!=='slipIn'
   try{S.slipDraft=await shrink(f)}catch(x){return toast('เปิดรูปไม่ได้ ลองรูปอื่น')}
   if(S.st&&S.st.status==='slip'){S.st.status='accepted'}renderStatus();setTimeout(()=>document.querySelector('.slipbox')?.scrollIntoView({block:'center',behavior:'smooth'}),80)});
 async function slipSend(){if(!S.slipDraft||S.slipBusy)return;S.slipBusy=true;renderStatus();
-  const {error}=await SB.rpc('dl_slip',{p_id:S.id,p_tok:S.tok,p_img:S.slipDraft});S.slipBusy=false;
+  const pre=S.st&&S.st.status==='new'&&preOf(S.id);const {error}=await SB.rpc(pre?'dl_prepay_slip':'dl_slip',{p_id:S.id,p_tok:S.tok,p_img:S.slipDraft});if(pre&&!error)S.preSent=S.id;S.slipBusy=false;
   if(error){const m=String(error.message||'');toast(/bad_slip/.test(m)?'ไฟล์รูปใหญ่หรือใช้ไม่ได้ ลองแคปหน้าจอสลิปใหม่':/bad_state/.test(m)?'สถานะออร์เดอร์เปลี่ยนแล้ว':'ส่งสลิปไม่สำเร็จ ลองอีกครั้ง');renderStatus();return}
   S.slipSent={id:S.id,img:S.slipDraft};S.slipDraft=null;toast('✓ ส่งสลิปแล้ว ร้านกำลังตรวจยอด');loadStatus()}
 
