@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.15-175107">
+<meta name="app-version" content="2026.12.15-175849">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="color-scheme" content="dark">
@@ -1800,6 +1800,8 @@ body.app[data-tab$="report"] .prrange .chip{border-radius:99px}body.app[data-tab
 .tierrow{gap:6px;align-items:center;font-size:14px}.tierrow input{width:90px;text-align:right}
 .kqfee{margin:0 0 12px;padding:10px 12px;border-radius:14px;border:1px dashed var(--line)}.kqfee.on{border:1px solid rgba(63,224,208,.55);background:rgba(63,224,208,.08)}.kqfh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}.kqfh small{color:var(--muted);font-size:12px}.kqfee .chips{gap:6px;flex-wrap:wrap}.kqfee input{width:84px;padding:6px 10px;border-radius:99px;font-size:14px;text-align:center}.kqsum{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13.5px}.kqsum b{font-size:16px;color:var(--jade,#3fe0d0)}
 .ptyc{border:1.5px solid rgba(63,224,208,.5)!important;background:linear-gradient(90deg,rgba(63,224,208,.08),transparent)}.ptyr{display:flex;gap:8px;align-items:center;padding:7px 0;border-top:1px dashed var(--line)}.ptyr .grow{flex:1;min-width:0}.ptyr .s{font-size:12px;color:var(--muted)}.ptyr .r{display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right}
+.vdpay{border:1.5px dashed #f59e0b!important;background:rgba(245,158,11,.07)}.vdrow{display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px dashed var(--line)}.vdqr{width:110px;text-align:center;background:#fff;border-radius:10px;padding:6px;color:#333}.vdqr svg{width:100%;height:auto;display:block}.vdqr small{font-size:10.5px}
+.cvset{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;font-size:13.5px}.cvset .seg{display:flex;gap:4px;padding:3px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}.cvset .seg button{border:0;border-radius:9px;padding:6px 10px;font:inherit;font-size:13px;font-weight:600;background:transparent;color:var(--fg);cursor:pointer}.cvset .seg button[aria-pressed=true]{background:linear-gradient(135deg,#3fe0d0,#1a9fd8);color:#03222a}.cvpp{font-size:12.5px;color:var(--muted)}.cvdue{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;margin-bottom:8px;border-radius:12px;background:rgba(245,158,11,.1);font-size:13.5px}
 .rh2{gap:2px}.rh2 .rh-big b{font-size:38px}.rh-k3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.rh-k3>div{background:rgba(255,255,255,.1);border-radius:14px;padding:8px 10px;display:flex;flex-direction:column;min-width:0}.rh-k3 small{font-size:11.5px;opacity:.85}.rh-k3 b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rh-k3 .nt{background:rgba(46,204,140,.18);box-shadow:inset 0 0 0 1px rgba(46,204,140,.45)}.rh-k3 .nt b{font-size:17px}.rh-k3 i{font-style:normal;font-size:10.5px;opacity:.8}.rh-k3 .ok{color:#5ff0b0}.rh-k3 .bad{color:#ff9b8a}
 .rpsec{margin:16px 4px 6px;font-size:12.5px;color:var(--muted,#888);font-weight:600}
 .rpacc{background:var(--surface);border:1px solid var(--line,#e6e0d6);border-radius:16px;margin:0;overflow:hidden}.rpacc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:13px 14px;font-size:14.5px}.rpacc>summary::-webkit-details-marker{display:none}.rpacc>summary>b{flex:1;font-weight:600;color:var(--fg)}.rpacc>summary>span{color:var(--muted,#888);font-size:13px;white-space:nowrap}.rpacc>summary::after{content:'▾';opacity:.5;transition:transform .2s}.rpacc[open]>summary::after{transform:rotate(180deg)}.rpacc[open]>summary{border-bottom:1px solid var(--line,#e6e0d6)}
@@ -2042,6 +2044,12 @@ const val=id=>{const e=document.getElementById(id);return e?e.value.trim():''};
 const nval=id=>{const v=parseFloat(val(id).replace(/,/g,''));return isFinite(v)?v:0};
 const lineAmt=l=>((+l.price||0)+(+l.extra||0))*l.qty;
 /* สินค้าฝากขายไม่ได้รับแต้ม */
+/* 👩 สินค้าฝากขาย "จ่ายแม่ค้าโดยตรง" (ตั้งต่อแม่ค้า: config/settings.cVendors[ชื่อ]={payTo:'vendor'|'shop',pp}) · ลูกค้าจ่ายแม่ค้าเต็มราคา · แม่ค้าค้างคืนส่วนต่าง (ราคาขาย − ต้นทุน) ให้ร้าน */
+const cvCfg=()=>S.settings.cVendors||{};
+const cvOwnerOf=l=>{const m=(S.nMenu||[]).find(x=>x.id===l.menuId);return (m&&m.consign&&m.consign.owner)||l.cOwner||''};
+const vdOwner=l=>{if(!l||l.fee||!isConsL(l))return null;const ow=cvOwnerOf(l);return ow&&(cvCfg()[ow]||{}).payTo==='vendor'?ow:null};
+function vendOf(items){const by={};let amt=0;(items||[]).forEach(l=>{const ow=vdOwner(l);if(!ow)return;const m=(S.nMenu||[]).find(x=>x.id===l.menuId),q=+l.qty||0,u=(+l.price||0)+(+l.extra||0),c=l.cost!=null?+l.cost:(m?+m.cost||0:0);
+  const b=by[ow]=by[ow]||{owner:ow,amt:0,margin:0,qty:0,pp:String((cvCfg()[ow]||{}).pp||'').replace(/\D/g,'')};b.amt=r2(b.amt+u*q);b.margin=r2(b.margin+(u-c)*q);b.qty+=q;amt=r2(amt+u*q)});return {amt,by:Object.values(by)}}
 const isConsL=l=>{if(!l||l.fee)return false;if(l.consign)return true;const m=(S.nMenu||[]).find(x=>x.id===l.menuId);return !!(m&&m.consign)};
 const consAmt=items=>r2((items||[]).filter(isConsL).reduce((a,l)=>a+lineAmt(l),0));
 const ptsRatio=items=>{const t=linesTotal((items||[]).filter(l=>!l.fee));return t>0?Math.max(0,(t-consAmt(items))/t):1};
@@ -2888,7 +2896,8 @@ function addItem(oid,mid,sel){if(shopClosed('noodle')){toast('🔒 ร้าน�
 const nlScanOnly=()=>!!(cashCur('noodle')||{}).scanOnly;
 function sheetPay(){const o=S.open[S.sheet.id];if(!o)return closeSheet();const s=S.sheet;
   $('#panel').innerHTML=head('ชำระเงิน · '+esc(tableLabel(o)),(o.orderNo?esc(o.orderNo)+' · ':'')+linesCount(o.items)+' รายการ')+
-  `<div class="sh-body"><div class="bigsum"><small>ยอดที่ต้องชำระ</small><b id="payTotal">฿0</b><small id="paySub"></small></div>${nlScanOnly()&&!isDel(o)?'<p class="help" style="margin:0;text-align:center">📱 วันนี้รับสแกน/โอนอย่างเดียว · ใส่เงินทอนที่หน้าโต๊ะเพื่อรับเงินสด</p>':''}
+  `<div class="sh-body"><div class="bigsum"><small>ยอดที่ต้องชำระ${!isDel(o)&&vendOf(o.items).amt?' (เข้าร้าน)':''}</small><b id="payTotal">฿0</b><small id="paySub"></small></div>${(()=>{const V=isDel(o)?{amt:0,by:[]}:vendOf(o.items);if(!V.amt)return '';
+     return `<div class="card vdpay"><b>👩 จ่ายแม่ค้าโดยตรง ${baht(V.amt)}</b><p class="help" style="margin:2px 0 6px">สินค้าฝากขายรายการนี้ลูกค้าจ่ายแม่ค้าเอง · ไม่รวมในยอดร้านด้านบน</p>${V.by.map(x=>`<div class="vdrow"><div class="grow"><b>${esc(x.owner)}</b> · ${x.qty} ชิ้น · <b>${baht(x.amt)}</b><div class="help" style="margin:0">แม่ค้าคืนส่วนต่างให้ร้าน ${baht(x.margin)}</div></div>${x.pp?`<div class="vdqr">${qrSvg(ppPayload(x.pp,x.amt))}<small>พร้อมเพย์แม่ค้า</small></div>`:''}</div>`).join('')}</div>`})()}${nlScanOnly()&&!isDel(o)?'<p class="help" style="margin:0;text-align:center">📱 วันนี้รับสแกน/โอนอย่างเดียว · ใส่เงินทอนที่หน้าโต๊ะเพื่อรับเงินสด</p>':''}
    ${o.slipAt?`<button class="slipcard" data-act="viewSlip" data-id="${o.id}" type="button"><span>📎</span><span class="grow"><b>ลูกค้าแนบสลิปโอนเงินแล้ว</b><small>${hm(o.slipAt)} · แตะเพื่อดูสลิป ตรวจยอดและชื่อบัญชีก่อนกดรับเงิน</small></span><span>›</span></button>`:''}
    ${can('discount')?`<div class="field"><label for="payDisc">ส่วนลด (บาท)</label><input id="payDisc" inputmode="decimal" placeholder="0" value="${esc(s.discount||'')}"></div>`:''}
    ${isDel(o)?`<div class="card" id="payPlat"></div>`:'<div class="card" id="payCpn" hidden></div>'}
@@ -2907,9 +2916,9 @@ function sheetPay(){const o=S.open[S.sheet.id];if(!o)return closeSheet();const s
   renderCpn();payUpdate();}
 const payOpen=id=>{const o=S.open[id];const p={type:'pay',id,method:o&&isDel(o)?chOf(o):(o&&(o.slipAt||isRd(o)||nlScanOnly())?'promptpay':'cash'),discount:'',received:''};
   if(o&&o.memberPhone&&S.settings.pointsOn&&!isDel(o)){p.phone=o.memberPhone;p.member=S.members.find(m=>m.id===o.memberPhone)||null;p.memberNew=!p.member;p.custMem=true}return p};
-function payCalc(){const o=S.open[S.sheet.id],s=S.sheet,st=S.settings;const sub=linesTotal(o.items);
-  const promo=!isDel(o)&&!isRd(o)?promoCalcJS((o.items||[]).map(l=>({menuId:l.fee?null:l.menuId,qty:l.qty,price:(+l.price||0)+(+l.extra||0)})),nlLivePromos()):{disc:0,list:[]};
-  const food0=linesTotal((o.items||[]).filter(l=>!l.fee)),tier=!isDel(o)?tierOf(food0,food0-promo.disc):{pct:0,disc:0};
+function payCalc(){const o=S.open[S.sheet.id],s=S.sheet,st=S.settings;const vend=isDel(o)?{amt:0,by:[]}:vendOf(o.items),sub=r2(linesTotal(o.items)-vend.amt);
+  const promo=!isDel(o)&&!isRd(o)?promoCalcJS((o.items||[]).map(l=>({menuId:l.fee||vdOwner(l)?null:l.menuId,qty:l.qty,price:(+l.price||0)+(+l.extra||0)})),nlLivePromos()):{disc:0,list:[]};
+  const food0=linesTotal((o.items||[]).filter(l=>!l.fee&&!(vend.amt&&vdOwner(l)))),tier=!isDel(o)?tierOf(food0,food0-promo.disc):{pct:0,disc:0};
   const disc=Math.min(sub,Math.max(0,parseFloat(s.discount)||0)+(s.cpn?+s.cpn.disc||0:0)+promo.disc+tier.disc);
   let use=0,redeem=0,rwPts=0,rwDisc=0;const pv=Math.max(0.01,+st.pointValue||1);
   if(st.pointsOn&&s.member){const rw=s.rw||[];rwPts=rw.reduce((a,x)=>a+(+x.pts||0),0);rwDisc=Math.min(sub-disc,r2(rw.reduce((a,x)=>a+(+x.value||0),0)));
@@ -2919,7 +2928,7 @@ function payCalc(){const o=S.open[S.sheet.id],s=S.sheet,st=S.settings;const sub=
   // แต้มคิดจากยอดไม่รวมเงิน VAT (หลังหักส่วนลด) ปัดลง: 50 บาท = 1 แต้ม → 110 ได้ 2, 150 ได้ 3
   const ptsBase=Math.max(0,r2((+vc.beforeVat||0)*ptsRatio(o.items)));
   const earn=st.pointsOn&&(s.member||s.memberNew)?Math.floor(ptsBase/Math.max(1,+st.pointsPer||50)+1e-9):0;
-  return {promo,tier,sub,disc,use,rwPts,rwDisc,redeem,total,recv,change:r2(recv-total),earn,gp,gpPct,net:r2(total-gp),vat:vc.vat,vatRate:vc.rate,vatMode:vc.mode,beforeVat:vc.beforeVat,round:vc.round,ptsBase}}
+  return {vend,promo,tier,sub,disc,use,rwPts,rwDisc,redeem,total,recv,change:r2(recv-total),earn,gp,gpPct,net:r2(total-gp),vat:vc.vat,vatRate:vc.rate,vatMode:vc.mode,beforeVat:vc.beforeVat,round:vc.round,ptsBase}}
 const normPhone=v=>String(v||'').replace(/\D/g,'').replace(/^66(?=\d{9}$)/,'0');
 const maskPhone=p=>{const d=String(p||'');return d.length>=9?d.slice(0,3)+'-xxx-'+d.slice(-4):d};
 function findMember(){const ph=normPhone(val('payPhone'));const s=S.sheet;
@@ -3007,10 +3016,10 @@ async function confirmPay(){const id=S.sheet.id,o=S.open[id];if(!o)return;const 
   const memFields=mem?{memberPhone:mem.phone,memberName:mem.name,ptsUsed:c.use+c.rwPts,ptsEarned:c.earn,redeem:c.redeem,rewards:rws,ptsBalance:Math.max(0,(sh.member?memPts(sh.member):0)-c.use-c.rwPts)+c.earn}:{};
   try{await S.db.doc('orders/'+id).transform(d=>{
       if(d.status!=='open')return null;
-      const tot=vatCalc(linesTotal(d.items)-c.disc-c.redeem).total;
+      const tot=vatCalc(linesTotal(d.items)-(isDel(d)?0:vendOf(d.items).amt)-c.disc-c.redeem).total;
       if(Math.abs(tot-c.total)>0.001){changed=true;return null}
-      paidItems=(d.items||[]).map(l=>({...l,served:isRd(d)?!!l.served:true,...(isConsL(l)?{consign:true,note:/ฝากขาย/.test(l.note||'')?l.note:((l.note?l.note+' · ':'')+'📦 สินค้าฝากขาย (ไม่ร่วมสะสมแต้ม)')}:{})}));
-      patch={status:'paid',paidAt:Date.now(),billNo,method:m,subtotal:r2(c.sub),discount:r2(c.disc),total:c.total,cost:r2(linesCost(d.items)),received:m==='cash'?c.recv:c.total,change:m==='cash'?c.change:0,channel:chOf(d),ref:d.ref||'',gp:c.gp,net:c.net,vat:c.vat,vatRate:c.vatRate,vatMode:c.vatMode,beforeVat:c.beforeVat,roundOff:c.round||0,rcptTok:rcTok(),items:paidItems,...(c.promo.disc?{promoDisc:c.promo.disc,promos:c.promo.list}:{}),...(c.tier.disc?{tierDisc:c.tier.disc,tierPct:c.tier.pct}:{}),...memFields,...(sh.cpn?{cpns:[{id:sh.cpn.id,name:sh.cpn.name,type:sh.cpn.type,disc:sh.cpn.disc}]}:{})};
+      paidItems=(d.items||[]).map(l=>({...l,served:isRd(d)?!!l.served:true,...(c.vend.amt&&vdOwner(l)?{vd:true,cOwner:vdOwner(l)}:{}),...(isConsL(l)?{consign:true,note:/ฝากขาย/.test(l.note||'')?l.note:((l.note?l.note+' · ':'')+'📦 สินค้าฝากขาย (ไม่ร่วมสะสมแต้ม)')}:{})}));
+      patch={status:'paid',paidAt:Date.now(),billNo,method:m,subtotal:r2(c.sub),discount:r2(c.disc),total:c.total,cost:r2(linesCost(d.items)),received:m==='cash'?c.recv:c.total,change:m==='cash'?c.change:0,channel:chOf(d),ref:d.ref||'',gp:c.gp,net:c.net,vat:c.vat,vatRate:c.vatRate,vatMode:c.vatMode,beforeVat:c.beforeVat,roundOff:c.round||0,rcptTok:rcTok(),items:paidItems,...(c.promo.disc?{promoDisc:c.promo.disc,promos:c.promo.list}:{}),...(c.tier.disc?{tierDisc:c.tier.disc,tierPct:c.tier.pct}:{}),...(c.vend.amt?{vendAmt:c.vend.amt,vendBy:c.vend.by.map(x=>({owner:x.owner,amt:x.amt,margin:x.margin,qty:x.qty}))}:{}),...memFields,...(sh.cpn?{cpns:[{id:sh.cpn.id,name:sh.cpn.name,type:sh.cpn.type,disc:sh.cpn.disc}]}:{})};
       return patch;
     })}catch(e){fail=true;toast(errMsg(e),'bad')}
   if(fail){$('#payOk').disabled=false;return}
@@ -4248,6 +4257,11 @@ Object.assign(ACT,{
     if(on&&!L.length)return toast('ใส่อย่างน้อย 1 ขั้น','bad');const v={on,list:L};const ok=await write('config/settings',r=>r.update({tiers:v}));if(!ok)return;S.settings={...S.settings,tiers:v};S.tierEd=null;toast(on?'✅ บันทึกแล้ว · '+L.map(x=>'ครบ '+baht(x.min)+' ลด '+x.pct+'%').join(' · '):'ปิดส่วนลดตามยอดแล้ว');sheetPoPromos()},
   ptySlipView:async d=>{try{const x=await S.db.doc('party_slips/'+d.c+'_'+d.m).get();const v=x&&x.exists&&x.data();const nm=((((ptyOfReq0(d.c)||{}).members)||[]).find(m=>m.mid===d.m)||{}).name||'';if(v&&v.img)viewImg(v.img,'สลิป · '+nm);else toast('ไม่พบรูปสลิป','bad')}catch(e){toast('เปิดสลิปไม่ได้','bad')}},
   ptyOk:async d=>{if(!can('pay'))return deny();try{await S.db.doc('parties/'+d.c).transform(p=>({members:((p&&p.members)||[]).map(m=>m.mid===d.m?{...m,ok:d.v==='1',okBy:S.me||'',okAt:Date.now()}:m)}));toast(d.v==='1'?'✓ บันทึกว่าได้รับเงินแล้ว':'ยกเลิกแล้ว')}catch(e){toast('บันทึกไม่สำเร็จ','bad')}},
+  cvPay:async d=>{if(!can('menu_edit'))return deny();const v={...cvCfg(),[d.o]:{...(cvCfg()[d.o]||{}),payTo:d.v}};if(d.v==='vendor'&&!v[d.o].pp){const pp=String(prompt('เลขพร้อมเพย์ของแม่ค้า "'+d.o+'" (เบอร์ 10 หลัก หรือเลขบัตร 13 หลัก)\nใช้สร้าง QR ให้ลูกค้าสแกนจ่ายแม่ค้า · เว้นว่างได้','')||'').replace(/\D/g,'');if(pp)v[d.o].pp=pp}
+    const ok=await write('config/settings',r=>r.update({cVendors:v}));if(ok){S.settings={...S.settings,cVendors:v};toast(d.v==='vendor'?'👩 '+d.o+' · ลูกค้าจ่ายแม่ค้าโดยตรง':'🏪 '+d.o+' · ลูกค้าจ่ายเข้าร้าน');render()}},
+  cvPP:async d=>{if(!can('menu_edit'))return deny();const cur=(cvCfg()[d.o]||{}).pp||'';const pp=prompt('เลขพร้อมเพย์ของแม่ค้า "'+d.o+'"',cur);if(pp==null)return;const v={...cvCfg(),[d.o]:{...(cvCfg()[d.o]||{}),pp:String(pp).replace(/\D/g,'')}};const ok=await write('config/settings',r=>r.update({cVendors:v}));if(ok){S.settings={...S.settings,cVendors:v};toast('บันทึกแล้ว');render()}},
+  cvRecv:async d=>{if(!can('stock'))return deny();const due=cvDue(d.o);if(!(due>0))return;const a=+String(prompt('รับเงินคืนจากแม่ค้า "'+d.o+'" เท่าไร (บาท)',String(due))||'').replace(/[^0-9.]/g,'');if(!(a>0))return;
+    const ok=await write('consign_log/'+uid(),r=>r.set({type:'vrecv',owner:d.o,name:d.o,amount:r2(a),at:Date.now(),by:S.me||''}));if(ok)toast('✓ รับเงินคืน '+baht(a)+' จาก '+d.o)},
   ccBack:(d,b)=>{S.sheet.back=!!(b&&b.checked);sheetCashClose()},
   cfLeft:d=>{const s=S.sheet;s.left=s.left||{};s.left[d.id]={st:d.v,q:d.v==='left'?((s.left[d.id]||{}).q||''):0};sheetCashClose()},
   ccSave:async()=>{const sh=cashShop(),c=cashCur(sh);if(!c)return closeSheet();const s=S.sheet,bk=ccOld(c)&&s.back!==false,X=cashSales(ccView(c,s)),exp=r2((+c.float||0)+X.cash),cnt=s.cnt===''||s.cnt==null?null:+s.cnt;
@@ -6230,9 +6244,11 @@ function sheetMenuView(){const m=S.menu.find(x=>x.id===S.sheet.id);if(!m)return 
 /* ---------- สินค้าฝากขาย ---------- */
 const consignLeft=m=>Math.max(0,(+m.consignIn||0)-(+m.consignSold||0)-(+m.consignRet||0));
 const consignOwe=m=>Math.max(0,(+m.consignSold||0)-(+m.consignPaidQty||0))*(+m.cost||0);
-function consignSell(items){const q={};(items||[]).forEach(l=>{const m=S.nMenu.find(x=>x.id===l.menuId);if(m&&m.consign)q[m.id]=(q[m.id]||0)+(+l.qty||0)});
-  Object.entries(q).forEach(([id,n])=>{const m=S.nMenu.find(x=>x.id===id);if(m){m.consignSold=(+m.consignSold||0)+n}
-    write('menu/'+id,r=>r.transform(d=>{const sold=(+d.consignSold||0)+n,left=(+d.consignIn||0)-sold-(+d.consignRet||0);return {consignSold:sold,...(d.consignIn&&left<=0?{active:false}:{})}}))})}
+function consignSell(items){const q={},vq={},due={};(items||[]).forEach(l=>{const m=S.nMenu.find(x=>x.id===l.menuId);if(m&&m.consign){q[m.id]=(q[m.id]||0)+(+l.qty||0);if(l.vd){vq[m.id]=(vq[m.id]||0)+(+l.qty||0);const ow=l.cOwner||m.consign.owner,u=(+l.price||0)+(+l.extra||0),c=l.cost!=null?+l.cost:+m.cost||0;due[ow]=r2((due[ow]||0)+(u-c)*(+l.qty||0))}}});
+  Object.entries(q).forEach(([id,n])=>{const m=S.nMenu.find(x=>x.id===id),v=vq[id]||0;if(m){m.consignSold=(+m.consignSold||0)+n;if(v)m.consignPaidQty=(+m.consignPaidQty||0)+v}
+    write('menu/'+id,r=>r.transform(d=>{const sold=(+d.consignSold||0)+n,left=(+d.consignIn||0)-sold-(+d.consignRet||0);return {consignSold:sold,...(v?{consignPaidQty:(+d.consignPaidQty||0)+v}:{}),...(d.consignIn&&left<=0?{active:false}:{})}}))});
+  Object.entries(due).forEach(([ow,a])=>{if(a>0)write('consign_log/'+uid(),r=>r.set({type:'vdue',owner:ow,name:ow,amount:r2(a),at:Date.now(),by:S.me||''}))})}
+const cvDue=ow=>r2((S.consignLog||[]).filter(x=>x.owner===ow&&(x.type==='vdue'||x.type==='vrecv')).reduce((a,x)=>a+(x.type==='vdue'?1:-1)*(+x.amount||0),0));
 function viewConsign(){const L=S.nMenu.filter(m=>m.consign);const ed=can('menu_edit');
   let h=`<div class="sec-h"><h2>สินค้าฝากขาย</h2>${ed?'<button class="btn pri sm" data-act="consignNew" type="button">+ เพิ่มสินค้าฝากขาย</button>':''}</div>
    <p class="help" style="margin:0">สินค้าฝากขายอยู่ในเมนูตามหมวดที่เลือก ขายได้เหมือนเมนูปกติ · ขายแล้วระบบนับให้เอง · ของหมดระบบปิดขายให้อัตโนมัติ</p>`;
@@ -6241,13 +6257,17 @@ function viewConsign(){const L=S.nMenu.filter(m=>m.consign);const ed=can('menu_e
   const tot=L.reduce((a,m)=>a+consignOwe(m),0);
   h+=`<div class="strip" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="stat"><b class="num">${Object.keys(by).length}</b><span>ผู้ฝากขาย</span></div><div class="stat"><b class="num">${L.length}</b><span>รายการ</span></div><div class="stat"><b class="num">${baht(tot)}</b><span>ค้างจ่ายผู้ฝากรวม</span></div></div>`;
   Object.entries(by).sort((a,b)=>a[0].localeCompare(b[0],'th')).forEach(([o,ms])=>{const owe=ms.reduce((a,m)=>a+consignOwe(m),0);
-    h+=`<div class="card"><div class="sec-h" style="align-items:center"><h3>📦 ${esc(o)}</h3><span class="grow"></span>${owe?`<span class="pill warn">ค้างจ่าย ${baht(owe)}</span>`:'<span class="pill ok">จ่ายครบ</span>'}${owe&&can('stock')?`<button class="btn sm pri" data-act="consignPay" data-o="${esc(o)}" data-confirm="1" type="button">จ่ายเงินผู้ฝากแล้ว</button>`:''}</div>
+    const cv=cvCfg()[o]||{},vd=cv.payTo==='vendor',due=cvDue(o);
+    h+=`<div class="card"><div class="cvset"><span>💰 ลูกค้าจ่ายเงิน:</span><div class="seg"><button type="button" aria-pressed="${!vd}" data-act="cvPay" data-o="${esc(o)}" data-v="shop" ${can('menu_edit')?'':'disabled'}>🏪 เข้าร้าน</button><button type="button" aria-pressed="${vd}" data-act="cvPay" data-o="${esc(o)}" data-v="vendor" ${can('menu_edit')?'':'disabled'}>👩 แม่ค้าโดยตรง</button></div>
+      ${vd?`<span class="cvpp">พร้อมเพย์แม่ค้า: <b>${cv.pp?esc(cv.pp):'ยังไม่ใส่'}</b>${can('menu_edit')?` <button class="btn sm ghost" data-act="cvPP" data-o="${esc(o)}" type="button">แก้</button>`:''}</span>`:''}</div>
+      ${vd||due>0?`<div class="cvdue"><span>แม่ค้าค้างคืนส่วนต่างให้ร้าน <b>${baht(Math.max(0,due))}</b></span>${due>0&&can('stock')?`<button class="btn sm pri" data-act="cvRecv" data-o="${esc(o)}" type="button">รับเงินคืนจากแม่ค้าแล้ว</button>`:''}</div>`:''}
+     <div class="sec-h" style="align-items:center"><h3>📦 ${esc(o)}</h3><span class="grow"></span>${owe?`<span class="pill warn">ค้างจ่าย ${baht(owe)}</span>`:'<span class="pill ok">จ่ายครบ</span>'}${owe&&can('stock')?`<button class="btn sm pri" data-act="consignPay" data-o="${esc(o)}" data-confirm="1" type="button">จ่ายเงินผู้ฝากแล้ว</button>`:''}</div>
      <div class="list">${ms.map(m=>{const left=consignLeft(m),unpaid=Math.max(0,(+m.consignSold||0)-(+m.consignPaidQty||0));return `<div class="row" style="flex-wrap:wrap;row-gap:6px"><div class="grow" style="flex-basis:160px"><div class="t">${esc(m.name)} ${m.active===false?'<span class="pill bad">ปิดขาย</span>':''}</div>
        <div class="s">${esc(m.cat||'')} · ขาย ${baht(+m.price||0)} · จ่ายผู้ฝาก ${baht(+m.cost||0)}/ชิ้น · กำไร ${baht((+m.price||0)-(+m.cost||0))}/ชิ้น</div>
        <div class="s">รับเข้า ${+m.consignIn||0} · ขายแล้ว ${+m.consignSold||0} · คืน ${+m.consignRet||0} · <b>เหลือ ${left}</b>${unpaid?` · ยังไม่จ่าย ${unpaid} ชิ้น = ${baht(consignOwe(m))}`:''}</div></div>
        ${can('stock')?`<button class="btn sm" data-act="consignIn" data-id="${m.id}" type="button">+ รับของเข้า</button><button class="btn sm ghost" data-act="consignRet" data-id="${m.id}" type="button">คืนของ</button>`:''}${ed?`<button class="btn sm ghost" data-act="menuEdit" data-id="${m.id}" type="button">แก้ไข</button>`:''}</div>`}).join('')}</div></div>`});
   const log=(S.consignLog||[]).slice(0,15);
-  if(log.length)h+=`<div class="sec-h"><h2>ประวัติล่าสุด</h2></div><div class="list">${log.map(x=>`<div class="row"><div class="grow"><div class="t">${x.type==='in'?'รับเข้า':x.type==='ret'?'คืนของ':'จ่ายเงินผู้ฝาก'} · ${esc(x.name||x.owner||'')}</div><div class="s">${esc(dlong(x.at))} ${hm(x.at)}${x.by?' · '+esc(x.by):''}</div></div><b>${x.type==='pay'?baht(x.amount):(x.type==='ret'?'-':'+')+x.qty}</b></div>`).join('')}</div>`;
+  if(log.length)h+=`<div class="sec-h"><h2>ประวัติล่าสุด</h2></div><div class="list">${log.map(x=>`<div class="row"><div class="grow"><div class="t">${x.type==='in'?'รับเข้า':x.type==='ret'?'คืนของ':x.type==='vdue'?'ขายแบบจ่ายแม่ค้า · ค้างคืนร้าน':x.type==='vrecv'?'รับเงินคืนจากแม่ค้า':'จ่ายเงินผู้ฝาก'} · ${esc(x.name||x.owner||'')}</div><div class="s">${esc(dlong(x.at))} ${hm(x.at)}${x.by?' · '+esc(x.by):''}</div></div><b>${['pay','vdue','vrecv'].includes(x.type)?baht(x.amount):(x.type==='ret'?'-':'+')+x.qty}</b></div>`).join('')}</div>`;
   return h}
 async function consignAdj(id,kind){const m=S.nMenu.find(x=>x.id===id);if(!m)return;
   const n=Math.round(+((prompt(kind==='in'?'รับ "'+m.name+'" เข้ากี่ชิ้น?':'คืน "'+m.name+'" ให้ผู้ฝากกี่ชิ้น?','')||'').replace(/[^0-9]/g,''))||0);if(n<=0)return;
@@ -6585,7 +6605,7 @@ function rdSettingsCard(){const c=rdCfg();const n=(id,v,lab,help)=>`<div class="
    <div class="grid2">${n('rdBase',c.base,'ค่าส่งเริ่มต้น (บาท)')}${n('rdBaseKm',c.baseKm,'ครอบคลุมกี่ กม.แรก')}</div>
    <div class="grid2">${n('rdPerKm',c.perKm,'เกินแล้ว กม.ละ (บาท)')}${n('rdMaxKm',c.maxKm,'ส่งไกลสุด (กม.)','0 = ไม่จำกัด')}</div>
    <div class="grid2">${n('rdMinOrder',c.minOrder,'ยอดอาหารขั้นต่ำ (บาท)','ต่ำกว่านี้บวกค่าบริการ')}${n('rdSmall',c.smallFee,'ค่าบริการยอดน้อย (บาท)')}</div>
-   <div class="grid2">${n('rdFree',c.freeOver,'ส่งฟรีเมื่อยอดถึง (บาท)','0 = ไม่มีส่งฟรี')}${n('rdRainFee',c.rainFee,'บวกช่วงฝนตก (บาท)','พนักงานกดเปิดในแผง Raptor Rider')}</div>
+   <div class="grid2">${n('rdFree',c.freeOver,'ส่งฟรีเมื่อยอดถึง (บาท)','0 = ไม่มีส่งฟรี')}${n('rdPartyN',c.partyFreeN??3,'🎉 ปาร์ตี้ครบกี่คน ส่งฟรี','นับคนที่สั่งอาหาร · 0 = ปิด · ใช้กับ LINE MAN ด้วย (ร้านจ่ายค่าส่งเอง)')}${n('rdRainFee',c.rainFee,'บวกช่วงฝนตก (บาท)','พนักงานกดเปิดในแผง Raptor Rider')}</div>
    <div class="grid2">${n('rdMinFee',c.minFee,'ค่าส่งต่ำสุด (บาท)','0 = ไม่กำหนด')}${n('rdMaxFee',c.maxFee,'ค่าส่งสูงสุด (บาท)','0 = ไม่กำหนด')}</div>
    <div class="grid2">${n('rdFactor',c.factor,'ตัวคูณระยะถนน','ระยะเส้นตรง × ตัวนี้ (ปกติ 1.3 · ถนนอ้อมเยอะใช้ 1.4)')}${n('rdTimeout',c.timeout,'เวลากดรับงาน (วินาที)','ไม่กดรับ ส่งต่อคิวถัดไป')}</div>
    ${n('rdSpeed',c.speed,'ความเร็วเฉลี่ยไรเดอร์ (กม./ชม.)','ใช้ประมาณเวลาถึงที่ลูกค้าเห็น (ปกติ 20–30)')}
@@ -6604,7 +6624,7 @@ function rdSettingsCard(){const c=rdCfg();const n=(id,v,lab,help)=>`<div class="
    <div class="inrow"><input readonly value="${esc(dlUrl())}" aria-label="ลิงก์สั่งเดลิเวอรี่"><button class="btn sm" data-act="rdCopyLink" data-v="${esc(dlUrl())}" type="button">คัดลอก</button><button class="btn sm" data-act="dlLink" type="button">QR</button></div></div>`}
 function rdReadCfg(){const g=id=>{const e=$('#'+id);return e?Math.max(0,parseFloat(e.value)||0):0};const sh=S.sheet.rdShop||{};const c=rdCfg();
   if(!$('#rdOn'))return S.settings.rider||null;
-  return {on:$('#rdOn').checked,lat:sh.lat??c.lat,lng:sh.lng??c.lng,base:g('rdBase'),baseKm:g('rdBaseKm'),perKm:g('rdPerKm'),maxKm:g('rdMaxKm'),minOrder:g('rdMinOrder'),smallFee:g('rdSmall'),freeOver:g('rdFree'),rainFee:g('rdRainFee'),minFee:g('rdMinFee'),maxFee:g('rdMaxFee'),factor:g('rdFactor')||1.3,speed:g('rdSpeed')||25,timeout:Math.max(20,g('rdTimeout')||60),auto:$('#rdAuto').checked,selfOn:!!$('#rdSelf')?.checked,selfNote:($('#rdSelfNote')?.value||'').trim().slice(0,200),gOn:!!$('#rdGOn')?.checked,gKey:($('#rdGKey')?.value||'').trim().slice(0,100),gRoad:!!$('#rdGRoad')?.checked,gCap:Math.max(1,Math.round(g('rdGCap')||300)),gWarn:Math.max(1,Math.round(g('rdGWarn')||8000)),gMax:Math.max(1,Math.round(g('rdGMax')||9500)),gAutoOff:!!$('#rdGAuto')?.checked}}
+  return {on:$('#rdOn').checked,lat:sh.lat??c.lat,lng:sh.lng??c.lng,base:g('rdBase'),baseKm:g('rdBaseKm'),perKm:g('rdPerKm'),maxKm:g('rdMaxKm'),minOrder:g('rdMinOrder'),smallFee:g('rdSmall'),freeOver:g('rdFree'),partyFreeN:Math.max(0,Math.round(g('rdPartyN'))),rainFee:g('rdRainFee'),minFee:g('rdMinFee'),maxFee:g('rdMaxFee'),factor:g('rdFactor')||1.3,speed:g('rdSpeed')||25,timeout:Math.max(20,g('rdTimeout')||60),auto:$('#rdAuto').checked,selfOn:!!$('#rdSelf')?.checked,selfNote:($('#rdSelfNote')?.value||'').trim().slice(0,200),gOn:!!$('#rdGOn')?.checked,gKey:($('#rdGKey')?.value||'').trim().slice(0,100),gRoad:!!$('#rdGRoad')?.checked,gCap:Math.max(1,Math.round(g('rdGCap')||300)),gWarn:Math.max(1,Math.round(g('rdGWarn')||8000)),gMax:Math.max(1,Math.round(g('rdGMax')||9500)),gAutoOff:!!$('#rdGAuto')?.checked}}
 function rdShopTxt(){const sh=S.sheet.rdShop||rdCfg();const t=$('#rdShopTxt');if(t)t.textContent=sh.lat?`ร้านอยู่ที่ ${sh.lat}, ${sh.lng} · ลากหมุดสีทองให้ตรงหน้าร้าน แล้วกด "บันทึกการตั้งค่า"`:'ยังไม่ได้ปักหมุดร้าน · กดใช้ตำแหน่งปัจจุบันตอนอยู่ที่ร้าน หรือแตะแผนที่'}
 function rdExample(){const box=$('#rdEx');if(!box)return;const c=rdReadCfg();if(!c)return;
   box.innerHTML='ตัวอย่างค่าส่ง (ยอดอาหาร ฿150 ไม่มีฝน): '+[1.5,3,4.2,6,8.5].map(k=>{const r=rdFee(k,150,c,false);return `${k} กม. = ${r.over?'ไม่รับ':baht(r.fee)}`}).join(' · ')}
@@ -6637,18 +6657,20 @@ const dlCallCard=q=>`<div class="callcard${q.status==='slip'?' paid':''}" role="
 async function dlSlipLoad(id){S.dlSlip={id,img:null};try{const g=await S.db.doc('slips/dl-'+id).get();S.dlSlip={id,img:g.exists?g.data().img:null,none:!g.exists}}catch(e){S.dlSlip={id,img:null,err:true}}
   if(S.sheet&&S.sheet.type==='dlReq'&&S.sheet.id===id)sheetDlReq()}
 // ยอดเดลิเวอรี่: ค่าอาหาร − คูปองอาหาร − แต้ม + ค่าส่ง − คูปองค่าส่ง (พนักงานติ๊กไม่ใช้แต้มได้)
-function dlCalc(q,s,fee){const food=+q.food||linesTotal(q.items||[]),cf0=Math.min(food,+q.cpnFood||0),tier=q.status==='new'?tierOf(food,food-cf0):{pct:+q.tierPct||0,disc:+q.tierDisc||0,min:0},cf=Math.min(food,cf0+tier.disc);const fc=(q.cpns||[]).find(c=>c.type==='fee');const feeDisc=fc?Math.min(fee,+fc.disc||0):0;
+/* 🎉 ปาร์ตี้ส่งฟรี: คนสั่งครบ partyFreeN (ค่าเริ่ม 3) หรือค่าอาหารถึง freeOver */
+function ptyFreeOf(q,food){const p=ptyOfReq(q.id);if(!p)return null;const c=rdCfg(),N=+(c.partyFreeN??3)||0,fo=+c.freeOver||0,n=(p.members||[]).filter(m=>ptyFood(m)>0).length;return N>0&&n>=N?'ปาร์ตี้ครบ '+N+' คน':fo>0&&food>=fo?'ยอดถึง '+baht(fo):null}
+function dlCalc(q,s,fee){const food=+q.food||linesTotal(q.items||[]),cf0=Math.min(food,+q.cpnFood||0),tier=q.status==='new'?tierOf(food,food-cf0):{pct:+q.tierPct||0,disc:+q.tierDisc||0,min:0},cf=Math.min(food,cf0+tier.disc);const fc=(q.cpns||[]).find(c=>c.type==='fee'),pfree=q.status==='new'?ptyFreeOf(q,food):null;const feeDisc=pfree?fee:fc?Math.min(fee,+fc.disc||0):0;
   const pv=Math.max(0.01,+S.settings.pointValue||1),m=q.member?(S.members||[]).find(x=>x.id===q.phone):null,have=m?memPts(m):0;
   let use=0,memTxt='';
   if(q.status==='new'){const want=+q.ptsReq||0;use=s.noPts?0:Math.max(0,Math.min(want,have,Math.floor((food-cf)/pv)));
     if(m)memTxt=`⭐ สมาชิก ${esc(m.name||q.name)} มี ${num(have)} แต้ม`+(want?` · <label class="check" style="display:inline-flex;margin:0"><input type="checkbox" id="dlPts" ${s.noPts?'':'checked'}> ใช้ ${num(Math.min(want,have))} แต้ม ตามที่ลูกค้าขอ</label>${want>have?' <small style="color:var(--chili)">(แต้มไม่พอที่ขอ)</small>':''}`:' · บิลนี้สะสมแต้ม')}
   else{use=+q.ptsUse||0;if(q.member)memTxt=`⭐ สมาชิก${use?' · ใช้ '+num(use)+' แต้ม':' · สะสมแต้ม'}`}
-  const ptsDisc=r2(use*pv);return {food,cf,cf0,tier,feeDisc,use,ptsDisc,memTxt,amount:vatCalc(food-cf-ptsDisc+fee-feeDisc).total}}
+  const ptsDisc=r2(use*pv);return {pfree,food,cf,cf0,tier,feeDisc,use,ptsDisc,memTxt,amount:vatCalc(food-cf-ptsDisc+fee-feeDisc).total}}
 /* 🎉 ปาร์ตี้สั่งรวม (ลูกค้าหารบิลกันเอง · โอนแยกคน) · ร้านตรวจสลิปทีละคน → ครบแล้วกด "ได้รับเงินแล้ว (ไม่มีสลิป)" */
 const ptyOfReq0=c=>(S.parties||[]).find(p=>p.id===c)||null;
 const ptyOfReq=id=>(S.parties||[]).find(p=>p.req&&p.req.id===id)||null;
 const ptyFood=m=>(m.items||[]).reduce((a,x)=>a+(+x.p||0)*(+x.qty||0),0);
-function ptySharesS(p,q){const M=(p.members||[]).filter(m=>ptyFood(m)>0);if(!M.length||q.status==='new')return null;const F=M.reduce((a,m)=>a+ptyFood(m),0),fee=+q.fee||0,amt=+(q.amount??q.total)||0,ratio=F>0?Math.max(0,amt-fee)/F:1,per=fee/M.length;
+function ptySharesS(p,q){const M=(p.members||[]).filter(m=>ptyFood(m)>0);if(!M.length||q.status==='new')return null;const F=M.reduce((a,m)=>a+ptyFood(m),0),fee=Math.max(0,(+q.fee||0)-(+q.cpnFee||0)),amt=+(q.amount??q.total)||0,ratio=F>0?Math.max(0,amt-fee)/F:1,per=fee/M.length;
   const R={};let sum=0;M.forEach(m=>{const v=r2(ptyFood(m)*ratio+per);R[m.mid]={own:v,pay:v};sum+=v});const df=r2(amt-sum);const lk=R[p.lead]?p.lead:Object.keys(R)[0];R[lk].own=r2(R[lk].own+df);R[lk].pay=R[lk].own;
   (p.members||[]).forEach(m=>{if(m.payBy==='lead'&&R[m.mid]&&R[p.lead]&&m.mid!==p.lead){R[p.lead].pay=r2(R[p.lead].pay+R[m.mid].own);R[m.mid].pay=0;R[m.mid].byLead=true}});return R}
 function ptyCard(q){const p=ptyOfReq(q.id);if(!p)return '';const R=ptySharesS(p,q),M=p.members||[],need=R?M.filter(m=>R[m.mid]&&R[m.mid].pay>0):[],done=R?need.every(m=>m.ok):false;
@@ -6681,6 +6703,7 @@ function sheetDlReq(){const s=S.sheet,q=(S.dlReq||[]).find(x=>x.id===s.id);
     <div class="row"><div class="grow">ค่าอาหาร</div><div class="r">${baht(food)}</div></div>
     <div class="row"><div class="grow">${lm?'ค่าส่ง LINE MAN'+(q.status==='new'?' <small class="muted">(ตามแอป LINE MAN)</small>':''):'ค่าส่ง Raptor Rider'+(q.status==='new'?` <small class="muted">(ระบบคิด ${baht(q.fee)} · แก้ได้)</small>`:'')}</div><div class="r">${q.status==='new'?`<input id="dlFee" inputmode="numeric" value="${esc(lm?s.lmFee:s.fee)}" placeholder="${lm?'ใส่ค่าส่ง':''}" aria-label="ค่าส่ง" style="width:84px;text-align:right;border:1px solid ${lm&&!(+s.lmFee>0)?'var(--chili)':'var(--line)'};border-radius:8px;padding:6px 8px;background:var(--surface);color:var(--fg)">`:baht(fee)}</div></div>
     ${(q.cpns||[]).map(c=>`<div class="row"><div class="grow">🎟️ ${esc(c.name)} <small class="muted">${c.type==='fee'?'(ค่าส่ง)':'(ค่าอาหาร)'}</small></div><div class="r" style="color:var(--chili)">−${baht(c.type==='fee'?(q.status==='new'?dc.feeDisc:+q.cpnFee||0):c.disc)}</div></div>`).join('')}
+    ${dc.pfree&&fee>0?`<div class="row"><div class="grow">🛵 ส่งฟรี · ${esc(dc.pfree)} <small class="muted">(ร้านจ่ายค่าส่งเอง)</small></div><div class="r" style="color:var(--chili)">−${baht(fee)}</div></div>`:''}
     ${dc.tier.disc?`<div class="row"><div class="grow">🏷️ ส่วนลดตามยอด ${dc.tier.pct}%</div><div class="r" style="color:var(--chili)">−${baht(dc.tier.disc)}</div></div>`:''}
     ${dc.memTxt?`<div class="row"><div class="grow">${dc.memTxt}</div><div class="r" style="color:var(--chili)">${dc.ptsDisc?'−'+baht(dc.ptsDisc):''}</div></div>`:''}
     <div class="row"><div class="grow"><b>ยอดที่ลูกค้าโอน</b></div><div class="r"><b id="dlAmt">${baht(amt)}</b></div></div></div>
