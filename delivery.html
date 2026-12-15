@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="app-version" content="2026.12.15-184357">
+<meta name="app-version" content="2026.12.15-185005">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#14110f">
 <title>สั่งเดลิเวอรี่ · เนื้อล้วนๆ</title>
@@ -455,10 +455,10 @@ function feeCalc(lat,lng,food){const c=(S.pub&&S.pub.fee)||{};if(!(c.lat&&c.lng&
   return {km,fee:Math.round(f),why:why.join(' · '),road:!!rk}}
 const pinKey=(lat,lng)=>(+lat).toFixed(6)+','+(+lng).toFixed(6);
 // ระยะตามถนนจริง (Google · คำนวณที่เซิร์ฟเวอร์ร้าน) · ไม่ได้ = ใช้สูตรประมาณ
-let RT=null;
+let ROADT=null;
 function roadFetch(){const g=S.pub&&S.pub.gmap,c=S.cust;if(!(g&&g.road&&SB&&c.lat))return;const lat=+c.lat,lng=+c.lng,k=pinKey(lat,lng);
-  if((S.road&&S.road.k===k)||S.roadBusy===k)return;clearTimeout(RT);S.roadBusy=k;
-  RT=setTimeout(async()=>{let km=null;try{const {data,error}=await SB.functions.invoke('dl-route',{body:{lat,lng}});if(!error&&data&&data.road&&+data.km>0)km=+data.km}catch(e){}
+  if((S.road&&S.road.k===k)||S.roadBusy===k)return;clearTimeout(ROADT);S.roadBusy=k;
+  ROADT=setTimeout(async()=>{let km=null;try{const {data,error}=await SB.functions.invoke('dl-route',{body:{lat,lng}});if(!error&&data&&data.road&&+data.km>0)km=+data.km}catch(e){}
     if(S.roadBusy!==k)return;S.roadBusy=null;S.road={k,km};
     if(S.view==='pin')feeView();else if(['menu','cart'].includes(S.view)&&!typing())render()},600)}
 
