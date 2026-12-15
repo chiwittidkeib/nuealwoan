@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.14-195224">
+<meta name="app-version" content="2026.12.15-130258">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="color-scheme" content="dark">
@@ -1796,6 +1796,9 @@ body.app[data-tab="menu"] .list .row{border-radius:18px;background:var(--nx-card
 body.app[data-tab$="report"] .prrange .chip{border-radius:99px}body.app[data-tab$="report"] .prrange .chip[aria-pressed="true"]{background:var(--nx-acc)!important;color:var(--nx-on)!important;border-color:transparent!important;box-shadow:none!important}
 .rh{display:flex;flex-direction:column;gap:12px}
 .paypill{display:block;margin:3px 0 0 auto;border:0;border-radius:99px;padding:2px 8px;font:inherit;font-size:11.5px;font-weight:600;cursor:pointer}.paypill.c{background:rgba(220,170,60,.18);color:#b07a10}.paypill.q{background:rgba(20,160,180,.15);color:#0e8ea0}
+.fastseg{display:flex;gap:6px;margin:8px 0 10px;padding:4px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}.fastseg button{flex:1;border:0;border-radius:12px;padding:10px 6px;font:inherit;font-weight:700;font-size:14px;background:transparent;color:var(--fg);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}.fastseg button[aria-selected=true]{background:linear-gradient(135deg,#3fe0d0,#1a9fd8);color:#03222a;box-shadow:0 3px 12px rgba(40,210,210,.3)}.fastseg i{font-style:normal;font-size:11.5px;min-width:19px;padding:0 5px;border-radius:99px;background:rgba(127,127,127,.25)}.fastseg i.hot{background:#ff5a5f;color:#fff}
+.tierrow{gap:6px;align-items:center;font-size:14px}.tierrow input{width:90px;text-align:right}
+.kqfee{margin:0 0 12px;padding:10px 12px;border-radius:14px;border:1px dashed var(--line)}.kqfee.on{border:1px solid rgba(63,224,208,.55);background:rgba(63,224,208,.08)}.kqfh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}.kqfh small{color:var(--muted);font-size:12px}.kqfee .chips{gap:6px;flex-wrap:wrap}.kqfee input{width:84px;padding:6px 10px;border-radius:99px;font-size:14px;text-align:center}.kqsum{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13.5px}.kqsum b{font-size:16px;color:var(--jade,#3fe0d0)}
 .rh2{gap:2px}.rh2 .rh-big b{font-size:38px}.rh-k3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.rh-k3>div{background:rgba(255,255,255,.1);border-radius:14px;padding:8px 10px;display:flex;flex-direction:column;min-width:0}.rh-k3 small{font-size:11.5px;opacity:.85}.rh-k3 b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rh-k3 .nt{background:rgba(46,204,140,.18);box-shadow:inset 0 0 0 1px rgba(46,204,140,.45)}.rh-k3 .nt b{font-size:17px}.rh-k3 i{font-style:normal;font-size:10.5px;opacity:.8}.rh-k3 .ok{color:#5ff0b0}.rh-k3 .bad{color:#ff9b8a}
 .rpsec{margin:16px 4px 6px;font-size:12.5px;color:var(--muted,#888);font-weight:600}
 .rpacc{background:var(--surface);border:1px solid var(--line,#e6e0d6);border-radius:16px;margin:0;overflow:hidden}.rpacc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:13px 14px;font-size:14.5px}.rpacc>summary::-webkit-details-marker{display:none}.rpacc>summary>b{flex:1;font-weight:600;color:var(--fg)}.rpacc>summary>span{color:var(--muted,#888);font-size:13px;white-space:nowrap}.rpacc>summary::after{content:'▾';opacity:.5;transition:transform .2s}.rpacc[open]>summary::after{transform:rotate(180deg)}.rpacc[open]>summary{border-bottom:1px solid var(--line,#e6e0d6)}
@@ -2462,7 +2465,10 @@ function viewTables(){
     <div class="stat"><b class="num">${busy}/${n}</b><span>โต๊ะที่มีลูกค้า</span></div>
     <div class="stat"><b class="money">${baht(pend)}</b><span>ยอดรอชำระ</span></div></div>`;
   {const own=['owner','chef'].includes(S.viewAs||S.role);if(own||nlFast())h+=`<div class="knbar2 nlfbar">${own?`<button type="button" class="qsw fsw${nlFast()?' on':''}" role="switch" aria-checked="${!!nlFast()}" data-act="nlFastToggle"><span class="qsw-t"><i></i></span><b>⚡ ขายด่วน</b><em>${nlFast()?'เปิด':'ปิด'}</em></button>`:''}</div>`}
-  if(nlFast()&&!shopClosed()){h=h.replace(/<div class="strip">[\s\S]*?<\/div><\/div>/,'');h+=nlCashBar();return h+viewKnFast()}
+  if(nlFast()&&!shopClosed()){const fm=S.fastFl||'fast',nOpen=Object.keys(byTable).length+ta.filter(o=>chOf(o)==='walkin').length,nDl=ta.filter(o=>chOf(o)!=='walkin').length+dlWaiting().length;
+    h+=`<div class="fastseg" role="tablist"><button role="tab" aria-selected="${fm==='fast'}" data-act="fastFl" data-v="fast" type="button">⚡ ขายด่วน</button><button role="tab" aria-selected="${fm==='tables'}" data-act="fastFl" data-v="tables" type="button">🍽️ โต๊ะ${nOpen?` <i>${nOpen}</i>`:''}</button><button role="tab" aria-selected="${fm==='deliv'}" data-act="fastFl" data-v="deliv" type="button">🛵 เดลิเวอรี่${nDl?` <i class="${dlWaiting().length?'hot':''}">${nDl}</i>`:''}</button></div>`;
+    if(fm==='fast'){h=h.replace(/<div class="strip">[\s\S]*?<\/div><\/div>/,'');h+=nlCashBar();return h+viewKnFast()}
+    if(S.floor!==fm&&!(fm==='tables'&&S.floor==='other'))S.floor=fm}
   kfOldScan();h+=kfOldBar();
   if(!can('tables'))return h+`<div class="empty" style="margin-top:12px"><b>⚡ ขายด่วนปิดอยู่</b>เปิดสวิตช์ด้านบนเพื่อเริ่มแตะนับยอดขาย · หน้าผังโต๊ะ/รับออร์เดอร์ ต้องให้แอดมินติ๊กสิทธิ์ "เปิดโต๊ะ / รับออร์เดอร์" ให้ตำแหน่งแม่ครัว</div>`;
   h+=nlCashBar();
@@ -2901,7 +2907,8 @@ const payOpen=id=>{const o=S.open[id];const p={type:'pay',id,method:o&&isDel(o)?
   if(o&&o.memberPhone&&S.settings.pointsOn&&!isDel(o)){p.phone=o.memberPhone;p.member=S.members.find(m=>m.id===o.memberPhone)||null;p.memberNew=!p.member;p.custMem=true}return p};
 function payCalc(){const o=S.open[S.sheet.id],s=S.sheet,st=S.settings;const sub=linesTotal(o.items);
   const promo=!isDel(o)&&!isRd(o)?promoCalcJS((o.items||[]).map(l=>({menuId:l.fee?null:l.menuId,qty:l.qty,price:(+l.price||0)+(+l.extra||0)})),nlLivePromos()):{disc:0,list:[]};
-  const disc=Math.min(sub,Math.max(0,parseFloat(s.discount)||0)+(s.cpn?+s.cpn.disc||0:0)+promo.disc);
+  const food0=linesTotal((o.items||[]).filter(l=>!l.fee)),tier=!isDel(o)?tierOf(food0,food0-promo.disc):{pct:0,disc:0};
+  const disc=Math.min(sub,Math.max(0,parseFloat(s.discount)||0)+(s.cpn?+s.cpn.disc||0:0)+promo.disc+tier.disc);
   let use=0,redeem=0,rwPts=0,rwDisc=0;const pv=Math.max(0.01,+st.pointValue||1);
   if(st.pointsOn&&s.member){const rw=s.rw||[];rwPts=rw.reduce((a,x)=>a+(+x.pts||0),0);rwDisc=Math.min(sub-disc,r2(rw.reduce((a,x)=>a+(+x.value||0),0)));
     use=Math.max(0,Math.min(Math.floor(parseFloat(s.usePts)||0),Math.floor(memPts(s.member)-rwPts),Math.floor((sub-disc-rwDisc)/pv)));redeem=r2(use*pv+rwDisc)}
@@ -2910,7 +2917,7 @@ function payCalc(){const o=S.open[S.sheet.id],s=S.sheet,st=S.settings;const sub=
   // แต้มคิดจากยอดไม่รวมเงิน VAT (หลังหักส่วนลด) ปัดลง: 50 บาท = 1 แต้ม → 110 ได้ 2, 150 ได้ 3
   const ptsBase=Math.max(0,r2((+vc.beforeVat||0)*ptsRatio(o.items)));
   const earn=st.pointsOn&&(s.member||s.memberNew)?Math.floor(ptsBase/Math.max(1,+st.pointsPer||50)+1e-9):0;
-  return {promo,sub,disc,use,rwPts,rwDisc,redeem,total,recv,change:r2(recv-total),earn,gp,gpPct,net:r2(total-gp),vat:vc.vat,vatRate:vc.rate,vatMode:vc.mode,beforeVat:vc.beforeVat,round:vc.round,ptsBase}}
+  return {promo,tier,sub,disc,use,rwPts,rwDisc,redeem,total,recv,change:r2(recv-total),earn,gp,gpPct,net:r2(total-gp),vat:vc.vat,vatRate:vc.rate,vatMode:vc.mode,beforeVat:vc.beforeVat,round:vc.round,ptsBase}}
 const normPhone=v=>String(v||'').replace(/\D/g,'').replace(/^66(?=\d{9}$)/,'0');
 const maskPhone=p=>{const d=String(p||'');return d.length>=9?d.slice(0,3)+'-xxx-'+d.slice(-4):d};
 function findMember(){const ph=normPhone(val('payPhone'));const s=S.sheet;
@@ -2970,7 +2977,7 @@ function sheetMemberRw(m){const gifts=rwActive().filter(r=>r.type==='gift');if(!
   return `<div class="card"><h3>🎁 แลกของที่ระลึก</h3><div class="list">${gifts.map(r=>`<div class="row"><div class="grow"><div class="t">${esc(r.name)}</div><div class="s">${num(r.pts)} แต้ม${typeof r.stock==='number'?' · เหลือ '+r.stock:''}</div></div><button class="btn sm pri" data-act="rwGift" data-id="${r.id}" data-confirm="1" type="button" ${p<+r.pts?'disabled':''}>${p<+r.pts?'แต้มไม่พอ':'แลก'}</button></div>`).join('')}</div></div>`}
 const HK={earn:['ได้รับ','#2ec4b6'],use:['ใช้แต้ม','#e5383b'],redeem:['แลกของรางวัล','#e5383b'],expire:['หมดอายุ','#a0a0a0'],adjust:['ปรับโดยร้าน','#ffd58a']};
 function payUpdate(){const o=S.open[S.sheet?.id];if(!o||!$('#payTotal'))return;const c=payCalc(),s=S.sheet;
-  $('#payTotal').textContent=baht(c.total);$('#paySub').textContent=[c.disc||c.redeem?`ราคาเต็ม ${baht(c.sub)}${c.promo.disc?' · 🎁 '+c.promo.list.map(x=>x.name).join(', ')+' −'+baht(c.promo.disc):''}${c.disc-c.promo.disc>0.001?' · ส่วนลด '+baht(r2(c.disc-c.promo.disc)):''}${c.redeem?' · ใช้ '+(c.use+c.rwPts)+' แต้ม '+baht(c.redeem):''}`:'',c.vat?(c.vatMode==='excl'?`บวก VAT ${c.vatRate}% ${baht(c.vat)}`:`รวม VAT ${c.vatRate}% แล้ว (${baht(c.vat)})`):'',c.round?`ส่วนลดปัดเศษ ${baht(c.round)}`:''].filter(Boolean).join(' · ');
+  $('#payTotal').textContent=baht(c.total);$('#paySub').textContent=[c.disc||c.redeem?`ราคาเต็ม ${baht(c.sub)}${c.promo.disc?' · 🎁 '+c.promo.list.map(x=>x.name).join(', ')+' −'+baht(c.promo.disc):''}${c.tier.disc?' · '+tierTxt(c.tier)+' −'+baht(c.tier.disc):''}${c.disc-c.promo.disc-c.tier.disc>0.001?' · ส่วนลด '+baht(r2(c.disc-c.promo.disc-c.tier.disc)):''}${c.redeem?' · ใช้ '+(c.use+c.rwPts)+' แต้ม '+baht(c.redeem):''}`:'',c.vat?(c.vatMode==='excl'?`บวก VAT ${c.vatRate}% ${baht(c.vat)}`:`รวม VAT ${c.vatRate}% แล้ว (${baht(c.vat)})`):'',c.round?`ส่วนลดปัดเศษ ${baht(c.round)}`:''].filter(Boolean).join(' · ');
   const pe=$('#payEarn');if(pe)pe.textContent=`บิลนี้ได้ +${c.earn} แต้ม`+(s.member?` · คงเหลือหลังจ่าย ${num(Math.max(0,memPts(s.member)-c.use-c.rwPts)+c.earn)} แต้ม`:'');
   renderRw();
   $('#payCash').hidden=s.method!=='cash';$('#payPP').hidden=s.method!=='promptpay';
@@ -3001,7 +3008,7 @@ async function confirmPay(){const id=S.sheet.id,o=S.open[id];if(!o)return;const 
       const tot=vatCalc(linesTotal(d.items)-c.disc-c.redeem).total;
       if(Math.abs(tot-c.total)>0.001){changed=true;return null}
       paidItems=(d.items||[]).map(l=>({...l,served:isRd(d)?!!l.served:true,...(isConsL(l)?{consign:true,note:/ฝากขาย/.test(l.note||'')?l.note:((l.note?l.note+' · ':'')+'📦 สินค้าฝากขาย (ไม่ร่วมสะสมแต้ม)')}:{})}));
-      patch={status:'paid',paidAt:Date.now(),billNo,method:m,subtotal:r2(c.sub),discount:r2(c.disc),total:c.total,cost:r2(linesCost(d.items)),received:m==='cash'?c.recv:c.total,change:m==='cash'?c.change:0,channel:chOf(d),ref:d.ref||'',gp:c.gp,net:c.net,vat:c.vat,vatRate:c.vatRate,vatMode:c.vatMode,beforeVat:c.beforeVat,roundOff:c.round||0,rcptTok:rcTok(),items:paidItems,...(c.promo.disc?{promoDisc:c.promo.disc,promos:c.promo.list}:{}),...memFields,...(sh.cpn?{cpns:[{id:sh.cpn.id,name:sh.cpn.name,type:sh.cpn.type,disc:sh.cpn.disc}]}:{})};
+      patch={status:'paid',paidAt:Date.now(),billNo,method:m,subtotal:r2(c.sub),discount:r2(c.disc),total:c.total,cost:r2(linesCost(d.items)),received:m==='cash'?c.recv:c.total,change:m==='cash'?c.change:0,channel:chOf(d),ref:d.ref||'',gp:c.gp,net:c.net,vat:c.vat,vatRate:c.vatRate,vatMode:c.vatMode,beforeVat:c.beforeVat,roundOff:c.round||0,rcptTok:rcTok(),items:paidItems,...(c.promo.disc?{promoDisc:c.promo.disc,promos:c.promo.list}:{}),...(c.tier.disc?{tierDisc:c.tier.disc,tierPct:c.tier.pct}:{}),...memFields,...(sh.cpn?{cpns:[{id:sh.cpn.id,name:sh.cpn.name,type:sh.cpn.type,disc:sh.cpn.disc}]}:{})};
       return patch;
     })}catch(e){fail=true;toast(errMsg(e),'bad')}
   if(fail){$('#payOk').disabled=false;return}
@@ -3861,7 +3868,7 @@ const ACT={
     if(!ok2){await write('orders/'+id,r=>r.update({status:'open',mergedInto:null,mergedTo:null,closedAt:null}));return toast('โต๊ะ '+t+' ปิดไปแล้ว ย้ายไม่สำเร็จ','bad')}
     delete S.open[id];const T=S.open[tgt.id];if(T)S.open[tgt.id]={...T,items:(T.items||[]).concat(add)};
     S.floor='tables';closeSheet();render();toast('ย้าย '+from+' → รวมกับโต๊ะ '+t+' แล้ว');openSheet({type:'order',id:tgt.id,cat:'all',q:'',edit:null})},
-  floor:d=>{S.floor=d.v;try{localStorage.setItem('nl_floor',d.v)}catch(e){}render()},
+  floor:d=>{S.floor=d.v;if(nlFast())S.fastFl=d.v==='deliv'?'deliv':'tables';try{localStorage.setItem('nl_floor',d.v)}catch(e){}render()},
   newTakeaway:()=>openSheet({type:'newDel',ch:'takeaway'}),
   newDel:d=>can('tables')?openSheet({type:'newDel',ch:d.ch}):deny(),
   gst:d=>{S.sheet.guests=Math.max(1,Math.min(50,S.sheet.guests+ +d.d));$('#gN').textContent=S.sheet.guests;seatUpdate()},
@@ -4232,6 +4239,11 @@ Object.assign(ACT,{
   pPay:d=>{document.querySelectorAll('[data-act=pPay]').forEach(x=>x.classList.toggle('on',x.dataset.v===d.v))},
   rpGo:d=>{rpOpen()[d.k]=true;try{localStorage.setItem('rp_open',JSON.stringify(S.rpOpen))}catch(x){}render();setTimeout(()=>{const e=document.querySelector('details[data-acc="'+d.k+'"]');if(e){e.open=true;e.scrollIntoView({behavior:'smooth',block:'start'})}},60)},
   rpCh:d=>{S.rpCh=d.v;render()},
+  fastFl:d=>{S.fastFl=d.v;if(d.v!=='fast')S.floor=d.v;render()},
+  tierAdd:()=>{S.tierEd=tierRead();const last=S.tierEd[S.tierEd.length-1];S.tierEd.push({min:last?last.min+500:500,pct:last?last.pct+5:10});sheetPoPromos()},
+  tierDel:d=>{S.tierEd=tierRead();S.tierEd.splice(+d.v,1);sheetPoPromos()},
+  tierSave:async()=>{if(S.role!=='owner')return deny();const L=tierRead().filter(x=>x.min>0&&x.pct>0).sort((a,b)=>a.min-b.min);const on=$('#tierOn').checked;
+    if(on&&!L.length)return toast('ใส่อย่างน้อย 1 ขั้น','bad');const v={on,list:L};const ok=await write('config/settings',r=>r.update({tiers:v}));if(!ok)return;S.settings={...S.settings,tiers:v};S.tierEd=null;toast(on?'✅ บันทึกแล้ว · '+L.map(x=>'ครบ '+baht(x.min)+' ลด '+x.pct+'%').join(' · '):'ปิดส่วนลดตามยอดแล้ว');sheetPoPromos()},
   ccBack:(d,b)=>{S.sheet.back=!!(b&&b.checked);sheetCashClose()},
   cfLeft:d=>{const s=S.sheet;s.left=s.left||{};s.left[d.id]={st:d.v,q:d.v==='left'?((s.left[d.id]||{}).q||''):0};sheetCashClose()},
   ccSave:async()=>{const sh=cashShop(),c=cashCur(sh);if(!c)return closeSheet();const s=S.sheet,bk=ccOld(c)&&s.back!==false,X=cashSales(ccView(c,s)),exp=r2((+c.float||0)+X.cash),cnt=s.cnt===''||s.cnt==null?null:+s.cnt;
@@ -4336,17 +4348,18 @@ const kfPP=()=>isKn()?knPP():String(S.settings.promptpay||'').replace(/\D/g,'')|
 const kfQrBtnTxt=()=>{const n=kfDrafts().length;return '📱 QR รับเงิน'+(n?` <span class="kfqn">ค้าง ${n}</span>`:'')};
 const kfQrBadge=()=>{const h=kfQrBtnTxt();document.querySelectorAll('.kfqrb').forEach(b=>{if(b.innerHTML!==h)b.innerHTML=h})};
 const kfDrafts=()=>{const t=S.knT;return t&&t.id===kfId()?Object.entries(t.drafts||{}).sort((a,b)=>(a[1].at||0)-(b[1].at||0)):[]};
-const kfQrDirty=s=>!!(s&&(Object.keys(s.cnt||{}).length||+s.amt>0));
+const kfQrDirty=s=>!!(s&&(Object.keys(s.cnt||{}).length||+s.amt>0||+s.fee>0));
+const kfFee=s=>r2(Math.max(0,+(s&&s.fee)||0)),kfTot=s=>r2((+(s&&s.amt)||0)+kfFee(s));
 const kfQrLabel=s=>s.dname||(s.mem&&s.mem.found&&s.mem.name?'คุณ'+s.mem.name:'')||(String(s.ph||'').replace(/\D/g,'')?'เบอร์ '+String(s.ph).replace(/\D/g,'').slice(-4):'')||'บิล '+hm(Date.now());
-const kfQrReset=s=>Object.assign(s,{did:null,dname:'',cnt:{},amt:0,ph:'',nm:'',mem:null});
-async function kfDraftSave(s,name){const id=s.did||('d'+Date.now()),old=(kfDrafts().find(x=>x[0]===id)||[])[1],D={name,ph:String(s.ph||''),cnt:{...(s.cnt||{})},amt:r2(+s.amt||0),at:(old&&old.at)||Date.now(),upd:Date.now()},tid=kfId(),ref=S.db.doc('kn_tally/'+tid),f=d=>({drafts:{...((d&&d.drafts)||{}),[id]:D},upd:Date.now()});
+const kfQrReset=s=>Object.assign(s,{did:null,dname:'',cnt:{},amt:0,fee:0,ph:'',nm:'',mem:null});
+async function kfDraftSave(s,name){const id=s.did||('d'+Date.now()),old=(kfDrafts().find(x=>x[0]===id)||[])[1],D={name,ph:String(s.ph||''),cnt:{...(s.cnt||{})},amt:r2(+s.amt||0),fee:kfFee(s),at:(old&&old.at)||Date.now(),upd:Date.now()},tid=kfId(),ref=S.db.doc('kn_tally/'+tid),f=d=>({drafts:{...((d&&d.drafts)||{}),[id]:D},upd:Date.now()});
   try{await ref.transform(f)}catch(e){if(e&&e.code==='not_found'){try{await ref.set({shop:tid[0]==='T'?'kn':'noodle',day:tid,at:Date.now(),counts:{},hrs:{},...f({})})}catch(e2){toast('พักบิลไม่สำเร็จ','bad');return}}else{toast('พักบิลไม่สำเร็จ','bad');return}}
   if(S.knT&&S.knT.id===tid)S.knT={...S.knT,...f(S.knT)};s.did=id;s.dname=name;kfQrBadge()}
 async function kfDraftDel(id){const tid=kfId(),f=d=>{const dr={...((d&&d.drafts)||{})};delete dr[id];return {drafts:dr,upd:Date.now()}};try{await S.db.doc('kn_tally/'+tid).transform(f)}catch(e){}if(S.knT&&S.knT.id===tid)S.knT={...S.knT,...f(S.knT)};kfQrBadge()}
 /* ใบเสร็จจริงจาก QR รับเงิน (เมื่อคิดยอดจากเมนู) */
 function kfQrLines(s){const M=kfMenu(),now=Date.now(),SH=kfSh();return Object.entries(s.cnt||{}).filter(([,q])=>q>0).map(([k,q])=>{const sp=k.endsWith('+'),m=M.find(x=>x.id===(sp?k.slice(0,-1):k));if(!m)return null;const base=+m.price||0,add=sp?kfSpAdd(m):0,key=m.id+'@'+base+(add?'+'+add:''),nt=sp?'พิเศษ':'';
   return {key,line:SH==='kn'?{menuId:m.id,name:m.name,price:base,extra:add,opts:[],note:nt,qty:q,cost:+m.cost||0}:{id:uid(),menuId:m.id,name:m.name,price:base,cost:+m.cost||0,qty:q,note:nt,extra:add,served:true,by:S.me||'',at:now}}}).filter(Boolean)}
-async function kfQrBill(s,how,BL){const SH=kfSh(),now=Date.now(),items=BL.map(x=>x.line),tot=r2(items.reduce((a,l)=>a+((+l.price||0)+(+l.extra||0))*l.qty,0)),hh=String(new Date(now).getHours()).padStart(2,'0'),HRS={[hh]:Object.fromEntries(BL.map(x=>[x.key,x.line.qty]))},used=Object.fromEntries(BL.map(x=>[x.key,x.line.qty]));
+async function kfQrBill(s,how,BL){const SH=kfSh(),now=Date.now(),fee=kfFee(s),items=[...BL.map(x=>x.line),...(fee?[SH==='kn'?{menuId:'',name:'🛵 ค่าส่ง Rider',price:fee,extra:0,opts:[],note:'',qty:1,cost:fee,fee:true}:{...rdFeeLine(fee,0,'lineman'),name:'🛵 ค่าส่ง Rider'}]:[])],tot=r2(items.reduce((a,l)=>a+((+l.price||0)+(+l.extra||0))*l.qty,0)),hh=String(new Date(now).getHours()).padStart(2,'0'),HRS={[hh]:Object.fromEntries(BL.map(x=>[x.key,x.line.qty]))},used=Object.fromEntries(BL.map(x=>[x.key,x.line.qty]));
   const ph=String(s.ph||'').replace(/\D/g,''),mem=/^0\d{8,9}$/.test(ph)&&S.settings.pointsOn&&SH==='noodle'?{memberPhone:ph,memberName:(s.mem&&s.mem.name)||''}:{},nm=s.dname||(s.mem&&s.mem.found&&s.mem.name?'คุณ'+s.mem.name:'');let ref,doc,ok,no;
   if(SH==='kn'){const seq=knNextNo(),pre=knCfg().qPre??'K';no=pre+String(seq).padStart(3,'0');ref=S.db.collection('kn_sales').doc();doc={shop:'kn',seq,no,at:now,items,total:tot,pay:how==='cash'?'cash':'qr',nq:true,name:'⚡ ขายด่วน'+(nm?' · '+nm:''),q:'done',status:'paid',src:'fast',fast:true,fastQr:true,hrs:HRS,tok:knTok(),by:S.me||''};ok=await write('kn_sales/'+ref.id,r=>r.set(doc))}
   else{no='';try{no=await nextOrderNo('TX')}catch(e){}ref=S.db.collection('orders').doc();doc={status:'paid',table:'TA',channel:'walkin',label:'⚡ ขายด่วน'+(nm?' · '+nm:''),openedAt:now,paidAt:now,orderNo:no,billNo:no,method:how==='cash'?'cash':'promptpay',subtotal:tot,discount:0,total:tot,cost:r2(linesCost(items)),received:tot,change:0,ref:'',gp:0,net:tot,vat:0,roundOff:0,rcptTok:rcTok(),items,fast:true,fastQr:true,hrs:HRS,...mem,by:S.me||''};ok=await write('orders/'+ref.id,r=>r.set(doc))}
@@ -4358,14 +4371,14 @@ function kfQrRcpt(b,show){const url=kfSh()==='kn'?knRcUrl(b.doc):rcptLink(b.doc)
   el.innerHTML=`<div class="kqrc"><h3>🧾 ใบเสร็จ ${esc(b.no)}</h3><p>ให้ลูกค้าสแกนรับใบเสร็จออนไลน์${kfSh()==='noodle'?' · รีวิวร้านรับ +1 แต้ม':''}</p><div class="kqrq">${qrSvg(url)}</div><div class="kqrb"><button type="button" data-k="copy">📋 คัดลอกลิงก์</button><a href="${esc(url)}" target="_blank" rel="noopener">เปิดใบเสร็จ</a><button type="button" data-k="x">ปิด</button></div></div>`;
   el.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(e.target===el||(t&&t.dataset.k==='x'))el.remove();if(t&&t.dataset.k==='copy')try{navigator.clipboard.writeText(url);toast('✅ คัดลอกลิงก์ใบเสร็จแล้ว')}catch(_){}});
   const go=()=>document.body.appendChild(el);if(show)go();else setTimeout(()=>{const o=document.getElementById('mCardOv');if(o){const mo=new MutationObserver(()=>{if(!document.getElementById('mCardOv')){mo.disconnect();go()}});mo.observe(document.body,{childList:true})}else go()},900)}
-async function kfQrPay(how){const s=S.sheet,ai=$('#kqAmt');if(ai)s.amt=Math.max(0,+String(ai.value).replace(/[^0-9.]/g,'')||0);const amt=r2(+s.amt||0);if(!(amt>0)){toast('ใส่ยอดก่อน','bad');return}const BL=kfQrLines(s);if(!confirm((how==='cash'?'💵 รับเงินสด ':'📱 ได้รับเงินโอน ')+baht(amt)+' แล้ว?'+(BL.length?'\n\nระบบจะออกใบเสร็จ + ตัดสต็อก + นับเข้ายอดขายให้เลย\n(ไม่ต้องแตะเมนูขายด่วนซ้ำ)':'')))return;s.paid=1;const id=kfId(),ref=S.db.doc('kn_tally/'+id);
+async function kfQrPay(how){const s=S.sheet,ai=$('#kqAmt');if(ai&&!Object.keys(s.cnt||{}).length)s.amt=Math.max(0,+String(ai.value).replace(/[^0-9.]/g,'')||0);const fi=$('#kqFee');if(fi&&fi.value)s.fee=r2(Math.max(0,+String(fi.value).replace(/[^0-9.]/g,'')||0));const food=r2(+s.amt||0),fee=kfFee(s),amt=r2(food+fee);if(!(amt>0)){toast('ใส่ยอดก่อน','bad');return}const BL=kfQrLines(s);if(!confirm((how==='cash'?'💵 รับเงินสด ':'📱 ได้รับเงินโอน ')+baht(amt)+' แล้ว?'+(fee?`\n(อาหาร ${baht(food)} + ค่าส่ง Rider ${baht(fee)})`:'')+(BL.length?'\n\nระบบจะออกใบเสร็จ + ตัดสต็อก + นับเข้ายอดขายให้เลย\n(ไม่ต้องแตะเมนูขายด่วนซ้ำ)':'')))return;s.paid=1;const id=kfId(),ref=S.db.doc('kn_tally/'+id);
     let bill=null;if(BL.length){bill=await kfQrBill(s,how,BL);if(!bill){s.paid=0;return}}
-    const did=s.did,add=d=>{const dr={...((d&&d.drafts)||{})};if(did)delete dr[did];if(bill){const c={...((d&&d.counts)||{})};Object.entries(bill.used).forEach(([k,q])=>{let left=q;const id0=k.split('@')[0],sp=k.includes('+');[k,...Object.keys(c).filter(x=>x!==k&&x.split('@')[0]===id0&&x.includes('+')===sp)].forEach(x=>{if(left>0&&+c[x]>0){const v=Math.min(left,+c[x]);c[x]-=v;left-=v;if(!(c[x]>0))delete c[x]}})});return {drafts:dr,counts:c,bills:[...(((d&&d.bills)||[])),{at:Date.now(),id:bill.id,no:bill.no,amt,how}].slice(-300),upd:Date.now()}}return how==='cash'?{drafts:dr,cashL:[...(((d&&d.cashL)||[])),{at:Date.now(),amt}].slice(-200),upd:Date.now()}:{drafts:dr,qrRx:r2((+((d&&d.qrRx)||0))+amt),qrL:[...(((d&&d.qrL)||[])),{at:Date.now(),amt}].slice(-200),upd:Date.now()}};
+    const did=s.did,add=d=>{const dr={...((d&&d.drafts)||{})};if(did)delete dr[did];if(bill){const c={...((d&&d.counts)||{})};Object.entries(bill.used).forEach(([k,q])=>{let left=q;const id0=k.split('@')[0],sp=k.includes('+');[k,...Object.keys(c).filter(x=>x!==k&&x.split('@')[0]===id0&&x.includes('+')===sp)].forEach(x=>{if(left>0&&+c[x]>0){const v=Math.min(left,+c[x]);c[x]-=v;left-=v;if(!(c[x]>0))delete c[x]}})});return {drafts:dr,counts:c,bills:[...(((d&&d.bills)||[])),{at:Date.now(),id:bill.id,no:bill.no,amt,how,...(fee?{fee}:{})}].slice(-300),upd:Date.now()}}return how==='cash'?{drafts:dr,cashL:[...(((d&&d.cashL)||[])),{at:Date.now(),amt,...(fee?{fee}:{})}].slice(-200),upd:Date.now()}:{drafts:dr,qrRx:r2((+((d&&d.qrRx)||0))+amt),qrL:[...(((d&&d.qrL)||[])),{at:Date.now(),amt,...(fee?{fee}:{})}].slice(-200),upd:Date.now()}};
     try{await ref.transform(add)}catch(e){if(e&&e.code==='not_found'){try{await ref.set({shop:id[0]==='T'?'kn':'noodle',day:id,at:Date.now(),counts:{},hrs:{},...add({})})}catch(e2){s.paid=0;toast('บันทึกไม่สำเร็จ ลองใหม่','bad');return}}else{s.paid=0;toast('บันทึกไม่สำเร็จ ลองใหม่','bad');return}}
     if(S.knT&&S.knT.id===id)S.knT={...S.knT,...add(S.knT)};kfQrBadge();
     const phone=String(s.ph||'').replace(/\D/g,'');closeSheet();toast((how==='cash'?'💵 รับเงินสด ':'📱 รับโอน ')+baht(amt)+' แล้ว'+(bill?' · ออกบิล '+bill.no:''));render();if(bill)kfQrRcpt(bill,!(phone&&S.settings.pointsOn&&kfSh()==='noodle'));
     if(phone&&S.settings.pointsOn&&kfSh()==='noodle'){if(!/^0\d{8,9}$/.test(phone)){toast('เบอร์สมาชิกไม่ถูกต้อง · ไม่ได้ให้แต้ม','bad');return}
-      const earned=Math.floor(amt/Math.max(1,+S.settings.pointsPer||50)+1e-9);
+      const earned=Math.floor(food/Math.max(1,+S.settings.pointsPer||50)+1e-9);
       try{const pts=await applyPoints(phone,'',0,earned,amt,'⚡ ขายด่วน');let nm='';try{const d=await S.db.doc('members/'+phone).get();nm=(d&&d.data&&d.data().name)||''}catch(e){}
         try{await S.db.doc('kn_tally/'+id).transform(d=>({mem:[...((d&&d.mem)||[]),{at:Date.now(),phone,amt,earned}].slice(-200)}))}catch(e){}
         showMemberCard({phone:maskPhone(phone),name:nm,points:pts,earned,note:earned?'ได้ +'+num(earned)+' แต้ม จากยอด '+baht(amt):'ยอดยังไม่ถึง ฿'+num(+S.settings.pointsPer||50)+' · ไม่ได้แต้ม'})}
@@ -4374,24 +4387,28 @@ const kfQrRe=()=>{const q=['#panel .kqbl','#panel .sh-body','#panel','#sheet'],v
 async function kfMemLook(d){const s=S.sheet;if(!s||s.type!=='kfQr')return;s.mem={ph:d,loading:1};sheetKfQr();
   let M={ph:d,found:false};try{const x=await S.db.doc('members/'+d).get();if(x&&x.exists){const v=x.data();M={ph:d,found:true,name:v.name||'',points:+v.points||0}}}catch(e){}
   if(S.sheet===s&&String(s.ph||'').replace(/\D/g,'')===d){s.mem=M;sheetKfQr()}}
-function sheetKfQr(){const s=S.sheet,amt=r2(+s.amt||0),pp=kfPP(),SH=kfSh(),M=kfMenu().filter(m=>+m.price>0&&m.active!==false&&!m.hidden&&!(typeof isSoldOut==='function'&&isSoldOut(m))),PR=[...new Set(M.map(m=>+m.price))].sort((a,b)=>a-b).slice(0,6),Q=[...new Set([...PR,100,200,300,500])].sort((a,b)=>a-b);
+function sheetKfQr(){const s=S.sheet,food=r2(+s.amt||0),fee=kfFee(s),amt=r2(food+fee),pp=kfPP(),SH=kfSh(),M=kfMenu().filter(m=>+m.price>0&&m.active!==false&&!m.hidden&&!(typeof isSoldOut==='function'&&isSoldOut(m))),PR=[...new Set(M.map(m=>+m.price))].sort((a,b)=>a-b).slice(0,6),Q=[...new Set([...PR,100,200,300,500])].sort((a,b)=>a-b);
   if(!pp){$('#panel').innerHTML=head('📱 QR รับเงิน','')+`<div class="sh-body"><div class="empty"><b>ยังไม่ได้ตั้งพร้อมเพย์</b>ตั้งได้ที่ ⚙️ ตั้งค่าระบบส่วนกลาง → พร้อมเพย์ &amp; เบอร์โทร</div></div><div class="sh-foot"><button class="btn wide" data-act="close" type="button">ปิด</button></div>`;return}
   const DR=kfDrafts();
   $('#panel').innerHTML=head('📱 QR รับเงิน','พิมพ์ยอด แล้วให้ลูกค้าสแกนจ่าย · ระบบใส่ยอดใน QR ให้')+`<div class="sh-body">
-   ${DR.length||s.did?`<div class="kqdr"><div class="kqdh"><b>📝 บิลค้าง ${num(DR.length)}</b><button type="button" class="chip" data-act="kfQrDNew">＋ บิลใหม่</button></div><div class="kqdl">${DR.map(([id,D])=>`<span class="kqd${s.did===id?' on':''}"><button type="button" data-act="kfQrDOpen" data-id="${id}"><b>${esc(D.name||'บิลค้าง')}</b><small>${baht(+D.amt||0)} · ${hm(D.at||Date.now())}</small></button><button type="button" class="x" data-act="kfQrDDel" data-id="${id}" aria-label="ลบ">✕</button></span>`).join('')}</div></div>`:''}
+   ${DR.length||s.did?`<div class="kqdr"><div class="kqdh"><b>📝 บิลค้าง ${num(DR.length)}</b><button type="button" class="chip" data-act="kfQrDNew">＋ บิลใหม่</button></div><div class="kqdl">${DR.map(([id,D])=>`<span class="kqd${s.did===id?' on':''}"><button type="button" data-act="kfQrDOpen" data-id="${id}"><b>${esc(D.name||'บิลค้าง')}</b><small>${baht((+D.amt||0)+(+D.fee||0))}${+D.fee?' 🛵':''} · ${hm(D.at||Date.now())}</small></button><button type="button" class="x" data-act="kfQrDDel" data-id="${id}" aria-label="ลบ">✕</button></span>`).join('')}</div></div>`:''}
    ${s.did?`<div class="kqedit">✏️ กำลังคิดบิลค้าง: <b>${esc(s.dname||'')}</b> · แก้รายการได้ แล้วกดรับเงิน</div>`:''}
-   <div class="field"><label for="kqAmt">ยอดที่ต้องจ่าย (บาท)</label><input id="kqAmt" inputmode="decimal" value="${amt?amt:''}" placeholder="เช่น 140" style="font-size:26px;font-weight:800;text-align:center"></div>
-   <div class="chips" style="margin:-4px 0 12px">${Q.map(v=>`<button type="button" class="chip" aria-pressed="${v===amt}" data-act="kfQrAmt" data-v="${v}">฿${num(v)}</button>`).join('')}<button type="button" class="chip" data-act="kfQrAmt" data-v="0">ล้าง</button></div>
+   <div class="field"><label for="kqAmt">ยอดที่ต้องจ่าย (บาท)</label><input id="kqAmt" inputmode="decimal" value="${food?food:''}" placeholder="เช่น 140" style="font-size:26px;font-weight:800;text-align:center"></div>
+   <div class="chips" style="margin:-4px 0 12px">${Q.map(v=>`<button type="button" class="chip" aria-pressed="${v===food}" data-act="kfQrAmt" data-v="${v}">฿${num(v)}</button>`).join('')}<button type="button" class="chip" data-act="kfQrAmt" data-v="0">ล้าง</button></div>
    ${(()=>{const C=s.cnt||{},R=[];M.forEach(m=>{const ad=kfSpOn()?kfSpAdd(m):0;if(ad>0)R.push({k:m.id+'+',n:'⭐ '+m.name+' พิเศษ',p:r2(+m.price+ad)});R.push({k:m.id,n:m.name,p:+m.price})});const nn=Object.values(C).reduce((a,v)=>a+v,0);
-     return `<details class="kqb"${s.bOpen?' open':''}><summary data-act="kfQrBOpen">🧮 คิดยอดจากเมนู${nn?` · <b>${num(nn)} รายการ</b>`:''}</summary><div class="kqbl">${R.map(r=>`<div class="kqbr${C[r.k]?' on':''}"><span>${esc(r.n)}<small>฿${num(r.p)}</small></span><button type="button" class="btn sm" data-act="kfQrB" data-k="${esc(r.k)}" data-d="-1" ${C[r.k]?'':'disabled'}>−</button><b>${num(C[r.k]||0)}</b><button type="button" class="btn sm" data-act="kfQrB" data-k="${esc(r.k)}" data-d="1">+</button></div>`).join('')}</div>${nn?`<div class="kqbt"><span>รวม ${num(nn)} รายการ</span><b>${baht(amt)}</b><button type="button" class="chip" data-act="kfQrBClr">ล้างรายการ</button></div>`:''}</details>`})()}
-   ${S.settings.pointsOn&&kfSh()==='noodle'?`<div class="field"><label for="kqPh">⭐ เบอร์สมาชิกสะสมแต้ม <small class="muted">(ไม่ใส่ก็ได้)</small></label><input id="kqPh" inputmode="tel" maxlength="12" value="${esc(s.ph||'')}" placeholder="เช่น 0812345678">${(()=>{const M=s.mem,ern=amt>0?Math.floor(amt/Math.max(1,+S.settings.pointsPer||50)+1e-9):0;if(!M)return '';if(M.loading)return '<p class="help" style="margin:6px 0 0">⏳ กำลังค้นหาสมาชิก…</p>';
+     return `<details class="kqb"${s.bOpen?' open':''}><summary data-act="kfQrBOpen">🧮 คิดยอดจากเมนู${nn?` · <b>${num(nn)} รายการ</b>`:''}</summary><div class="kqbl">${R.map(r=>`<div class="kqbr${C[r.k]?' on':''}"><span>${esc(r.n)}<small>฿${num(r.p)}</small></span><button type="button" class="btn sm" data-act="kfQrB" data-k="${esc(r.k)}" data-d="-1" ${C[r.k]?'':'disabled'}>−</button><b>${num(C[r.k]||0)}</b><button type="button" class="btn sm" data-act="kfQrB" data-k="${esc(r.k)}" data-d="1">+</button></div>`).join('')}</div>${nn?`<div class="kqbt"><span>รวม ${num(nn)} รายการ</span><b>${baht(food)}</b><button type="button" class="chip" data-act="kfQrBClr">ล้างรายการ</button></div>`:''}</details>`})()}
+   <div class="kqfee${fee?' on':''}"><div class="kqfh"><b>🛵 ค่าส่ง Rider</b><small>${fee?'รวมใน QR แล้ว · ไม่นับเป็นยอดขายอาหาร':'ส่งเดลิเวอรี่ = ใส่ค่าส่งที่ Rider คิด'}</small></div>
+    <div class="chips">${[0,20,30,40,50,60].map(v=>`<button type="button" class="chip" aria-pressed="${v===fee}" data-act="kfQrFee" data-v="${v}">${v?'฿'+v:'ไม่มี'}</button>`).join('')}<input id="kqFee" inputmode="decimal" placeholder="อื่นๆ" value="${fee&&![20,30,40,50,60].includes(fee)?fee:''}" aria-label="ค่าส่งอื่นๆ"></div>
+    ${fee&&food?`<div class="kqsum"><span>อาหาร ${baht(food)} + ค่าส่ง ${baht(fee)}</span><b>รวม ${baht(amt)}</b></div>`:''}</div>
+   ${S.settings.pointsOn&&kfSh()==='noodle'?`<div class="field"><label for="kqPh">⭐ เบอร์สมาชิกสะสมแต้ม <small class="muted">(ไม่ใส่ก็ได้)</small></label><input id="kqPh" inputmode="tel" maxlength="12" value="${esc(s.ph||'')}" placeholder="เช่น 0812345678">${(()=>{const M=s.mem,ern=food>0?Math.floor(food/Math.max(1,+S.settings.pointsPer||50)+1e-9):0;if(!M)return '';if(M.loading)return '<p class="help" style="margin:6px 0 0">⏳ กำลังค้นหาสมาชิก…</p>';
      if(M.found)return `<div class="kqmem ok"><b>⭐ ${M.name?'คุณ'+esc(M.name):'สมาชิก'}</b><span>แต้มสะสม ${num(M.points)}${ern?` · ครั้งนี้ <b>+${num(ern)}</b> → ${num(M.points+ern)}`:''}</span><button type="button" class="chip" data-act="kfQrMemCard">💳 ดูบัตร</button></div>`;
-     return `<div class="kqmem new"><b>🆕 ยังไม่เป็นสมาชิก</b><span>ใส่ชื่อแล้วกดสมัคร · ได้แต้มบิลนี้เลย${ern?` (+${num(ern)} แต้ม)`:''}</span><div class="kqmr"><input id="kqNm" maxlength="40" placeholder="ชื่อสมาชิก เช่น สมชาย" value="${esc(s.nm||'')}"><button type="button" class="btn pri" data-act="kfQrMemAdd">➕ สมัครสมาชิก</button></div><label class="kqcs"><input type="checkbox" id="kqCs"> ถามลูกค้าแล้ว · ลูกค้ายินยอมให้ร้านเก็บเบอร์/ชื่อเพื่อสะสมแต้ม (PDPA)</label></div>`})()}<p class="help" style="margin:4px 0 0">ใส่เบอร์ = ได้ ${amt>0?num(Math.floor(amt/Math.max(1,+S.settings.pointsPer||50)+1e-9))+' แต้ม':'แต้ม'} (ทุก ฿${num(+S.settings.pointsPer||50)} = 1 แต้ม) ตอนกด "ได้รับเงินแล้ว"</p></div>`:''}
-   ${amt>0?`<div class="pqprev" id="kqCard">${ppShopCard(pp,amt,'สแกนจ่ายแล้ว<br>แจ้งพนักงานได้เลย'+(SH==='kn'?'เจ้า':'ค่ะ'),SH==='kn'?'kn':'noodle',(()=>{const C=s.cnt||{},it=[];M.forEach(m=>{if(C[m.id])it.push({n:m.name,q:C[m.id],t:C[m.id]*(+m.price)});const k=m.id+'+';if(C[k])it.push({n:m.name,x:'พิเศษ',q:C[k],t:C[k]*r2(+m.price+kfSpAdd(m))})});return it.length?{items:it}:null})())}</div>
+     return `<div class="kqmem new"><b>🆕 ยังไม่เป็นสมาชิก</b><span>ใส่ชื่อแล้วกดสมัคร · ได้แต้มบิลนี้เลย${ern?` (+${num(ern)} แต้ม)`:''}</span><div class="kqmr"><input id="kqNm" maxlength="40" placeholder="ชื่อสมาชิก เช่น สมชาย" value="${esc(s.nm||'')}"><button type="button" class="btn pri" data-act="kfQrMemAdd">➕ สมัครสมาชิก</button></div><label class="kqcs"><input type="checkbox" id="kqCs"> ถามลูกค้าแล้ว · ลูกค้ายินยอมให้ร้านเก็บเบอร์/ชื่อเพื่อสะสมแต้ม (PDPA)</label></div>`})()}<p class="help" style="margin:4px 0 0">ใส่เบอร์ = ได้ ${food>0?num(Math.floor(food/Math.max(1,+S.settings.pointsPer||50)+1e-9))+' แต้ม':'แต้ม'} (ทุก ฿${num(+S.settings.pointsPer||50)} = 1 แต้ม) ตอนกด "ได้รับเงินแล้ว"</p></div>`:''}
+   ${amt>0?`<div class="pqprev" id="kqCard">${ppShopCard(pp,amt,'สแกนจ่ายแล้ว<br>แจ้งพนักงานได้เลย'+(SH==='kn'?'เจ้า':'ค่ะ'),SH==='kn'?'kn':'noodle',(()=>{const C=s.cnt||{},it=[];M.forEach(m=>{if(C[m.id])it.push({n:m.name,q:C[m.id],t:C[m.id]*(+m.price)});const k=m.id+'+';if(C[k])it.push({n:m.name,x:'พิเศษ',q:C[k],t:C[k]*r2(+m.price+kfSpAdd(m))})});if(it.length&&fee)it.push({n:'🛵 ค่าส่ง Rider',q:1,t:fee});return it.length?{items:it}:null})())}</div>
    <div class="kqlk"><button type="button" class="btn pri" data-act="kfQrLink">🔗 ส่งลิงก์ให้ลูกค้าจ่ายเอง</button><button type="button" class="btn" id="kqImg" data-act="kfQrImg">🖼️ ส่งออกภาพ QR</button></div>`:'<div class="empty" style="margin:0"><b>ใส่ยอดก่อน</b>QR จะขึ้นที่นี่ทันที</div>'}
    ${kfQrRx()?`<p class="help" style="margin:10px 0 0">วันนี้รับโอนผ่านปุ่มนี้แล้ว ${baht(kfQrRx())} · จะเติมให้ในช่อง "ยอดเงินโอน" ตอนสรุปยอด</p>`:''}
   </div><div class="sh-foot kqfoot"><button class="btn" data-act="kfQrHold" type="button">📝 พักบิล</button><button class="btn kqcash" data-act="kfQrCash" type="button">💵 รับเงินสด</button><button class="btn pri kqgot" data-act="kfQrGot" type="button" id="kqGot">📱 ได้รับเงินโอน ${amt>0?baht(amt):''}</button></div>`;
-  const ph=$('#kqPh');if(ph)ph.oninput=()=>{s.ph=ph.value;const d=ph.value.replace(/\D/g,'');if(/^0\d{9}$/.test(d)||(/^0\d{8}$/.test(d)&&!/^0[689]/.test(d))){if(!s.mem||s.mem.ph!==d)kfMemLook(d)}else if(s.mem){s.mem=null;sheetKfQr();const p2=$('#kqPh');if(p2){p2.focus();p2.setSelectionRange(99,99)}}};const nmI=$('#kqNm');if(nmI)nmI.oninput=()=>{s.nm=nmI.value};const a=$('#kqAmt');if(a){a.oninput=()=>{const v=Math.max(0,+String(a.value).replace(/[^0-9.]/g,'')||0),g=$('#kqGot');if(g)g.textContent='📱 ได้รับเงินโอน '+(v?baht(v):'')};a.onchange=()=>{s.amt=Math.max(0,+String(a.value).replace(/[^0-9.]/g,'')||0);s.cnt={};sheetKfQr()};a.onkeydown=e=>{if(e.key==='Enter')a.blur()};if(!amt)setTimeout(()=>a.focus(),60)}}
+  const ph=$('#kqPh');if(ph)ph.oninput=()=>{s.ph=ph.value;const d=ph.value.replace(/\D/g,'');if(/^0\d{9}$/.test(d)||(/^0\d{8}$/.test(d)&&!/^0[689]/.test(d))){if(!s.mem||s.mem.ph!==d)kfMemLook(d)}else if(s.mem){s.mem=null;sheetKfQr();const p2=$('#kqPh');if(p2){p2.focus();p2.setSelectionRange(99,99)}}};const nmI=$('#kqNm');if(nmI)nmI.oninput=()=>{s.nm=nmI.value};const a=$('#kqAmt');if(a){a.oninput=()=>{const v=r2(Math.max(0,+String(a.value).replace(/[^0-9.]/g,'')||0)+fee),g=$('#kqGot');if(g)g.textContent='📱 ได้รับเงินโอน '+(v?baht(v):'')};a.onchange=()=>{s.amt=Math.max(0,+String(a.value).replace(/[^0-9.]/g,'')||0);s.cnt={};sheetKfQr()};a.onkeydown=e=>{if(e.key==='Enter')a.blur()};if(!amt)setTimeout(()=>a.focus(),60)}
+  const fi=$('#kqFee');if(fi){fi.onchange=()=>{s.fee=r2(Math.max(0,+String(fi.value).replace(/[^0-9.]/g,'')||0));kfQrRe()};fi.onkeydown=e=>{if(e.key==='Enter')fi.blur()}}}
 function viewKnFast(){kfListen();kfOldScan();const cats=curCats(),M=kfMenu().filter(m=>!m.hidden),cat=S.knCat||'all',C=kfByMenu(),T=kfTotal(),SPB=kfSpBy(),spOn=kfSpOn();
   const allCats=[...cats.filter(c=>M.some(m=>m.cat===c)),...[...new Set(M.map(m=>m.cat||'อื่นๆ'))].filter(c=>!cats.includes(c))];
   const L=M.filter(m=>cat==='all'||(m.cat||'อื่นๆ')===cat).sort((a,b)=>(!!b.special-!!a.special));
@@ -4797,6 +4814,11 @@ const comboWhen=c=>{const f=x=>x?x.replace('T',' ').replace(/^(\d{4})-(\d\d)-(\d
 const poPromos=()=>{const L=isPo()?poCfg().promos:S.settings.promos;return Array.isArray(L)?L:[]};
 const promoMenu=()=>isPo()?(S.poMenu||[]):(S.nMenu||[]).filter(m=>!m.combo);
 const promoCan=()=>isPo()?['owner','chef'].includes(S.role):S.role==='owner';
+/* 🏷️ ส่วนลดตามยอด (ร้านเนื้อ · ทุกช่องทางที่ร้านเก็บเงินเอง ไม่รวม LINE MAN/Grab/Shopee ที่ราคาในแอป) · ยอดถึงเกณฑ์นับจากค่าอาหาร (ไม่รวมค่าส่ง) · ลดเป็น % ของค่าอาหารหลังหักโปรคละรส · ใช้ร่วมกับคูปอง/แต้ม/ส่งฟรีได้ */
+const tierCfg=()=>{const t=S.settings.tiers||{};return {on:t.on!==false&&Array.isArray(t.list)&&t.list.length>0,list:(t.list||[]).filter(x=>+x.min>0&&+x.pct>0).sort((a,b)=>a.min-b.min)}};
+function tierOf(food,base){const c=tierCfg();if(isPo()||isKn()||!c.on)return {pct:0,disc:0,min:0,next:c.on?c.list.find(x=>food<+x.min)||null:null};let t=null;c.list.forEach(x=>{if(food>=+x.min)t=x});
+  const next=c.list.find(x=>food<+x.min)||null;return t?{pct:+t.pct,min:+t.min,disc:r2(Math.max(0,base??food)*(+t.pct)/100),next}:{pct:0,disc:0,min:0,next}}
+const tierTxt=t=>t&&t.disc?`🏷️ ยอดครบ ${baht(t.min)} ลด ${t.pct}%`:'';
 function promoCalcJS(items,P){const used=new Set();let disc=0;const list=[];
   (P||[]).forEach(p=>{const n=+p.n,pr=+p.price;if(!(n>=2)||!isFinite(pr))return;const u=[];items.forEach((l,i)=>{if(l.menuId&&(p.items||[]).includes(l.menuId))for(let g=1;g<=Math.min(+l.qty||0,200);g++){const k=(i+1)+':'+g;if(!used.has(k))u.push([k,+l.price||0])}});
     u.sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:a[0]>b[0]?1:0));const sets=Math.floor(u.length/n);let pd=0;const groups=[];
@@ -4807,7 +4829,7 @@ const nlLivePromos=()=>(Array.isArray(S.settings.promos)?S.settings.promos:[]).f
 function poPromoState(p){const t=bkkDay(0);return p.on===false?'ปิดอยู่':p.start&&p.start>t?'ยังไม่เริ่ม':p.end&&p.end<t?'หมดเขต':'กำลังใช้'}
 function poPromoReg(p){const ids=p.items||[],pr=promoMenu().filter(m=>ids.includes(m.id)).map(m=>+m.price||0);return pr.length?Math.max(...pr)*(+p.n||0):0}
 function sheetPoPromos(){const L=poPromos(),nm=id=>(promoMenu().find(m=>m.id===id)||{}).name;
-  $('#panel').innerHTML=head('🎁 โปรโมชั่น','เช่น เครื่องดื่ม 3 ขวด 100 · ลูกค้าเลือกคละรสได้ ครบจำนวนลดให้อัตโนมัติ')+`<div class="sh-body">
+  $('#panel').innerHTML=head('🎁 โปรโมชั่น','เช่น เครื่องดื่ม 3 ขวด 100 · ลูกค้าเลือกคละรสได้ ครบจำนวนลดให้อัตโนมัติ')+`<div class="sh-body">${isPo()?'':tierCard()}
    ${L.length?`<div class="list">${L.map((p,i)=>{const st=poPromoState(p),reg=poPromoReg(p);return `<div class="row click" data-act="poPromoEdit" data-v="${i}"><div class="grow"><div class="t">${esc(p.name)} <span class="pill ${st==='กำลังใช้'?'ok':st==='ยังไม่เริ่ม'?'info':'mute'}">${st}</span></div><div class="s">ครบ ${+p.n} ชิ้น = ${baht(+p.price)}${reg>+p.price?` · ปกติ ${baht(reg)}`:''}</div><div class="s">${esc((p.items||[]).map(nm).filter(Boolean).join(' · '))}</div>${p.start||p.end?`<div class="s">🗓 ${p.start?esc(poDate(p.start)):'ตอนนี้'} – ${p.end?esc(poDate(p.end)):'ไม่มีกำหนด'}</div>`:''}</div></div>`}).join('')}</div>`
      :'<div class="empty"><b>ยังไม่มีโปร</b>กด "+ สร้างโปรใหม่" เลือกเมนูที่ร่วมโปร ตั้งจำนวนชิ้นและราคา</div>'}
    <div class="field" style="margin:0"><label for="ppTab">ชื่อแท็บโปร (ขึ้นเฉพาะตอนมีโปรที่ใช้ได้)</label><div class="inrow" style="gap:6px"><span style="font-size:20px">📢</span><input id="ppTab" maxlength="40" value="${esc((isPo()?poCfg().promoTab:S.settings.promoTab)||'')}" placeholder="${esc(PROMO_TAB_DEF)}" style="flex:1"><button class="btn sm" data-act="ppTabSave" type="button">บันทึกชื่อ</button></div></div>
@@ -4831,6 +4853,13 @@ function sheetPoPromoEdit(){const s=S.sheet;if(!s.sel){const p=poPromos()[s.i]||
     $('#ppSave').textContent=hi<=pr?'⚠️ ราคาโปรไม่ถูกกว่าราคาปกติ':`ปกติ ${lo===hi?baht(hi):baht(lo)+'–'+baht(hi)} → ${baht(pr)} · ลูกค้าประหยัดสูงสุด ${baht(hi-pr)}`};
   const F=$('#panel form');F.addEventListener('input',upd);F.addEventListener('change',e=>{const id=e.target.dataset&&e.target.dataset.pp;if(id){e.target.checked?s.sel.add(id):s.sel.delete(id);e.target.closest('label').classList.toggle('on',e.target.checked);upd()}});upd()}
 function ppKeep(){const s=S.sheet;if(!s||s.type!=='poPromoEdit')return;s.name=val('ppName');s.n=val('ppN');s.unit=val('ppU');s.price=val('ppP');s.start=val('ppS');s.end=val('ppE');s.on=$('#ppOn').checked}
+function tierCard(){const t=S.settings.tiers||{},L=(S.tierEd||(t.list&&t.list.length?t.list:[{min:500,pct:10},{min:1000,pct:15}])).map(x=>({...x}));S.tierEd=L;
+  return `<div class="card tiercard"><h3>🏷️ ส่วนลดตามยอด <small class="muted">ทุกช่องทาง · ใช้ร่วมกับคูปอง/แต้ม/ส่งฟรีได้</small></h3>
+   <label class="check"><input type="checkbox" id="tierOn" ${t.on!==false&&t.list&&t.list.length?'checked':''}> เปิดใช้</label>
+   ${L.map((x,i)=>`<div class="inrow tierrow"><span>ยอดครบ</span><input data-tm="${i}" inputmode="numeric" value="${esc(String(x.min||''))}" aria-label="ยอดขั้นต่ำ"><span>บาท ลด</span><input data-tp="${i}" inputmode="decimal" value="${esc(String(x.pct||''))}" aria-label="เปอร์เซ็นต์" style="width:64px"><span>%</span><button class="btn sm ghost" data-act="tierDel" data-v="${i}" type="button" aria-label="ลบขั้น">✕</button></div>`).join('')}
+   <div class="inrow"><button class="btn sm" data-act="tierAdd" type="button">+ เพิ่มขั้น</button><button class="btn sm pri" data-act="tierSave" type="button" style="margin-left:auto">บันทึกส่วนลดตามยอด</button></div>
+   <p class="help" style="margin:0">นับจากค่าอาหาร (ไม่รวมค่าส่ง) · ได้ขั้นสูงสุดที่ถึงขั้นเดียว · ไม่ใช้กับออร์เดอร์ LINE MAN / Grab / Shopee ที่เปิดจากแอปพาร์ทเนอร์ (ราคาในแอป) · ขายด่วนไม่คิด (รวมยอดหลายคน)</p></div>`}
+function tierRead(){return (S.tierEd||[]).map((x,i)=>({min:Math.round(+String((document.querySelector(`[data-tm="${i}"]`)||{}).value||x.min).replace(/[^0-9.]/g,'')||0),pct:Math.min(90,+String((document.querySelector(`[data-tp="${i}"]`)||{}).value||x.pct).replace(/[^0-9.]/g,'')||0)}))}
 async function ppSaveList(L,msg){if(!isPo()){L=L.map(x=>({...x,id:x.id||Math.random().toString(36).slice(2,12)}));const ok=await write('config/settings',r=>r.update({promos:L}));if(!ok)return false;S.settings={...S.settings,promos:L};toast(msg);openSheet({type:'poPromos'});return true}
   const {data,error}=await SB.rpc('po_set_promos',{p_promos:L});if(error){const e=$('#ppErr');const m=String(error.message||'');if(e)e.textContent=/not_allowed/.test(m)?'เฉพาะแอดมิน / แม่ครัว':'บันทึกไม่สำเร็จ: '+m;else toast('บันทึกไม่สำเร็จ: '+m,'bad');return false}
   S.po={...poCfg(),promos:(data&&data.promos)||L};toast(msg);openSheet({type:'poPromos'});return true}
@@ -5330,7 +5359,8 @@ Object.assign(ACT,{
   kfAdj:d=>{const s=S.sheet;s.adj[d.id]=Math.max(0,(+s.adj[d.id]||0)+(+d.v));s.cash=null;if(kfK(d.id).q)s.qrIn=null;sheetKnFast()},
   kfMode:d=>{KF.mode=d.v==='qr'?'qr':'cash';kfModeUi();if(KF.mode==='qr'){kfModeTick();toast('📱 โหมดโอน · แตะเมนูของลูกค้าที่โอน (กลับเป็นเงินสดเองใน 15 วินาที)')}else clearTimeout(KF.mT)},
   kfQrOpen:()=>openSheet({type:'kfQr',amt:0}),
-  kfQrAmt:d=>{S.sheet.amt=+d.v||0;S.sheet.cnt={};sheetKfQr()},
+  kfQrAmt:d=>{S.sheet.amt=+d.v||0;S.sheet.cnt={};if(!(+d.v))S.sheet.fee=0;sheetKfQr()},
+  kfQrFee:d=>{const ai=$('#kqAmt');if(ai&&!Object.keys(S.sheet.cnt||{}).length)S.sheet.amt=Math.max(0,+String(ai.value).replace(/[^0-9.]/g,'')||0);S.sheet.fee=+d.v||0;kfQrRe()},
   kfQrBOpen:(d,b,e)=>{if(e)e.preventDefault();S.sheet.bOpen=!S.sheet.bOpen;kfQrRe()},
   kfQrB:d=>{const s=S.sheet,C=s.cnt=s.cnt||{};C[d.k]=Math.max(0,(C[d.k]||0)+(+d.d));if(!C[d.k])delete C[d.k];s.bOpen=1;
     const M=kfMenu();s.amt=r2(Object.entries(C).reduce((a,[k,q])=>{const sp=k.endsWith('+'),m=M.find(x=>x.id===(sp?k.slice(0,-1):k));return a+(m?q*((+m.price||0)+(sp?kfSpAdd(m):0)):0)},0));kfQrRe()},
@@ -5338,10 +5368,15 @@ Object.assign(ACT,{
   kfQrMemAdd:async()=>{const s=S.sheet,M=s.mem,nm=String(($('#kqNm')||{}).value||s.nm||'').trim().slice(0,40);if(!M||M.found)return;if(!nm){toast('ใส่ชื่อสมาชิกก่อน','bad');return}if(!($('#kqCs')&&$('#kqCs').checked)){toast('ถามลูกค้าก่อน แล้วติ๊ก "ลูกค้ายินยอม"','bad');return}
     const ok=await write('members/'+M.ph,r=>r.set({phone:M.ph,name:nm,points:0,lots:{},hist:[],totalSpent:0,visits:0,createdAt:Date.now(),lastAt:Date.now(),src:'fast',consent:{points:true},consentAt:Date.now(),consentBy:S.me||''}));if(!ok)return;SB&&SB.rpc('consent_record',{p_phone:M.ph,p_p:{points:true},p_ver:'2569-12',p_src:'staff',p_read:false}).then(()=>{},()=>{});
     s.mem={ph:M.ph,found:true,name:nm,points:0};sheetKfQr();toast('✅ เพิ่มสมาชิกคุณ'+nm+' แล้ว · กด "ได้รับเงินแล้ว" เพื่อรับแต้มบิลนี้');showMemberCard({phone:maskPhone(M.ph),name:nm,points:0,note:'สมัครสมาชิกใหม่ · แต้มบิลนี้จะเข้าหลังกด "ได้รับเงินแล้ว"'})},
-  kfQrLink:async()=>{const s=S.sheet,amt=r2(+s.amt||0);if(!(amt>0))return toast('ใส่ยอดก่อน','bad');const pp=kfPP(),M=kfMenu(),C=s.cnt||{},it=[];
-    M.forEach(m=>{const k=m.id+'+';if(C[k])it.push([m.name,C[k],r2(C[k]*(+m.price+kfSpAdd(m))),1]);if(C[m.id])it.push([m.name,C[m.id],r2(C[m.id]*(+m.price)),0])});
+  kfQrLink:async()=>{const s=S.sheet,amt=kfTot(s);if(!(amt>0))return toast('ใส่ยอดก่อน','bad');const pp=kfPP(),M=kfMenu(),C=s.cnt||{},it=[];
+    M.forEach(m=>{const k=m.id+'+';if(C[k])it.push([m.name,C[k],r2(C[k]*(+m.price+kfSpAdd(m))),1]);if(C[m.id])it.push([m.name,C[m.id],r2(C[m.id]*(+m.price)),0])});if(it.length&&kfFee(s))it.push(['🛵 ค่าส่ง Rider',1,kfFee(s),0]);
     const ph=String(pp).replace(/\D/g,''),o={s:kfSh(),a:amt,p:ppPayload(pp,amt),n:ppNm(),...(ph.length>=10?{pp:ph}:{}),...(it.length?{i:it}:{}),...(s.dname||(s.mem&&s.mem.name)?{c:String(s.dname||s.mem.name).replace(/^คุณ/,'')}:{})};
-    const b64=btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),u=new URL('pay.html',location.href),url=u.origin+u.pathname+'#'+b64,txt='ยอดชำระ '+baht(amt)+' · '+(kfSh()==='kn'?'ร้านล้านฅนเมียง':'ร้านเนื้อล้วนๆ')+'\nเปิดลิงก์ บันทึกรูป QR แล้วสแกนจ่ายในแอปธนาคารได้เลย\n'+url;
+    const u=new URL('pay.html',location.href);let url='';
+    /* ลิงก์สั้น: เก็บข้อมูลไว้ที่ paylinks/<รหัสสุ่ม 8 ตัว> (หมดอายุ 7 วัน · ไม่เก็บชื่อลูกค้า) · บันทึกไม่ได้ = ใช้ลิงก์ยาวแบบเดิม */
+    try{const A='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789',rb=crypto.getRandomValues(new Uint8Array(8)),k=[...rb].map(x=>A[x%A.length]).join(''),{c:_c,...od}=o;
+      const ok=await write('paylinks/'+k,r=>r.set({...od,at:Date.now(),exp:Date.now()+7*864e5,by:S.me||''}));if(ok)url=u.origin+u.pathname+'?k='+k}catch(e){}
+    if(!url){const b64=btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');url=u.origin+u.pathname+'#'+b64}
+    const txt='ยอดชำระ '+baht(amt)+' · '+(kfSh()==='kn'?'ร้านล้านฅนเมียง':'ร้านเนื้อล้วนๆ')+'\nเปิดลิงก์ บันทึกรูป QR แล้วสแกนจ่ายในแอปธนาคารได้เลย\n'+url;
     if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'สแกนจ่าย '+baht(amt),text:txt});return}catch(e){if(e&&e.name==='AbortError')return}}
     try{await navigator.clipboard.writeText(txt);toast('✅ คัดลอกลิงก์จ่ายเงินแล้ว · วางส่งลูกค้าใน LINE ได้เลย')}catch(e){window.open('https://line.me/R/share?text='+encodeURIComponent(txt),'_blank')}},
   kfQrBClr:()=>{S.sheet.cnt={};S.sheet.amt=0;kfQrRe()},
@@ -5356,7 +5391,7 @@ Object.assign(ACT,{
   kfQrHold:async()=>{const s=S.sheet,ai=$('#kqAmt');if(ai&&!Object.keys(s.cnt||{}).length)s.amt=Math.max(0,+String(ai.value).replace(/[^0-9.]/g,'')||0);if(!kfQrDirty(s)){toast('ยังไม่มีรายการ/ยอด','bad');return}
     const def=kfQrLabel(s),nm=prompt('ชื่อบิลค้าง (เช่น ชื่อลูกค้า)',def);if(nm==null)return;await kfDraftSave(s,String(nm).trim()||def);kfQrReset(s);toast('📝 พักบิลแล้ว · คิดคนต่อไปได้เลย');kfQrRe()},
   kfQrDOpen:d=>{const s=S.sheet,D=(kfDrafts().find(x=>x[0]===d.id)||[])[1];if(!D)return;
-    const go=()=>{Object.assign(s,{did:d.id,dname:D.name||'',cnt:{...(D.cnt||{})},amt:+D.amt||0,ph:D.ph||'',nm:'',mem:null,bOpen:Object.keys(D.cnt||{}).length?1:0});kfQrRe();const ph=String(s.ph||'').replace(/\D/g,'');if(ph)kfMemLook(ph)};
+    const go=()=>{Object.assign(s,{did:d.id,dname:D.name||'',cnt:{...(D.cnt||{})},amt:+D.amt||0,fee:+D.fee||0,ph:D.ph||'',nm:'',mem:null,bOpen:Object.keys(D.cnt||{}).length?1:0});kfQrRe();const ph=String(s.ph||'').replace(/\D/g,'');if(ph)kfMemLook(ph)};
     if(kfQrDirty(s)&&s.did!==d.id)kfDraftSave(s,kfQrLabel(s)).then(go);else go()},
   kfQrDNew:()=>{const s=S.sheet;const go=()=>{kfQrReset(s);kfQrRe()};if(kfQrDirty(s))kfDraftSave(s,kfQrLabel(s)).then(go);else go()},
   kfQrDDel:async d=>{if(!confirm('ลบบิลค้างนี้?'))return;await kfDraftDel(d.id);const s=S.sheet;if(s&&s.did===d.id)kfQrReset(s);kfQrRe()},
@@ -6026,7 +6061,7 @@ Object.assign(ACT,{
     if(s.save!==false){const L=poSpots().slice();const i=L.findIndex(x=>x.id===s.spot||x.name===name);const it={id:i>=0?L[i].id:'',name,...(s.lat!=null?{lat:s.lat,lng:s.lng}:{})};if(i>=0)L[i]=it;else L.unshift(it);
       const {data}=await SB.rpc('po_set_spots',{p_spots:L.slice(0,30)});if(data&&data.spots)S.po={...poCfg(),spots:data.spots}}
     closeSheet();toast('📣 แจ้งลูกค้า '+n+' คนแล้ว: ถึง '+name)},
-  poPromos:()=>{if(!promoCan())return deny();openSheet({type:'poPromos'})},
+  poPromos:()=>{if(!promoCan())return deny();S.tierEd=null;openSheet({type:'poPromos'})},
   poPromoEdit:d=>{if(S.sheet&&S.sheet.type==='poPromoEdit')return;openSheet({type:'poPromoEdit',i:+d.v})},
   ppCat:d=>{const s=S.sheet;ppKeep();const g=promoMenu().filter(x=>(x.cat||'อื่นๆ')===d.v);const all=g.every(x=>s.sel.has(x.id));g.forEach(x=>all?s.sel.delete(x.id):s.sel.add(x.id));sheetPoPromoEdit()},
   ppSave:async()=>{const s=S.sheet;ppKeep();const e=$('#ppErr');const n=Math.round(+s.n||0),pr=+s.price;
@@ -6598,13 +6633,13 @@ const dlCallCard=q=>`<div class="callcard${q.status==='slip'?' paid':''}" role="
 async function dlSlipLoad(id){S.dlSlip={id,img:null};try{const g=await S.db.doc('slips/dl-'+id).get();S.dlSlip={id,img:g.exists?g.data().img:null,none:!g.exists}}catch(e){S.dlSlip={id,img:null,err:true}}
   if(S.sheet&&S.sheet.type==='dlReq'&&S.sheet.id===id)sheetDlReq()}
 // ยอดเดลิเวอรี่: ค่าอาหาร − คูปองอาหาร − แต้ม + ค่าส่ง − คูปองค่าส่ง (พนักงานติ๊กไม่ใช้แต้มได้)
-function dlCalc(q,s,fee){const food=+q.food||linesTotal(q.items||[]),cf=Math.min(food,+q.cpnFood||0);const fc=(q.cpns||[]).find(c=>c.type==='fee');const feeDisc=fc?Math.min(fee,+fc.disc||0):0;
+function dlCalc(q,s,fee){const food=+q.food||linesTotal(q.items||[]),cf0=Math.min(food,+q.cpnFood||0),tier=q.status==='new'?tierOf(food,food-cf0):{pct:+q.tierPct||0,disc:+q.tierDisc||0,min:0},cf=Math.min(food,cf0+tier.disc);const fc=(q.cpns||[]).find(c=>c.type==='fee');const feeDisc=fc?Math.min(fee,+fc.disc||0):0;
   const pv=Math.max(0.01,+S.settings.pointValue||1),m=q.member?(S.members||[]).find(x=>x.id===q.phone):null,have=m?memPts(m):0;
   let use=0,memTxt='';
   if(q.status==='new'){const want=+q.ptsReq||0;use=s.noPts?0:Math.max(0,Math.min(want,have,Math.floor((food-cf)/pv)));
     if(m)memTxt=`⭐ สมาชิก ${esc(m.name||q.name)} มี ${num(have)} แต้ม`+(want?` · <label class="check" style="display:inline-flex;margin:0"><input type="checkbox" id="dlPts" ${s.noPts?'':'checked'}> ใช้ ${num(Math.min(want,have))} แต้ม ตามที่ลูกค้าขอ</label>${want>have?' <small style="color:var(--chili)">(แต้มไม่พอที่ขอ)</small>':''}`:' · บิลนี้สะสมแต้ม')}
   else{use=+q.ptsUse||0;if(q.member)memTxt=`⭐ สมาชิก${use?' · ใช้ '+num(use)+' แต้ม':' · สะสมแต้ม'}`}
-  const ptsDisc=r2(use*pv);return {food,cf,feeDisc,use,ptsDisc,memTxt,amount:vatCalc(food-cf-ptsDisc+fee-feeDisc).total}}
+  const ptsDisc=r2(use*pv);return {food,cf,cf0,tier,feeDisc,use,ptsDisc,memTxt,amount:vatCalc(food-cf-ptsDisc+fee-feeDisc).total}}
 function sheetDlReq(){const s=S.sheet,q=(S.dlReq||[]).find(x=>x.id===s.id);
   if(!q){$('#panel').innerHTML=head('ออร์เดอร์เดลิเวอรี่','')+'<div class="sh-body"><div class="empty">ไม่พบออร์เดอร์นี้แล้ว</div></div><div class="sh-foot"><button class="btn wide" data-act="close" type="button">ปิด</button></div>';return}
   const st=DL_ST[q.status]||[q.status,'mute'],items=q.items||[];if(s.fee===undefined)s.fee=String(q.fee??0);
@@ -6629,6 +6664,7 @@ function sheetDlReq(){const s=S.sheet,q=(S.dlReq||[]).find(x=>x.id===s.id);
     <div class="row"><div class="grow">ค่าอาหาร</div><div class="r">${baht(food)}</div></div>
     <div class="row"><div class="grow">${lm?'ค่าส่ง LINE MAN'+(q.status==='new'?' <small class="muted">(ตามแอป LINE MAN)</small>':''):'ค่าส่ง Raptor Rider'+(q.status==='new'?` <small class="muted">(ระบบคิด ${baht(q.fee)} · แก้ได้)</small>`:'')}</div><div class="r">${q.status==='new'?`<input id="dlFee" inputmode="numeric" value="${esc(lm?s.lmFee:s.fee)}" placeholder="${lm?'ใส่ค่าส่ง':''}" aria-label="ค่าส่ง" style="width:84px;text-align:right;border:1px solid ${lm&&!(+s.lmFee>0)?'var(--chili)':'var(--line)'};border-radius:8px;padding:6px 8px;background:var(--surface);color:var(--fg)">`:baht(fee)}</div></div>
     ${(q.cpns||[]).map(c=>`<div class="row"><div class="grow">🎟️ ${esc(c.name)} <small class="muted">${c.type==='fee'?'(ค่าส่ง)':'(ค่าอาหาร)'}</small></div><div class="r" style="color:var(--chili)">−${baht(c.type==='fee'?(q.status==='new'?dc.feeDisc:+q.cpnFee||0):c.disc)}</div></div>`).join('')}
+    ${dc.tier.disc?`<div class="row"><div class="grow">🏷️ ส่วนลดตามยอด ${dc.tier.pct}%</div><div class="r" style="color:var(--chili)">−${baht(dc.tier.disc)}</div></div>`:''}
     ${dc.memTxt?`<div class="row"><div class="grow">${dc.memTxt}</div><div class="r" style="color:var(--chili)">${dc.ptsDisc?'−'+baht(dc.ptsDisc):''}</div></div>`:''}
     <div class="row"><div class="grow"><b>ยอดที่ลูกค้าโอน</b></div><div class="r"><b id="dlAmt">${baht(amt)}</b></div></div></div>
    ${q.slipAt||q.status==='slip'?`<div class="card"><h3>สลิปโอนเงิน${q.slipAt?' <small class="muted">'+hm(q.slipAt)+'</small>':''}</h3>${slip&&slip.img?`<img src="${esc(slip.img)}" alt="สลิป" class="zoomable" data-act="imgv" data-src="${esc(slip.img)}" data-cap="สลิป ${esc(dlNo(q))}" style="max-height:380px;max-width:100%;align-self:center;border-radius:10px">`:`<span class="help">${slip&&slip.err?'โหลดสลิปไม่ได้':slip&&slip.none?'ไม่พบรูปสลิป':'กำลังโหลดสลิป…'}</span>`}<span class="help">ตรวจให้ครบ: ยอด <b>${baht(amt)}</b> · ชื่อบัญชีผู้รับเป็นของร้าน · วันเวลาโอนวันนี้ · เช็กเงินเข้าในแอปธนาคารก่อนกดยืนยัน</span></div>`:''}
@@ -6655,14 +6691,14 @@ async function dlPay(noSlip){if(!can('pay'))return deny();const s=S.sheet,q=(S.d
   try{const now=Date.now(),id=q.id,fee=+q.fee||0,km=q.km??null;
     const via=q.via==='lineman'?'lineman':'rider';
     const items=[...(q.items||[]).map(l=>({...l,served:false,by:'customer',cname:q.name,at:now})),rdFeeLine(fee,km,via)];
-    const food0=+q.food||linesTotal(q.items||[]),cpnF=Math.min(food0,+q.cpnFood||0),cpnFe=Math.min(fee,+q.cpnFee||0),redeem=Math.min(food0-cpnF,+q.ptsDisc||0),use=+q.ptsUse||0;
+    const food0=+q.food||linesTotal(q.items||[]),tD=+q.tierDisc||0,cpnF=Math.min(food0,(+q.cpnFood||0)+tD),cpnFe=Math.min(fee,+q.cpnFee||0),redeem=Math.min(food0-cpnF,+q.ptsDisc||0),use=+q.ptsUse||0;
     const sub=linesTotal(items),vc=vatCalc(sub-cpnF-cpnFe-redeem);const billNo=q.orderNo||await nextBillNo();
     const memPh=q.member?q.phone:'',st0=S.settings,earn=memPh&&st0.pointsOn?Math.floor(Math.max(0,vatCalc(food0-cpnF-redeem).beforeVat*ptsRatio(q.items))/Math.max(1,+st0.pointsPer||50)+1e-9):0;
     let won=false;const ok=await write('dl_req/'+id,r=>r.transform(x=>['accepted','slip'].includes(x.status)?(won=true,{status:'paid',payAt:now,payBy:S.me||'',orderId:id,billNo,amount:vc.total}):null));
     if(!ok)return;if(!won){toast('ออร์เดอร์นี้ยืนยันไปแล้วจากอีกเครื่อง','bad');return}
     const deliv={name:q.name,phone:q.phone,addr:q.addr,note:q.note||'',lat:q.lat,lng:q.lng,km,fee,manual:false,...(via==='lineman'?{via}:{})};
     const order={status:'paid',table:'TA',channel:'rider',online:true,dlReq:id,label:(via==='lineman'?'LINE MAN · คุณ':'Raptor Rider · คุณ')+q.name,customerName:q.name,deliv,openedAt:now,orderNo:q.orderNo||'',items,
-      ...(memPh?{memberPhone:memPh,memberName:q.memberName||q.name,ptsUsed:use,ptsEarned:earn,redeem}:{}),...((q.cpns||[]).length?{cpns:q.cpns.map(c=>({...c,disc:c.type==='fee'?cpnFe:c.disc}))}:{}),
+      ...(memPh?{memberPhone:memPh,memberName:q.memberName||q.name,ptsUsed:use,ptsEarned:earn,redeem}:{}),...(tD?{tierDisc:tD,tierPct:+q.tierPct||0}:{}),...((q.cpns||[]).length?{cpns:q.cpns.map(c=>({...c,disc:c.type==='fee'?cpnFe:c.disc}))}:{}),
       paidAt:now,billNo,method:'promptpay',subtotal:r2(sub),discount:r2(cpnF+cpnFe),total:vc.total,cost:r2(linesCost(items)),received:vc.total,change:0,ref:'',gp:0,net:vc.total,
       vat:vc.vat,vatRate:vc.rate,vatMode:vc.mode,beforeVat:vc.beforeVat,roundOff:vc.round||0,rcptTok:rcTok()};
     const ok2=await write('orders/'+id,r=>r.set(order));
@@ -6763,7 +6799,7 @@ Object.assign(ACT,{
   dlAccept:async()=>{const s=S.sheet,q=(S.dlReq||[]).find(x=>x.id===s.id);if(!q)return;const fi=$('#dlFee');if(fi){if(s.via==='lineman')s.lmFee=fi.value;else s.fee=fi.value}
     const via=s.via==='lineman'?'lineman':'rider',fee=dlFeeOf(s);if(via==='lineman'&&!(fee>0)){toast('ใส่ค่าส่ง LINE MAN ตามแอปก่อน','bad');sheetDlReq();return}
     const dc=dlCalc(q,s,fee),amount=dc.amount;
-    let done=false;const ok=await write('dl_req/'+q.id,r=>r.transform(x=>x.status==='new'?(done=true,{status:'accepted',via,fee,amount,cpnFee:dc.feeDisc,ptsUse:dc.use,ptsDisc:dc.ptsDisc,acceptAt:Date.now(),acceptBy:S.me||''}):null));
+    let done=false;const ok=await write('dl_req/'+q.id,r=>r.transform(x=>x.status==='new'?(done=true,{status:'accepted',via,fee,amount,cpnFee:dc.feeDisc,tierDisc:dc.tier.disc,tierPct:dc.tier.pct,ptsUse:dc.use,ptsDisc:dc.ptsDisc,acceptAt:Date.now(),acceptBy:S.me||''}):null));
     if(!ok)return;if(!done)return toast('ออร์เดอร์นี้มีคนกดไปแล้ว หรือลูกค้ายกเลิก','bad');
     Object.assign(q,{status:'accepted',via,fee,amount});toast('รับออเดอร์แล้ว · ระบบแจ้งลูกค้าให้โอน '+baht(amount));sheetDlReq();renderCalls()},
   dlPay:d=>dlPay(d.v==='noslip'),

@@ -83,7 +83,7 @@ main{flex:1}
 .stepper span{min-width:24px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
 .note{font-size:13px;color:var(--muted)}
 footer{position:sticky;bottom:0;z-index:15;background:var(--surface);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 20px rgba(0,0,0,.06)}
-footer .in{max-width:900px;margin:0 auto;display:flex;gap:10px;align-items:center}
+footer .in{max-width:900px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .tot{flex:1;display:flex;flex-direction:column;min-width:0}.tot small{color:var(--muted);font-size:12.5px}.tot b{font-family:var(--f-d);font-size:22px;font-variant-numeric:tabular-nums}
 /* ที่อยู่ + แผนที่ */
 .map{position:relative;height:min(46vh,340px);border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#ddd}
@@ -258,6 +258,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]){padding-top:max(8
 .item.best{position:relative}.rtb{cursor:pointer}.rtb.big small{text-decoration:underline}.rvm-ov{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}.rvm{width:min(560px,100%);max-height:82vh;display:flex;flex-direction:column;background:#fffaf2;color:#2b1a10;border-radius:22px 22px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.35);animation:rvmU .25s ease}@keyframes rvmU{from{transform:translateY(40px);opacity:0}}.rvm-h{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #eadcc8}.rvm-h b{font-size:16px}.rvm-h button{border:0;background:#f1e6d6;width:34px;height:34px;border-radius:50%;cursor:pointer}.rvm-b{overflow:auto;padding:10px 16px calc(16px + env(safe-area-inset-bottom,0px))}.rvm-s{display:flex;align-items:center;gap:10px;padding:8px 0 12px}.rvm-s b{font-size:30px;color:#d97706}.rvm-s span{color:#f59e0b;letter-spacing:2px}.rvm-s small{color:#8a6f5a}.rvm-i{padding:10px 0;border-top:1px dashed #eadcc8}.rvm-t{display:flex;justify-content:space-between;gap:8px}.rvm-t span{color:#f59e0b;letter-spacing:1px}.rvm-t small{color:#8a6f5a}.rvm-i p{margin:6px 0 0;font-size:14px}.rvm-i p.o{color:#6b5644;font-size:13px}.rvm-c{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.rvm-c span{font-size:12px;padding:2px 8px;border-radius:99px;background:#f3e6d2}.rvm-m{color:#8a6f5a;text-align:center;padding:20px 0}
 .rtb{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:700;color:#f59e0b;margin:2px 0}.rtb small{font-weight:500;opacity:.75}.rtb.big{font-size:14px;margin:4px 0}
 .hotb{display:inline-block;align-self:flex-start;width:max-content;font-size:11px;font-weight:800;padding:1px 9px;border-radius:99px;margin-bottom:3px;color:#fff;background:linear-gradient(135deg,#f97316,#dc2626);box-shadow:0 0 10px rgba(249,115,22,.55)}.soldn{display:block;font-size:11.5px;font-weight:600;color:#ea580c;margin-top:1px}
+.tierhint{flex:1 1 100%;position:relative;overflow:hidden;width:100%;margin:6px 0;padding:7px 12px;border-radius:12px;background:rgba(255,176,32,.14);border:1px solid rgba(255,176,32,.45);font-size:13.5px;line-height:1.35}.tierhint b{color:#c2410c}.tierhint.ok{background:rgba(31,174,106,.15);border-color:rgba(31,174,106,.5)}.tierhint i{position:absolute;left:0;bottom:0;height:3px;background:#ffb020}.tierhint.ok i{background:#1fae6a}
 </style>
 </head>
 <body>
@@ -522,13 +523,17 @@ async function loadCl(){const ph=String(S.cust.phone||'').replace(/\D/g,'');if(!
 // เลือกคูปองที่ลดได้มากที่สุดให้อัตโนมัติ (ลูกค้าเปลี่ยนเองได้)
 function autoPick(){if(S.pickTouched||!S.cl)return;S.pick={};const food=cartT(),fee=(S.fee&&!S.fee.over&&S.fee.fee)||0;
   ['food','fee'].forEach(t=>{let best=null,bd=0;(S.cl.coupons||[]).filter(c=>c.type===t&&cpState(c,food)==='use').forEach(c=>{const d=cpDisc(c,t==='fee'?fee:food);if(d>bd){bd=d;best=c.id}});if(best)S.pick[t]=best})}
+/* 🏷️ ส่วนลดตามยอด (ร้านตั้งในแอป · คิดเหมือนแอปร้าน: ยอดค่าอาหารถึงเกณฑ์ → ลด % ของค่าอาหารหลังคูปองอาหาร) */
+let TIERS=[];(async()=>{try{const {data}=await SB.rpc('public_tiers');if(data&&data.on!==false&&Array.isArray(data.list))TIERS=data.list.filter(x=>+x.min>0&&+x.pct>0).sort((a,b)=>a.min-b.min);if(TIERS.length&&typeof render==='function')render()}catch(e){}})();
+function tierOf(food,base){let t=null;TIERS.forEach(x=>{if(food>=+x.min)t=x});const next=TIERS.find(x=>food<+x.min)||null;return {pct:t?+t.pct:0,min:t?+t.min:0,disc:t?Math.round(Math.max(0,base)*(+t.pct))/100:0,next}}
+function tierHint(food){if(!TIERS.length||!food)return '';const t=tierOf(food,food);return t.next?`<div class="tierhint">🏷️ อีก <b>${baht(t.next.min-food)}</b> ได้ลด ${t.next.pct}%${t.pct?` <small>(ตอนนี้ลด ${t.pct}% แล้ว)</small>`:''}<i style="width:${Math.min(100,Math.round(food/t.next.min*100))}%"></i></div>`:`<div class="tierhint ok">🏷️ ยอดครบ ${baht(t.min)} · ได้ลด ${t.pct}% แล้ว 🎉<i style="width:100%"></i></div>`}
 function sumCalc(){const food=cartT(),fee=(S.fee&&!S.fee.over&&S.fee.fee)||0,L=(S.cl&&S.cl.coupons)||[];
   const cf=S.pick.food?L.find(c=>c.id===S.pick.food):null,ce=S.pick.fee?L.find(c=>c.id===S.pick.fee):null;
-  const dF=cf&&cpState(cf,food)==='use'?cpDisc(cf,food):0,dE=ce&&cpState(ce,food)==='use'?cpDisc(ce,fee):0;
-  const m=S.cl&&S.cl.member,pv=Math.max(.01,+(S.cl&&S.cl.pointValue)||1);const maxP=m&&S.cl.pointsOn?Math.max(0,Math.min(+m.points||0,Math.floor((food-dF)/pv))):0;
+  const dF=cf&&cpState(cf,food)==='use'?cpDisc(cf,food):0,dE=ce&&cpState(ce,food)==='use'?cpDisc(ce,fee):0,tr=tierOf(food,food-dF),dT=tr.disc;
+  const m=S.cl&&S.cl.member,pv=Math.max(.01,+(S.cl&&S.cl.pointValue)||1);const maxP=m&&S.cl.pointsOn?Math.max(0,Math.min(+m.points||0,Math.floor((food-dF-dT)/pv))):0;
   const pts=S.usePts?maxP:0,pDisc=Math.round(pts*pv*100)/100;
-  const earn=m||S.joined?Math.floor(Math.max(0,food-dF-pDisc)/Math.max(1,+(S.cl&&S.cl.pointsPer)||50)):0;
-  return {food,fee,dF,dE,pts,pDisc,maxP,earn,total:Math.max(0,food-dF-pDisc)+Math.max(0,fee-dE),cpns:[dF&&cf.id,dE&&ce.id].filter(Boolean)}}
+  const earn=m||S.joined?Math.floor(Math.max(0,food-dF-dT-pDisc)/Math.max(1,+(S.cl&&S.cl.pointsPer)||50)):0;
+  return {food,fee,dF,dE,dT,tr,pts,pDisc,maxP,earn,total:Math.max(0,food-dF-dT-pDisc)+Math.max(0,fee-dE),cpns:[dF&&cf.id,dE&&ce.id].filter(Boolean)}}
 function memView(){const box=$('#memBox');if(!box)return;autoPick();const cl=S.cl,food=cartT();
   if(!cl){box.innerHTML='<p class="help">ใส่เบอร์โทร 10 หลัก เพื่อดูแต้มสมาชิกและคูปองส่วนลด</p>';sumView();return}
   const m=cl.member,L=cl.coupons||[],k=sumCalc();
@@ -540,9 +545,9 @@ function memView(){const box=$('#memBox');if(!box)return;autoPick();const cl=S.c
     (L.length?`<b style="margin-top:4px">🎟️ คูปองส่วนลด</b>${L.map(cpRow).join('')}<p class="help">ใช้ได้ค่าอาหาร 1 ใบ + ค่าส่ง 1 ใบ</p>`:'');
   const u=$('#usePts');if(u)u.addEventListener('change',()=>{S.usePts=u.checked;memView()});sumView()}
 function sumView(){const box=$('#sumBox');if(!box)return;const k=sumCalc();
-  box.innerHTML=`<div class="li"><div class="g">ค่าอาหาร</div><div class="r">${baht(k.food)}</div></div>${k.dF?`<div class="li"><div class="g">🎟️ คูปองค่าอาหาร</div><div class="r neg">−${baht(k.dF)}</div></div>`:''}${k.pDisc?`<div class="li"><div class="g">⭐ ใช้ ${k.pts} แต้ม</div><div class="r neg">−${baht(k.pDisc)}</div></div>`:''}
+  box.innerHTML=`<div class="li"><div class="g">ค่าอาหาร</div><div class="r">${baht(k.food)}</div></div>${k.dF?`<div class="li"><div class="g">🎟️ คูปองค่าอาหาร</div><div class="r neg">−${baht(k.dF)}</div></div>`:''}${k.dT?`<div class="li"><div class="g">🏷️ ยอดครบ ${baht(k.tr.min)} ลด ${k.tr.pct}%</div><div class="r neg">−${baht(k.dT)}</div></div>`:''}${k.pDisc?`<div class="li"><div class="g">⭐ ใช้ ${k.pts} แต้ม</div><div class="r neg">−${baht(k.pDisc)}</div></div>`:''}
    <div class="li"><div class="g">ค่าส่ง ${S.fee?'('+S.fee.km+' กม.)':''}</div><div class="r">${baht(k.fee)}</div></div>${k.dE?`<div class="li"><div class="g">🎟️ คูปองค่าส่ง</div><div class="r neg">−${baht(k.dE)}</div></div>`:''}
-   <div class="li sum"><div class="g"><b>รวมทั้งหมด</b></div><b>${baht(k.total)}</b></div>`;
+   <div class="li sum"><div class="g"><b>รวมทั้งหมด</b></div><b>${baht(k.total)}</b></div>${tierHint(k.food)}`;
   const b=$('#sendBtn');if(b){b.disabled=S.sending;b.textContent=S.sending?'กำลังส่ง…':'ส่งออร์เดอร์ · '+baht(k.total)}}
 
 /* ---------- หน้าจอ ---------- */
@@ -578,7 +583,7 @@ function render(){const v=$('#view'),f=$('#footIn');let h='',ft='';const pub=S.p
       `<button class="cpbar" data-a="go" data-v="coupons" type="button">🎟️ <span class="grow">ดูคูปองส่วนลด / เก็บคูปอง</span><span>›</span></button>`+
       (S.menu.length?`<div class="chips">${['all',...S.cats].map(c=>`<button class="chip" aria-pressed="${S.cat===c}" data-a="cat" data-v="${esc(c)}" type="button">${c==='all'?'ทั้งหมด':esc(c)}</button>`).join('')}</div>${menuGrid()}`:'')+
       `<p class="help" style="text-align:center">ส่งโดยไรเดอร์ของร้าน (Raptor Rider) · ชำระด้วยการโอนพร้อมเพย์หลังร้านกดรับออร์เดอร์</p>`;
-    ft=cartN()?`<div class="tot"><small>ในตะกร้า ${cartN()} รายการ</small><b>${baht(cartT())}</b></div><button class="btn pri" data-a="go" data-v="cart" type="button" ${pub.open?'':'disabled'}>ดูตะกร้า</button>`:'';
+    ft=cartN()?`${tierHint(cartT())}<div class="tot"><small>ในตะกร้า ${cartN()} รายการ</small><b>${baht(cartT())}</b></div><button class="btn pri" data-a="go" data-v="cart" type="button" ${pub.open?'':'disabled'}>ดูตะกร้า</button>`:'';
   }else if(S.view==='coupons'){const cl=S.cl,ph=S.cust.phone||'';
     h=`<h2>🎟️ คูปองส่วนลด</h2><div class="card"><div class="row2"><div class="field" style="flex:1"><label for="cpPh">เบอร์สมาชิก</label><input id="cpPh" type="tel" inputmode="tel" maxlength="12" value="${esc(ph)}" placeholder="0812345678"></div><button class="btn" data-a="cpLoad" type="button" style="align-self:flex-end">ดูคูปอง</button></div>
       <div id="memBox"></div></div><p class="help">เก็บคูปองไว้ แล้วตอนสั่งระบบใช้ให้อัตโนมัติ · คูปองแบบเก็บก่อนต้องเป็นสมาชิก (สมัครฟรีด้วยเบอร์โทร)</p>`;

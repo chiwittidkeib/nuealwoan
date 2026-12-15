@@ -71,6 +71,7 @@ h1{font-family:Kanit,sans-serif;font-size:22px;text-align:center;margin:0 0 4px}
 <body>
 <div class="wrap" id="view"><div class="msg">กำลังโหลด…</div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="js/config.js"></script>
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -106,7 +107,11 @@ function toast(m){const o=document.querySelector('.toast');if(o)o.remove();const
 const loadScript=src=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
 /* ลิงก์: pay.html#<base64url JSON> {s:shop,a:ยอด,p:payload QR,n:ชื่อบัญชี,pp:เบอร์,i:[[ชื่อ,จำนวน,ยอด,พิเศษ]],no,c:ชื่อลูกค้า} */
 function dec(){try{let h=location.hash.slice(1);if(!h)return null;h=h.replace(/-/g,'+').replace(/_/g,'/');while(h.length%4)h+='=';const bin=atob(h),u=new Uint8Array([...bin].map(c=>c.charCodeAt(0)));return JSON.parse(new TextDecoder().decode(u))}catch(e){return null}}
-const D=dec();
+/* ลิงก์สั้น pay.html?k=<รหัส> → ดึงข้อมูลจาก RPC pay_link_get (หมดอายุ 7 วัน) */
+async function loadK(k){try{const c=window.APP_CONFIG||{},r=await fetch(String(c.SUPABASE_URL||'').replace(/\/$/,'')+'/rest/v1/rpc/pay_link_get',{method:'POST',headers:{'Content-Type':'application/json',apikey:c.SUPABASE_KEY||'',Authorization:'Bearer '+(c.SUPABASE_KEY||'')},body:JSON.stringify({p_k:k})});if(!r.ok)return null;return await r.json()}catch(e){return null}}
+(async()=>{const k=new URLSearchParams(location.search).get('k');let D;
+if(k){$('#view').innerHTML='<div class="msg">กำลังโหลด…</div>';D=/^[A-Za-z0-9]{6,16}$/.test(k)?await loadK(k):null;if(D&&D.expired){$('#view').innerHTML='<div class="msg"><h2>ลิงก์หมดอายุแล้ว</h2>ขอลิงก์ใหม่จากร้าน</div>';return}}
+else D=dec();
 const OPT={noodle:{bg:'images/bg-m.jpg',pos:'left top',size:'auto 100%',rep:'repeat-x',htop:1,rc:'nl'},kn:{bg:'images/bg-kn.jpg',pos:'100% 0%',size:'auto 108%',rc:'kn'}};
 if(!D||!(+D.a>0)||!D.p){$('#view').innerHTML='<div class="msg"><h2>ลิงก์ไม่ถูกต้อง</h2>ขอลิงก์ใหม่จากร้าน</div>'}
 else{const sh=D.s==='kn'?'kn':'noodle';document.body.classList.add(sh);window.PPQR=D.p;const amt=+D.a;
@@ -122,6 +127,7 @@ else{const sh=D.s==='kn'?'kn':'noodle';document.body.classList.add(sh);window.PP
       if(navigator.canShare&&navigator.canShare({files:[f]})&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({files:[f],title:'QR ชำระเงิน'})}catch(e){}}
       else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();toast('✅ บันทึกรูปแล้ว')}}
     catch(e){toast('บันทึกรูปไม่ได้ · กดค้างที่ QR หรือแคปหน้าจอแทน')}b.disabled=false;b.textContent='🖼️ บันทึกรูป QR ลงเครื่อง'}}
+})();
 </script>
 </body>
 </html>
