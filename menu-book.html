@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.17-172527">
+<meta name="app-version" content="2026.12.17-173415">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0907">
 <title>เมนู · เนื้อล้วนๆ</title>
@@ -299,6 +299,15 @@ button.hint{border:1px solid var(--line);background:rgba(217,164,65,.08);border-
 .cvl .dg{display:inline-flex;align-items:flex-end;gap:.2cqw;vertical-align:middle}.cvl .dg img{height:5.2cqw;width:auto}.cvl .dg i{font-style:normal;color:#aa2418;font-size:4.4cqw;line-height:1;margin:0 .1cqw}
 .cvl p.dimg{line-height:0;margin-top:.6cqw}.cvl p.dimg{width:100%;text-align:center}.cvl p.dimg img{height:auto;max-height:4.6cqw;max-width:100%;width:auto;object-fit:contain}
 .cvl .ci{display:flex;flex-direction:column;align-items:center;width:100%;transform-origin:center center}
+.cvcov .cvc img.full{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}.cvcov .ov{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;padding:30px 10px 12px;background:linear-gradient(180deg,transparent,rgba(8,5,3,.8))}.cvcov .ov .hint{margin:0}.cvcov .open-st{background:rgba(0,0,0,.55)}
+.cvback .bk{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.4cqw;padding:16cqw 10cqw 10cqw;text-align:center}
+.cvback .bklogo{width:44cqw;filter:drop-shadow(0 0 4cqw rgba(242,170,60,.35))}
+.cvback h2{font-family:"Sriracha",var(--f-d)!important;font-weight:400!important;color:#ffa51f!important;font-size:8.6cqw!important;text-shadow:0 .6cqw 1.6cqw rgba(0,0,0,.85);margin:0 0 2cqw}
+.cvback .bkb{display:block;width:78cqw;padding:3.4cqw 5cqw;border:0;background:url(images/eb-paper.webp?v=20261217k) center/100% 100% no-repeat;color:#5e3523;font:400 5cqw "Itim",var(--f-b);text-decoration:none;cursor:pointer;filter:drop-shadow(0 .8cqw 1.2cqw rgba(0,0,0,.5))}
+.cvback .bkb.pri{color:#9a2e12;font-size:5.6cqw}.cvback .bkb small{font-size:3.6cqw}
+.cvback .bkinfo{color:#e9dcc6;font-size:3.2cqw;line-height:1.55;margin-top:2cqw;text-shadow:0 1px 4px #000}.cvback .bkinfo a{color:#f2c46d}
+/* ชาม: ไม่มีขอบขาว ให้รูปเมนูเป็นวงกลมพร้อมเงา */
+.cvb{background:none!important;padding:0!important;box-shadow:0 2.4cqw 4.5cqw rgba(0,0,0,.7)!important}
 </style>
 </head>
 <body>
@@ -366,16 +375,17 @@ function build(d){D=d;PAGES=[];const all=d.menu||[],combos=all.filter(m=>m.combo
   const firstOf={};PAGES.forEach((p,i)=>{if(p.k==='cat'&&!p.rec&&!(p.c in firstOf))firstOf[p.c]=i});
   const upd=new Date().toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Bangkok'});
   const html=PAGES.map((p,i)=>{let h='';
-    if(p.k==='cover')h=`<div class="sheet art cover2"><img class="full" src="images/eb-cover.jpg?v=20261217a" alt="ร้านเนื้อล้วนๆ ก๋วยเตี๋ยวเนื้อ เนื้อวัวตุ๋น ข้าวหน้าเนื้อ"><div class="ov">${d.deliveryOn!=null||d.open!=null?`<span class="open-st${d.open?'':' off'}">${d.open?'● เปิดรับออร์เดอร์อยู่':'● ตอนนี้ปิดรับออร์เดอร์'}</span>`:''}<button class="hint" data-a="next" type="button">แตะหรือปัดเพื่อเปิดเล่ม <span>›</span></button></div></div>`;
+    if(p.k==='cover')h=`<div class="sheet cv cvcov" style="background-image:url(images/eb-cover.jpg?v=20261217a)!important"><div class="cvw"><div class="cvc" style="background:none"><img class="full" src="images/eb-cover.jpg?v=20261217a" alt="ร้านเนื้อล้วนๆ ก๋วยเตี๋ยวเนื้อ เนื้อวัวตุ๋น ข้าวหน้าเนื้อ" data-a="next"><div class="ov">${d.deliveryOn!=null||d.open!=null?`<span class="open-st${d.open?'':' off'}">${d.open?'● เปิดรับออร์เดอร์อยู่':'● ตอนนี้ปิดรับออร์เดอร์'}</span>`:''}<button class="hint" data-a="next" type="button">แตะหรือปัดเพื่อเปิดเล่ม <span>›</span></button></div></div></div></div>`;
     else if(p.k==='art')h=`<div class="sheet art"><img class="full" src="${esc(p.src)}" alt="${esc(p.alt||'')}" data-a="next"><div class="pno">${i+1}</div></div>`;
     else if(p.k==='coverOld')h=`<div class="sheet cover">${CORNERS}${FRET}${HALO}<div class="seal" aria-hidden="true"><span>เนื้อ</span><span>ล้วน</span></div><div class="embers">${Array.from({length:16},(_,k)=>`<i style="--x:${(k*37+11)%100}%;--d:${(k*0.73)%6}s;--t:${5+(k*1.3)%5}s;--s:${2+(k%3)}px"></i>`).join('')}</div><div class="inner"><div class="lgw"><img class="lg" src="${LOGO}" alt=""><span class="shine"></span></div><h1 class="gt">${esc(BOOK_NAME)}</h1><div class="en">${esc(BOOK_EN)}</div><div class="menu"><span>M</span><span>E</span><span>N</span><span>U</span></div>${d.tag?`<div class="tag">${esc(d.tag)}</div>`:''}${d.deliveryOn!=null||d.open!=null?`<span class="open-st${d.open?'':' off'}">${d.open?'● เปิดรับออร์เดอร์อยู่':'● ตอนนี้ปิดรับออร์เดอร์'}</span>`:''}<button class="hint" data-a="next" type="button">แตะหรือปัดเพื่อเปิดเล่ม <span>›</span></button><small style="color:var(--goldd)">อัปเดต ${esc(upd)}</small></div></div>`;
     else if(p.k==='toc')h=`<div class="sheet toc">${CORNERS}${FRET}<div class="inner"><h2>สารบัญ</h2><div class="orn">✦</div><ol>${Object.entries(firstOf).map(([c,ix])=>`<li style="--k:${Object.keys(firstOf).indexOf(c)}"><button data-a="go" data-i="${ix}" type="button"><i class="tn">${String(Object.keys(firstOf).indexOf(c)+1).padStart(2,'0')}</i>${esc(c)}<span>${ix+1}</span></button></li>`).join('')}</ol></div><div class="pno">${i+1}</div></div>`;
     else if(p.k==='cat')h=catCV(p,i);
-    else h=`<div class="sheet back">${CORNERS}${FRET}<div class="inner"><div class="lgw sm"><img class="lg" src="${LOGO}" alt=""><span class="shine"></span></div><h2>ขอบคุณที่แวะมาครับ</h2><div class="orn">✦</div>
-      ${d.deliveryOn?`<a class="cta pri" href="${esc(base('delivery.html'))}">🛵 สั่งเดลิเวอรี่${d.open?'':' <small style="font-weight:400">(ตอนนี้ปิด)</small>'}</a>`:''}
-      <a class="cta" href="${esc(base('card.html'))}">⭐ บัตรสะสมแต้ม / คูปอง</a><button type="button" class="cta" data-si="1">📍 ร้านอยู่ไหน · นำทาง</button>
-      ${d.phone?`<a class="cta" href="tel:${esc(d.phone)}">📞 ${esc(d.phone)}</a>`:''}${d.map?`<a class="cta" href="${esc(d.map)}" target="_blank" rel="noopener">📍 แผนที่ร้าน</a>`:''}
-      <div class="info">${d.address?esc(d.address)+'<br>':''}ราคาและเมนูอาจเปลี่ยนแปลง · อัปเดตอัตโนมัติจากระบบร้าน<br><a href="privacy.html" style="color:var(--goldd)">🔒 ประกาศความเป็นส่วนตัว</a></div></div><div class="pno">${i+1}</div></div>`;
+    else h=`<div class="sheet cv cvback" style="background-image:url(images/eb-bg2.jpg?v=20261217k)!important"><div class="cvw"><div class="cvc" style="background-image:url(images/eb-bg2.jpg?v=20261217k)"><div class="bk">
+      <img class="bklogo" src="images/eb-logo.webp?v=20261217k" alt="ร้านเนื้อล้วนๆ"><h2>ขอบคุณที่แวะมาครับ</h2>
+      ${d.deliveryOn?`<a class="bkb pri" href="${esc(base('delivery.html'))}">🛵 สั่งเดลิเวอรี่${d.open?'':' <small>(ตอนนี้ปิด)</small>'}</a>`:''}
+      <a class="bkb" href="${esc(base('card.html'))}">⭐ บัตรสะสมแต้ม / คูปอง</a><button type="button" class="bkb" data-si="1">📍 ร้านอยู่ไหน · นำทาง</button>
+      ${d.phone?`<a class="bkb" href="tel:${esc(d.phone)}">📞 ${esc(d.phone)}</a>`:''}${d.map?`<a class="bkb" href="${esc(d.map)}" target="_blank" rel="noopener">📍 แผนที่ร้าน</a>`:''}
+      <div class="bkinfo">${d.address?esc(d.address)+'<br>':''}ราคาและเมนูอาจเปลี่ยนแปลง · อัปเดตอัตโนมัติจากระบบร้าน<br><a href="privacy.html">🔒 ประกาศความเป็นส่วนตัว</a></div></div><div class="pno">${i+1}</div></div></div></div>`;
     return `<section class="pg" data-i="${i}">${h}</section>`}).join('');
   const b=$('#book'),keep=b.scrollLeft;b.innerHTML=html;b.scrollLeft=keep;flip();cvFit();}
 // เอฟเฟกต์พลิกหน้า: หน้าที่กำลังเลื่อนออกจะหมุนตามแกนสันเล่ม
