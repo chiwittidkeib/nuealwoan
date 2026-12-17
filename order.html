@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.17-191702">
+<meta name="app-version" content="2026.12.17-195159">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#17694f">
 <title>NueaLwoan · สั่งอาหาร</title>
@@ -349,6 +349,65 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]){padding-top:max(8
 .item.best{position:relative}.rtb{cursor:pointer}.rtb.big small{text-decoration:underline}.rvm-ov{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}.rvm{width:min(560px,100%);max-height:82vh;display:flex;flex-direction:column;background:#fffaf2;color:#2b1a10;border-radius:22px 22px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.35);animation:rvmU .25s ease}@keyframes rvmU{from{transform:translateY(40px);opacity:0}}.rvm-h{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #eadcc8}.rvm-h b{font-size:16px}.rvm-h button{border:0;background:#f1e6d6;width:34px;height:34px;border-radius:50%;cursor:pointer}.rvm-b{overflow:auto;padding:10px 16px calc(16px + env(safe-area-inset-bottom,0px))}.rvm-s{display:flex;align-items:center;gap:10px;padding:8px 0 12px}.rvm-s b{font-size:30px;color:#d97706}.rvm-s span{color:#f59e0b;letter-spacing:2px}.rvm-s small{color:#8a6f5a}.rvm-i{padding:10px 0;border-top:1px dashed #eadcc8}.rvm-t{display:flex;justify-content:space-between;gap:8px}.rvm-t span{color:#f59e0b;letter-spacing:1px}.rvm-t small{color:#8a6f5a}.rvm-i p{margin:6px 0 0;font-size:14px}.rvm-i p.o{color:#6b5644;font-size:13px}.rvm-c{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.rvm-c span{font-size:12px;padding:2px 8px;border-radius:99px;background:#f3e6d2}.rvm-m{color:#8a6f5a;text-align:center;padding:20px 0}
 .rtb{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:700;color:#f59e0b;margin:2px 0}.rtb small{font-weight:500;opacity:.75}.rtb.big{font-size:14px;margin:4px 0}
 .hotb{display:inline-block;align-self:flex-start;width:max-content;font-size:11px;font-weight:800;padding:1px 9px;border-radius:99px;margin-bottom:3px;color:#fff;background:linear-gradient(135deg,#f97316,#dc2626);box-shadow:0 0 10px rgba(249,115,22,.55)}.soldn{display:block;font-size:11.5px;font-weight:600;color:#ea580c;margin-top:1px}
+/* ===== หน้าเลือกตัวเลือก แบบใหม่ (A กลางวัน / B กลางคืน 18:00–06:00 หรือโหมดมืด) ===== */
+.opop.oA,.opop.oB{background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.oA .op-card,.oB .op-card{border-radius:30px 30px 0 0;max-height:94%;box-shadow:0 -14px 44px rgba(0,0,0,.45)}
+@media (min-width:700px){.oA .op-card,.oB .op-card{border-radius:30px}}
+.oA .op-card{background:#fff;color:#1a1410}.oB .op-card{background:#0f1416;color:#eef6f6}
+.oA .op-body,.oB .op-body{padding:0 18px 18px;gap:18px}
+.oA .op-img,.oB .op-img{margin:0 -18px;aspect-ratio:auto;height:240px;max-height:34vh;position:relative}
+.oA .op-img::after,.oB .op-img::after{content:"";position:absolute;inset:0;pointer-events:none}
+.oA .op-img::after{background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 30%,transparent 55%,#fff)}
+.oB .op-img::after{background:linear-gradient(180deg,rgba(0,0,0,.3),transparent 30%,rgba(15,20,22,.4) 60%,#0f1416)}
+.oA .op-img+.op-hd,.oB .op-img+.op-hd{margin-top:-46px;position:relative;z-index:1;padding-top:0}
+.oA .op-hd,.oB .op-hd{flex-direction:column;gap:6px;padding-right:44px}
+.oA .op-hd h2,.oB .op-hd h2{font-size:26px;line-height:1.15}
+.oA .op-hd p{color:#8a7d72}.oB .op-hd p{color:#8fa3a6}
+.oA .op-hd>b,.oB .op-hd>b{font-size:24px;font-weight:800;order:2}
+.oA .op-hd>b{color:#e2343e}.oB .op-hd>b{color:#3ee0d0;text-shadow:0 0 16px rgba(62,224,208,.55)}
+.oA .op-g,.oB .op-g{border-top:0;padding-top:0;gap:0}
+.oA .op-gh,.oB .op-gh{margin-bottom:10px}.oA .op-gh b,.oB .op-gh b{font-size:18px}
+.oA .op-rule,.oB .op-rule{font-size:12px;padding:4px 10px;border-radius:99px;font-weight:600}
+.oA .op-rule{background:#f3f1ef;color:#7a6c5f}.oA .op-rule.req{background:#ffe9ea;color:#e2343e}.oA .op-rule.ok{background:#e3f7ec;color:#12965a}
+.oB .op-rule{background:rgba(255,255,255,.06);color:#8fa3a6;border:1px solid rgba(255,255,255,.12)}.oB .op-rule.req{background:rgba(255,92,108,.12);color:#ff7a86;border-color:rgba(255,92,108,.35)}.oB .op-rule.ok{background:rgba(62,224,208,.12);color:#3ee0d0;border-color:rgba(62,224,208,.4)}
+.oA .op-g.bad .op-rule.req{background:#e2343e;color:#fff}.oB .op-g.bad .op-rule.req{background:#ff5c6c;color:#fff}
+.oA .op-g.bad,.oB .op-g.bad{animation:opShake .4s}
+@keyframes opShake{0%,100%{transform:none}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.oA .op-c i,.oB .op-c i{display:none}
+/* หลายตัวเลือก = แคปซูล (A) / การ์ด 2 คอลัมน์ (B) */
+.oA .op-ch{display:flex;flex-wrap:wrap;gap:8px}
+.oA .op-c{width:auto;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:#f3f1ef;color:#3d342d;gap:6px;font-size:15px;transition:transform .12s,background .15s}
+.oA .op-c em{color:#9a8e83;font-size:13px}
+.oA .op-c.on{background:#1a1410;color:#fff;box-shadow:0 6px 16px rgba(26,20,16,.28)}.oA .op-c.on em{color:#ffb4b8}
+.oA .op-c.on span::before{content:"✓ "}
+.oB .op-ch{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.oB .op-c{min-height:60px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#dfe9ea;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:8px 14px;font-size:15.5px}
+.oB .op-c span{flex:none}.oB .op-c em{color:#7f9396;font-size:12.5px}
+.oB .op-c.on{background:linear-gradient(135deg,rgba(62,224,208,.22),rgba(40,140,255,.14));border-color:#3ee0d0;box-shadow:0 0 0 1px #3ee0d0,0 0 22px rgba(62,224,208,.32);color:#fff;font-weight:700}.oB .op-c.on em{color:#3ee0d0}
+/* 2 ตัวเลือก เลือก 1 = แถบสลับ */
+.oA .op-ch.seg{display:flex;flex-wrap:nowrap;background:#f3f1ef;border-radius:16px;padding:5px;gap:5px}
+.oA .op-ch.seg .op-c{flex:1;border-radius:12px;min-height:52px;flex-direction:column;justify-content:center;gap:0;background:none;box-shadow:none;color:#5e544b}
+.oA .op-ch.seg .op-c span{flex:none}.oA .op-ch.seg .op-c.on{background:#fff;color:#1a1410;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.1)}
+.oA .op-ch.seg .op-c.on span::before{content:""}.oA .op-ch.seg .op-c.on em{color:#e2343e}
+.oA .op-c:active,.oB .op-c:active{transform:scale(.96)}
+.oA .op-g input{border:0;background:#f3f1ef;border-radius:16px;min-height:48px;padding:0 16px;color:#1a1410}
+.oB .op-g input{border:1px dashed rgba(255,255,255,.18);background:rgba(255,255,255,.05);border-radius:16px;min-height:48px;padding:0 16px;color:#eef6f6}
+.oB .op-g input::placeholder{color:#7f9396}
+.oA .op-qn .chip,.oB .op-qn .chip{border-radius:99px;padding:6px 12px;font-size:13px}
+.oA .op-qn .chip{background:#f3f1ef;border:0;color:#5e544b}.oB .op-qn .chip{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#cfe0e1}
+.oA .op-foot,.oB .op-foot{border-top:0;padding:12px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.oA .op-foot{background:#fff;box-shadow:0 -8px 24px rgba(0,0,0,.06)}.oB .op-foot{background:#0f1416;box-shadow:0 -8px 24px rgba(0,0,0,.4)}
+.oA .stepper,.oB .stepper{border:0;border-radius:99px;padding:5px;gap:4px;overflow:visible}
+.oA .stepper{background:#f3f1ef}.oB .stepper{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.oA .stepper button,.oB .stepper button{width:38px;height:38px;border-radius:50%;font-size:20px}
+.oA .stepper button{background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.08)}.oB .stepper button{background:rgba(255,255,255,.1);color:#fff}
+.oA .stepper span,.oB .stepper span{min-width:26px;font-size:17px;font-weight:800}
+.oA .op-add,.oB .op-add{height:54px;border-radius:99px!important;font-size:17px;font-weight:800;border:0}
+.oA .op-add{background:linear-gradient(135deg,#ff4b55,#d41c28)!important;color:#fff!important;box-shadow:0 10px 24px rgba(226,52,62,.38)}
+.oB .op-add{background:linear-gradient(135deg,#3ee0d0,#2a8cff)!important;color:#04161a!important;box-shadow:0 0 26px rgba(62,224,208,.45),0 10px 24px rgba(42,140,255,.3)}
+.oA .op-x,.oB .op-x{top:14px;right:14px;width:40px;height:40px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:18px}
+.oA .op-x{background:rgba(255,255,255,.8);color:#1a1410;box-shadow:0 4px 14px rgba(0,0,0,.18)}.oB .op-x{background:rgba(15,20,22,.6);color:#fff;border:1px solid rgba(255,255,255,.15)}
+.oA .rtb,.oB .rtb{order:3}
 </style>
 </head>
 <body>
@@ -411,10 +470,11 @@ function viewImg(src,cap){if(!src)return;const o=document.getElementById('imgVie
   el.innerHTML=`<img src="${esc(src)}" alt="${esc(cap||'')}">${cap?`<div class="iv-cap">${esc(cap)}</div>`:''}<button type="button" class="iv-x" aria-label="ปิด">×</button>`;
   const close=()=>{el.remove();window.removeEventListener('keydown',k,true)};const k=e=>{if(e.key==='Escape'){e.stopPropagation();close()}};window.addEventListener('keydown',k,true);
   el.addEventListener('click',e=>{e.stopPropagation();close()});document.body.appendChild(el)}
+const optTheme=()=>{const h=new Date().getHours();return (h>=18||h<6||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))?'oB':'oA'};
 function optPick(m,cfg){cfg=cfg||{};const G=optGroups(m);const pick={};G.forEach(g=>pick[g.id]=[]);let qty=1,note='',warn=false;
   const mul=cfg.mul||(x=>x);
   const old=document.getElementById('optPop');if(old)old.remove();
-  const el=document.createElement('div');el.id='optPop';el.className='opop';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');document.body.appendChild(el);
+  const el=document.createElement('div');el.id='optPop';el.className='opop '+optTheme();el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');document.body.appendChild(el);
   const sel=()=>{const opts=[];G.forEach(g=>g.choices.forEach(c=>{if(pick[g.id].includes(c.id))opts.push({gid:g.id,cid:c.id,g:g.name,n:c.name,p:+c.price||0})}));return opts};
   const unit=()=>mul((+m.price||0)+sel().reduce((s,o)=>s+o.p,0));
   const missing=()=>G.filter(g=>g.req&&!pick[g.id].length);
@@ -424,8 +484,8 @@ function optPick(m,cfg){cfg=cfg||{};const G=optGroups(m);const pick={};G.forEach
     el.innerHTML=`<div class="op-card"><div class="op-body">
       ${m.img?`<div class="op-img zoomable" data-oimg="1"><img src="${esc(m.img)}" alt=""></div>`:''}
       <div class="op-hd"><div class="op-t"><h2>${esc(m.name)}</h2>${rtB(m.name,1)}${m.desc?`<p>${esc(m.desc)}</p>`:''}</div><b>${baht(mul(+m.price||0))}</b></div>
-      ${G.map(g=>{const bad=warn&&miss.includes(g);return `<section class="op-g${bad?' bad':''}" data-g="${esc(g.id)}"><div class="op-gh"><b>${esc(g.name)}</b><span class="op-rule${g.req?' req':''}">${optRule(g)}</span></div>
-        ${g.choices.map(c=>{const on=pick[g.id].includes(c.id);return `<button type="button" class="op-c${on?' on':''}" data-og="${esc(g.id)}" data-oc="${esc(c.id)}" aria-pressed="${on}"><i class="${+g.max===1?'rd':'ck'}"></i><span>${esc(c.name)}</span><em>${+c.price?'+'+baht(mul(+c.price)).replace('฿',''):''}</em></button>`}).join('')}</section>`}).join('')}
+      ${G.map(g=>{const bad=warn&&miss.includes(g);return `<section class="op-g${bad?' bad':''}" data-g="${esc(g.id)}"><div class="op-gh"><b>${esc(g.name)}</b>${pick[g.id].length?'<span class="op-rule ok">✓ เลือกแล้ว</span>':`<span class="op-rule${g.req?' req':''}">${optRule(g)}</span>`}</div>
+        <div class="op-ch${+g.max===1&&g.choices.length===2?' seg':''}">${g.choices.map(c=>{const on=pick[g.id].includes(c.id);return `<button type="button" class="op-c${on?' on':''}" data-og="${esc(g.id)}" data-oc="${esc(c.id)}" aria-pressed="${on}"><i class="${+g.max===1?'rd':'ck'}"></i><span>${esc(c.name)}</span><em>${+c.price?'+'+baht(mul(+c.price)).replace('฿',''):''}</em></button>`}).join('')}</div></section>`}).join('')}
       ${m.noNote?'':`<section class="op-g"><div class="op-gh"><b>บอกครัว</b><span class="op-rule">ไม่บังคับ</span></div>
         <input id="opNote" maxlength="80" placeholder="เช่น ไม่ใส่ผัก ไม่เผ็ด" autocomplete="off">
         ${(cfg.notes||[]).length?`<div class="op-qn">${cfg.notes.map(n=>`<button type="button" class="chip" data-on="${esc(n)}">${esc(n)}</button>`).join('')}</div>`:''}</section>`}

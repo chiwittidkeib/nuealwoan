@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.17-191702">
+<meta name="app-version" content="2026.12.17-195159">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="color-scheme" content="dark">
@@ -1864,6 +1864,12 @@ body.app[data-tab$="report"] .prrange .chip{border-radius:99px}body.app[data-tab
 @media (prefers-reduced-motion:reduce){.rvi.rvnew:before,#bRv.rvpulse,.rvban:after{animation:none}}
 .rh-flow{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}.rh-fg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 8px}.rh-fg>div{padding:10px 12px;border-radius:14px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.35)}.rh-fg .f2{background:rgba(20,184,166,.08);border-color:rgba(20,184,166,.4)}.rh-fg small{display:block;font-size:12.5px;color:var(--muted)}.rh-fg b{display:block;font-size:20px}.rh-fg b.neg{color:var(--chili,#dc2626)}.rh-fg i{display:block;font-style:normal;font-size:11.5px;color:var(--muted);line-height:1.4}.rh-mv{font-size:12.5px;margin:0 0 8px}.rh-mv>div{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dashed var(--line)}
 .seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px}.seg2 button{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}.seg2 button.on{border-color:#14b8a6;background:rgba(20,184,166,.15);box-shadow:0 0 0 3px rgba(20,184,166,.15)}
+.og-h .ogmv{min-width:34px;padding:0 8px}.og-h .ogmv[disabled]{opacity:.3}
+.oaadd-r{display:flex;gap:12px;align-items:flex-start}.oaqr{flex:none;width:118px;height:118px;padding:6px;border-radius:12px;background:#fff;border:0;cursor:zoom-in}.oaqr svg{width:100%;height:100%;display:block}
+.oaurl{font-size:12.5px;word-break:break-all;opacity:.8}
+.oabig{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;cursor:zoom-out}
+.oabig>div{background:#fff;color:#111;border-radius:22px;padding:22px;width:min(86vw,380px);display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.oabig svg{width:100%;height:auto;display:block}.oabig b{font-size:19px;color:#06c755}.oabig small{color:#888}
 </style>
 </head>
 <body>
@@ -2960,9 +2966,22 @@ function renderRw(){const box=$('#payRw');const s=S.sheet;if(!box||!s||!s.member
       if(!why&&+r.pts>left)why='แต้มไม่พอ';
       return `<div class="row"><div class="grow"><div class="t">${esc(r.name)}</div><div class="s">${rwTypeTxt[r.type]||''}${r.type==='gift'&&typeof r.stock==='number'?' · เหลือ '+r.stock:''}${why?' · <span style="color:var(--chili)">'+why+'</span>':''}</div></div><b class="num">${num(r.pts)}</b><button class="btn sm pri" data-act="rwAdd" data-id="${r.id}" type="button" ${why?'disabled':''}>แลก</button></div>`}).join('')}</div>`:''}</div>`}
 function viewMemTab(){return viewMembers()}
+/* ---------- เชิญเพื่อนเข้า LINE OA (แท็บสมาชิก) · แค่ลิงก์/QR ไม่เก็บข้อมูลลูกค้า ---------- */
+const oaAddOk=u=>/^https:\/\/(lin\.ee|line\.me|page\.line\.me)\//i.test(String(u||'').trim());
+function oaAddCard(){const u=S.settings.oaAddUrl||'',own=S.role==='owner';
+  if(!u)return own?`<div class="card oaadd"><h3>📲 เชิญเพื่อนเข้า LINE OA</h3>
+    <div class="field"><label for="oaAddIn">ลิงก์เพิ่มเพื่อนของร้าน</label><input id="oaAddIn" inputmode="url" placeholder="https://lin.ee/xxxx" autocomplete="off"></div>
+    <details class="help"><summary>หาลิงก์ได้ที่ไหน</summary>เข้า manager.line.biz → เลือกบัญชีร้าน → หน้าหลัก → "เพิ่มเพื่อน" → "เครื่องมือเพิ่มเพื่อน" แล้วคัดลอกลิงก์ (ขึ้นต้น https://lin.ee/) มาวาง</details>
+    <button class="btn pri" data-act="oaAddSave" type="button">บันทึกลิงก์</button></div>`:'';
+  const share='https://line.me/R/share?text='+encodeURIComponent(`แอดไลน์ ${S.settings.rcName||S.settings.shopName||'ร้าน'} รับข่าวเมนูใหม่ โปรโมชัน และสั่งเดลิเวอรี่ได้เลย 👉 ${u}`);
+  return `<div class="card oaadd"><h3>📲 เชิญเพื่อนเข้า LINE OA</h3>
+    <div class="oaadd-r"><button type="button" class="oaqr" data-act="oaAddBig" aria-label="แสดง QR ใหญ่">${qrSvg(u)}</button>
+    <div class="grow"><p class="help" style="margin:0 0 8px">ให้ลูกค้าสแกน QR นี้ หรือส่งลิงก์ให้ กดแล้วเข้าหน้าเพิ่มเพื่อนร้านทันที</p><div class="oaurl">${esc(u)}</div>
+    <div class="inrow" style="flex-wrap:wrap;margin-top:8px"><button class="btn sm pri" data-act="knCopy" data-v="${esc(u)}" type="button">📋 คัดลอกลิงก์</button><a class="btn sm" href="${esc(share)}" target="_blank" rel="noopener">💬 แชร์ใน LINE</a><button class="btn sm" data-act="oaAddBig" type="button">🔍 QR ใหญ่</button>${own?'<button class="btn sm ghost" data-act="oaAddEdit" type="button">แก้ลิงก์</button>':''}</div></div></div>
+    ${S.oaBig?`<div class="oabig" data-act="oaAddBig"><div>${qrSvg(u)}<b>สแกนเพื่อเพิ่มเพื่อน LINE</b><span>${esc(S.settings.rcName||S.settings.shopName||'')}</span><small>แตะเพื่อปิด</small></div></div>`:''}</div>`}
 function viewMembers(){const st=S.settings,own=S.role==='owner';const ms=S.members.map(m=>({...m,_p:memPts(m),_x:memExpSoon(m)}));
   const tot=ms.reduce((a,m)=>a+m._p,0),soon=ms.filter(m=>m._x);
-  let h=`${own?`<div class="card" style="flex-direction:row;align-items:center;gap:10px"><span style="font-size:24px">🎟️</span><div class="grow"><b>คูปองส่วนลด</b><div class="help" style="margin:0">${(S.coupons||[]).filter(cpnLive).length} ใบที่ใช้ได้ตอนนี้ · ส่วนลดค่าอาหาร / ค่าส่ง</div></div><button class="btn sm pri" data-act="coupons" type="button">จัดการคูปอง</button></div>`:''}<div class="sec-h"><h2>🎁 ของรางวัลแลกแต้ม</h2>${own?'<button class="btn sm pri" data-act="rwEdit" type="button">+ เพิ่มของรางวัล</button>':''}</div>`;
+  let h=oaAddCard()+`${own?`<div class="card" style="flex-direction:row;align-items:center;gap:10px"><span style="font-size:24px">🎟️</span><div class="grow"><b>คูปองส่วนลด</b><div class="help" style="margin:0">${(S.coupons||[]).filter(cpnLive).length} ใบที่ใช้ได้ตอนนี้ · ส่วนลดค่าอาหาร / ค่าส่ง</div></div><button class="btn sm pri" data-act="coupons" type="button">จัดการคูปอง</button></div>`:''}<div class="sec-h"><h2>🎁 ของรางวัลแลกแต้ม</h2>${own?'<button class="btn sm pri" data-act="rwEdit" type="button">+ เพิ่มของรางวัล</button>':''}</div>`;
   const rw=S.rewards||[];
   h+=rw.length?'<div class="list">'+rw.map(r=>`<div class="row${own?' click':''}" ${own?`data-act="rwEdit" data-id="${r.id}"`:''}><div class="grow"><div class="t">${esc(r.name)} ${r.active===false?'<span class="pill mute">ปิดอยู่</span>':''}</div><div class="s">${rwTypeTxt[r.type]||''}${r.type==='gift'?(typeof r.stock==='number'?` · คงเหลือ ${r.stock} ชิ้น`:' · ไม่จำกัดจำนวน'):''} · แลกไปแล้ว ${r.redeemed||0} ครั้ง${r.desc?' · '+esc(r.desc):''}</div></div><div class="r"><b class="num">${num(r.pts)}</b> <span class="muted">แต้ม</span></div></div>`).join('')+'</div>'
     :`<div class="empty"><b>ยังไม่มีของรางวัล</b>${own?'ตั้งของรางวัลให้ลูกค้าแลกแต้ม เช่น ก๋วยเตี๋ยวฟรี หรือของที่ระลึก<div style="margin-top:10px"><button class="btn sm" data-act="rwSample" type="button">เพิ่มตัวอย่าง: ก๋วยเตี๋ยวเนื้อฟรี 70 แต้ม</button></div>':'ให้แอดมินเพิ่มของรางวัลได้ที่หน้านี้'}</div>`;
@@ -3348,7 +3367,7 @@ function renderCo(){const box=$('#coList');if(!box)return;const L=S.sheet.co;
     <label class="check" style="font-size:13px;white-space:nowrap"><input type="checkbox" data-cop="${i}" ${o.pay?'checked':''}> เก็บเงิน</label><button class="btn sm ghost" data-act="coDel" data-i="${i}" type="button" aria-label="ลบ" ${L.length<2?'disabled':''}>×</button></div>`).join('')}
 function readCo(){document.querySelectorAll('[data-co]').forEach(e=>{const o=S.sheet.co[+e.dataset.co];if(o)o.label=e.value.trim()});document.querySelectorAll('[data-cop]').forEach(e=>{const o=S.sheet.co[+e.dataset.cop];if(o)o.pay=e.checked})}
 function renderOpts(){const box=$('#optList');if(!box)return;const O=S.sheet.opts;
-  box.innerHTML=O.map((g,i)=>`<div class="og"><div class="og-h"><input data-eg="${i}" data-k="name" value="${esc(g.name)}" placeholder="ชื่อกลุ่ม เช่น เลือกเส้น" aria-label="ชื่อกลุ่มตัวเลือก"><button class="btn sm ghost" data-act="ogDel" data-i="${i}" type="button">ลบกลุ่ม</button></div>
+  box.innerHTML=O.map((g,i)=>`<div class="og"><div class="og-h"><input data-eg="${i}" data-k="name" value="${esc(g.name)}" placeholder="ชื่อกลุ่ม เช่น เลือกเส้น" aria-label="ชื่อกลุ่มตัวเลือก"><button class="btn sm ghost ogmv" data-act="ogMove" data-i="${i}" data-d="-1" type="button" aria-label="เลื่อนกลุ่มขึ้น"${i===0?' disabled':''}>▲</button><button class="btn sm ghost ogmv" data-act="ogMove" data-i="${i}" data-d="1" type="button" aria-label="เลื่อนกลุ่มลง"${i===O.length-1?' disabled':''}>▼</button><button class="btn sm ghost" data-act="ogDel" data-i="${i}" type="button">ลบกลุ่ม</button></div>
     <select data-eg="${i}" data-k="type" aria-label="วิธีเลือก"><option value="req1" ${g.type==='req1'?'selected':''}>ต้องเลือก 1 อย่าง (บังคับ)</option><option value="opt1" ${g.type==='opt1'?'selected':''}>เลือกได้ 1 อย่าง (ไม่บังคับ)</option><option value="multi" ${g.type==='multi'?'selected':''}>เลือกได้หลายอย่าง (ไม่บังคับ)</option></select>
     ${g.choices.map((c,j)=>`<div class="oc-row"><input data-eg="${i}" data-ec="${j}" data-k="name" value="${esc(c.name)}" placeholder="ชื่อตัวเลือก" aria-label="ชื่อตัวเลือก"><input data-eg="${i}" data-ec="${j}" data-k="price" inputmode="decimal" value="${c.price||''}" placeholder="+0 บาท" aria-label="บวกราคา"><button class="btn sm ghost" data-act="ocDel" data-i="${i}" data-j="${j}" type="button" aria-label="ลบตัวเลือก">×</button></div>`).join('')}
     <button class="lnk" style="align-self:flex-start" data-act="ocAdd" data-i="${i}" type="button">+ เพิ่มตัวเลือก</button></div>`).join('')||'<p class="help" style="margin:8px 0 0">ยังไม่มีตัวเลือก เมนูนี้กดแล้วเพิ่มลงบิลทันที</p>';
@@ -3909,6 +3928,7 @@ const ACT={
   cQty:d=>{const e=S.cust.cart[d.k];if(!e)return;e.qty+= +d.d;if(e.qty<1)delete S.cust.cart[d.k];renderCust()},
   ogAdd:d=>{readOpts();const t=OPT_TPL[d.t];S.sheet.opts.push(t?{id:uid(),name:t[0],type:t[1],choices:t[2].map(c=>Array.isArray(c)?{id:uid(),name:c[0],price:c[1]}:{id:uid(),name:c,price:0})}:{id:uid(),name:'',type:'req1',choices:[{id:uid(),name:'',price:0},{id:uid(),name:'',price:0}]});renderOpts()},
   ogDel:d=>{readOpts();S.sheet.opts.splice(+d.i,1);renderOpts()},
+  ogMove:d=>{readOpts();const A=S.sheet.opts,i=+d.i,j=i+(+d.d);if(j<0||j>=A.length)return;[A[i],A[j]]=[A[j],A[i]];renderOpts()},
   ocAdd:d=>{readOpts();S.sheet.opts[+d.i].choices.push({id:uid(),name:'',price:0});renderOpts();const r=document.querySelectorAll(`[data-eg="${d.i}"][data-k="name"][data-ec]`);r[r.length-1]?.focus()},
   ocDel:d=>{readOpts();S.sheet.opts[+d.i].choices.splice(+d.j,1);renderOpts()},
   ogCopy:()=>{const m=S.menu.find(x=>x.id===val('ogFrom'));if(!m)return toast('เลือกเมนูที่จะคัดลอกก่อน','bad');readOpts();
@@ -4264,6 +4284,9 @@ Object.assign(ACT,{
   cvPP:async d=>{if(!can('menu_edit'))return deny();const cur=(cvCfg()[d.o]||{}).pp||'';const pp=prompt('เลขพร้อมเพย์ของแม่ค้า "'+d.o+'"',cur);if(pp==null)return;const v={...cvCfg(),[d.o]:{...(cvCfg()[d.o]||{}),pp:String(pp).replace(/\D/g,'')}};const ok=await write('config/settings',r=>r.update({cVendors:v}));if(ok){S.settings={...S.settings,cVendors:v};toast('บันทึกแล้ว');render()}},
   cvRecv:async d=>{if(!can('stock'))return deny();const due=cvDue(d.o);if(!(due>0))return;const a=+String(prompt('รับเงินคืนจากแม่ค้า "'+d.o+'" เท่าไร (บาท)',String(due))||'').replace(/[^0-9.]/g,'');if(!(a>0))return;
     const ok=await write('consign_log/'+uid(),r=>r.set({type:'vrecv',owner:d.o,name:d.o,amount:r2(a),at:Date.now(),by:S.me||''}));if(ok)toast('✓ รับเงินคืน '+baht(a)+' จาก '+d.o)},
+  oaAddSave:async()=>{const u=val('oaAddIn').trim();if(!oaAddOk(u))return toast('ลิงก์ต้องขึ้นต้น https://lin.ee/ หรือ https://line.me/','bad');if(await write('config/settings',r=>r.update({oaAddUrl:u}))){S.settings={...S.settings,oaAddUrl:u};toast('บันทึกลิงก์ LINE OA แล้ว');render()}},
+  oaAddEdit:async()=>{if(S.role!=='owner')return deny();const u=prompt('ลิงก์เพิ่มเพื่อน LINE OA (เว้นว่าง = ลบ)',S.settings.oaAddUrl||'');if(u===null)return;const v=u.trim();if(v&&!oaAddOk(v))return toast('ลิงก์ต้องขึ้นต้น https://lin.ee/ หรือ https://line.me/','bad');if(await write('config/settings',r=>r.update({oaAddUrl:v}))){S.settings={...S.settings,oaAddUrl:v};toast(v?'แก้ลิงก์แล้ว':'ลบลิงก์แล้ว');render()}},
+  oaAddBig:()=>{S.oaBig=!S.oaBig;render()},
   ccBack:(d,b)=>{S.sheet.back=!!(b&&b.checked);sheetCashClose()},
   cfLeft:d=>{const s=S.sheet;s.left=s.left||{};s.left[d.id]={st:d.v,q:d.v==='left'?((s.left[d.id]||{}).q||''):0};sheetCashClose()},
   ccSave:async()=>{const sh=cashShop(),c=cashCur(sh);if(!c)return closeSheet();const s=S.sheet,bk=ccOld(c)&&s.back!==false,X=cashSales(ccView(c,s)),exp=r2((+c.float||0)+X.cash),cnt=s.cnt===''||s.cnt==null?null:+s.cnt;

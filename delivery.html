@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="app-version" content="2026.12.17-191702">
+<meta name="app-version" content="2026.12.17-195159">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#14110f">
 <title>สั่งเดลิเวอรี่ · เนื้อล้วนๆ</title>
@@ -294,6 +294,65 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]){padding-top:max(8
 .pclk{position:relative;flex:none;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}.pclk svg{position:absolute;inset:0}.pclk b{position:relative;font-size:15px;font-weight:800}.pclk small{position:relative;font-size:9.5px;opacity:.8;margin-top:1px}.phd .pclk{background:rgba(255,255,255,.92);border-radius:50%}.phd .pclk small{color:#334}.pbar .pclk{background:#fff;border-radius:50%}.pbar .pclk b{font-size:12px}.pbar .pclk small{display:none}.pclk.hot{animation:pclkH 1s ease-in-out infinite}@keyframes pclkH{50%{transform:scale(1.07)}}
 .okc{color:#15803d}.plv{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;font-size:12px;opacity:.85}.plv .ok{color:#5ff5a0;font-weight:700}
 .prepay{border:2px solid rgba(31,174,106,.55)!important;background:linear-gradient(180deg,rgba(31,174,106,.08),transparent)}.pph{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}.pph b{font-size:17px;color:#15803d}.pph small{font-size:12.5px;opacity:.8}
+/* ===== หน้าเลือกตัวเลือก แบบใหม่ (A กลางวัน / B กลางคืน 18:00–06:00 หรือโหมดมืด) ===== */
+.opop.oA,.opop.oB{background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.oA .op-card,.oB .op-card{border-radius:30px 30px 0 0;max-height:94%;box-shadow:0 -14px 44px rgba(0,0,0,.45)}
+@media (min-width:700px){.oA .op-card,.oB .op-card{border-radius:30px}}
+.oA .op-card{background:#fff;color:#1a1410}.oB .op-card{background:#0f1416;color:#eef6f6}
+.oA .op-body,.oB .op-body{padding:0 18px 18px;gap:18px}
+.oA .op-img,.oB .op-img{margin:0 -18px;aspect-ratio:auto;height:240px;max-height:34vh;position:relative}
+.oA .op-img::after,.oB .op-img::after{content:"";position:absolute;inset:0;pointer-events:none}
+.oA .op-img::after{background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 30%,transparent 55%,#fff)}
+.oB .op-img::after{background:linear-gradient(180deg,rgba(0,0,0,.3),transparent 30%,rgba(15,20,22,.4) 60%,#0f1416)}
+.oA .op-img+.op-hd,.oB .op-img+.op-hd{margin-top:-46px;position:relative;z-index:1;padding-top:0}
+.oA .op-hd,.oB .op-hd{flex-direction:column;gap:6px;padding-right:44px}
+.oA .op-hd h2,.oB .op-hd h2{font-size:26px;line-height:1.15}
+.oA .op-hd p{color:#8a7d72}.oB .op-hd p{color:#8fa3a6}
+.oA .op-hd>b,.oB .op-hd>b{font-size:24px;font-weight:800;order:2}
+.oA .op-hd>b{color:#e2343e}.oB .op-hd>b{color:#3ee0d0;text-shadow:0 0 16px rgba(62,224,208,.55)}
+.oA .op-g,.oB .op-g{border-top:0;padding-top:0;gap:0}
+.oA .op-gh,.oB .op-gh{margin-bottom:10px}.oA .op-gh b,.oB .op-gh b{font-size:18px}
+.oA .op-rule,.oB .op-rule{font-size:12px;padding:4px 10px;border-radius:99px;font-weight:600}
+.oA .op-rule{background:#f3f1ef;color:#7a6c5f}.oA .op-rule.req{background:#ffe9ea;color:#e2343e}.oA .op-rule.ok{background:#e3f7ec;color:#12965a}
+.oB .op-rule{background:rgba(255,255,255,.06);color:#8fa3a6;border:1px solid rgba(255,255,255,.12)}.oB .op-rule.req{background:rgba(255,92,108,.12);color:#ff7a86;border-color:rgba(255,92,108,.35)}.oB .op-rule.ok{background:rgba(62,224,208,.12);color:#3ee0d0;border-color:rgba(62,224,208,.4)}
+.oA .op-g.bad .op-rule.req{background:#e2343e;color:#fff}.oB .op-g.bad .op-rule.req{background:#ff5c6c;color:#fff}
+.oA .op-g.bad,.oB .op-g.bad{animation:opShake .4s}
+@keyframes opShake{0%,100%{transform:none}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.oA .op-c i,.oB .op-c i{display:none}
+/* หลายตัวเลือก = แคปซูล (A) / การ์ด 2 คอลัมน์ (B) */
+.oA .op-ch{display:flex;flex-wrap:wrap;gap:8px}
+.oA .op-c{width:auto;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:#f3f1ef;color:#3d342d;gap:6px;font-size:15px;transition:transform .12s,background .15s}
+.oA .op-c em{color:#9a8e83;font-size:13px}
+.oA .op-c.on{background:#1a1410;color:#fff;box-shadow:0 6px 16px rgba(26,20,16,.28)}.oA .op-c.on em{color:#ffb4b8}
+.oA .op-c.on span::before{content:"✓ "}
+.oB .op-ch{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.oB .op-c{min-height:60px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#dfe9ea;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:8px 14px;font-size:15.5px}
+.oB .op-c span{flex:none}.oB .op-c em{color:#7f9396;font-size:12.5px}
+.oB .op-c.on{background:linear-gradient(135deg,rgba(62,224,208,.22),rgba(40,140,255,.14));border-color:#3ee0d0;box-shadow:0 0 0 1px #3ee0d0,0 0 22px rgba(62,224,208,.32);color:#fff;font-weight:700}.oB .op-c.on em{color:#3ee0d0}
+/* 2 ตัวเลือก เลือก 1 = แถบสลับ */
+.oA .op-ch.seg{display:flex;flex-wrap:nowrap;background:#f3f1ef;border-radius:16px;padding:5px;gap:5px}
+.oA .op-ch.seg .op-c{flex:1;border-radius:12px;min-height:52px;flex-direction:column;justify-content:center;gap:0;background:none;box-shadow:none;color:#5e544b}
+.oA .op-ch.seg .op-c span{flex:none}.oA .op-ch.seg .op-c.on{background:#fff;color:#1a1410;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.1)}
+.oA .op-ch.seg .op-c.on span::before{content:""}.oA .op-ch.seg .op-c.on em{color:#e2343e}
+.oA .op-c:active,.oB .op-c:active{transform:scale(.96)}
+.oA .op-g input{border:0;background:#f3f1ef;border-radius:16px;min-height:48px;padding:0 16px;color:#1a1410}
+.oB .op-g input{border:1px dashed rgba(255,255,255,.18);background:rgba(255,255,255,.05);border-radius:16px;min-height:48px;padding:0 16px;color:#eef6f6}
+.oB .op-g input::placeholder{color:#7f9396}
+.oA .op-qn .chip,.oB .op-qn .chip{border-radius:99px;padding:6px 12px;font-size:13px}
+.oA .op-qn .chip{background:#f3f1ef;border:0;color:#5e544b}.oB .op-qn .chip{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#cfe0e1}
+.oA .op-foot,.oB .op-foot{border-top:0;padding:12px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.oA .op-foot{background:#fff;box-shadow:0 -8px 24px rgba(0,0,0,.06)}.oB .op-foot{background:#0f1416;box-shadow:0 -8px 24px rgba(0,0,0,.4)}
+.oA .stepper,.oB .stepper{border:0;border-radius:99px;padding:5px;gap:4px;overflow:visible}
+.oA .stepper{background:#f3f1ef}.oB .stepper{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.oA .stepper button,.oB .stepper button{width:38px;height:38px;border-radius:50%;font-size:20px}
+.oA .stepper button{background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.08)}.oB .stepper button{background:rgba(255,255,255,.1);color:#fff}
+.oA .stepper span,.oB .stepper span{min-width:26px;font-size:17px;font-weight:800}
+.oA .op-add,.oB .op-add{height:54px;border-radius:99px!important;font-size:17px;font-weight:800;border:0}
+.oA .op-add{background:linear-gradient(135deg,#ff4b55,#d41c28)!important;color:#fff!important;box-shadow:0 10px 24px rgba(226,52,62,.38)}
+.oB .op-add{background:linear-gradient(135deg,#3ee0d0,#2a8cff)!important;color:#04161a!important;box-shadow:0 0 26px rgba(62,224,208,.45),0 10px 24px rgba(42,140,255,.3)}
+.oA .op-x,.oB .op-x{top:14px;right:14px;width:40px;height:40px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:18px}
+.oA .op-x{background:rgba(255,255,255,.8);color:#1a1410;box-shadow:0 4px 14px rgba(0,0,0,.18)}.oB .op-x{background:rgba(15,20,22,.6);color:#fff;border:1px solid rgba(255,255,255,.15)}
+.oA .rtb,.oB .rtb{order:3}
 </style>
 </head>
 <body>
@@ -338,9 +397,10 @@ const optNames=opts=>(opts||[]).map(o=>o.n).join(', ');
 const optLine=e=>e.opts&&e.opts.length?`<div class="optx">${esc(optNames(e.opts))}</div>`:'';
 const optRule=g=>g.req?(+g.max===1?'ต้องเลือก 1':'ต้องเลือก'+(+g.max>1?' สูงสุด '+g.max:'อย่างน้อย 1')):(+g.max===1?'เลือกได้ 1':'เลือกได้'+(+g.max>1?' สูงสุด '+g.max:'หลายอย่าง'));
 const minPrice=m=>(+m.price||0)+optGroups(m).filter(g=>g.req).reduce((s,g)=>s+Math.min(...g.choices.map(c=>+c.price||0)),0);
+const optTheme=()=>{const h=new Date().getHours();return (h>=18||h<6||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))?'oB':'oA'};
 function optPick(m,cfg){cfg=cfg||{};const G=optGroups(m);const pick={};G.forEach(g=>pick[g.id]=[]);let qty=1,note='',warn=false;
   const old=document.getElementById('optPop');if(old)old.remove();
-  const el=document.createElement('div');el.id='optPop';el.className='opop';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');document.body.appendChild(el);
+  const el=document.createElement('div');el.id='optPop';el.className='opop '+optTheme();el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');document.body.appendChild(el);
   const sel=()=>{const opts=[];G.forEach(g=>g.choices.forEach(c=>{if(pick[g.id].includes(c.id))opts.push({gid:g.id,cid:c.id,g:g.name,n:c.name,p:+c.price||0})}));return opts};
   const unit=()=>(+m.price||0)+sel().reduce((s,o)=>s+o.p,0);
   const missing=()=>G.filter(g=>g.req&&!pick[g.id].length);
@@ -350,8 +410,8 @@ function optPick(m,cfg){cfg=cfg||{};const G=optGroups(m);const pick={};G.forEach
     el.innerHTML=`<div class="op-card"><div class="op-body">
       ${m.img?`<div class="op-img"><img src="${esc(m.img)}" alt=""></div>`:''}
       <div class="op-hd"><div class="op-t"><h2>${esc(m.name)}</h2>${rtB(m.name,1)}${m.desc?`<p>${esc(m.desc)}</p>`:''}</div><b>${baht(+m.price||0)}</b></div>
-      ${G.map(g=>{const bad=warn&&miss.includes(g);return `<section class="op-g${bad?' bad':''}"><div class="op-gh"><b>${esc(g.name)}</b><span class="op-rule${g.req?' req':''}">${optRule(g)}</span></div>
-        ${g.choices.map(c=>{const on=pick[g.id].includes(c.id);return `<button type="button" class="op-c${on?' on':''}" data-og="${esc(g.id)}" data-oc="${esc(c.id)}" aria-pressed="${on}"><i class="${+g.max===1?'rd':'ck'}"></i><span>${esc(c.name)}</span><em>${+c.price?'+'+(+c.price):''}</em></button>`}).join('')}</section>`}).join('')}
+      ${G.map(g=>{const bad=warn&&miss.includes(g);return `<section class="op-g${bad?' bad':''}"><div class="op-gh"><b>${esc(g.name)}</b>${pick[g.id].length?'<span class="op-rule ok">✓ เลือกแล้ว</span>':`<span class="op-rule${g.req?' req':''}">${optRule(g)}</span>`}</div>
+        <div class="op-ch${+g.max===1&&g.choices.length===2?' seg':''}">${g.choices.map(c=>{const on=pick[g.id].includes(c.id);return `<button type="button" class="op-c${on?' on':''}" data-og="${esc(g.id)}" data-oc="${esc(c.id)}" aria-pressed="${on}"><i class="${+g.max===1?'rd':'ck'}"></i><span>${esc(c.name)}</span><em>${+c.price?'+'+(+c.price):''}</em></button>`}).join('')}</div></section>`}).join('')}
       ${m.noNote?'':`<section class="op-g"><div class="op-gh"><b>บอกครัว</b><span class="op-rule">ไม่บังคับ</span></div><input id="opNote" maxlength="80" placeholder="เช่น ไม่ใส่ผัก ไม่เผ็ด" autocomplete="off"></section>`}
     </div>
     <div class="op-foot"><div class="stepper"><button type="button" data-oq="-1" aria-label="ลด">−</button><span>${qty}</span><button type="button" data-oq="1" aria-label="เพิ่ม">+</button></div>
@@ -364,7 +424,7 @@ function optPick(m,cfg){cfg=cfg||{};const G=optGroups(m);const pick={};G.forEach
     if(b.dataset.og){const g=G.find(x=>x.id===b.dataset.og),cid=b.dataset.oc,a=pick[g.id];
       if(+g.max===1)pick[g.id]=a.includes(cid)&&!g.req?[]:[cid];else if(a.includes(cid))pick[g.id]=a.filter(x=>x!==cid);else{if(+g.max>1&&a.length>=+g.max)return;a.push(cid)}return draw()}
     if(b.dataset.oq){qty=Math.max(1,Math.min(20,qty+ +b.dataset.oq));return draw()}
-    if(b.dataset.oadd){const miss=missing();if(miss.length){warn=true;draw();return}note=(el.querySelector('#opNote')?.value||'').trim();const opts=sel();close();cfg.onAdd&&cfg.onAdd({opts,qty,note})}});
+    if(b.dataset.oadd){const miss=missing();if(miss.length){warn=true;draw();const bg=el.querySelector('.op-g.bad');bg&&bg.scrollIntoView({behavior:'smooth',block:'center'});return}note=(el.querySelector('#opNote')?.value||'').trim();const opts=sel();close();cfg.onAdd&&cfg.onAdd({opts,qty,note})}});
   draw()}
 
 /* ---------- พร้อมเพย์ ---------- */
