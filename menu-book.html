@@ -2,13 +2,13 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.15-195945">
+<meta name="app-version" content="2026.12.17-171241">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0907">
 <title>เมนู · เนื้อล้วนๆ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chonburi&family=Kanit:wght@400;500;600;700;800&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chonburi&family=Sriracha&family=Itim&family=Kanit:wght@400;500;600;700;800&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
 <style>
 /* เมนูแบบ E-book: เล่มสีดำทอง ปัดซ้าย-ขวาเปิดหน้า · ข้อมูลเมนูดึงจากระบบร้านเสมอ */
 :root{--bg:#0b0907;--page:#15110d;--page2:#1d1712;--gold:#d9a441;--gold2:#f2c46d;--goldd:#8a6420;--fg:#f6efe4;--muted:#b7a68f;--line:rgba(217,164,65,.28);--red:#e5383b;
@@ -231,10 +231,77 @@ button.hint{border:1px solid var(--line);background:rgba(217,164,65,.08);border-
 .mpr s{color:#a89a86;font-size:13px;margin-right:4px}
 .pg .mrow{opacity:0;transform:translateY(14px)}.pg.on .mrow{animation:dishin .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--k,0)*80ms + 120ms)}
 @media (prefers-reduced-motion:reduce){.sheet>.edge,.halo{animation:none}.pg .mrow{opacity:1;transform:none;animation:none!important}}
+/* ปก/หน้าภาพที่ร้านออกแบบเอง (1080×1920) */
+.sheet.art{padding:0;background:#120c08!important}
+.sheet.art::before,.sheet.art::after{display:none}
+.sheet.art>img.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+.sheet.art .ov{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;padding:40px 12px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,transparent,rgba(8,5,3,.82))}
+.sheet.art .ov .hint{margin:0}
+.sheet.art .pno{color:#f2c46d;text-shadow:0 1px 4px #000}
+/* หน้าเมนูจากระบบ: แบบพื้นไม้ + ชามกลม + ป้ายกระดาษฉีก (ตามหน้าที่ร้านออกแบบ) */
+.sheet.cat.wd{background:linear-gradient(180deg,rgba(10,6,3,.25),rgba(10,6,3,.45)),url(images/eb-wood2.jpg?v=20261217c) center/cover,#22170f!important;border-color:rgba(0,0,0,.6)}
+.sheet.cat.wd::before,.sheet.cat.wd::after,.wd .corners,.wd .fret,.wd .edge,.wd .orn{display:none!important}
+.wd .deco{position:absolute;inset:0;pointer-events:none;z-index:0}.wd .deco img{position:absolute;opacity:.85}
+.wd .inner{padding:20px 12px 40px}
+.wd h2{font-family:"Sriracha",var(--f-d)!important;font-size:38px!important;color:#f5a524!important;text-align:left!important;padding-left:8px;text-shadow:0 3px 10px rgba(0,0,0,.8)!important;line-height:1.15}
+.wd .en2{text-align:left;padding-left:10px;color:#fff;font-family:"Sriracha",var(--f-d)!important;letter-spacing:.12em;font-size:14px;margin-bottom:8px}
+.wd .mlist{display:flex;flex-direction:column;gap:6px}
+.wd .mrow{border:0;padding:6px 0;gap:0;align-items:center}
+.wd .mrow:nth-child(even){flex-direction:row-reverse}
+.wd .gfr{width:50%;max-width:230px;aspect-ratio:1;padding:0;border-radius:50%;background:#f5f2ec;border:7px solid #f5f2ec;box-shadow:0 16px 28px rgba(0,0,0,.7),inset 0 0 0 2px #e4ddd0;margin-left:-26px;z-index:1}
+.wd .mrow:nth-child(even) .gfr{margin-left:0;margin-right:-26px}
+.wd .gfr:before,.wd .gfr i.k{display:none}
+.wd .gfr img{object-fit:cover;border-radius:50%;background:#2a1d12}
+.wd .mtx{position:relative;z-index:2;background:linear-gradient(170deg,#e3d2b1,#cdb58b 60%,#d8c39d);clip-path:polygon(0.0% 1.0%,4.5% 2.2%,9.1% 1.5%,13.6% 2.4%,18.2% 2.5%,22.7% 0.3%,27.3% 0.1%,31.8% 3.3%,36.4% 1.0%,40.9% 0.9%,45.5% 4.0%,50.0% 1.9%,54.5% 3.3%,59.1% 1.9%,63.6% 2.6%,68.2% 0.6%,72.7% 2.5%,77.3% 3.5%,81.8% 2.1%,86.4% 3.0%,90.9% 2.7%,95.5% 0.3%,100.0% 3.0%,98.5% 12.5%,99.2% 25.0%,99.9% 37.5%,97.8% 50.0%,98.8% 62.5%,98.2% 75.0%,97.8% 87.5%,100.0% 97.1%,95.5% 96.3%,90.9% 98.4%,86.4% 96.8%,81.8% 98.2%,77.3% 96.3%,72.7% 96.5%,68.2% 99.6%,63.6% 99.5%,59.1% 99.1%,54.5% 96.1%,50.0% 98.3%,45.5% 97.5%,40.9% 98.8%,36.4% 98.0%,31.8% 98.5%,27.3% 98.6%,22.7% 97.7%,18.2% 97.7%,13.6% 96.4%,9.1% 97.3%,4.5% 96.3%,0.0% 96.6%,2.5% 87.5%,1.7% 75.0%,0.4% 62.5%,2.2% 50.0%,2.4% 37.5%,2.3% 25.0%,1.4% 12.5%);padding:14px 16px 14px 18px;margin-left:-14px;transform:rotate(-1.2deg);filter:drop-shadow(0 6px 10px rgba(0,0,0,.5));color:#4a2e1b}
+.wd .mrow:nth-child(even) .mtx{margin-left:0;margin-right:-14px;transform:rotate(1.2deg)}
+.wd .mtx b.n{font-family:"Sriracha",var(--f-d);font-weight:400;font-size:21px;color:#4a2e1b;text-shadow:none}
+.wd .mtx p{color:#6b4a2e;font-family:"Sriracha",var(--f-b);font-size:13.5px}
+.wd .mpr em{color:#9a2e12!important;text-shadow:none!important;font-size:22px}.wd .mpr small{color:#6b4a2e!important}.wd .mpr s{color:#8a7356}
+.wd .pno{color:#f2c46d}
+.wd .gfr{overflow:visible}.wd .gfr img:not(.wleaf){border-radius:50%}
+.wd .wleaf{position:absolute;width:46%;height:auto!important;bottom:-10%;right:-14%;z-index:3;border-radius:0!important;background:none!important;object-fit:contain!important;transform:rotate(18deg);pointer-events:none}
+.wd .mrow:nth-child(even) .wleaf{right:auto;left:-14%;transform:scaleX(-1) rotate(18deg)}
+.wd .mrow:nth-child(3n) .wleaf{bottom:auto;top:-8%}
+.wd .wsw{position:absolute;width:30%;top:-12%;right:-16%;z-index:0;pointer-events:none}
+.wd .mrow:nth-child(even) .wsw{right:auto;left:-16%;transform:scaleX(-1)}
+.wd .wlogo{position:absolute;top:14px;right:14px;width:64px;z-index:2;filter:drop-shadow(0 0 8px rgba(242,196,109,.35))}
+.wd h2{font-size:46px!important;margin:6px 0 0!important;max-width:72%}
+.wd .wsub{position:absolute;z-index:2;display:none}
+.wd .inner .wsub2{font-family:"Sriracha",var(--f-d);color:#fff;font-size:30px;line-height:1.1;padding-left:22px;margin:-4px 0 14px;text-shadow:0 3px 10px rgba(0,0,0,.8)}
+.wd .en2{display:none}
+.wd .mtx{align-items:center;text-align:center;padding:16px 14px}
+.wd .mtx b.n{font-family:"Itim",var(--f-d);font-size:25px;line-height:1.2}
+.wd .mtx p{font-family:"Itim",var(--f-b);font-size:15px;color:#5a3a22}
+.wd .tgs,.wd .mpr{justify-content:center}
+.wd .mpr em{font-family:"Itim",var(--f-d)!important;font-weight:400!important;font-size:26px!important}
+/* หน้าเมนูแบบผืนผ้าใบ 1080×1920 ตามไฟล์ที่ร้านออกแบบ (ตำแหน่งจาน/ป้ายตรงกับแบบ) */
+.sheet.cv{padding:0;background:#1b120c url(images/eb-bg.jpg?v=20261217d) center/cover!important;container-type:size}
+.sheet.cv::before,.sheet.cv::after{display:none}
+.cvw{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.cvc{position:relative;width:min(100cqw,56.25cqh);aspect-ratio:1080/1920;background:url(images/eb-bg.jpg?v=20261217d) 0 0/100% 100%;container-type:inline-size;overflow:hidden;box-shadow:0 0 30px rgba(0,0,0,.6)}
+.cvc .cvf{position:absolute;z-index:4;pointer-events:none}
+.cvb{position:absolute;aspect-ratio:1;border-radius:50%;background:#f6f3ee;padding:1.3cqw;box-shadow:0 2.2cqw 4cqw rgba(0,0,0,.65),inset 0 0 0 .4cqw #e2dacb;z-index:2;cursor:zoom-in}
+.cvb img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;background:#2a1d12}
+.cvb.off img{filter:grayscale(1);opacity:.5}
+.cvl{position:absolute;z-index:3;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3.4cqw 6.6cqw;background:url(images/eb-paper.webp?v=20261217d) center/100% 100% no-repeat;color:#5e3523;font-family:"Itim",var(--f-b);filter:drop-shadow(0 .8cqw 1.2cqw rgba(0,0,0,.45))}
+
+.cvl b{font-weight:400;font-size:4.8cqw;line-height:1.3;white-space:nowrap;max-width:100%}.cvl p .w{white-space:nowrap}
+.cvl p{margin:.3cqw 0 0;font-size:2.9cqw;line-height:1.25;color:#6e4529}
+.cvl .pr{font-size:4.4cqw;color:#aa2418;margin-top:.4cqw;line-height:1.1}.cvl .pr s{color:#8a7356;font-size:3.4cqw}.cvl .pr small{font-size:2.8cqw;color:#6e4529}
+.cvl .tgs{display:flex;flex-wrap:wrap;justify-content:center;margin-top:.6cqw}.cvl .tg{font-size:2.6cqw}
+.cvl.off{opacity:.65}
+.cvl .leftq{position:static;margin-top:.5cqw}
+.cvt{position:absolute;left:21%;top:18.5%;z-index:3;font-family:"Sriracha",var(--f-d);color:#ffa51f;font-size:6cqw;text-shadow:0 .5cqw 1.2cqw rgba(0,0,0,.8)}
+.cvt small{font-size:3.2cqw;color:#fff}
+.cvc .pno{bottom:1.2%;color:#f2c46d;font-size:3cqw;z-index:5}
+.cvb .stamp{z-index:3}
+.cvl b.nimg{display:block;white-space:normal;line-height:0;max-width:100%}.cvl b.nimg img{height:7.4cqw;max-width:100%;width:auto;object-fit:contain}
+.cvl .dg{display:inline-flex;align-items:flex-end;gap:.2cqw;vertical-align:middle}.cvl .dg img{height:5.2cqw;width:auto}.cvl .dg i{font-style:normal;color:#aa2418;font-size:4.4cqw;line-height:1;margin:0 .1cqw}
+.cvl p.dimg{line-height:0;margin-top:.6cqw}.cvl p.dimg img{height:4.6cqw;max-width:100%;width:auto;object-fit:contain}
 </style>
 </head>
 <body>
-<header class="top"><img id="logo" src="images/logo-nl-t.png?v=20261016b" alt=""><div><b id="shop">ร้านเนื้อล้วนๆ</b><small>MENU · E-BOOK</small></div><span class="sp"></span><button class="tbtn" data-a="toc" type="button">☰ สารบัญ</button></header>
+<header class="top"><img id="logo" src="images/logo-nl-t.png?v=20261016b" alt=""><div><b id="shop">ร้านเนื้อล้วนๆ</b><small>MENU · E-BOOK</small></div><span class="sp"></span><button class="tbtn" data-a="toc" type="button">📖 หน้าปก</button></header>
 <div class="prog"><i id="prog"></i></div><main class="stage"><button class="tz l" data-a="prev" type="button" aria-label="หน้าก่อน" tabindex="-1"></button><button class="tz r" data-a="next" type="button" aria-label="หน้าถัดไป" tabindex="-1"></button><div class="book" id="book" aria-live="polite"><div class="pg"><div class="sheet"><div class="inner msg">กำลังเปิดเล่มเมนู…</div></div></div></div></main>
 <nav class="nav"><button data-a="prev" type="button" aria-label="หน้าก่อน">‹</button><span class="cnt" id="cnt"></span><button data-a="next" type="button" aria-label="หน้าถัดไป">›</button></nav>
 
@@ -261,30 +328,54 @@ const SZ=[48,42,46,41];
 const cbEnd=e=>{try{const d=new Date(e+':00+07:00');return d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit',timeZone:'Asia/Bangkok'})}catch(x){return e}};
 function dish(m,k){const RTm=window.RT&&RT.menu&&RT.menu[m.name],best=window.RT&&rtBest()===m.name,top=window.SL&&Array.isArray(SL.top)?SL.top.indexOf(m.id):-1,sold=window.SL&&SL.c&&SL.c[m.id];
   return `<div class="mrow${m.soldOut?' off':''}" style="--k:${k}">
-    <div class="gfr" data-a="zoom" data-id="${esc(m.id)}"><img src="${esc(m.img||'images/menu-ph.jpg?v=20261016b')}" alt="" loading="lazy"><i class="k a"></i><i class="k b"></i><i class="k c"></i><i class="k d"></i>${m.soldOut?'<span class="stamp"><b>หมดแล้ว</b><i>Sold Out</i></span>':''}</div>
+    <div class="gfr" data-a="zoom" data-id="${esc(m.id)}">${LEAF(k)}<img src="${esc(m.img||'images/menu-ph.jpg?v=20261016b')}" alt="" loading="lazy"><i class="k a"></i><i class="k b"></i><i class="k c"></i><i class="k d"></i>${m.soldOut?'<span class="stamp"><b>หมดแล้ว</b><i>Sold Out</i></span>':''}</div>
     <div class="mtx"><b class="n">${esc(m.name)}</b><div class="tgs">${m.combo?'<span class="tg p">🎁 COMBO</span>':''}${best?'<span class="tg b">🏆 THE BEST</span>':''}${top>=0?`<span class="tg h">🔥 ขายดี #${top+1}</span>`:''}${m.rec?'<span class="tg r">★ แนะนำ</span>':''}</div>
      ${m.desc?`<p>${esc(m.desc)}</p>`:''}${m.opts?`<p class="op">${esc(m.opts)}</p>`:''}${m.combo&&m.combo.end?`<p class="until">⏰ ถึง ${esc(cbEnd(m.combo.end))}</p>`:''}
      <div class="mpr"><em>${m.combo&&+m.combo.regular>(+m.price||0)?`<s>${baht(m.combo.regular)}</s>`:''}${baht(m.price)}.-</em><small>${RTm&&+RTm.n>0?'★ '+(+RTm.a).toFixed(1):''}${RTm&&+RTm.n>0&&sold?' · ':''}${sold?'ขายแล้ว '+esc(sold):''}</small></div>
      ${!m.soldOut&&m.left!=null?`<span class="leftq${m.left<=3?' low':''}">เหลือ ${m.left}</span>`:''}</div></div>`}
 const rtBest=()=>{const M=(window.RT&&RT.menu)||{};let b=null;Object.entries(M).forEach(([n,x])=>{if(+x.n>=3&&+x.a>=4&&(!b||+x.a>b[1].a||(+x.a===+b[1].a&&+x.n>+b[1].n)))b=[n,{a:+x.a,n:+x.n}]});return b?b[0]:''};
+const DECO=i=>{const I=(f,st)=>`<img src="images/${f}?v=20261217c" style="${st}" alt="">`,v=i%3;
+  const top=[I('eb-sk-ladle.png','top:64px;right:-4px;width:36%'),I('eb-sk-chili.png','top:70px;right:0;width:32%'),I('eb-sk-garlic.png','top:78px;right:18px;width:20%')][v];
+  const bot=i%2?I('eb-spice.png','bottom:-6px;right:-6px;width:36%')+I('eb-pepper.png','bottom:30%;left:-10px;width:26%'):I('eb-pepper.png','bottom:-4px;left:-6px;width:30%')+I('eb-spice2.png','bottom:28%;right:-12px;width:26%;transform:rotate(30deg)');
+  return `<div class="deco">${I('eb-cinn.png','top:96px;left:8px;width:24%;transform:rotate(-8deg)')}${top}${bot}${I('eb-leaf1.png','top:-10px;left:46%;width:26%;transform:rotate(-6deg)')}</div><img class="wlogo" src="${LOGO}" alt=""><div class="wsub">${esc(BOOK_NAME)}</div>`};
+const LEAF=k=>`<img class="wleaf" src="images/${k%2?'eb-leaf1.png':'eb-leaf2.png'}?v=20261217c" alt=""><svg class="wsw" viewBox="0 0 60 60" fill="none" stroke="#e9e2d6" stroke-width="1.6" stroke-linecap="round"><path d="M6 6q30 4 46 34"/><path d="M4 18q22 4 34 26"/><path d="M14 2q26 2 42 22" opacity=".6"/></svg>`;
+const SLOT=[{b:[240,772,520],l:[479,667,548,237],lf:[369,920,154,155]},{b:[800,1198,530],l:[150,1103,430,180],lf:null},{b:[250,1593,510],l:[501,1485,430,169],lf:[396,1828,150,92]}];
+const PX=(v,a)=>`${(v/a*100).toFixed(3)}%`;
+function catCV(p,i){const it=p.items.map((m,k)=>{const S=SLOT[k],[cx,cy,d]=S.b,[lx,ly,lw,lh]=S.l;const RTm=window.RT&&RT.menu&&RT.menu[m.name],best=window.RT&&rtBest()===m.name,top=window.SL&&Array.isArray(SL.top)?SL.top.indexOf(m.id):-1,sold=window.SL&&SL.c&&SL.c[m.id];
+  const tags=`${m.combo?'<span class="tg p">🎁 COMBO</span>':''}${best?'<span class="tg b">🏆 THE BEST</span>':''}${top>=0?`<span class="tg h">🔥 ขายดี #${top+1}</span>`:''}${m.rec?'<span class="tg r">★ แนะนำ</span>':''}`;
+  return `<div class="cvb${m.soldOut?' off':''}" style="left:${PX(cx-d/2,1080)};top:${PX(cy-d/2,1920)};width:${PX(d,1080)}" data-a="zoom" data-id="${esc(m.id)}"><img src="${esc(m.img||'images/menu-ph.jpg?v=20261016b')}" alt="" loading="lazy">${m.soldOut?'<span class="stamp"><b>หมดแล้ว</b><i>Sold Out</i></span>':''}</div>
+  <div class="cvl${k===1?' fl':''}${m.soldOut?' off':''}" style="left:${PX(lx,1080)};top:${PX(ly+lh/2,1920)};width:${PX(lw,1080)};min-height:${PX(lh,1920)}">${nmHTML(m.name)}${m.desc?dsHTML(m.desc):''}${m.opts?`<p>${cvW(m.opts)}</p>`:''}<div class="pr">${m.combo&&+m.combo.regular>(+m.price||0)?`<s>${baht(m.combo.regular)}</s> `:''}${prHTML(m.price)}${RTm&&+RTm.n>0?` <small>★ ${(+RTm.a).toFixed(1)}</small>`:''}${sold?` <small>· ขายแล้ว ${esc(sold)}</small>`:''}</div>${tags?`<div class="tgs">${tags}</div>`:''}${!m.soldOut&&m.left!=null?`<span class="leftq${m.left<=3?' low':''}">เหลือ ${m.left}</span>`:''}</div>
+  ${S.lf?`<img class="cvf" src="images/eb-lf${k}.webp?v=20261217d" style="left:${PX(S.lf[0],1080)};top:${PX(S.lf[1],1920)};width:${PX(S.lf[2],1080)}" alt="">`:''}`}).join('');
+  return `<div class="sheet cv"><div class="cvw"><div class="cvc"><img class="cvf" src="images/eb-lf0.webp?v=20261217d" style="left:57.2%;top:0;width:18.7%" alt=""><div class="cvt">${esc(p.c)}${p.cont?' <small>(ต่อ)</small>':''}</div>${it}<div class="pno">${i+1}</div></div></div></div>`}
+const cvW=t=>String(t).split(/(\s*[-/,·]\s*|\s+)/).map((x,k)=>k%2?esc(x)+'<wbr>':`<span class="w">${esc(x)}</span>`).join('');
+const NMI={"ข้าวหน้าเนื้อ": ["n00.webp", 2.89], "ข้าวหน้าเนื้อตุ๋น": ["n01.webp", 3.181], "ข้าวกระเพราเนื้อสับ": ["n02.webp", 5.022], "ข้าวกระเพราเนื้อตุ๋น": ["n03.webp", 4.343], "ข้าวเนื้อตุ๋นทอดกระเทียม": ["n04.webp", 5.6], "ข้าวเนื้อสับทอดกระเทียม": ["n05.webp", 6.462], "ก๋วยเตี๋ยวเนื้อเล็ก": ["n06.webp", 4.505], "ก๋วยเตี๋ยวเนื้อบะหมี่": ["n07.webp", 5.066], "ก๋วยเตี๋ยวเนื้อหมี่ขาว": ["n08.webp", 5.341], "ก๋วยเตี๋ยวเนื้อใหญ่": ["n09.webp", 4.357], "ข้าวผัดมันเนื้อ": ["n10.webp", 3.56], "ข้าวเปล่า": ["n11.webp", 2.258], "กุ้งหนึบ": ["n12.webp", 1.61], "แซลม่อนหนึบ": ["n13.webp", 3.371], "เส้นเล็ก/หมี่ขาว/เส้นใหญ่": ["n14.webp", 6.179], "เนื้อตุ๋น-เครื่องใน-เอ็นแก้ว-ลูกชิ้น": ["n15.webp", 7.63], "ต้มแห้งเนื้อตุ๋น": ["n16.webp", 2.989], "ก๋วยเตี๋ยวเนื้อ": ["n17.webp", 3.418]};
+const nmKey=t=>String(t||'').replace(/\s+/g,'').replace(/กะเพรา|กระเพา|กะเพา/g,'กระเพรา').replace(/ก๊วย|กวย/g,'ก๋วย').replace(/เตี๊ยว|เตี๋ยว/g,'เตี๋ยว').replace(/แซลมอน|แซลมอล/g,'แซลม่อน');
+const dsHTML=t=>{const x=NMI[nmKey(t)];return x?`<p class="dimg"><img src="images/eb-nm/${x[0]}?v=20261217g" alt="${esc(t)}" style="aspect-ratio:${x[1]}"></p>`:`<p>${cvW(t)}</p>`};
+const nmHTML=n=>{const x=NMI[nmKey(n)];return x?`<b class="nimg"><img src="images/eb-nm/${x[0]}?v=20261217e" alt="${esc(n)}" style="aspect-ratio:${x[1]}"></b>`:`<b>${esc(n)}</b>`};
+const DGI={"7": ["7.webp", 0.468], "0": ["0.webp", 0.553], "-": ["dash.webp", 0.383], "8": ["8.webp", 0.489], "9": ["9.webp", 0.447], "1": ["1.webp", 0.362], "5": ["5.webp", 0.532]};
+const prHTML=n=>{const t=baht(n);if(!/^[0-9]+$/.test(t)||[...t].some(c=>!DGI[c]))return `${t}.-`;const g=c=>`<img src="images/eb-dg/${DGI[c][0]}?v=20261217h" alt="" style="aspect-ratio:${DGI[c][1]}">`;return `<span class="dg" aria-label="${t} บาท">${[...t].map(g).join('')}<i>.</i>${g('-')}</span>`};
+function cvFit(){requestAnimationFrame(()=>document.querySelectorAll('.cvl b:not(.nimg)').forEach(el=>{el.style.fontSize='';let f=parseFloat(getComputedStyle(el).fontSize),n=0;const f0=f;el.style.whiteSpace='';while(el.scrollWidth>el.clientWidth+1&&n++<20){f*=.94;el.style.fontSize=f+'px'}if(f<f0*.74){el.style.fontSize=f0*.8+'px';el.style.whiteSpace='normal'}}))}
+window.addEventListener('resize',()=>cvFit());document.fonts&&document.fonts.ready.then(()=>cvFit());
 function build(d){D=d;PAGES=[];const all=d.menu||[],combos=all.filter(m=>m.combo&&!m.soldOut),menu=all.filter(m=>!m.combo);
   $('#shop').textContent=BOOK_NAME;document.title='เมนู · '+BOOK_NAME;
   const order=[...(d.cats||[]).filter(c=>menu.some(m=>m.cat===c)),...new Set(menu.map(m=>m.cat||'').filter(c=>!(d.cats||[]).includes(c)))];
   const catPages=[];order.forEach(c=>{const MO=window.MO||{},hasO=Object.keys(MO).length>0,L=menu.filter(m=>(m.cat||'')===c).sort(hasO?((a,b)=>(MO[a.id]??1e9)-(MO[b.id]??1e9)):((a,b)=>(b.rec?1:0)-(a.rec?1:0)));for(let i=0;i<L.length;i+=PER)catPages.push({c:c||'เมนูอื่นๆ',items:L.slice(i,i+PER),cont:i>0})});
-  PAGES.push({k:'cover'});for(let i=0;i<combos.length;i+=3)PAGES.push({k:'cat',c:'โปรโมชั่น',en:'COMBO SET',items:combos.slice(i,i+3),promo:true,cont:i>0});PAGES.push({k:'toc'});{const R=menu.filter(m=>m.rec&&!m.soldOut).slice(0,3);if(R.length)PAGES.push({k:'cat',c:'เมนูแนะนำ',en:'RECOMMENDED',items:R,rec:true})}catPages.forEach(p=>PAGES.push({k:'cat',...p}));PAGES.push({k:'back'});
+  PAGES.push({k:'cover'});for(let i=0;i<combos.length;i+=3)PAGES.push({k:'cat',c:'โปรโมชั่น',en:'COMBO SET',items:combos.slice(i,i+3),promo:true,cont:i>0});{const R=menu.filter(m=>m.rec&&!m.soldOut).slice(0,3);if(R.length)PAGES.push({k:'cat',c:'เมนูแนะนำ',en:'RECOMMENDED',items:R,rec:true})}catPages.forEach(p=>PAGES.push({k:'cat',...p}));PAGES.push({k:'back'});
   const firstOf={};PAGES.forEach((p,i)=>{if(p.k==='cat'&&!p.rec&&!(p.c in firstOf))firstOf[p.c]=i});
   const upd=new Date().toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Bangkok'});
   const html=PAGES.map((p,i)=>{let h='';
-    if(p.k==='cover')h=`<div class="sheet cover">${CORNERS}${FRET}${HALO}<div class="seal" aria-hidden="true"><span>เนื้อ</span><span>ล้วน</span></div><div class="embers">${Array.from({length:16},(_,k)=>`<i style="--x:${(k*37+11)%100}%;--d:${(k*0.73)%6}s;--t:${5+(k*1.3)%5}s;--s:${2+(k%3)}px"></i>`).join('')}</div><div class="inner"><div class="lgw"><img class="lg" src="${LOGO}" alt=""><span class="shine"></span></div><h1 class="gt">${esc(BOOK_NAME)}</h1><div class="en">${esc(BOOK_EN)}</div><div class="menu"><span>M</span><span>E</span><span>N</span><span>U</span></div>${d.tag?`<div class="tag">${esc(d.tag)}</div>`:''}${d.deliveryOn!=null||d.open!=null?`<span class="open-st${d.open?'':' off'}">${d.open?'● เปิดรับออร์เดอร์อยู่':'● ตอนนี้ปิดรับออร์เดอร์'}</span>`:''}<button class="hint" data-a="next" type="button">แตะหรือปัดเพื่อเปิดเล่ม <span>›</span></button><small style="color:var(--goldd)">อัปเดต ${esc(upd)}</small></div></div>`;
+    if(p.k==='cover')h=`<div class="sheet art cover2"><img class="full" src="images/eb-cover.jpg?v=20261217a" alt="ร้านเนื้อล้วนๆ ก๋วยเตี๋ยวเนื้อ เนื้อวัวตุ๋น ข้าวหน้าเนื้อ"><div class="ov">${d.deliveryOn!=null||d.open!=null?`<span class="open-st${d.open?'':' off'}">${d.open?'● เปิดรับออร์เดอร์อยู่':'● ตอนนี้ปิดรับออร์เดอร์'}</span>`:''}<button class="hint" data-a="next" type="button">แตะหรือปัดเพื่อเปิดเล่ม <span>›</span></button></div></div>`;
+    else if(p.k==='art')h=`<div class="sheet art"><img class="full" src="${esc(p.src)}" alt="${esc(p.alt||'')}" data-a="next"><div class="pno">${i+1}</div></div>`;
+    else if(p.k==='coverOld')h=`<div class="sheet cover">${CORNERS}${FRET}${HALO}<div class="seal" aria-hidden="true"><span>เนื้อ</span><span>ล้วน</span></div><div class="embers">${Array.from({length:16},(_,k)=>`<i style="--x:${(k*37+11)%100}%;--d:${(k*0.73)%6}s;--t:${5+(k*1.3)%5}s;--s:${2+(k%3)}px"></i>`).join('')}</div><div class="inner"><div class="lgw"><img class="lg" src="${LOGO}" alt=""><span class="shine"></span></div><h1 class="gt">${esc(BOOK_NAME)}</h1><div class="en">${esc(BOOK_EN)}</div><div class="menu"><span>M</span><span>E</span><span>N</span><span>U</span></div>${d.tag?`<div class="tag">${esc(d.tag)}</div>`:''}${d.deliveryOn!=null||d.open!=null?`<span class="open-st${d.open?'':' off'}">${d.open?'● เปิดรับออร์เดอร์อยู่':'● ตอนนี้ปิดรับออร์เดอร์'}</span>`:''}<button class="hint" data-a="next" type="button">แตะหรือปัดเพื่อเปิดเล่ม <span>›</span></button><small style="color:var(--goldd)">อัปเดต ${esc(upd)}</small></div></div>`;
     else if(p.k==='toc')h=`<div class="sheet toc">${CORNERS}${FRET}<div class="inner"><h2>สารบัญ</h2><div class="orn">✦</div><ol>${Object.entries(firstOf).map(([c,ix])=>`<li style="--k:${Object.keys(firstOf).indexOf(c)}"><button data-a="go" data-i="${ix}" type="button"><i class="tn">${String(Object.keys(firstOf).indexOf(c)+1).padStart(2,'0')}</i>${esc(c)}<span>${ix+1}</span></button></li>`).join('')}</ol></div><div class="pno">${i+1}</div></div>`;
-    else if(p.k==='cat')h=`<div class="sheet cat${p.rec?' recp':''}${p.promo?' promo':''}">${CORNERS}${FRET}<div class="inner"><h2>${esc(p.c)}${p.cont?' <small style="font-size:14px;color:var(--muted)">(ต่อ)</small>':''}</h2>${p.en?`<div class="en2">${esc(p.en)}</div>`:''}<div class="orn">✦</div><div class="mlist">${p.items.map((m,k)=>dish(m,k)).join('')}</div></div><div class="pno">${i+1}</div></div>`;
+    else if(p.k==='cat')h=catCV(p,i);
     else h=`<div class="sheet back">${CORNERS}${FRET}<div class="inner"><div class="lgw sm"><img class="lg" src="${LOGO}" alt=""><span class="shine"></span></div><h2>ขอบคุณที่แวะมาครับ</h2><div class="orn">✦</div>
       ${d.deliveryOn?`<a class="cta pri" href="${esc(base('delivery.html'))}">🛵 สั่งเดลิเวอรี่${d.open?'':' <small style="font-weight:400">(ตอนนี้ปิด)</small>'}</a>`:''}
       <a class="cta" href="${esc(base('card.html'))}">⭐ บัตรสะสมแต้ม / คูปอง</a><button type="button" class="cta" data-si="1">📍 ร้านอยู่ไหน · นำทาง</button>
       ${d.phone?`<a class="cta" href="tel:${esc(d.phone)}">📞 ${esc(d.phone)}</a>`:''}${d.map?`<a class="cta" href="${esc(d.map)}" target="_blank" rel="noopener">📍 แผนที่ร้าน</a>`:''}
       <div class="info">${d.address?esc(d.address)+'<br>':''}ราคาและเมนูอาจเปลี่ยนแปลง · อัปเดตอัตโนมัติจากระบบร้าน<br><a href="privacy.html" style="color:var(--goldd)">🔒 ประกาศความเป็นส่วนตัว</a></div></div><div class="pno">${i+1}</div></div>`;
     return `<section class="pg" data-i="${i}">${h}</section>`}).join('');
-  const b=$('#book'),keep=b.scrollLeft;b.innerHTML=html;b.scrollLeft=keep;flip();}
+  const b=$('#book'),keep=b.scrollLeft;b.innerHTML=html;b.scrollLeft=keep;flip();cvFit();}
 // เอฟเฟกต์พลิกหน้า: หน้าที่กำลังเลื่อนออกจะหมุนตามแกนสันเล่ม
 let cur=0;
 function flip(){const b=$('#book'),w=b.clientWidth||1;const x=b.scrollLeft/w;cur=Math.round(x);
@@ -300,7 +391,7 @@ window.addEventListener('resize',()=>{go(cur,true)});
 function go(i,instant){const b=$('#book');i=Math.max(0,Math.min(PAGES.length-1,i));b.scrollTo({left:i*b.clientWidth,behavior:instant?'auto':'smooth'})}
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
 document.addEventListener('click',e=>{if(e.target.closest('[data-si]'))return;const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a;
-  if(a==='next')go(cur+1);else if(a==='prev')go(cur-1);else if(a==='toc')go(1);else if(a==='go')go(+t.dataset.i);
+  if(a==='next')go(cur+1);else if(a==='prev')go(cur-1);else if(a==='toc')go(0);else if(a==='go')go(+t.dataset.i);
   else if(a==='zoom'){const m=(D.menu||[]).find(x=>x.id===t.dataset.id);if(!m||!m.img)return;const el=document.createElement('div');el.className='imgview';el.innerHTML=`<img src="${esc(m.img)}" alt=""><b>${esc(m.name)}</b><span>฿${baht(m.price)}</span>${m.desc?`<p style="color:var(--muted);margin:0;text-align:center;max-width:420px">${esc(m.desc)}</p>`:''}`;el.addEventListener('click',()=>el.remove());document.body.appendChild(el)}});
 async function load(){const c=window.APP_CONFIG||{};let cached=null;try{cached=JSON.parse(localStorage.getItem('nl_book')||'null')}catch(e){}
   if(cached){build(cached);let p=0;try{p=+sessionStorage.getItem('nl_book_pg')||0}catch(e){}setTimeout(()=>go(p,true),30)}
