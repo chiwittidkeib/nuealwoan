@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.17-171241">
+<meta name="app-version" content="2026.12.17-172018">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0907">
 <title>เมนู · เนื้อล้วนๆ</title>
@@ -283,21 +283,22 @@ button.hint{border:1px solid var(--line);background:rgba(217,164,65,.08);border-
 .cvb{position:absolute;aspect-ratio:1;border-radius:50%;background:#f6f3ee;padding:1.3cqw;box-shadow:0 2.2cqw 4cqw rgba(0,0,0,.65),inset 0 0 0 .4cqw #e2dacb;z-index:2;cursor:zoom-in}
 .cvb img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;background:#2a1d12}
 .cvb.off img{filter:grayscale(1);opacity:.5}
-.cvl{position:absolute;z-index:3;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3.4cqw 6.6cqw;background:url(images/eb-paper.webp?v=20261217d) center/100% 100% no-repeat;color:#5e3523;font-family:"Itim",var(--f-b);filter:drop-shadow(0 .8cqw 1.2cqw rgba(0,0,0,.45))}
+.cvl{position:absolute;z-index:3;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2.6cqw 6.4cqw 3cqw;overflow:hidden;background:url(images/eb-paper.webp?v=20261217d) center/100% 100% no-repeat;color:#5e3523;font-family:"Itim",var(--f-b);filter:drop-shadow(0 .8cqw 1.2cqw rgba(0,0,0,.45))}
 
 .cvl b{font-weight:400;font-size:4.8cqw;line-height:1.3;white-space:nowrap;max-width:100%}.cvl p .w{white-space:nowrap}
 .cvl p{margin:.3cqw 0 0;font-size:2.9cqw;line-height:1.25;color:#6e4529}
 .cvl .pr{font-size:4.4cqw;color:#aa2418;margin-top:.4cqw;line-height:1.1}.cvl .pr s{color:#8a7356;font-size:3.4cqw}.cvl .pr small{font-size:2.8cqw;color:#6e4529}
-.cvl .tgs{display:flex;flex-wrap:wrap;justify-content:center;margin-top:.6cqw}.cvl .tg{font-size:2.6cqw}
+.cvl .tgs{display:flex;flex-wrap:wrap;justify-content:center;margin-top:.5cqw}.cvl .tg{font-size:2.4cqw;padding:.1cqw 1.4cqw;background:#9a2e12!important;color:#fff!important;border:0!important}
 .cvl.off{opacity:.65}
 .cvl .leftq{position:static;margin-top:.5cqw}
 .cvt{position:absolute;left:21%;top:18.5%;z-index:3;font-family:"Sriracha",var(--f-d);color:#ffa51f;font-size:6cqw;text-shadow:0 .5cqw 1.2cqw rgba(0,0,0,.8)}
 .cvt small{font-size:3.2cqw;color:#fff}
 .cvc .pno{bottom:1.2%;color:#f2c46d;font-size:3cqw;z-index:5}
 .cvb .stamp{z-index:3}
-.cvl b.nimg{display:block;white-space:normal;line-height:0;max-width:100%}.cvl b.nimg img{height:7.4cqw;max-width:100%;width:auto;object-fit:contain}
+.cvl b.nimg{display:block;width:100%;white-space:normal;line-height:0;text-align:center}.cvl b.nimg img{height:auto;max-height:7.4cqw;max-width:100%;width:auto;object-fit:contain;vertical-align:bottom}
 .cvl .dg{display:inline-flex;align-items:flex-end;gap:.2cqw;vertical-align:middle}.cvl .dg img{height:5.2cqw;width:auto}.cvl .dg i{font-style:normal;color:#aa2418;font-size:4.4cqw;line-height:1;margin:0 .1cqw}
-.cvl p.dimg{line-height:0;margin-top:.6cqw}.cvl p.dimg img{height:4.6cqw;max-width:100%;width:auto;object-fit:contain}
+.cvl p.dimg{line-height:0;margin-top:.6cqw}.cvl p.dimg{width:100%;text-align:center}.cvl p.dimg img{height:auto;max-height:4.6cqw;max-width:100%;width:auto;object-fit:contain}
+.cvl .ci{display:flex;flex-direction:column;align-items:center;width:100%;transform-origin:center center}
 </style>
 </head>
 <body>
@@ -339,12 +340,12 @@ const DECO=i=>{const I=(f,st)=>`<img src="images/${f}?v=20261217c" style="${st}"
   const bot=i%2?I('eb-spice.png','bottom:-6px;right:-6px;width:36%')+I('eb-pepper.png','bottom:30%;left:-10px;width:26%'):I('eb-pepper.png','bottom:-4px;left:-6px;width:30%')+I('eb-spice2.png','bottom:28%;right:-12px;width:26%;transform:rotate(30deg)');
   return `<div class="deco">${I('eb-cinn.png','top:96px;left:8px;width:24%;transform:rotate(-8deg)')}${top}${bot}${I('eb-leaf1.png','top:-10px;left:46%;width:26%;transform:rotate(-6deg)')}</div><img class="wlogo" src="${LOGO}" alt=""><div class="wsub">${esc(BOOK_NAME)}</div>`};
 const LEAF=k=>`<img class="wleaf" src="images/${k%2?'eb-leaf1.png':'eb-leaf2.png'}?v=20261217c" alt=""><svg class="wsw" viewBox="0 0 60 60" fill="none" stroke="#e9e2d6" stroke-width="1.6" stroke-linecap="round"><path d="M6 6q30 4 46 34"/><path d="M4 18q22 4 34 26"/><path d="M14 2q26 2 42 22" opacity=".6"/></svg>`;
-const SLOT=[{b:[240,772,520],l:[479,667,548,237],lf:[369,920,154,155]},{b:[800,1198,530],l:[150,1103,430,180],lf:null},{b:[250,1593,510],l:[501,1485,430,169],lf:[396,1828,150,92]}];
+const SLOT=[{b:[240,772,520],l:[479,660,548,250],lf:[369,920,154,155]},{b:[800,1198,530],l:[170,1088,420,215],lf:null},{b:[250,1593,510],l:[501,1468,420,210],lf:[396,1828,150,92]}];
 const PX=(v,a)=>`${(v/a*100).toFixed(3)}%`;
 function catCV(p,i){const it=p.items.map((m,k)=>{const S=SLOT[k],[cx,cy,d]=S.b,[lx,ly,lw,lh]=S.l;const RTm=window.RT&&RT.menu&&RT.menu[m.name],best=window.RT&&rtBest()===m.name,top=window.SL&&Array.isArray(SL.top)?SL.top.indexOf(m.id):-1,sold=window.SL&&SL.c&&SL.c[m.id];
   const tags=`${m.combo?'<span class="tg p">🎁 COMBO</span>':''}${best?'<span class="tg b">🏆 THE BEST</span>':''}${top>=0?`<span class="tg h">🔥 ขายดี #${top+1}</span>`:''}${m.rec?'<span class="tg r">★ แนะนำ</span>':''}`;
   return `<div class="cvb${m.soldOut?' off':''}" style="left:${PX(cx-d/2,1080)};top:${PX(cy-d/2,1920)};width:${PX(d,1080)}" data-a="zoom" data-id="${esc(m.id)}"><img src="${esc(m.img||'images/menu-ph.jpg?v=20261016b')}" alt="" loading="lazy">${m.soldOut?'<span class="stamp"><b>หมดแล้ว</b><i>Sold Out</i></span>':''}</div>
-  <div class="cvl${k===1?' fl':''}${m.soldOut?' off':''}" style="left:${PX(lx,1080)};top:${PX(ly+lh/2,1920)};width:${PX(lw,1080)};min-height:${PX(lh,1920)}">${nmHTML(m.name)}${m.desc?dsHTML(m.desc):''}${m.opts?`<p>${cvW(m.opts)}</p>`:''}<div class="pr">${m.combo&&+m.combo.regular>(+m.price||0)?`<s>${baht(m.combo.regular)}</s> `:''}${prHTML(m.price)}${RTm&&+RTm.n>0?` <small>★ ${(+RTm.a).toFixed(1)}</small>`:''}${sold?` <small>· ขายแล้ว ${esc(sold)}</small>`:''}</div>${tags?`<div class="tgs">${tags}</div>`:''}${!m.soldOut&&m.left!=null?`<span class="leftq${m.left<=3?' low':''}">เหลือ ${m.left}</span>`:''}</div>
+  <div class="cvl${k===1?' fl':''}${m.soldOut?' off':''}" style="left:${PX(lx,1080)};top:${PX(ly+lh/2,1920)};width:${PX(lw,1080)};height:${PX(lh,1920)}"><div class="ci">${nmHTML(m.name)}${m.desc?dsHTML(m.desc):''}<div class="pr">${m.combo&&+m.combo.regular>(+m.price||0)?`<s>${baht(m.combo.regular)}</s> `:''}${prHTML(m.price)}${RTm&&+RTm.n>0?` <small>★ ${(+RTm.a).toFixed(1)}</small>`:''}${sold?` <small>· ขายแล้ว ${esc(sold)}</small>`:''}</div>${tags?`<div class="tgs">${tags}</div>`:''}${!m.soldOut&&m.left!=null?`<span class="leftq${m.left<=3?' low':''}">เหลือ ${m.left}</span>`:''}</div></div>
   ${S.lf?`<img class="cvf" src="images/eb-lf${k}.webp?v=20261217d" style="left:${PX(S.lf[0],1080)};top:${PX(S.lf[1],1920)};width:${PX(S.lf[2],1080)}" alt="">`:''}`}).join('');
   return `<div class="sheet cv"><div class="cvw"><div class="cvc"><img class="cvf" src="images/eb-lf0.webp?v=20261217d" style="left:57.2%;top:0;width:18.7%" alt=""><div class="cvt">${esc(p.c)}${p.cont?' <small>(ต่อ)</small>':''}</div>${it}<div class="pno">${i+1}</div></div></div></div>`}
 const cvW=t=>String(t).split(/(\s*[-/,·]\s*|\s+)/).map((x,k)=>k%2?esc(x)+'<wbr>':`<span class="w">${esc(x)}</span>`).join('');
@@ -354,7 +355,8 @@ const dsHTML=t=>{const x=NMI[nmKey(t)];return x?`<p class="dimg"><img src="image
 const nmHTML=n=>{const x=NMI[nmKey(n)];return x?`<b class="nimg"><img src="images/eb-nm/${x[0]}?v=20261217e" alt="${esc(n)}" style="aspect-ratio:${x[1]}"></b>`:`<b>${esc(n)}</b>`};
 const DGI={"7": ["7.webp", 0.468], "0": ["0.webp", 0.553], "-": ["dash.webp", 0.383], "8": ["8.webp", 0.489], "9": ["9.webp", 0.447], "1": ["1.webp", 0.362], "5": ["5.webp", 0.532]};
 const prHTML=n=>{const t=baht(n);if(!/^[0-9]+$/.test(t)||[...t].some(c=>!DGI[c]))return `${t}.-`;const g=c=>`<img src="images/eb-dg/${DGI[c][0]}?v=20261217h" alt="" style="aspect-ratio:${DGI[c][1]}">`;return `<span class="dg" aria-label="${t} บาท">${[...t].map(g).join('')}<i>.</i>${g('-')}</span>`};
-function cvFit(){requestAnimationFrame(()=>document.querySelectorAll('.cvl b:not(.nimg)').forEach(el=>{el.style.fontSize='';let f=parseFloat(getComputedStyle(el).fontSize),n=0;const f0=f;el.style.whiteSpace='';while(el.scrollWidth>el.clientWidth+1&&n++<20){f*=.94;el.style.fontSize=f+'px'}if(f<f0*.74){el.style.fontSize=f0*.8+'px';el.style.whiteSpace='normal'}}))}
+function cvScale(){document.querySelectorAll('.cvl .ci').forEach(c=>{c.style.transform='';const L=c.parentElement,cs=getComputedStyle(L),h=L.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);const k=Math.min(1,h/c.scrollHeight);if(k<1)c.style.transform=`scale(${k.toFixed(3)})`})}
+function cvFit(){requestAnimationFrame(()=>requestAnimationFrame(cvScale));requestAnimationFrame(()=>document.querySelectorAll('.cvl b:not(.nimg)').forEach(el=>{el.style.fontSize='';let f=parseFloat(getComputedStyle(el).fontSize),n=0;const f0=f;el.style.whiteSpace='';while(el.scrollWidth>el.clientWidth+1&&n++<20){f*=.94;el.style.fontSize=f+'px'}if(f<f0*.74){el.style.fontSize=f0*.8+'px';el.style.whiteSpace='normal'}}))}
 window.addEventListener('resize',()=>cvFit());document.fonts&&document.fonts.ready.then(()=>cvFit());
 function build(d){D=d;PAGES=[];const all=d.menu||[],combos=all.filter(m=>m.combo&&!m.soldOut),menu=all.filter(m=>!m.combo);
   $('#shop').textContent=BOOK_NAME;document.title='เมนู · '+BOOK_NAME;
