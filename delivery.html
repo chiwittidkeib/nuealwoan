@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="app-version" content="2026.12.18-085958">
+<meta name="app-version" content="2026.12.18-140205">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#14110f">
 <title>สั่งเดลิเวอรี่ · เนื้อล้วนๆ</title>
@@ -378,6 +378,15 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]){padding-top:max(8
 .pdconf{position:absolute;inset:0;pointer-events:none;overflow:visible}.pdconf i{position:absolute;left:50%;top:30%;font-style:normal;font-size:20px;animation:pdBurst 1.1s ease-out both;animation-delay:calc(var(--i)*25ms)}
 .pdconf i:nth-child(odd){--dx:-1}.pdconf i:nth-child(even){--dx:1}
 @keyframes pdBurst{0%{transform:translate(-50%,0) scale(.2);opacity:1}100%{transform:translate(calc(-50% + var(--dx)*(40px + var(--i)*11px)),calc(-90px - var(--i)*6px)) scale(1) rotate(calc(var(--dx)*200deg));opacity:0}}
+.pmdisc{display:flex!important;width:100%;align-items:stretch;border-radius:14px!important;margin-top:8px!important}
+.pmdisc .pdb{display:flex;align-items:center;font-size:13.5px!important;padding:8px 12px!important;white-space:nowrap}
+.pmdisc .pdn{flex:1;display:flex!important;align-items:center;justify-content:flex-end;gap:6px;background:linear-gradient(135deg,#0f9a52,#0b7d42)!important;color:#fff!important;padding:6px 14px!important}
+.pmdisc .pdn small{font-size:12.5px;opacity:.9}.pmdisc .pdn b{font-size:22px!important;font-weight:800;letter-spacing:.3px;text-shadow:0 1px 6px rgba(0,0,0,.2)}
+.pmdisc .pdb{background:#e3f7ec!important;color:#0b7d42!important}.pmdisc .pdb::after{background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.8) 50%,transparent 70%)!important}
+.pmdisc.nd .pdn{justify-content:space-between}
+.pmr{font-size:13px!important;color:#8a8a8a}.pmr s{display:none}
+/* ยกเลิก */
+.pcx{border:1.5px solid #f3c2c2;background:#fff5f5}.pcx h3{margin:0 0 4px;color:#c8202a;font-size:18px}.pcx .who{display:inline-block;margin:2px 0 8px;padding:4px 12px;border-radius:99px;background:#c8202a;color:#fff;font-weight:700;font-size:13.5px}.pcx .why{background:#fff;border-radius:12px;padding:8px 12px;font-size:14px;border:1px dashed #f0b4b4;margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -514,6 +523,7 @@ async function start(){const c=window.APP_CONFIG||{};
   await loadPub(true);if(S.pty){await ptyLoad();S.view=S.pty&&S.pty.d&&S.pty.d.me?'party':'pjoin';render()}}
 async function loadPub(first){const {data,error}=await SB.rpc('dl_public');
   if(error){if(first)fail(/function|PGRST20/i.test(error.message)?'ร้านยังไม่เปิดระบบสั่งเดลิเวอรี่':'เชื่อมต่อไม่ได้',/function|PGRST20/i.test(error.message)?'ติดต่อร้านได้โดยตรง':'ตรวจอินเทอร์เน็ตแล้วลองใหม่');return}
+  const pSig=JSON.stringify(data);if(!first&&S.view!=='boot'&&pSig===S.pubSig)return;S.pubSig=pSig;
   S.pub=data;S.menu=data.menu||[];S.cats=(data.cats||[]).filter(c=>S.menu.some(m=>m.cat===c));
   $('#shop').textContent=data.shopName||'เนื้อล้วนๆ';document.title='สั่งเดลิเวอรี่ · '+(data.shopName||'เนื้อล้วนๆ');if(data.logo)$('#logo').src=data.logo;
   const b=$('#stBadge');b.hidden=false;b.className='st '+(data.open?'on':'off');b.textContent=data.open?'● เปิดรับออร์เดอร์':'● ปิดอยู่';
@@ -801,7 +811,7 @@ function ptyCartFrom(items){const C={};(items||[]).forEach(x=>{const m=S.menu.fi
 const PTY_LEAD_ALL=true; // หัวหน้าจ่ายร้านทั้งบิลคนเดียว · เพื่อนเห็นส่วนของตัวเองไว้คืนหัวหน้า
 const ptyCpns=dl=>(Array.isArray(dl&&dl.cpns)?dl.cpns:[]).filter(c=>c&&c.name&&+c.disc>0);
 const ptyDiscFood=dl=>ptyCpns(dl).filter(c=>c.type!=='fee').reduce((a,c)=>a+(+c.disc||0),0)+(+(dl&&dl.tierDisc)||0);
-function ptyShares(d){const dl0=d&&d.dl;if(!dl0)return null;const pre=dl0.status==='new'&&dl0.payFirst&&dl0.prepayAmt!=null;const dl=pre?{...dl0,amount:+dl0.prepayAmt,fee:0,cpnFee:0}:dl0;const M=(d.members||[]).filter(m=>pFood(m)>0);if(!M.length)return null;
+function ptyShares(d){const dl0=d&&d.dl;if(!dl0||d.status==='cancel'||['rejected','cancelled'].includes(dl0.status))return null;const pre=dl0.status==='new'&&dl0.payFirst&&dl0.prepayAmt!=null;const dl=pre?{...dl0,amount:+dl0.prepayAmt,fee:0,cpnFee:0}:dl0;const M=(d.members||[]).filter(m=>pFood(m)>0);if(!M.length)return null;
   if(dl.status==='new'&&!pre){const F0=M.reduce((a,m)=>a+pFood(m),0),D=ptyDiscFood(dl);if(!(D>0)||!(F0>0))return null;const R={};M.forEach(m=>{const ds=PTY_LEAD_ALL?Math.round(pFood(m)/F0*D):Math.round(pFood(m)/F0*D*100)/100,v=Math.round((pFood(m)-ds)*100)/100;R[m.mid]={food:pFood(m),disc:ds,fee:0,own:v,pay:v,byLead:PTY_LEAD_ALL&&m.mid!==d.lead}});return {est:true,R,F:F0,fee:null,amt:Math.round((F0-D)*100)/100,disc:Math.round(D*100)/100,n:M.length}}
   if(dl.amount==null)return null;
   const F=M.reduce((a,m)=>a+pFood(m),0),fee=Math.max(0,(+dl.fee||0)-(+dl.cpnFee||0)),amt=+dl.amount||0,net=Math.max(0,amt-fee),ratio=F>0?net/F:1,per=fee/M.length;
@@ -820,7 +830,8 @@ async function ptyLoad(quiet){if(!S.pty)return;clearTimeout(ptyT);const me=ptyMe
     if(data.status==='cancel'&&S.ptyAuto){S.ptyAuto=0;return ptyExit()}
     if(data.status==='cancel'&&old&&old.status!=='cancel'){S.view='party';toast('หัวหน้ายกเลิกปาร์ตี้แล้ว')}
     if(data.status==='ordered'&&old&&old.status!=='ordered'&&!ptyIsLead())toast('🎉 หัวหน้าสั่งแล้ว · รอร้านแจ้งยอดหารบิล');
-    if(!typing()&&['party','menu','pjoin'].includes(S.view))render()}
+    const sig=JSON.stringify({...data,now:0});const same=sig===S.pty.sig&&S.view===S.pty.sigV;S.pty.sig=sig;S.pty.sigV=S.view;
+    if(!same&&!typing()&&['party','menu','pjoin'].includes(S.view))render()}
   const d=S.pty&&S.pty.d;const slow=!d||['cancel'].includes(d.status)||(d.dl&&['done','rejected','cancelled'].includes(d.dl.status));
   ptyT=setTimeout(()=>{if(!document.hidden)ptyLoad(true);else ptyLoad(true)},slow?60000:d&&d.status==='ordered'?10000:4000)}
 function ptySync(){if(!S.pty||!S.pty.mid||!ptyOpen())return;clearTimeout(ptySyncT);ptySyncT=setTimeout(async()=>{const it=ptyCartItems(),sig=JSON.stringify(it);if(sig===ptyLastSync)return;
@@ -853,16 +864,21 @@ function ptyClock(d,sz){const tot=Math.max(1,(+d.exp||0)-(+d.at||0)),now=Date.no
   return `<span class="pclk${f<=.1?' hot':''}" data-ptyclk style="width:${sz}px;height:${sz}px;--pc:${col}"><svg viewBox="0 0 ${sz} ${sz}" width="${sz}" height="${sz}" aria-hidden="true"><circle cx="${R}" cy="${R}" r="${r2-4}" fill="${col}" opacity=".14"/>${ticks}</svg><b style="color:${col}">${left<=0?'หมด':h?h+':'+String(m).padStart(2,'0'):m+"'"}</b><small>${left<=0?'เวลา':h?'ชม.':'นาที'}</small></span>`}
 setInterval(()=>{if(!S.pty||!S.pty.d||S.pty.d.status!=='open')return;document.querySelectorAll('[data-ptyclk]').forEach(el=>{const sz=+el.style.width.replace('px','')||46;el.outerHTML=ptyClock(S.pty.d,sz)})},15000);
 function ptyLeft(d){const ms=Math.max(0,(+d.exp||0)-(+d.now||Date.now()));const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);void ms;return h?h+' ชม. '+m+' นาที':m+' นาที'}
-function ptyStage(d){const dl=d.dl;if(d.status==='cancel')return ['❌','ปาร์ตี้ถูกยกเลิก',''];if(d.status==='open')return ['🛒','กำลังรวมรายการ','ทุกคนเลือกเมนูได้จนกว่าหัวหน้าจะปิดรับ'];if(d.status==='closed')return ['🔒','หัวหน้าปิดรับแล้ว','กำลังส่งออร์เดอร์ให้ร้าน'];
+function ptyStage(d){const dl=d.dl;if(d.status==='cancel')return ['❌','หัวหน้าปาร์ตี้ยกเลิกปาร์ตี้แล้ว','ไม่มีการสั่งอาหาร · ไม่ต้องจ่ายเงิน'];if(d.status==='open')return ['🛒','กำลังรวมรายการ','ทุกคนเลือกเมนูได้จนกว่าหัวหน้าจะปิดรับ'];if(d.status==='closed')return ['🔒','หัวหน้าปิดรับแล้ว','กำลังส่งออร์เดอร์ให้ร้าน'];
   if(!dl)return ['📨','ส่งออร์เดอร์แล้ว',''];const st=dl.status;if(st==='new'&&dl.payFirst)return PTY_LEAD_ALL?['💸','ส่งฟรี! หัวหน้าโอนทั้งบิลได้เลย','หัวหน้าโอนแล้ว ร้านจะกดรับออร์เดอร์ · เพื่อนคืนเงินหัวหน้าตามส่วนของตัวเอง']:['💸','ส่งฟรี! โอนส่วนของตัวเองได้เลย','ทุกคนโอนครบแล้ว ร้านจะกดรับออร์เดอร์และเริ่มทำอาหาร'];if(st==='new')return ['⏳','รอร้านเช็กค่าส่ง','ร้านจะแจ้งยอดรวมค่าส่ง แล้วระบบหารบิลให้ทุกคน'];if(st==='accepted'||st==='slip')return PTY_LEAD_ALL?['💸','หัวหน้าโอนทั้งบิลได้เลย','เพื่อนดูส่วนของตัวเอง แล้วคืนเงินหัวหน้า']:['💸','โอนส่วนของตัวเองได้เลย','แนบสลิปของตัวเอง · ร้านตรวจทีละคน'];
-  if(['rejected','cancelled'].includes(st))return ['❌','ร้านยกเลิกออร์เดอร์นี้',''];if(st==='done')return ['✅','ส่งถึงแล้ว','ขอบคุณที่สั่งเป็นกลุ่มนะคะ'];return ['🍳','ร้านได้รับเงินครบแล้ว','กำลังทำอาหาร / จัดส่ง']}
+  if(['rejected','cancelled'].includes(st)){const w=ptyCxWho(d);return ['❌',w[0],w[1]]}if(st==='done')return ['✅','ส่งถึงแล้ว','ขอบคุณที่สั่งเป็นกลุ่มนะคะ'];return ['🍳','ร้านได้รับเงินครบแล้ว','กำลังทำอาหาร / จัดส่ง']}
 
 function ptyDiscPop(){const d=S.pty&&S.pty.d;if(!d||S.view!=='party')return;const SH=ptyShares(d),r=SH&&d.me&&SH.R[d.me];if(!r||!(r.disc>0))return;
   const k='nl_pdisc_'+d.code,seen=LSget(k,null),sig=r.disc+'|'+(SH.est?'e':r.own);if(seen===sig||document.getElementById('pdPop'))return;LSset(k,sig);
   const el=document.createElement('div');el.id='pdPop';el.className='pdpop';el.innerHTML=`<div class="pdc"><div class="pdconf">${'🎉✨🎊💸⭐'.repeat(3).split('').filter(x=>x.trim()).slice(0,14).map((x,i)=>`<i style="--i:${i}">${x}</i>`).join('')}</div><div class="pde">🎁</div><h3>ได้ส่วนลดแล้ว!</h3><div class="pdv">−${baht(r.disc)}</div><p>จากโปรที่หัวหน้าใช้ หารตามยอดที่คุณสั่ง</p><div class="pdsum"><span>ค่าอาหาร <s>${baht(r.food)}</s></span><b>จ่ายจริง ${baht(r.own)}${SH.est?' + ค่าส่ง':''}</b></div><button class="btn pri" type="button">เยี่ยมเลย 👍</button></div>`;
   el.addEventListener('click',()=>{el.classList.add('out');setTimeout(()=>el.remove(),250)});document.body.appendChild(el);try{navigator.vibrate&&navigator.vibrate([40,40,80])}catch(e){}}
+const ptyCxWho=d=>{const dl=d.dl||{};if(d.status==='cancel')return ['หัวหน้าปาร์ตี้ยกเลิกปาร์ตี้แล้ว','ไม่มีการสั่งอาหาร · ไม่ต้องจ่ายเงิน','หัวหน้าปาร์ตี้'];
+  if(dl.status==='rejected')return ['ร้านปฏิเสธออร์เดอร์นี้',dl.reason||'','ร้าน'];if(dl.status==='cancelled')return dl.cancelledBy==='shop'?['ร้านยกเลิกออร์เดอร์นี้',dl.reason||'','ร้าน']:['หัวหน้าปาร์ตี้ยกเลิกออร์เดอร์นี้',dl.reason||'','หัวหน้าปาร์ตี้'];return null};
+function ptyCxCard(d){const w=ptyCxWho(d);if(!w)return '';const paid=(d.members||[]).some(m=>m.slip||m.ok);
+  return `<div class="card pcx"><h3>❌ ออร์เดอร์ถูกยกเลิก</h3><span class="who">ยกเลิกโดย: ${w[2]}</span>${w[1]&&d.status!=='cancel'?`<div class="why">เหตุผล: ${esc(w[1])}</div>`:''}<p class="help" style="margin:0">${d.status==='cancel'?'ไม่ต้องจ่ายเงิน · สั่งใหม่หรือสร้างปาร์ตี้ใหม่ได้':paid?'ถ้าโอนเงินไปแล้ว ร้านจะคืนเงินให้หัวหน้าปาร์ตี้ · สอบถามร้านได้':'ไม่ต้องจ่ายเงิน · ไม่ต้องคืนเงินหัวหน้า'}</p></div>`}
 function ptyView(){const d=S.pty&&S.pty.d;if(!d)return `<div class="card"><p class="muted" style="margin:0">กำลังโหลดปาร์ตี้…</p></div>`;const lead=ptyIsLead(),meId=d.me,SH=ptyShares(d),tot=ptyTot(d),[ic,tt,ts]=ptyStage(d),open=ptyOpen();
   let h=`<div class="phd">${d.status==='open'?ptyClock(d,62):`<div class="phi">${ic}</div>`}<div><b>${esc(d.name)}</b><small>${esc(tt)}${ts?' · '+esc(ts):''}</small></div></div>`;
+  const CX=ptyCxWho(d);if(CX)h+=ptyCxCard(d);
   if(open&&lead)h+=`<div class="card pshare"><b>ชวนเพื่อนมาสั่งด้วยกัน</b><div class="pqr">${qrSvg(ptyUrl(d.code))}</div><div class="help" style="text-align:center;margin:0">รหัส ${esc(d.code)} · ปิดรับอัตโนมัติใน ${ptyLeft(d)} · หมดเวลาแล้วหัวหน้ายังกดสั่งได้</div><div class="row2"><a class="btn line" href="https://line.me/R/share?text=${encodeURIComponent('🎉 มาสั่ง "'+d.name+'" ร้านเนื้อล้วนๆ ด้วยกัน กดลิงก์ ใส่ชื่อ แล้วเลือกเมนูได้เลย\n'+ptyUrl(d.code))}" target="_blank" rel="noopener">แชร์ใน LINE</a><button class="btn" data-a="ptyCopy" type="button">📋 คัดลอกลิงก์</button></div></div>`;
   if(d.status==='open'||d.status==='closed')h+=ptyFree(d)+ptyMeter(tot);
   if(SH){const CP=ptyCpns(d.dl).filter(c=>c.type!=='fee'),TD=+(d.dl&&d.dl.tierDisc)||0,known=CP.reduce((a,c)=>a+(+c.disc||0),0)+TD,rest=Math.round((SH.disc-known)*100)/100;
@@ -873,7 +889,7 @@ function ptyView(){const d=S.pty&&S.pty.d;if(!d)return `<div class="card"><p cla
     const pay=!SH&&(d.status==='open'||d.status==='closed')?(m.mid===d.lead?'':m.done?'<span class="ptag ok">✓ สั่งเสร็จแล้ว</span>':pFood(m)>0?'<span class="ptag wt">กำลังเลือก…</span>':''):SH?(m.ok?'<span class="ptag ok">✓ ร้านยืนยันแล้ว</span>':(r&&r.byLead)||m.byLead||m.payBy==='lead'?`<span class="ptag lz">${PTY_LEAD_ALL?'คืนหัวหน้า':'หัวหน้าจ่ายแทน'}</span>`:m.slip?'<span class="ptag sl">📎 รอตรวจสลิป</span>':r?'<span class="ptag wt">⏳ ยังไม่จ่าย</span>':''):'';
     return `<div class="pmem${isMe?' me':''}"><div class="pmh">${pAv(m,i)}<b>${esc(m.name)}${m.mid===d.lead?' <small>หัวหน้า</small>':''}${isMe?' <small>(คุณ)</small>':''}</b>${pay}<span class="pmr">${r&&r.disc>0?`<s>${baht(r.food)}</s>`:''}${r?baht(r.own):baht(pFood(m))}</span>${lead&&m.mid!==d.lead&&(d.status==='open'||d.status==='closed')?`<button class="pmx" data-a="ptyKick" data-m="${esc(m.mid)}" type="button" aria-label="ลบ ${esc(m.name)}">✕</button>`:''}</div>
       ${(m.items||[]).length?`<div class="pmi">${m.items.map(x=>`<div><span>${+x.qty}×</span> ${esc(x.n||'')}${x.note?` <i>${esc(x.note)}</i>`:''}<b>${baht((+x.p||0)*(+x.qty||0))}</b></div>`).join('')}</div>`:'<div class="pmi muted">ยังไม่ได้เลือกเมนู</div>'}
-      ${r&&r.disc>0?`<div class="pmdisc"><span class="pdb">🎉 ลด ${baht(r.disc)}</span><span class="pdn">จ่ายจริง <b>${baht(r.own)}</b>${SH.est?' + ค่าส่ง':''}</span></div>`:''}${r&&r.own>0?`<div class="pmsub">อาหาร ${baht(r.food)}${r.disc>0?' − ส่วนลด '+baht(r.disc):''}${SH.est?' · ค่าส่งรอร้านยืนยัน':r.fee>0?' + ค่าส่ง '+baht(r.fee):' · ส่งฟรี'}${PTY_LEAD_ALL?(m.mid===d.lead&&!SH.est?' · หัวหน้าจ่ายร้านทั้งบิล '+baht(r.pay):m.mid!==d.lead?' → คืนหัวหน้า '+baht(r.own):''):r.pay!==r.own?' + จ่ายแทนเพื่อน '+baht(Math.round((r.pay-r.own)*100)/100):''}</div>`:''}
+      ${r&&r.own>0?`<div class="pmdisc${r.disc>0?'':' nd'}">${r.disc>0?`<span class="pdb">🎉 ลด ${baht(r.disc)}</span>`:''}<span class="pdn"><small>${m.mid===d.lead?'ส่วนของหัวหน้า':'จ่ายจริง'}</small><b>${baht(r.own)}</b>${SH.est?'<small>+ ค่าส่ง</small>':''}</span></div>`:''}${r&&r.own>0?`<div class="pmsub">อาหาร ${baht(r.food)}${r.disc>0?' − ส่วนลด '+baht(r.disc):''}${SH.est?' · ค่าส่งรอร้านยืนยัน':r.fee>0?' + ค่าส่ง '+baht(r.fee):' · ส่งฟรี'}${PTY_LEAD_ALL?(m.mid===d.lead&&!SH.est?' · หัวหน้าจ่ายร้านทั้งบิล '+baht(r.pay):m.mid!==d.lead?' → คืนหัวหน้า '+baht(r.own):''):r.pay!==r.own?' + จ่ายแทนเพื่อน '+baht(Math.round((r.pay-r.own)*100)/100):''}</div>`:''}
       ${!PTY_LEAD_ALL&&lead&&SH&&m.mid!==d.lead&&!m.ok&&!m.slip&&r?`<button class="btn sm" data-a="ptyPayFor" data-m="${esc(m.mid)}" type="button">${m.payBy==='lead'?'↩️ ยกเลิกจ่ายแทน':'💳 หัวหน้าจ่ายแทนคนนี้'}</button>`:''}</div>`}).join('')}</div>`;
   const me=(d.members||[]).find(m=>m.mid===meId),r=SH&&me&&SH.R[me.mid];
   if(SH&&me&&r&&r.pay>0&&!me.ok&&d.dl&&(['accepted','slip'].includes(d.dl.status)||(d.dl.status==='new'&&d.dl.payFirst))){const pp=d.pp||(window.PPQR?'QR':'');
@@ -936,7 +952,8 @@ async function loadStatus(first){clearTimeout(stT);const {data,error}=await SB.r
   if(!mine().some(x=>x.id===S.id))addMine({id:S.id,tok:S.tok,no:data.orderNo,at:+data.at||Date.now()});
   stagePop(stageOf(data),data,!prev);
   if(data.dlv&&data.dlv.status==='done'&&data.dlv.proofAt&&!S.proof)loadProof();
-  if(S.view==='status'&&!typing())renderStatus();
+  const sSig=JSON.stringify(data),sSame=!first&&sSig===S.stSig;S.stSig=sSig;
+  if(S.view==='status'&&!typing()&&!sSame)renderStatus();
   const fin=['rejected','cancelled'].includes(data.status)||(data.dlv&&['done','cancel'].includes(data.dlv.status));
   if(!fin)stT=setTimeout(loadStatus,document.hidden?20000:5000)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&SB&&S.view==='status'&&S.id)loadStatus()});

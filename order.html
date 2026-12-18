@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.18-085958">
+<meta name="app-version" content="2026.12.18-140205">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#17694f">
 <title>NueaLwoan · สั่งอาหาร</title>
@@ -637,7 +637,7 @@ async function start(){
   setInterval(()=>{if(S.view==='status'&&!document.hidden)loadStatus()},15000);
 }
 let lastSig='';
-async function loadMenu(){try{const {data,error}=await sb.rpc('public_menu',{p_key:K});if(error||!data)return;S.pub=data;S.menu=data.menu||[];if(S.view==='menu')render()}catch(e){}}
+async function loadMenu(){try{const {data,error}=await sb.rpc('public_menu',{p_key:K});if(error||!data)return;const mSig=JSON.stringify(data);if(mSig===S.mSig)return;S.mSig=mSig;S.pub=data;S.menu=data.menu||[];if(S.view==='menu')render()}catch(e){}}
 setInterval(()=>{if(sb&&!document.hidden&&(S.view==='menu'||S.view==='cart'))loadMenu()},30000);
 async function loadStatus(force){const {data,error}=await sb.rpc('customer_status',{p_key:K,p_table:T,p_order:myOrder()});if(error){if(lastOid())tryReceipt();return}
   if(data.open&&(data.items||[]).length){const oid=WALK?getWO():(data.orderId||S.myOrder);if(oid)setLast(oid)}else if(!data.open&&!data.moved&&lastOid()){tryReceipt();}
@@ -649,7 +649,7 @@ async function loadStatus(force){const {data,error}=await sb.rpc('customer_statu
   if(WALK&&data.walkinOn===false){fail('ร้านปิดรับออร์เดอร์แบบสั่งเอง','สั่งกับพนักงานที่เคาน์เตอร์ได้เลย');S.view='off';return}
   if(S.view==='closed'&&(data.open||!data.requireOpen)){S.view=S.after||'menu';render();return}
   const typing=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#view')&&/INPUT|TEXTAREA/.test(document.activeElement.tagName);
-  if(typing){}else if(S.view==='status'||S.view==='done'||S.view==='bill')render();else if(changed&&(S.view==='menu'))render()}
+  const oSig=JSON.stringify(data)+'|'+S.view,oSame=!force&&oSig===S.oSig;S.oSig=oSig;if(typing||oSame){}else if(S.view==='status'||S.view==='done'||S.view==='bill')render();else if(changed&&(S.view==='menu'))render()}
 setInterval(()=>{if(S.view==='closed'&&!document.hidden)loadStatus()},6000);
 /* แจ้งลูกค้าบนหน้าจอเมื่อพนักงานกด "เสิร์ฟครบ" (ถ้าล็อกจออยู่และเปิดแจ้งเตือนไว้ จะได้แจ้งเตือนบนหน้าจอล็อกด้วย) */
 let srvPrev=null,AC=null;
