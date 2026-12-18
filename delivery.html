@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="app-version" content="2026.12.18-084036">
+<meta name="app-version" content="2026.12.18-085330">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#14110f">
 <title>สั่งเดลิเวอรี่ · เนื้อล้วนๆ</title>
@@ -356,6 +356,28 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]){padding-top:max(8
 .pdisc{margin:6px 0 2px;padding:8px 10px;border-radius:12px;background:#e9f8ef;color:#12804a;font-size:13px;line-height:1.4}.pdisc b{font-size:15px}
 .pmdisc{display:inline-block;margin:4px 0 0;padding:2px 10px;border-radius:99px;background:#e9f8ef;color:#12804a;font-size:12.5px;font-weight:600}
 .pmine{border:1.5px solid #bfe8cf;background:#f4fbf6}
+.pmr s{font-size:12px;color:#a99;margin-right:5px;font-weight:400}
+.pmdisc{display:inline-flex;align-items:center;gap:0;margin:6px 0 0;padding:0;border-radius:99px;background:none;overflow:hidden;box-shadow:0 4px 14px rgba(20,163,90,.35);animation:pdIn .6s cubic-bezier(.2,1.6,.4,1) both,pdGlow 2.2s ease-in-out .6s infinite}
+.pmdisc .pdb{background:linear-gradient(135deg,#22c46e,#0f9a52);color:#fff;font-weight:700;font-size:13px;padding:4px 11px;position:relative;overflow:hidden}
+.pmdisc .pdb::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-100%);animation:pdShine 2.4s ease-in-out 1s infinite}
+.pmdisc .pdn{background:#e9f8ef;color:#0d7a43;font-size:12.5px;padding:4px 11px}.pmdisc .pdn b{font-size:14px}
+@keyframes pdIn{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes pdGlow{0%,100%{box-shadow:0 4px 14px rgba(20,163,90,.3)}50%{box-shadow:0 4px 22px rgba(20,163,90,.6)}}
+@keyframes pdShine{0%{transform:translateX(-100%)}60%,100%{transform:translateX(100%)}}
+.pmine .pmt{font-size:14px;color:#5b6b60}.pmine .pmbig{font-size:34px;font-weight:800;color:#0d7a43;line-height:1.1;animation:pdIn .6s cubic-bezier(.2,1.6,.4,1) both}.pmine .pmbig small{font-size:15px;color:#5b6b60;font-weight:600}
+.pmsave{display:inline-block;margin:6px 0 8px;padding:4px 12px;border-radius:99px;background:linear-gradient(135deg,#22c46e,#0f9a52);color:#fff;font-weight:700;font-size:13.5px;animation:pdGlow 2.2s ease-in-out infinite}
+.pmrow{display:flex;justify-content:space-between;padding:5px 0;font-size:14px;border-bottom:1px dashed #d6eadc}.pmrow.g b{color:#0f9a52}.pmrow.t{border-bottom:0;font-size:16px;padding-top:8px}.pmrow.t b{color:#0d7a43}
+.pdpop{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:24px;animation:pdFade .25s both}.pdpop.out{animation:pdFade .25s reverse both}
+@keyframes pdFade{from{opacity:0}to{opacity:1}}
+.pdc{position:relative;width:min(340px,100%);background:#fff;border-radius:26px;padding:26px 22px 20px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:pdIn .55s cubic-bezier(.2,1.6,.4,1) both}
+.pde{font-size:58px;line-height:1;animation:pdBounce 1s ease-in-out .5s infinite}
+@keyframes pdBounce{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-10px) rotate(-8deg)}60%{transform:translateY(0) rotate(6deg)}}
+.pdc h3{margin:8px 0 2px;font-size:22px}.pdv{font-size:46px;font-weight:800;color:#0f9a52;line-height:1.1}.pdc p{color:#6b6b6b;font-size:13.5px;margin:4px 0 12px}
+.pdsum{display:flex;flex-direction:column;gap:2px;background:#f1faf4;border-radius:16px;padding:10px;margin-bottom:14px}.pdsum span{font-size:13px;color:#777}.pdsum b{font-size:19px;color:#0d7a43}
+.pdc .btn{width:100%}
+.pdconf{position:absolute;inset:0;pointer-events:none;overflow:visible}.pdconf i{position:absolute;left:50%;top:30%;font-style:normal;font-size:20px;animation:pdBurst 1.1s ease-out both;animation-delay:calc(var(--i)*25ms)}
+.pdconf i:nth-child(odd){--dx:-1}.pdconf i:nth-child(even){--dx:1}
+@keyframes pdBurst{0%{transform:translate(-50%,0) scale(.2);opacity:1}100%{transform:translate(calc(-50% + var(--dx)*(40px + var(--i)*11px)),calc(-90px - var(--i)*6px)) scale(1) rotate(calc(var(--dx)*200deg));opacity:0}}
 </style>
 </head>
 <body>
@@ -722,7 +744,7 @@ function render(){const v=$('#view'),f=$('#footIn');let h='',ft='';const pub=S.p
      <p class="err" id="sendErr" role="alert"></p>`;
     ft=`<button class="btn" data-a="go" data-v="cart" type="button">กลับ</button><button class="btn pri wide" id="sendBtn" data-a="send" type="button">ส่งออร์เดอร์</button>`;
   }
-  else if(S.view==='party'){h=ptyView();ft=ptyFoot()}
+  else if(S.view==='party'){h=ptyView();ft=ptyFoot();setTimeout(ptyDiscPop,350)}
   else if(S.view==='pjoin'){h=ptyJoinView();ft=S.pty&&S.pty.mid?`<button class="btn" data-a="go" data-v="party" type="button">🎉 ดูปาร์ตี้</button><button class="btn pri wide" data-a="go" data-v="menu" type="button">🍜 ไปเลือกเมนู</button>`:S.pty&&(!S.pty.d||ptyOpen())?`<button class="btn pri wide" data-a="ptyJoin" type="button">เข้าร่วมปาร์ตี้</button>`:`<button class="btn wide" data-a="ptyLeave" type="button">สั่งเองคนเดียว</button>`}
   else if(S.view==='pnew'){h=ptyNewView();ft=`<button class="btn" data-a="go" data-v="menu" type="button">กลับ</button><button class="btn pri wide" data-a="ptyCreate" type="button">สร้างปาร์ตี้ & รับลิงก์</button>`}
   if(S.view==='addr'&&S.ptySending&&S.pty)h=`<div class="notice">🎉 ส่งออร์เดอร์รวมของปาร์ตี้ "${esc((S.pty.d&&S.pty.d.name)||'')}" · ${cartN()} รายการ · ใส่ชื่อ/เบอร์/ที่อยู่ของหัวหน้า</div>`+h;
@@ -834,6 +856,11 @@ function ptyLeft(d){const ms=Math.max(0,(+d.exp||0)-(+d.now||Date.now()));const 
 function ptyStage(d){const dl=d.dl;if(d.status==='cancel')return ['❌','ปาร์ตี้ถูกยกเลิก',''];if(d.status==='open')return ['🛒','กำลังรวมรายการ','ทุกคนเลือกเมนูได้จนกว่าหัวหน้าจะปิดรับ'];if(d.status==='closed')return ['🔒','หัวหน้าปิดรับแล้ว','กำลังส่งออร์เดอร์ให้ร้าน'];
   if(!dl)return ['📨','ส่งออร์เดอร์แล้ว',''];const st=dl.status;if(st==='new'&&dl.payFirst)return PTY_LEAD_ALL?['💸','ส่งฟรี! หัวหน้าโอนทั้งบิลได้เลย','หัวหน้าโอนแล้ว ร้านจะกดรับออร์เดอร์ · เพื่อนคืนเงินหัวหน้าตามส่วนของตัวเอง']:['💸','ส่งฟรี! โอนส่วนของตัวเองได้เลย','ทุกคนโอนครบแล้ว ร้านจะกดรับออร์เดอร์และเริ่มทำอาหาร'];if(st==='new')return ['⏳','รอร้านเช็กค่าส่ง','ร้านจะแจ้งยอดรวมค่าส่ง แล้วระบบหารบิลให้ทุกคน'];if(st==='accepted'||st==='slip')return PTY_LEAD_ALL?['💸','หัวหน้าโอนทั้งบิลได้เลย','เพื่อนดูส่วนของตัวเอง แล้วคืนเงินหัวหน้า']:['💸','โอนส่วนของตัวเองได้เลย','แนบสลิปของตัวเอง · ร้านตรวจทีละคน'];
   if(['rejected','cancelled'].includes(st))return ['❌','ร้านยกเลิกออร์เดอร์นี้',''];if(st==='done')return ['✅','ส่งถึงแล้ว','ขอบคุณที่สั่งเป็นกลุ่มนะคะ'];return ['🍳','ร้านได้รับเงินครบแล้ว','กำลังทำอาหาร / จัดส่ง']}
+
+function ptyDiscPop(){const d=S.pty&&S.pty.d;if(!d||S.view!=='party')return;const SH=ptyShares(d),r=SH&&d.me&&SH.R[d.me];if(!r||!(r.disc>0))return;
+  const k='nl_pdisc_'+d.code,seen=LSget(k,null),sig=r.disc+'|'+(SH.est?'e':r.own);if(seen===sig||document.getElementById('pdPop'))return;LSset(k,sig);
+  const el=document.createElement('div');el.id='pdPop';el.className='pdpop';el.innerHTML=`<div class="pdc"><div class="pdconf">${'🎉✨🎊💸⭐'.repeat(3).split('').filter(x=>x.trim()).slice(0,14).map((x,i)=>`<i style="--i:${i}">${x}</i>`).join('')}</div><div class="pde">🎁</div><h3>ได้ส่วนลดแล้ว!</h3><div class="pdv">−${baht(r.disc)}</div><p>จากโปรที่หัวหน้าใช้ หารตามยอดที่คุณสั่ง</p><div class="pdsum"><span>ค่าอาหาร <s>${baht(r.food)}</s></span><b>จ่ายจริง ${baht(r.own)}${SH.est?' + ค่าส่ง':''}</b></div><button class="btn pri" type="button">เยี่ยมเลย 👍</button></div>`;
+  el.addEventListener('click',()=>{el.classList.add('out');setTimeout(()=>el.remove(),250)});document.body.appendChild(el);try{navigator.vibrate&&navigator.vibrate([40,40,80])}catch(e){}}
 function ptyView(){const d=S.pty&&S.pty.d;if(!d)return `<div class="card"><p class="muted" style="margin:0">กำลังโหลดปาร์ตี้…</p></div>`;const lead=ptyIsLead(),meId=d.me,SH=ptyShares(d),tot=ptyTot(d),[ic,tt,ts]=ptyStage(d),open=ptyOpen();
   let h=`<div class="phd">${d.status==='open'?ptyClock(d,62):`<div class="phi">${ic}</div>`}<div><b>${esc(d.name)}</b><small>${esc(tt)}${ts?' · '+esc(ts):''}</small></div></div>`;
   if(open&&lead)h+=`<div class="card pshare"><b>ชวนเพื่อนมาสั่งด้วยกัน</b><div class="pqr">${qrSvg(ptyUrl(d.code))}</div><div class="help" style="text-align:center;margin:0">รหัส ${esc(d.code)} · ปิดรับอัตโนมัติใน ${ptyLeft(d)} · หมดเวลาแล้วหัวหน้ายังกดสั่งได้</div><div class="row2"><a class="btn line" href="https://line.me/R/share?text=${encodeURIComponent('🎉 มาสั่ง "'+d.name+'" ร้านเนื้อล้วนๆ ด้วยกัน กดลิงก์ ใส่ชื่อ แล้วเลือกเมนูได้เลย\n'+ptyUrl(d.code))}" target="_blank" rel="noopener">แชร์ใน LINE</a><button class="btn" data-a="ptyCopy" type="button">📋 คัดลอกลิงก์</button></div></div>`;
@@ -844,15 +871,15 @@ function ptyView(){const d=S.pty&&S.pty.d;if(!d)return `<div class="card"><p cla
   const nDone=(d.members||[]).filter(m=>m.done||(m.mid===d.lead)).length;
   h+=`<div class="card"><h3 class="pst">คนในปาร์ตี้ (${(d.members||[]).length})${d.status==='open'?` · <span class="${nDone===(d.members||[]).length?'okc':''}">สั่งเสร็จ ${nDone}/${(d.members||[]).length}</span>`:''}</h3>${(d.members||[]).map((m,i)=>{const r=SH&&SH.R[m.mid],isMe=m.mid===meId;
     const pay=!SH&&(d.status==='open'||d.status==='closed')?(m.mid===d.lead?'':m.done?'<span class="ptag ok">✓ สั่งเสร็จแล้ว</span>':pFood(m)>0?'<span class="ptag wt">กำลังเลือก…</span>':''):SH?(m.ok?'<span class="ptag ok">✓ ร้านยืนยันแล้ว</span>':(r&&r.byLead)||m.byLead||m.payBy==='lead'?`<span class="ptag lz">${PTY_LEAD_ALL?'คืนหัวหน้า':'หัวหน้าจ่ายแทน'}</span>`:m.slip?'<span class="ptag sl">📎 รอตรวจสลิป</span>':r?'<span class="ptag wt">⏳ ยังไม่จ่าย</span>':''):'';
-    return `<div class="pmem${isMe?' me':''}"><div class="pmh">${pAv(m,i)}<b>${esc(m.name)}${m.mid===d.lead?' <small>หัวหน้า</small>':''}${isMe?' <small>(คุณ)</small>':''}</b>${pay}<span class="pmr">${r?baht(r.own):baht(pFood(m))}</span>${lead&&m.mid!==d.lead&&(d.status==='open'||d.status==='closed')?`<button class="pmx" data-a="ptyKick" data-m="${esc(m.mid)}" type="button" aria-label="ลบ ${esc(m.name)}">✕</button>`:''}</div>
+    return `<div class="pmem${isMe?' me':''}"><div class="pmh">${pAv(m,i)}<b>${esc(m.name)}${m.mid===d.lead?' <small>หัวหน้า</small>':''}${isMe?' <small>(คุณ)</small>':''}</b>${pay}<span class="pmr">${r&&r.disc>0?`<s>${baht(r.food)}</s>`:''}${r?baht(r.own):baht(pFood(m))}</span>${lead&&m.mid!==d.lead&&(d.status==='open'||d.status==='closed')?`<button class="pmx" data-a="ptyKick" data-m="${esc(m.mid)}" type="button" aria-label="ลบ ${esc(m.name)}">✕</button>`:''}</div>
       ${(m.items||[]).length?`<div class="pmi">${m.items.map(x=>`<div><span>${+x.qty}×</span> ${esc(x.n||'')}${x.note?` <i>${esc(x.note)}</i>`:''}<b>${baht((+x.p||0)*(+x.qty||0))}</b></div>`).join('')}</div>`:'<div class="pmi muted">ยังไม่ได้เลือกเมนู</div>'}
-      ${r&&r.disc>0?`<div class="pmdisc">🎉 ได้ส่วนลด ${baht(r.disc)}</div>`:''}${r&&r.own>0?`<div class="pmsub">อาหาร ${baht(r.food)}${r.disc>0?' − ส่วนลด '+baht(r.disc):''}${SH.est?' · ค่าส่งรอร้านยืนยัน':r.fee>0?' + ค่าส่ง '+baht(r.fee):' · ส่งฟรี'}${PTY_LEAD_ALL?(m.mid===d.lead&&!SH.est?' · หัวหน้าจ่ายร้านทั้งบิล '+baht(r.pay):m.mid!==d.lead?' → คืนหัวหน้า '+baht(r.own):''):r.pay!==r.own?' + จ่ายแทนเพื่อน '+baht(Math.round((r.pay-r.own)*100)/100):''}</div>`:''}
+      ${r&&r.disc>0?`<div class="pmdisc"><span class="pdb">🎉 ลด ${baht(r.disc)}</span><span class="pdn">จ่ายจริง <b>${baht(r.own)}</b>${SH.est?' + ค่าส่ง':''}</span></div>`:''}${r&&r.own>0?`<div class="pmsub">อาหาร ${baht(r.food)}${r.disc>0?' − ส่วนลด '+baht(r.disc):''}${SH.est?' · ค่าส่งรอร้านยืนยัน':r.fee>0?' + ค่าส่ง '+baht(r.fee):' · ส่งฟรี'}${PTY_LEAD_ALL?(m.mid===d.lead&&!SH.est?' · หัวหน้าจ่ายร้านทั้งบิล '+baht(r.pay):m.mid!==d.lead?' → คืนหัวหน้า '+baht(r.own):''):r.pay!==r.own?' + จ่ายแทนเพื่อน '+baht(Math.round((r.pay-r.own)*100)/100):''}</div>`:''}
       ${!PTY_LEAD_ALL&&lead&&SH&&m.mid!==d.lead&&!m.ok&&!m.slip&&r?`<button class="btn sm" data-a="ptyPayFor" data-m="${esc(m.mid)}" type="button">${m.payBy==='lead'?'↩️ ยกเลิกจ่ายแทน':'💳 หัวหน้าจ่ายแทนคนนี้'}</button>`:''}</div>`}).join('')}</div>`;
   const me=(d.members||[]).find(m=>m.mid===meId),r=SH&&me&&SH.R[me.mid];
   if(SH&&me&&r&&r.pay>0&&!me.ok&&d.dl&&(['accepted','slip'].includes(d.dl.status)||(d.dl.status==='new'&&d.dl.payFirst))){const pp=d.pp||(window.PPQR?'QR':'');
     h+=`<div class="card" id="pPay"><h3 class="pst">${PTY_LEAD_ALL&&me.mid===d.lead?`💸 จ่ายร้านทั้งบิล ${baht(r.pay)}</h3><p class="help" style="margin:-4px 0 8px">รวมของทุกคนแล้ว · ส่วนของคุณเอง ${baht(r.own)} · เพื่อนจะคืนเงินคุณตามยอดด้านบน</p>`:`💸 ส่วนของคุณ ${baht(r.pay)}</h3>`}${pp?`<div class="pqr big">${qrSvg(ppPayload(pp,r.pay))}</div><p class="help" style="text-align:center">สแกนจ่ายด้วยแอปธนาคาร หรือแคปหน้าจอไปสแกน · ยอด ${baht(r.pay)}</p>`:'<p class="help">ร้านยังไม่ได้ตั้งพร้อมเพย์ · ติดต่อหัวหน้าปาร์ตี้</p>'}
       ${me.slip&&!S.pSlip?'<p class="ok-note">✓ ส่งสลิปแล้ว ร้านกำลังตรวจ · ส่งใหม่ได้ถ้าผิด</p>':''}${S.pSlip?`<div class="slipbox"><b>ตรวจสลิปก่อนส่ง</b><img src="${S.pSlip}" alt="สลิป" class="slipimg"><div class="row2"><button class="btn" data-a="ptySlipDel" type="button">เลือกรูปใหม่</button><button class="btn pri wide" data-a="ptySlipSend" type="button" ${S.pSlipBusy?'disabled':''}>${S.pSlipBusy?'กำลังส่ง…':'ยืนยันส่งสลิป'}</button></div></div>`:`<label class="btn pri" for="pSlipIn" style="width:100%">📎 โอนแล้ว แนบสลิปของฉัน</label>`}</div>`}
-  if(SH&&me&&r&&r.byLead)h+=PTY_LEAD_ALL?`<div class="card pmine"><h3 class="pst">💰 ส่วนของคุณ ${baht(r.own)}</h3><p class="help" style="margin:0">อาหาร ${baht(r.food)}${r.disc>0?` − ส่วนลด <b class="okc">${baht(r.disc)}</b>`:''}${SH.est?' · ค่าส่งรอร้านยืนยัน':r.fee>0?' + ค่าส่ง '+baht(r.fee):' · ส่งฟรี'}<br>หัวหน้าจ่ายร้านทั้งบิลแล้ว · <b>คืนเงินหัวหน้าโดยตรง</b> ไม่ต้องโอนให้ร้าน</p></div>`:`<p class="help" style="text-align:center">หัวหน้าจ่ายส่วนของคุณแทนแล้ว ไม่ต้องโอน</p>`;
+  if(SH&&me&&r&&r.byLead)h+=PTY_LEAD_ALL?`<div class="card pmine"><div class="pmt">💰 ยอดที่คุณต้องจ่าย</div><div class="pmbig">${baht(r.own)}${SH.est?'<small> + ค่าส่ง</small>':''}</div>${r.disc>0?`<div class="pmsave">🎉 ประหยัดไป ${baht(r.disc)}</div>`:''}<div class="pmrow"><span>ค่าอาหาร</span><b>${baht(r.food)}</b></div>${r.disc>0?`<div class="pmrow g"><span>ส่วนลด</span><b>−${baht(r.disc)}</b></div>`:''}<div class="pmrow"><span>ค่าส่ง</span><b>${SH.est?'รอร้านยืนยัน':r.fee>0?baht(r.fee):'ส่งฟรี'}</b></div><div class="pmrow t"><span>รวม (คืนหัวหน้า)</span><b>${baht(r.own)}${SH.est?' + ค่าส่ง':''}</b></div><p class="help" style="margin:8px 0 0">หัวหน้าจ่ายร้านทั้งบิล · คืนเงินหัวหน้าโดยตรง ไม่ต้องโอนให้ร้าน</p></div>`:`<p class="help" style="text-align:center">หัวหน้าจ่ายส่วนของคุณแทนแล้ว ไม่ต้องโอน</p>`;
   h+=`<p class="help">⭐ แต้มสมาชิกทั้งออร์เดอร์เข้าเบอร์หัวหน้า · ปาร์ตี้เก็บแค่ชื่อเล่นที่แต่ละคนพิมพ์ ไม่เก็บเบอร์ของเพื่อน · <a href="privacy.html?s=nl" target="_blank" rel="noopener" style="color:inherit">ความเป็นส่วนตัว</a></p>`;
   if(lead&&d.status==='open')h+=`<button class="btn sm ghost" data-a="ptyCancel" type="button" style="margin:0 auto;display:block">ยกเลิกปาร์ตี้</button>`;
   if(lead&&d.status==='ordered'&&S.id)h+=`<button class="btn" data-a="ptyStatus" type="button" style="width:100%">📦 ดูสถานะออร์เดอร์ (หัวหน้า)</button>`;
