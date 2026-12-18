@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.18-141110">
+<meta name="app-version" content="2026.12.18-162008">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="color-scheme" content="dark">
@@ -1886,6 +1886,8 @@ body.app[data-tab$="report"] .prrange .chip{border-radius:99px}body.app[data-tab
 .fpsum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.fpsum>div{background:rgba(255,255,255,.04);border-radius:12px;padding:8px 10px}.fpsum span{display:block;font-size:12px;opacity:.75}.fpsum b{font-size:18px}.fpnew{border:1px solid rgba(62,224,208,.4)}
 @media(max-width:520px){.fpsum{grid-template-columns:1fr 1fr}}
 .dlcxr{display:flex;align-items:center;gap:6px;border-top:1px solid var(--line)}.dlcxh{flex:none;color:var(--chili,#e05555)}
+.kfold-bar.sm{padding:8px 10px 8px 12px!important;gap:8px!important;align-items:center!important;flex-direction:row!important;flex-wrap:nowrap!important;min-height:0!important}.kfold-bar.sm .grow{min-width:0}.kfold-bar.sm .btn{padding:6px 12px!important;min-height:36px!important;font-size:13px!important;width:auto!important}.kfold-bar.sm b{font-size:14px}.kfold-bar.sm small{font-size:12px;display:block;opacity:.85}.kfold-bar.sm .btn{flex:none;white-space:nowrap}
+@media (max-width:700px){.kfsum{flex-direction:column;align-items:stretch!important}.kfsum .kfhb{justify-content:stretch;width:100%}.kfsum .kfhb .btn{flex:1 1 0;min-width:0}.kfcs span{white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -4407,7 +4409,8 @@ async function kfOldScan(){if(!S.db||!kfOn&&false)return;const sh=kfSh(),pre=sh=
   for(let i=1;i<=7;i++){const id=pre+toDateInput(Date.now()-i*DAY).replace(/-/g,'');try{const d=await S.db.doc('kn_tally/'+id).get();const x=d&&d.exists?d.data():null;if(x&&x.counts){const C=x.counts,n=Object.values(C).reduce((a,q)=>a+(q>0?+q:0),0);if(n>0){const v=Object.entries(C).reduce((a,[k,q])=>a+(q>0?q*kfK(k).price:0),0);out.push({id,day:kfDayOf(id),n,v:r2(v),x})}}}catch(e){}}
   const ch=JSON.stringify((KF.old||[]).map(x=>[x.id,x.n]))!==JSON.stringify(out.map(x=>[x.id,x.n]));KF.old=out;if(ch||out.length)renderSoon()}
 function kfOldBar(){if(!KF.old||!KF.old.length||!(kfSh()==='kn'?canPo():['owner','chef'].includes(S.viewAs||S.role)||can('pay')))return '';
-  return KF.old.map(o=>`<div class="kfold-bar"><div class="grow"><b>⚠️ ยอดขายด่วนวันที่ ${esc(dshort(Date.parse(o.day+'T12:00:00')))} ยังไม่บันทึก</b><small>${num(o.n)} ที่ · ${baht(o.v)} · ลืมปิดร้าน/สรุปยอด — ยอดยังอยู่ครบ กดบันทึกเป็นยอดของวันนั้นได้</small></div><button class="btn pri" data-act="kfOldOpen" data-id="${o.id}" type="button">🧾 บันทึกยอด วันที่ ${esc(new Date(Date.parse(o.day+'T12:00:00')).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'}))}</button></div>`).join('')}
+  const L=[...KF.old].sort((x,y)=>String(x.day).localeCompare(String(y.day))),o=L[0],more=L.length-1,ds=esc(dshort(Date.parse(o.day+'T12:00:00')));
+  return `<div class="kfold-bar sm"><div class="grow"><b>⚠️ ยอดขายด่วน ${ds} ยังไม่บันทึก</b><small>${num(o.n)} ที่ · ${baht(o.v)}${more>0?` · ค้างอีก ${more} วัน`:''}</small></div><button class="btn sm pri" data-act="kfOldOpen" data-id="${o.id}" type="button">🧾 บันทึก</button></div>`}
 function kfAlloc(C,H){H=H||kfHrs();const out={},pad=h=>String(h).padStart(2,'0'),nowH=new Date(KF.over?kfOldAt():Date.now()).getHours();
   /* ยอดที่แตะก่อนมีระบบจดชั่วโมง: กระจายตั้งแต่ชั่วโมงที่เริ่มแตะครั้งแรกของวัน ถึงก่อนชั่วโมงที่เริ่มจดจริง (ประมาณ) */
   const T=S.knT&&S.knT.id===kfId()?S.knT:null,hk=Object.keys(H).map(Number).sort((a,b)=>a-b),a0=(h=>h>=6?h:(hrEst(KF.over?kfOldAt():Date.now(),cashShop())[0]||10))(T&&T.at?new Date(+T.at).getHours():nowH),b0=Math.max(a0,hk.length?Math.max(a0,hk[0]-1):nowH),LH=[];for(let h=a0;h<=b0;h++)LH.push(h);
