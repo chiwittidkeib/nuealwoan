@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.18-085330">
+<meta name="app-version" content="2026.12.18-085958">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="color-scheme" content="dark">
@@ -1978,6 +1978,11 @@ const OVL=[];let OVL_SKIP=0;
 function ovlPush(close){OVL.push(close);try{history.pushState({ovl:OVL.length},'')}catch(e){}}
 function ovlClose(close){const i=OVL.indexOf(close);if(i<0)return;OVL.splice(i,1);try{if(history.state&&history.state.ovl){OVL_SKIP++;history.back()}}catch(e){}}
 window.addEventListener('popstate',()=>{if(OVL_SKIP){OVL_SKIP--;return}const c=OVL.pop();if(c)c(true)});
+/* บันทึกรูปจาก canvas ให้ใช้ได้ทุกเครื่อง: แชร์ (iPhone/Android) → ดาวน์โหลด (คอม) → เปิดรูปให้กดค้างบันทึก (LINE/เบราว์เซอร์ในแอป) */
+async function saveImgOut(cv,name,title,okMsg){const blob=await new Promise(r=>cv.toBlob(r,'image/png')),mob=/iPhone|iPad|iPod|Android|Line\//i.test(navigator.userAgent);
+  try{const file=new File([blob],name,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:title||name});return}}catch(e){if(e&&e.name==='AbortError')return}
+  if(!mob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast(okMsg||'บันทึกรูปแล้ว');return}
+  viewImg(cv.toDataURL('image/png'),'📲 กดค้างที่รูป → บันทึกรูปภาพ');if(okMsg)toast(okMsg)}
 function viewImg(src,cap){if(!src)return;const o=document.getElementById('imgView');if(o)o.remove();const el=document.createElement('div');el.id='imgView';el.className='imgview';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');
   el.innerHTML=`<img src="${esc(src)}" alt="${esc(cap||'')}">${cap?`<div class="iv-cap">${esc(cap)}</div>`:''}<button type="button" class="iv-x" aria-label="ปิด">×</button><button type="button" class="iv-close">✕ ปิด กลับหน้าเดิม</button>`;
   let done=false;const close=fromPop=>{if(done)return;done=true;el.remove();window.removeEventListener('keydown',k,true);if(fromPop!==true)ovlClose(close)};const k=e=>{if(e.key==='Escape'){e.stopPropagation();close()}};window.addEventListener('keydown',k,true);
@@ -4299,9 +4304,7 @@ Object.assign(ACT,{
   oaAddEdit:async()=>{if(S.role!=='owner')return deny();const u=prompt('ลิงก์เพิ่มเพื่อน LINE OA (เว้นว่าง = ลบ)',S.settings.oaAddUrl||'');if(u===null)return;const v=u.trim();if(v&&!oaAddOk(v))return toast('ลิงก์ต้องขึ้นต้น https://lin.ee/ หรือ https://line.me/','bad');if(await write('config/settings',r=>r.update({oaAddUrl:v}))){S.settings={...S.settings,oaAddUrl:v};toast(v?'แก้ลิงก์แล้ว':'ลบลิงก์แล้ว');render()}},
   oaAddImg:async()=>{if(!S.oaBig){S.oaBig=true;render();await new Promise(r=>setTimeout(r,250))}const el=document.querySelector('.oab');if(!el)return;toast('กำลังสร้างรูป…');
     try{if(!window.html2canvas)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');if(document.fonts)await document.fonts.ready;el.classList.add('cap');
-      const cv=await html2canvas(el,{scale:3,backgroundColor:'#1b120c',useCORS:true});el.classList.remove('cap');const blob=await new Promise(r=>cv.toBlob(r,'image/png')),name='line-oa-qr.png',file=new File([blob],name,{type:'image/png'});
-      if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'QR เพิ่มเพื่อน LINE'})}catch(e){}}
-      else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('บันทึกรูป QR แล้ว')}}
+      const cv=await html2canvas(el,{scale:3,backgroundColor:'#1b120c',useCORS:true});el.classList.remove('cap');S.oaBig=false;render();await saveImgOut(cv,'line-oa-qr.png','QR เพิ่มเพื่อน LINE','บันทึกรูป QR แล้ว')}
     catch(e){el.classList.remove('cap');toast('สร้างรูปไม่ได้ ลองใหม่อีกครั้ง','bad')}},
   oaAddBig:()=>{S.oaBig=!S.oaBig;render()},
   ccBack:(d,b)=>{S.sheet.back=!!(b&&b.checked);sheetCashClose()},
@@ -5520,7 +5523,7 @@ Object.assign(ACT,{
     let n=0;try{n=(+localStorage.getItem('rvq_n')||0);localStorage.setItem('rvq_n',n+1)}catch(e){n=Math.floor(Math.random()*3)}const st=['a','b','c'][n%3];
     const box=document.createElement('div');box.style.cssText='position:fixed;left:-9999px;top:0';box.innerHTML=rvQrCard(st,el.querySelector('svg').outerHTML);document.body.appendChild(box);
     const im=box.querySelector('img');if(im&&!im.complete)await new Promise(r=>{im.onload=im.onerror=r});if(document.fonts&&document.fonts.ready)await document.fonts.ready;
-    const cv=await html2canvas(box.firstElementChild,{scale:2,backgroundColor:null});box.remove();const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download='qr-review-'+st+'.png';a.click();toast('✅ บันทึกรูป QR แล้ว · แบบ '+({a:'ดำ-ทอง',b:'เขียวน้ำทะเล',c:'ดำ-เขียวเรืองแสง'})[st]+' (กดอีกครั้ง = แบบถัดไป)')}catch(e){console.warn(e);toast('สร้างรูปไม่สำเร็จ','bad')}},
+    const cv=await html2canvas(box.firstElementChild,{scale:2,backgroundColor:null});box.remove();await saveImgOut(cv,'qr-review-'+st+'.png','QR รีวิวร้าน','✅ รูป QR แบบ '+({a:'ดำ-ทอง',b:'เขียวน้ำทะเล',c:'ดำ-เขียวเรืองแสง'})[st]+' (กดอีกครั้ง = แบบถัดไป)')}catch(e){console.warn(e);toast('สร้างรูปไม่สำเร็จ','bad')}},
   rvImg:async d=>{try{const x=await S.db.doc('review_photos/'+d.id).get(),im=x&&x.exists?(x.data().imgs||[]):[];if(im[+d.i])viewImg(im[+d.i],'รูปจากรีวิว');else toast('ไม่พบรูป','bad')}catch(e){toast('โหลดรูปไม่สำเร็จ','bad')}},
   rvHide:async d=>{if(effRole()!=='owner')return deny();const x=(S.reviews||[]).find(r=>r.id===d.id);if(!x)return;if(!x.hidden&&!confirm('ซ่อนรีวิวนี้? (ไม่นับในคะแนนเฉลี่ย และลูกค้าไม่เห็น)'))return;
     if(await write('reviews/'+d.id,r=>r.update({hidden:!x.hidden,hiddenBy:S.me||'',hiddenAt:Date.now()}))){x.hidden=!x.hidden;render()}},
