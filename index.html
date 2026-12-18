@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.18-183820">
+<meta name="app-version" content="2026.12.18-185601">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="color-scheme" content="dark">
@@ -1892,6 +1892,7 @@ body.app[data-tab$="report"] .prrange .chip{border-radius:99px}body.app[data-tab
 .dclist{max-height:420px;overflow:auto;margin-top:6px}.dcrow{display:flex;align-items:center;gap:10px;padding:8px 2px;border-top:1px solid rgba(255,255,255,.07)}.dcrow.off{opacity:.65}.dcd{width:84px;flex:none;display:flex;flex-direction:column}.dcd small{font-size:11px;opacity:.8}
 .dci{flex:1;display:flex;flex-wrap:wrap;gap:6px;min-width:0}.dcm{font-size:12.5px;opacity:.85}.dcw{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;white-space:nowrap}.dcb{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:inherit;border-radius:99px;padding:3px 10px;font:inherit;font-size:12.5px;cursor:pointer}.dcb.del.on{background:#7a2a2a;color:#fff}.dcb.on{background:var(--teal,#2fb7a8);border-color:transparent;color:#04161a;font-weight:700}.dcd .dcs{margin-top:2px;font-size:14px;color:var(--chili,#ff8a8a)}
 .dcit{padding:10px}
+.rpsub{margin:10px 0 12px}.rpexs .stat b{font-size:clamp(14px,4.2vw,22px)!important;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -2614,7 +2615,7 @@ function viewBack(){
   const BT=isPo()||isKn()?{stock:can('stock'),dstock:can('stock'),pstock:can('stock'),sstock:can('stock'),proc:can('stock'),purch:can('stock'),exp:can('expenses'),inc:can('expenses')}:{stock:can('stock'),dstock:can('stock'),pstock:can('stock'),sstock:can('stock'),proc:can('stock'),purch:can('stock'),consign:can('stock'),exp:can('expenses'),inc:can('expenses'),mem:can('members')};
   if(!BT[S.backTab])S.backTab=Object.keys(BT).find(k=>BT[k])||'stock';
   const t=S.backTab;
-  let h=`<div class="subtabs" role="group">${BT.stock?`<button aria-pressed="${t==='stock'}" data-act="backTab" data-v="stock" type="button"><i>🍚</i>วัตถุดิบอาหาร</button>${BT.dstock?`<button aria-pressed="${t==='dstock'}" data-act="backTab" data-v="dstock" type="button"><i>🥤</i>วัตถุดิบเครื่องดื่ม</button>`:''}${BT.pstock?`<button aria-pressed="${t==='pstock'}" data-act="backTab" data-v="pstock" type="button"><i>📦</i>บรรจุภัณฑ์ใส่อาหาร</button>`:''}${BT.sstock?`<button aria-pressed="${t==='sstock'}" data-act="backTab" data-v="sstock" type="button"><i>🧂</i>เครื่องปรุงรส</button>`:''}${BT.proc?`<button aria-pressed="${t==='proc'}" data-act="backTab" data-v="proc" type="button"><i>🍲</i>ของแปรรูป</button>`:''}<button aria-pressed="${t==='purch'}" data-act="backTab" data-v="purch" type="button"><i>🛒</i>ซื้อของเข้า</button>`:''}${BT.exp?`<button aria-pressed="${t==='exp'}" data-act="backTab" data-v="exp" type="button"><i>💸</i>รายจ่ายร้าน</button>`:''}${BT.exp?`<button aria-pressed="${t==='inc'}" data-act="backTab" data-v="inc" type="button"><i>💰</i>รายรับอื่นๆ</button>`:''}${BT.consign?`<button aria-pressed="${t==='consign'}" data-act="backTab" data-v="consign" type="button"><i>🤝</i>ฝากขาย</button>`:''}</div>`;
+  let h=`<div class="subtabs" role="group">${BT.stock?`<button aria-pressed="${t==='stock'}" data-act="backTab" data-v="stock" type="button"><i>🍚</i>วัตถุดิบอาหาร</button>${BT.dstock?`<button aria-pressed="${t==='dstock'}" data-act="backTab" data-v="dstock" type="button"><i>🥤</i>วัตถุดิบเครื่องดื่ม</button>`:''}${BT.pstock?`<button aria-pressed="${t==='pstock'}" data-act="backTab" data-v="pstock" type="button"><i>📦</i>บรรจุภัณฑ์ใส่อาหาร</button>`:''}${BT.sstock?`<button aria-pressed="${t==='sstock'}" data-act="backTab" data-v="sstock" type="button"><i>🧂</i>เครื่องปรุงรส</button>`:''}${BT.proc?`<button aria-pressed="${t==='proc'}" data-act="backTab" data-v="proc" type="button"><i>🍲</i>ของแปรรูป</button>`:''}<button aria-pressed="${t==='purch'}" data-act="backTab" data-v="purch" type="button"><i>🛒</i>ซื้อของเข้า</button>`:''}${BT.exp?`<button aria-pressed="${t==='exp'}" data-act="backTab" data-v="exp" type="button"><i>💸</i>รายจ่ายร้าน</button>`:''}${BT.consign?`<button aria-pressed="${t==='consign'}" data-act="backTab" data-v="consign" type="button"><i>🤝</i>ฝากขาย</button>`:''}</div>`;
   if(t==='consign')return h+viewConsign();
   if(t==='inc')return h+viewIncome();
   if(t==='mem')return h+viewMembers();
@@ -2813,6 +2814,12 @@ function sheetDcSet(){const s=S.sheet;if(!s.c)s.c=JSON.parse(JSON.stringify(dcCf
    </div><div class="sh-foot"><button class="btn" data-act="close" type="button">ยกเลิก</button><button class="btn pri" data-act="dcSave" type="button">💾 บันทึก</button></div>`;
   c.items.forEach((x,i)=>{const k=$('#dcK'+i);if(k)k.onchange=()=>{dcRead();sheetDcSet()}})}
 function dcRead(){const c=S.sheet.c;c.on=!!($('#dcOn')||{}).checked;c.start=val('dcStart')||c.start;c.items.forEach((x,i)=>{x.name=(val('dcN'+i)||x.name).trim().slice(0,40);const k=val('dcK'+i);if(k)x.kind=k;x.amt=Math.max(0,+String(val('dcA'+i)).replace(/[^0-9.]/g,'')||0);const l=$('#dcL'+i);if(l){const v=+String(l.value).replace(/[^0-9.]/g,'')||0;if(v>0)x.alt=v;else delete x.alt}if(x.kind!=='open')delete x.alt})}
+const rpSubOk=()=>S.role==='owner'||can('expenses');const rpSub=()=>rpSubOk()&&['all','exp','inc'].includes(S.report.sub)?S.report.sub:'all';
+const rpSubTabs=()=>{if(!rpSubOk())return '';const t=rpSub();return `<div class="subtabs rpsub" role="group">${[['all','📊','ภาพรวม'],['exp','💸','รายจ่าย'],['inc','💰','รายรับ']].map(([k,i,n])=>`<button aria-pressed="${t===k}" data-act="rpSub" data-v="${k}" type="button"><i>${i}</i>${n}</button>`).join('')}</div>`};
+function rpExpTab(DC,D){const ex=(D.exp||[]).reduce((s,e)=>s+(+e.amount||0),0),bu=(D.purch||[]).reduce((s,p)=>s+(+p.amount||0),0);
+  return `<div class="strip rpexs" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="stat"><b class="money">${baht(DC.t)}</b><span>ค่าใช้จ่ายประจำ</span></div><div class="stat"><b class="money">${baht(ex)}</b><span>รายจ่ายร้าน (บันทึกเอง)</span></div><div class="stat"><b class="money">${baht(bu)}</b><span>ซื้อของเข้า</span></div></div>
+   <div class="sec-h" style="margin-top:12px"><h2>🏠 ค่าใช้จ่ายประจำวัน · ค่าที่ ค่าแรง</h2></div>${dcCard(DC)||'<div class="empty">ยังไม่ได้ตั้งค่าใช้จ่ายประจำ</div>'}
+   <div class="inrow" style="margin-top:12px;flex-wrap:wrap"><button class="btn" data-act="rpGoBack" data-v="exp" type="button">💸 ไปบันทึกรายจ่ายร้าน</button><button class="btn" data-act="rpGoBack" data-v="purch" type="button">🛒 ไปบันทึกซื้อของเข้า</button></div>`}
 function viewReport(){const RK=S.report.range in RANGES?S.report.range:'today';if(RK!==S.report.range)S.report.range=RK;
   let h=repHead('เนื้อล้วนๆ · บิลที่ชำระแล้ว',RK,`<button class="btn sm" data-act="reload" type="button">${S.report.loading?'กำลังโหลด…':'🔄 โหลดใหม่'}</button>`);
   let D=S.report.data;const key=RK+(RK==='custom'?(S.report.from||'')+(S.report.to||''):'');
@@ -2826,6 +2833,7 @@ function viewReport(){const RK=S.report.range in RANGES?S.report.range:'today';i
   const buy=D.purch.reduce((s,p)=>s+(+p.amount||0),0),wasteT=D.exp.filter(e=>e.waste||e.cat===WASTE_CAT).reduce((s,e)=>s+(+e.amount||0),0),exp=D.exp.reduce((s,e)=>s+(+e.amount||0),0);
   const vatT=D.orders.reduce((s,o)=>s+(+o.vat||0),0),oinc=(D.inc||[]).reduce((s,e)=>s+(+e.amount||0),0);
   const DC=dcCalc(D.a,D.b,new Set(D.orders.filter(o=>+o.total>0).map(o=>dKey(o.paidAt)))),exp0=exp;
+  if(rpSub()==='exp')return h+rpSubTabs()+rpExpTab(DC,D);if(rpSub()==='inc')return h+rpSubTabs()+viewIncome();h+=rpSubTabs();
   const gross=sales-vatT-cogs-gpT,net=gross+oinc-exp-DC.t,gm=sales?Math.round(gross/sales*100):0,cmp=B.T.o>=Math.max(3,A.T.o*.3),len=Math.round((D.b-D.a)/DAY);
   const sp=(f,c)=>prSpark(A.D.map(f),c);
   {const AG=repAgg(D.orders,o=>o.paidAt),cc=cashCur('noodle'),dl=D.b-D.a<=DAY;h+=repHero({label:dl?(RK==='yday'?'ยอดขายเมื่อวาน':'ยอดขายวันนี้'):RK==='month'?'ยอดขายเดือนนี้ · '+TH_MON[new Date().getMonth()]:RK==='year'?'ยอดขาย'+RANGES.year:'ยอดขาย '+len+' วัน',sales,prev:B.T.s,bills:realN,pcs:AG.pcs,cost:cogs+gpT,exp:exp+DC.t,net,pendIncl:!!VP,fast:D.orders.filter(o=>o.fast).reduce((x,o)=>x+(+o.total||0),0),pend:VP?VP.P:null,cash,qr:pp+platNet,flow:payFlow('noodle',D.exp,D.purch,D.a,D.b),drawer:cc&&RK==='today'?(+cc.float||0)+cashSales(cc).cash:null,series:dl?AG.H.slice(8,22):A.D.map(r=>r.s),slabs:dl?null:A.D.map(r=>{const d=new Date(r.d+'T12:00:00');return d.getDate()+' '+TH_MON[d.getMonth()]}),hours:dl?AG.H:null,hm:AG.HM,hr:{...shopHrs('noodle',D.a,D.b,AG.H),days:dl?1:A.D.length},unit:'ที่',top:AG.top})}
@@ -2842,7 +2850,6 @@ function viewReport(){const RK=S.report.range in RANGES?S.report.range:'today';i
   h+=rpAcc('menu','🍜 ทุกเมนู · กำไร · สัดส่วน',num(A.I.length)+' เมนู',`<div class="card prcard"><div class="prh"><h3>แยกตามเมนู · ขายดี</h3><div class="prlg"><span><i style="background:${PRC.c}"></i>ต้นทุน</span><span><i class="dsc pro"></i>โปรโมชั่น</span><span><i class="dsc"></i>ส่วนลด</span><span><i style="background:${PRC.p}"></i>กำไร</span></div></div><div class="prsplit${gA?' anim':''}">${dn}<div>${ih}</div></div></div>`);
   h+=rpAcc('cons','📦 สินค้าฝากขาย','',consignCard(D.orders.filter(o=>!o._pend),D.a,D.b));
   h+=rpAcc('fpay','⚡ ขายด่วน · ตัดยอดเงินสด/โอน','',fpCard(D.orders,false));
-  if(can('expenses')||S.role==='owner')h+=rpAcc('dcost','🏠 ค่าใช้จ่ายประจำวัน · ค่าที่ ค่าแรง',DC.t?baht(DC.t):'',dcCard(DC));
   const chs=['dinein','walkin','takeaway',...DELIV].map(c=>{const os=D.orders.filter(o=>!o._pend&&chOf(o)===c);return [c,os.length,os.reduce((s,o)=>s+(+o.total||0),0),os.reduce((s,o)=>s+(+o.gp||0),0)]}).filter(x=>x[1]);
   if(chs.length>1||(chs[0]&&chs[0][0]!=='dinein'))h+=rpAcc('ch','🛵 ยอดขายแยกช่องทาง',num(chs.length)+' ช่องทาง',`<div class="card prcard"><div class="prh"><h3>ยอดขายแยกช่องทาง</h3></div><div class="prsplit">${prDonut(chs.map(([c,n,v])=>[CH[c].n+' ('+n+')',v]),chs.reduce((s,x)=>s+x[2],0),'ทุกช่องทาง')}<div class="pri">${chs.map(([c,n,v,g])=>`<div class="kv"><span><span class="chip-ch" style="--chc:${CH[c].c}">${CH[c].n}</span> ${n} บิล</span><span>${baht(v)}${g?` <small class="muted">GP ${baht(g)}</small>`:''}</span></div>`).join('')}</div></div></div>`);
   h+=rpAcc('inv','🎯 ลงทุน vs ขายได้ · คืนทุน','',cashCardG({out:{buy,exp:exp-wasteT},got:cash+pp+platNet+oinc,gotTxt:`เงินสด ${baht(cash)} · พร้อมเพย์ ${baht(pp)}${platGross?' · แอป(หัก GP) '+baht(platNet):''}${oinc?' · รายรับอื่น '+baht(oinc):''}`,owe:0,vat:vatT,len,rec:{purch:D.purch,exp:D.exp.filter(e=>!(e.waste||e.cat===WASTE_CAT)),inc:D.inc||[]},stock:stockList()}));
@@ -4400,6 +4407,8 @@ Object.assign(ACT,{
     if(await write('config/settings',r=>r.update({dcost:c}))){S.settings={...S.settings,dcost:c};toast('บันทึกค่าใช้จ่ายประจำแล้ว · คิดย้อนหลังให้แล้ว');closeSheet();render()}},
   dcDay:async d=>{if(S.role!=='owner')return deny();const O={...dcOv()},k=d.day;O[k]={...(O[k]||{}),[d.id]:+d.v};const it=dcCfg().items.find(x=>x.id===d.id);if(it&&+d.v===+it.amt){delete O[k][d.id];if(!Object.keys(O[k]).length)delete O[k]}
     S.settings={...S.settings,dcOv:O};render();if(!await write('config/settings',r=>r.update({dcOv:O})))toast('บันทึกไม่สำเร็จ','bad')},
+  rpSub:d=>{S.report.sub=d.v;render();window.scrollTo({top:0,behavior:'smooth'})},
+  rpGoBack:d=>{S.tab='back';S.backTab=d.v;render();window.scrollTo({top:0})},
   ccBack:(d,b)=>{S.sheet.back=!!(b&&b.checked);sheetCashClose()},
   cfLeft:d=>{const s=S.sheet;s.left=s.left||{};s.left[d.id]={st:d.v,q:d.v==='left'?((s.left[d.id]||{}).q||''):0};sheetCashClose()},
   ccSave:async()=>{const sh=cashShop(),c=cashCur(sh);if(!c)return closeSheet();const s=S.sheet,bk=ccOld(c)&&s.back!==false,X=cashSales(ccView(c,s)),exp=r2((+c.float||0)+X.cash),cnt=s.cnt===''||s.cnt==null?null:+s.cnt;
