@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.18-192242">
+<meta name="app-version" content="2026.12.19-154018">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="color-scheme" content="dark">
@@ -1895,6 +1895,32 @@ body.app[data-tab$="report"] .prrange .chip{border-radius:99px}body.app[data-tab
 .rpsub{margin:10px 0 12px}.rpexs .stat b{font-size:clamp(14px,4.2vw,22px)!important;white-space:nowrap}
 .fpdays{display:flex;flex-direction:column;gap:6px}.fpday{border:1px solid rgba(255,255,255,.08);border-radius:12px;background:rgba(255,255,255,.02)}.fpday>summary{display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;list-style:none}.fpday>summary::-webkit-details-marker{display:none}
 .fpsm{display:flex;align-items:center;gap:10px;padding:10px 12px}.fpdh{width:72px;flex:none;display:flex;flex-direction:column}.fpdh small{font-size:11.5px;opacity:.75}.fpdv{flex:1;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;opacity:.9}.fpdt{flex:none;font-size:16px}.fpday[open]>summary{border-bottom:1px solid rgba(255,255,255,.08)}.fpday .list{padding:0 8px 6px}
+
+/* ===== ส่วนหัวในมือถือ: ย่อให้กินพื้นที่น้อย ===== */
+@media (max-width:600px){
+  header.top{position:relative!important;top:auto!important}
+  header.top .top-in{padding:6px 10px!important;gap:6px!important;row-gap:6px!important}
+  header.top .brandlogo{width:38px!important;height:38px!important;border-radius:10px!important;flex:none}
+  header.top #shopName{font-size:20px!important;line-height:1.1!important}
+  header.top #conn{font-size:11px!important}
+  header.top #hdrMore{width:38px!important;height:38px!important;min-height:0!important;font-size:18px!important;padding:0!important}
+  header.top .shopsw{order:5;width:100%;flex:1 1 100%!important;border-radius:12px!important}
+  header.top .shopsw button{flex:1 1 0;min-width:0;padding:5px 4px!important;font-size:12.5px!important;min-height:34px!important;display:flex;align-items:center;justify-content:center;gap:4px;overflow:hidden;text-overflow:ellipsis}
+  header.top .shopsw .swlogo{width:20px!important;height:20px!important}
+  body.hdr-open header.top .top-in>#hdrShop,body.hdr-open header.top .top-in>#hdrModeWrap,body.hdr-open header.top .top-in>#hdrSys,body.hdr-open header.top .top-in>#hdrShopSet,body.hdr-open header.top .top-in>#hdrMe,body.hdr-open header.top .top-in>#hdrLogout{order:6;flex:1 1 calc(33.33% - 6px)!important;min-width:0!important;min-height:34px!important;height:auto!important;padding:4px 6px!important;font-size:12.5px!important;border-radius:10px!important;margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body.hdr-open header.top #hdrModeWrap select{min-height:30px!important;height:30px!important;padding:0 24px 0 8px!important;font-size:13px!important}
+  body.hdr-open header.top #hdrModeWrap>span{display:none}
+  header.top .hfull{display:none!important}
+  header.top .hbr{display:none!important}
+}
+.rplbtn{margin-left:auto}.rpch1{position:relative}.rpch1>.rplbtn{position:absolute;top:12px;right:12px;z-index:2}
+.rpland{position:fixed;inset:0;z-index:400;background:#0d0f10;overflow:hidden}
+.rpl-in{position:absolute;inset:0;display:flex;flex-direction:column;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px))}
+@media (orientation:portrait){.rpl-in{inset:auto;top:0;left:100vw;width:100vh;height:100vw;transform-origin:top left;transform:rotate(90deg);padding:10px 18px}}
+.rpl-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px;flex:none}.rpl-x{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;border-radius:99px;padding:6px 14px;font:inherit;cursor:pointer}
+.rpl-body{flex:1;min-height:0;display:flex;flex-direction:column}.rpl-body>*{flex:1;min-height:0;margin:0!important}.rpl-body .card{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;display:flex;flex-direction:column}
+.rpl-body .cwrap{flex:1;min-height:0;display:flex}.rpl-body svg{width:100%!important;height:100%!important;max-height:none!important;min-height:0}
+body.rpl-on{overflow:hidden}
 </style>
 </head>
 <body>
@@ -4433,6 +4459,12 @@ Object.assign(ACT,{
       const up=kn?{pay:c>0?'cash':'qr',qrPart:c>0&&q>0?q:0,payEdits:pe}:{method:c>0?'cash':'promptpay',qrPart:c>0&&q>0?q:0,payEdits:pe};
       if(await write((kn?'kn_sales/':'orders/')+o.id,r=>r.update(up))){Object.assign(o,up);n++}else ok=false}
     if(ok){toast(`✅ แก้ยอดวันที่ ${dshort(Date.parse(s.day+'T12:00:00'))} แล้ว`);closeSheet();render()}else toast('บันทึกได้ไม่ครบ ลองใหม่อีกครั้ง','bad')},
+  rpChLand:(d,b)=>{const box=b&&b.closest('.rpch')||b&&b.closest('.card');if(!box)return;const c=document.createElement('div');c.className='rpland';
+    const body=document.createElement('div');body.className='rpl-body';let src=box;
+    try{S.chWOv=Math.round(Math.max(innerWidth,innerHeight)-70);const t=document.createElement('template');t.innerHTML=viewReport();const all=[...t.content.querySelectorAll('.rpch')],i=[...document.querySelectorAll('#view .rpch')].indexOf(box);if(all[i])src=all[i]}catch(e){}finally{S.chWOv=0}
+    [...src.children].forEach(x=>{if(!x.classList.contains('chips')&&!x.classList.contains('rplbtn'))body.appendChild(x.cloneNode(true))});
+    c.innerHTML=`<div class="rpl-in"><div class="rpl-h"><b>📈 ยอดขาย · ${S.rpCh==='d'?'รายวัน':'รายชั่วโมง'}</b><button type="button" class="rpl-x" aria-label="ปิด">✕ ปิด</button></div></div>`;c.firstElementChild.appendChild(body);
+    c.addEventListener('click',e=>{if(e.target.closest('.rpl-x')||e.target===c){c.remove();document.body.classList.remove('rpl-on')}});document.body.appendChild(c);document.body.classList.add('rpl-on')},
   ccBack:(d,b)=>{S.sheet.back=!!(b&&b.checked);sheetCashClose()},
   cfLeft:d=>{const s=S.sheet;s.left=s.left||{};s.left[d.id]={st:d.v,q:d.v==='left'?((s.left[d.id]||{}).q||''):0};sheetCashClose()},
   ccSave:async()=>{const sh=cashShop(),c=cashCur(sh);if(!c)return closeSheet();const s=S.sheet,bk=ccOld(c)&&s.back!==false,X=cashSales(ccView(c,s)),exp=r2((+c.float||0)+X.cash),cnt=s.cnt===''||s.cnt==null?null:+s.cnt;
@@ -4754,8 +4786,8 @@ function sheetCashMove(){const s=S.sheet,dir=s.dir||'dep',sh=s.sh||'noodle',L=(S
 const rpOpen=()=>{if(!S.rpOpen){try{S.rpOpen=JSON.parse(localStorage.getItem('rp_open')||'{}')||{}}catch(e){S.rpOpen={}}}return S.rpOpen};
 function rpAcc(k,title,right,html){if(!html||!String(html).trim())return '';return `<details class="rpacc" data-acc="${k}"${rpOpen()[k]?' open':''}><summary><b>${title}</b><span>${right||''}</span></summary><div class="rpin">${html}</div></details>`}
 if(!window.__rpAccEv){window.__rpAccEv=1;document.addEventListener('toggle',e=>{const d=e.target;if(!d||!d.matches||!d.matches('details.rpacc'))return;rpOpen()[d.dataset.acc]=d.open;try{localStorage.setItem('rp_open',JSON.stringify(S.rpOpen))}catch(x){}},true)}
-function rpChart(d,h){d=d&&String(d).trim()?d:'';h=h&&String(h).trim()?h:'';if(!d||!h)return d||h;const m=S.rpCh==='d'?'d':'h';
-  return `<div class="rpch"><div class="chips"><b>📈 ยอดขาย</b><button type="button" class="chip" aria-pressed="${m==='h'}" data-act="rpCh" data-v="h">รายชั่วโมง</button><button type="button" class="chip" aria-pressed="${m==='d'}" data-act="rpCh" data-v="d">รายวัน</button></div>${m==='h'?h:d}</div>`}
+function rpChart(d,h){d=d&&String(d).trim()?d:'';h=h&&String(h).trim()?h:'';if(!d||!h)return (d||h)?`<div class="rpch rpch1">${d||h}<button type="button" class="chip rplbtn" data-act="rpChLand" aria-label="ดูกราฟแนวนอนเต็มจอ">⛶ แนวนอน</button></div>`:'';const m=S.rpCh==='d'?'d':'h';
+  return `<div class="rpch"><div class="chips"><b>📈 ยอดขาย</b><button type="button" class="chip" aria-pressed="${m==='h'}" data-act="rpCh" data-v="h">รายชั่วโมง</button><button type="button" class="chip" aria-pressed="${m==='d'}" data-act="rpCh" data-v="d">รายวัน</button><button type="button" class="chip rplbtn" data-act="rpChLand" aria-label="ดูกราฟแนวนอนเต็มจอ">⛶ แนวนอน</button></div>${m==='h'?h:d}</div>`}
 function repHero(o){const P=o.pend&&o.pend.n>0?o.pend:null;if(P&&o.pendIncl){o={...o};o.sales0=r2(o.sales-P.v);o.fast=r2((o.fast||0)-P.v)}else if(P){o={...o};o.sales0=o.sales;o.sales=r2(o.sales+P.v);o.cost=r2(o.cost+P.c);if(o.net!=null)o.net=r2(o.net+P.v-P.c);
     if(o.hours){o.hours=[...o.hours];o.hours[new Date().getHours()]+=P.v}if(o.series&&o.series.length&&!o.hours){o.series=[...o.series];o.series[o.series.length-1]+=P.v}else if(o.series&&o.hours){const i=new Date().getHours()-8;if(i>=0&&i<o.series.length){o.series=[...o.series];o.series[i]+=P.v}}
     const T={};(o.top||[]).forEach(x=>T[x.n]={...x});Object.entries(P.C||{}).forEach(([k,q])=>{if(!(q>0))return;const K=kfK(k),n=K.m?K.m.name:'(เมนูถูกลบ)',t=T[n]=T[n]||{n,q:0,s:0};t.q+=q;t.s+=q*K.price});o.top=Object.values(T).sort((x,y)=>y.s-x.s);o.pcs=(o.pcs||0)+P.n}
@@ -4783,7 +4815,7 @@ function shopHrs(sh,a,b,H){const cs=(S.cashS||[]).filter(x=>x.shop===sh&&+x.at<b
   if(hs.length){h0=Math.min(h0,hs[0]);h1=Math.max(h1,hs[hs.length-1])}if(h1<0){h0=10;h1=20}if(h1-h0<3){h0=Math.max(0,h1-3)}return {h0,h1,open:o&&o>=a?o:null,close:c&&c<b?c:null}}
 const HRC=['#E2B357','#f97316','#2dd4bf','#60a5fa','#f472b6','#a78bfa','#94a3b8'];
 if(!window.__chRs){window.__chRs=1;let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{if(document.querySelector('.dlsvg,.hrsvg'))renderSoon()},250)})}
-const chW=()=>{const v=document.getElementById('view'),w=(v&&v.clientWidth)||window.innerWidth||820;return Math.round(Math.max(360,Math.min(1900,w-60)))};
+const chW=()=>{if(S.chWOv)return S.chWOv;const v=document.getElementById('view'),w=(v&&v.clientWidth)||window.innerWidth||820;return Math.round(Math.max(360,Math.min(1900,w-60)))};
 function hrCard(HM,R,unit){const mode=(()=>{try{return S.hrMode||localStorage.getItem('nl_hrm')||'a'}catch(e){return S.hrMode||'a'}})(),hide=S.hrHide||{};
   const T={};Object.values(HM).forEach(m=>Object.entries(m).forEach(([n,x])=>{const t=T[n]=T[n]||{q:0,s:0};t.q+=x.q;t.s+=x.s}));const ns=Object.keys(T).sort((a,b)=>T[b].q-T[a].q||T[b].s-T[a].s),top=ns.slice(0,6),oth=ns.length>6;
   const M=[...top,...(oth?['อื่นๆ']:[])],col=n=>HRC[n==='อื่นๆ'?6:top.indexOf(n)%6],val=(h,n)=>{const m=HM[h]||{};if(n==='อื่นๆ')return ns.slice(6).reduce((a,k)=>({q:a.q+((m[k]||{}).q||0),s:a.s+((m[k]||{}).s||0)}),{q:0,s:0});return m[n]||{q:0,s:0}};
