@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.19-154018">
+<meta name="app-version" content="2026.12.19-185334">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="color-scheme" content="dark">
@@ -1921,6 +1921,7 @@ body.app[data-tab$="report"] .prrange .chip{border-radius:99px}body.app[data-tab
 .rpl-body{flex:1;min-height:0;display:flex;flex-direction:column}.rpl-body>*{flex:1;min-height:0;margin:0!important}.rpl-body .card{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;display:flex;flex-direction:column}
 .rpl-body .cwrap{flex:1;min-height:0;display:flex}.rpl-body svg{width:100%!important;height:100%!important;max-height:none!important;min-height:0}
 body.rpl-on{overflow:hidden}
+.kfsub-b{display:flex!important;flex-direction:column;gap:8px}.kfsub-b button{display:flex!important;flex-direction:row!important;align-items:center;gap:10px;justify-content:flex-start!important;text-align:left;padding:10px 14px!important;min-height:52px}.kfsub-b button span{display:flex;flex-direction:column;font-weight:700}.kfsub-b button small{font-weight:400;opacity:.75;font-size:12px}.kfsub-b button.sp{border-color:rgba(242,196,109,.6)!important}
 </style>
 </head>
 <body>
@@ -4553,6 +4554,14 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)kfFlush()})
 const kfQrRx=()=>{const t=S.knT;return t&&t.id===kfId()?r2(+t.qrRx||0):0};
 /* โหมดแตะ 💵 เงินสด / 📱 โอน · โหมดโอนกลับเป็นเงินสดเองเมื่อไม่แตะ 15 วินาที */
 KF.mode='cash';
+/* ลบยอดขายด่วน: เลือกได้ว่าจะลบยอดไหน (เงินสด / โอน / พิเศษ) เฉพาะแบบที่เคยกดเพิ่มไว้ */
+function kfSubPick(id,ks,C){const m=kfMenu().find(x=>x.id===id);document.getElementById('kfPk')?.remove();const el=document.createElement('div');el.id='kfPk';el.className='kfpk-ov';
+  const lab=k=>{const K=kfK(k);return `${K.q?'📱':'💵'}<span>${K.q?'โอน':'เงินสด'}${K.sp?' · ⭐ พิเศษ':''}<small>${baht(K.price)} · มี ${num(C[k])}</small></span>`};
+  const sorted=[...ks].sort((a,b)=>(kfK(a).sp-kfK(b).sp)||(kfK(a).q-kfK(b).q));
+  el.innerHTML=`<div class="kfpk kfsub" role="dialog" aria-modal="true"><b>ลบ 1 · ${esc(m?m.name:'')}</b><small>เลือกยอดที่จะลบ</small><div class="kfpk-b kfsub-b">${sorted.map((k,i)=>`<button type="button" data-k="${esc(k)}" class="${kfK(k).sp?'sp':''}">${lab(k)}</button>`).join('')}</div><button type="button" class="kfpk-x" data-v="x">ยกเลิก</button></div>`;
+  const close=()=>{el.remove();document.removeEventListener('keydown',kd,true)},kd=e=>{if(e.key==='Escape'){e.stopPropagation();close()}};
+  el.addEventListener('click',e=>{const bt=e.target.closest('button');if(!bt&&e.target!==el)return;if(!bt||bt.dataset.v==='x'){close();return}const k=bt.dataset.k;close();KF.last=KF.last||{};KF.last[id]=k;kfBump(id,-1);const K=kfK(k);toast(`ลบ ${m?m.name:''} · ${K.q?'📱 โอน':'💵 เงินสด'}${K.sp?' ⭐ พิเศษ':''} 1 ที่`)});
+  document.addEventListener('keydown',kd,true);document.body.appendChild(el)}
 function kfPick(id,sp){const m=kfMenu().find(x=>x.id===id);if(!m)return;document.getElementById('kfPk')?.remove();const pr=r2((+m.price||0)+(sp?kfSpAdd(m):0)),el=document.createElement('div');el.id='kfPk';el.className='kfpk-ov';
   el.innerHTML=`<div class="kfpk" role="dialog" aria-modal="true"><b>${esc(m.name)}${sp?' <span class="kfspt">⭐ พิเศษ</span>':''}</b><small>${baht(pr)} · ลูกค้าจ่ายแบบไหน?</small><div class="kfpk-b"><button type="button" data-v="cash">💵<span>เงินสด</span></button><button type="button" data-v="qr">📱<span>โอน</span></button></div><button type="button" class="kfpk-x" data-v="x">ยกเลิก</button></div>`;
   const close=()=>{el.remove();document.removeEventListener('keydown',kd,true)},kd=e=>{if(e.key==='Escape'){e.stopPropagation();close()}else if(e.key==='1'||e.key==='2'){e.preventDefault();go(e.key==='1'?'cash':'qr')}},
@@ -5574,7 +5583,7 @@ Object.assign(ACT,{
   knFastToggle:async()=>{if(!canPo())return deny();const on=!knCfg().fast;if(!on&&kfTotal().n&&!confirm('ยังมียอดขายด่วนที่ยังไม่บันทึก '+kfTotal().n+' ที่\nปิดโหมดได้ ยอดไม่หาย (เปิดกลับมาสรุปทีหลังได้)\n\nปิดเลยไหม?'))return;const c={...(S.kn||{}),fast:on};const ok=await write('config/kn',r=>r.set(c));if(ok){S.kn=c;render();toast(on?'⚡ เปิดขายด่วนแล้ว · แตะเมนูเพื่อนับยอด':'ปิดขายด่วนแล้ว')}},
   nlFastToggle:async()=>{if(!['owner','chef'].includes(S.viewAs||S.role))return deny();const on=!nlFast();if(!on&&kfTotal().n&&!confirm('ยังมียอดขายด่วนที่ยังไม่บันทึก '+kfTotal().n+' ที่\nปิดโหมดได้ ยอดไม่หาย (เปิดกลับมาสรุปทีหลังได้)\n\nปิดเลยไหม?'))return;const fv={...((S.lists&&S.lists.fastNl)||{}),on,by:S.me||'',at:Date.now()};const ok=await write('lists/fastNl',r=>r.set(fv));if(ok){S.lists={...(S.lists||{}),fastNl:fv};render();toast(on?'⚡ เปิดขายด่วนแล้ว · แตะเมนูเพื่อนับยอด':'ปิดขายด่วนแล้ว')}},
   kfAdd:d=>{const m=kfMenu().find(x=>x.id===d.id);if(m&&isSoldOut(m))return toast('⛔ '+m.name+' หมดแล้ว','bad');kfPick(d.id,false)},
-  kfSub:(d,b)=>{if(!b.classList.contains('armed')){document.querySelectorAll('.kfm.armed').forEach(x=>kfDisarm(x.closest('.kft')));b.classList.add('armed');{const L=KF.last&&KF.last[d.id];b.textContent=L&&kfK(L).sp&&kfCounts()[L]>0?'ลบ⭐':'ลบ'}b._at=Date.now();clearTimeout(b._t);b._t=setTimeout(()=>kfDisarm(b.closest('.kft')),2500);if(navigator.vibrate)try{navigator.vibrate(8)}catch(e){}return}if(Date.now()-(b._at||0)<300)return;kfDisarm(b.closest('.kft'));kfBump(d.id,-1)},
+  kfSub:(d,b)=>{{const C=kfCounts(),ks=Object.keys(C).filter(k=>C[k]>0&&kfK(k).id===d.id);if(ks.length>1){document.querySelectorAll('.kfm.armed').forEach(x=>kfDisarm(x.closest('.kft')));kfSubPick(d.id,ks,C);return}}if(!b.classList.contains('armed')){document.querySelectorAll('.kfm.armed').forEach(x=>kfDisarm(x.closest('.kft')));b.classList.add('armed');{const L=KF.last&&KF.last[d.id];b.textContent=L&&kfK(L).sp&&kfCounts()[L]>0?'ลบ⭐':'ลบ'}b._at=Date.now();clearTimeout(b._t);b._t=setTimeout(()=>kfDisarm(b.closest('.kft')),2500);if(navigator.vibrate)try{navigator.vibrate(8)}catch(e){}return}if(Date.now()-(b._at||0)<300)return;kfDisarm(b.closest('.kft'));kfBump(d.id,-1)},
   kfAddSp:d=>{const m=kfMenu().find(x=>x.id===d.id);if(m&&isSoldOut(m))return toast('⛔ '+m.name+' หมดแล้ว','bad');kfPick(d.id,true)},
   kfSpSet:()=>{if(!kfSpCan())return deny();openSheet({type:'kfSp'})},
   kfSpSave:async()=>{if(!kfSpCan())return deny();const s=S.sheet,add=Math.max(0,+String(($('#kfSpAdd')||{}).value||'').replace(/[^0-9.]/g,'')||0),p={};
