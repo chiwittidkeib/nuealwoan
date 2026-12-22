@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.21-170125">
+<meta name="app-version" content="2026.12.22-152908">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="color-scheme" content="dark">
@@ -1927,6 +1927,8 @@ body.rpl-on{overflow:hidden}
 .hlp h4{margin:0 0 8px;font-size:15px}.hlpf{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px}.hlpf span{padding:5px 10px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-size:13px;white-space:nowrap}.hlpf i{font-style:normal;opacity:.6}
 .hlp ol{margin:0;padding-left:20px;font-size:13.5px;line-height:1.6}.hlpx{margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(242,196,109,.10);border:1px dashed rgba(242,196,109,.4);font-size:13px}.hlpx b{color:#f2c46d;margin-right:4px}
 .rphelp{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:rgba(62,224,208,.08);border:1px solid rgba(62,224,208,.22);font-size:12.5px;line-height:1.55;color:#cfe9e6}
+@media (max-width:600px){.kfsum .kfhb .btn.kfrd{flex:1 1 100%;order:3}}
+.kfrd{background:linear-gradient(135deg,#5a3a12,#8a5a1c);color:#ffe7c2;border-color:#b07a2c}
 </style>
 </head>
 <body>
@@ -2493,7 +2495,7 @@ const HELP={
  po:{t:'ออร์เดอร์ (พรีออร์เดอร์)',f:['🔔 ลูกค้าสั่ง','💸 ตรวจเงิน','🍳 เตรียม','📍 ส่งถึงจุด'],s:['ออร์เดอร์เข้ามาเองทันทีเมื่อลูกค้าสั่ง รวมทุกวันส่ง','ดูช่อง "ยังไม่ได้เงิน" แตะออร์เดอร์เพื่อตรวจสลิป/กดรับเงิน','สลับ ☰ แถว / ▦ การ์ด ได้ตามถนัด','ถึงจุดส่งแล้ว กด 📍 ถึงจุดส่งแล้ว ระบบแจ้งลูกค้าให้','⚠️ ลูกค้าแจ้งยังไม่ได้รับของ จะขึ้นด้านบน รีบตรวจ'],ex:'ส่งตึก A 12:00 · 15 กล่อง → ครบเงิน 13 → ตามอีก 2 → ไปส่ง → กด 📍'},
  poprep:{t:'เตรียมของ',f:['📋 ยอดรวม','🍚 ทำตามเมนู','📍 แยกจุดส่ง','🖨 พิมพ์/ส่ง LINE'],s:['ระบบรวมยอดที่ต้องทำ แยกตามเมนูและตัวเลือกให้เอง','ดูตาราง "แยกตามจุดส่ง" เพื่อจัดใส่ถุงทีละจุด','🖨 พิมพ์ใบสรุป · 🖼 บันทึกเป็นรูป · 📋 คัดลอกส่ง LINE ให้คนส่ง'],ex:'ข้าวมันไก่ต้ม 20 · ทอด 8 → แยก ตึก A 15 · ตึก B 13 → 🖼 บันทึกรูปส่งคนขับ'},
  knq:{t:'คิว',f:['📱 ลูกค้าสั่ง','🧾 ตรวจสลิป','🍛 ทำ','🔔 เรียกคิว','✅ รับแล้ว'],s:['ลูกค้าสั่งเองแนบสลิป → กด 🧾 ดูสลิป → ✓ ถูกต้อง หรือ ✗ ไม่ผ่าน','ลูกค้าจ่ายที่เคาน์เตอร์ กด 💵 จ่ายเงินสดแทน → 💵 รับเงินสดแล้ว','ทำเสร็จกด 🔔 ทำเสร็จ · เรียกคิว (หน้าลูกค้าเด้งเรียก)','ลูกค้ามารับแล้ว กด ✅ ลูกค้ารับแล้ว'],ex:'คิว 12 แนบสลิป ฿120 → ✓ → ทำ → 🔔 → ลูกค้ามารับ → ✅'},
- 'tables.fast':{t:'ขายด่วน',f:['🍜 แตะเมนู','💵/📱 เลือกจ่าย','×3 ยอดขึ้น','🧾 สรุปยอด · บันทึก'],s:['แตะรูปเมนู 1 ครั้ง = ขาย 1 ที่ แล้วเลือก 💵 เงินสด หรือ 📱 โอน','⭐ ปุ่ม "พิเศษ" ใต้เมนู = ขายราคาพิเศษ','ขายผิด กด − ที่มุมรูป (มีหลายแบบจะให้เลือกว่าลบเงินสด/โอน/พิเศษ)','ลูกค้าโอน: กด 📱 QR รับเงิน ให้ลูกค้าสแกน','ปิดร้านกด 🧾 สรุปยอด · บันทึก ใส่ยอดโอนจริง แล้วบันทึก'],ex:'ขายก๋วยเตี๋ยว 3 ชาม เงินสด 2 โอน 1 → แตะ 3 ครั้ง เลือก 💵 💵 📱'},
+ 'tables.fast':{t:'ขายด่วน',f:['🍜 แตะเมนู','💵/📱 เลือกจ่าย','×3 ยอดขึ้น','🧾 สรุปยอด · บันทึก'],s:['แตะรูปเมนู 1 ครั้ง = ขาย 1 ที่ แล้วเลือก 💵 เงินสด หรือ 📱 โอน','⭐ ปุ่ม "พิเศษ" ใต้เมนู = ขายราคาพิเศษ','ขายผิด กด − ที่มุมรูป (มีหลายแบบจะให้เลือกว่าลบเงินสด/โอน/พิเศษ)','ลูกค้าโอน: กด 📱 QR รับเงิน ให้ลูกค้าสแกน','ปิดร้านกด 🧾 สรุปยอด · บันทึก ใส่ยอดโอนจริง แล้วบันทึก','ร้านจ่ายค่าส่งเอง กด 🛵 ค่า Rider ใส่ยอด → เข้ารายจ่าย หักกำไรให้'],ex:'ขายก๋วยเตี๋ยว 3 ชาม เงินสด 2 โอน 1 → แตะ 3 ครั้ง เลือก 💵 💵 📱'},
  'tables.tables':{t:'โต๊ะ',f:['🪑 เลือกโต๊ะ','➕ สั่งเมนู','👨‍🍳 ส่งครัว','💰 คิดเงิน'],s:['แตะโต๊ะว่าง → เพิ่มเมนู → กดส่งครัว','สั่งเพิ่มภายหลัง แตะโต๊ะเดิมแล้วเพิ่มได้เลย','ลูกค้าเรียกเก็บเงิน แตะโต๊ะ → 💰 คิดเงิน → เลือกเงินสด/โอน','ลูกค้าสแกน QR สั่งเองที่โต๊ะได้ ออร์เดอร์จะเด้งมาให้รับ'],ex:'โต๊ะ 3 สั่งเกาเหลา 2 → แตะโต๊ะ 3 → + เกาเหลา ×2 → ส่งครัว'},
  'tables.deliv':{t:'เดลิเวอรี่',f:['🔔 ออร์เดอร์เข้า','✅ รับ + ใส่ค่าส่ง','💸 ลูกค้าโอน','🛵 ส่ง'],s:['ออร์เดอร์ใหม่มีเสียงเตือน แตะเพื่อดู ใส่ค่าส่ง (LINE MAN) แล้วกด รับออร์เดอร์','ลูกค้าแนบสลิป → ตรวจยอดแล้วกด ได้รับเงิน','ส่งฟรี/ปาร์ตี้ ลูกค้าโอนก่อน ร้านจะเห็นออร์เดอร์หลังโอน','ยกเลิกดูได้ที่หัวข้อ ❌ ยกเลิกวันนี้ ด้านล่าง'],ex:'ออร์เดอร์ #0015 ระยะ 4 กม. → ใส่ค่าส่ง 65 → รับ → รอสลิป → ส่ง'},
  kitchen:{t:'ครัว',f:['🔔 ออร์เดอร์เข้า','🍳 ทำ','✅ เสร็จ'],s:['รายการเรียงตามเวลาสั่ง เก่าสุดอยู่บน','ทำเสร็จแตะ ✅ ทีละเมนู หรือทั้งบิล','ตัวเลขเวลาแดง = รอนานเกินไป'],ex:'โต๊ะ 2: เกาเหลา ×2 → ทำเสร็จ แตะ ✅'},
@@ -3694,19 +3696,19 @@ async function savePurch(){let sid=val('pItem');const qty=nval('pQty'),amount=nv
   closeSheet();toast(`เติม ${s.name} +${num(qty)} ${s.unit} แล้ว`);}
 
 function sheetExpense(){const cats=expCats(),D=S.sheet.draft||{};
-  $('#panel').innerHTML=head('บันทึกรายจ่ายร้าน')+
+  const RD=S.sheet.rider;$('#panel').innerHTML=head(RD?'🛵 ค่า Rider (ร้านจ่ายเอง)':'บันทึกรายจ่ายร้าน',RD?'เข้าเป็นรายจ่าย หมวด "ค่า Rider" · หักกำไรในสรุปเงิน':'')+
   `<form class="sh-body"><div class="field"><label for="eCat">หมวด</label><select id="eCat">${cats.map(c=>`<option ${D.cat===c?'selected':''}>${esc(c)}</option>`).join('')}<option value="__new">+ เพิ่มหมวดใหม่…</option></select></div>
   <div class="field" id="eNewWrap" hidden><label for="eNew">ชื่อหมวดใหม่</label><input id="eNew" maxlength="40" placeholder="เช่น ค่าน้ำแข็ง" autocomplete="off"></div>
   <div class="grid2"><div class="field"><label for="eAmt">จำนวนเงิน (บาท)</label><input id="eAmt" inputmode="decimal" value="${esc(D.amt||'')}"></div><div class="field"><label for="eDate">วันที่</label><input id="eDate" type="date" value="${esc(D.date||toDateInput(Date.now()))}"></div></div>
-  <div class="field"><label for="eNote">รายละเอียด</label><input id="eNote" placeholder="เช่น ค่าแรงลูกจ้าง 2 คน" autocomplete="off" value="${esc(D.note||'')}"></div>
+  <div class="field"><label for="eNote">รายละเอียด</label><input id="eNote" placeholder="${RD?'เช่น #0015 · 4 กม.':'เช่น ค่าแรงลูกจ้าง 2 คน'}" autocomplete="off" value="${esc(D.note||'')}"></div>
   <div class="field"><label>จ่ายจาก</label><div class="seg2"><button type="button" class="${D.pay==='qr'?'':'on'}" data-act="ePay" data-v="cash">💵 เงินสด</button><button type="button" class="${D.pay==='qr'?'on':''}" data-act="ePay" data-v="qr">📱 โอน / บัญชี</button></div></div>
-  <p class="help" style="margin:0">ค่าวัตถุดิบให้บันทึกที่ "ซื้อของเข้า" เพื่อให้สต็อกตรง</p></form>
+  <p class="help" style="margin:0">${RD?'จ่ายเงินสดจากลิ้นชัก เลือก 💵 · โอนจากบัญชีร้าน เลือก 📱':'ค่าวัตถุดิบให้บันทึกที่ "ซื้อของเข้า" เพื่อให้สต็อกตรง'}</p></form>
   <div class="sh-foot"><button class="btn pri wide" data-act="saveExp" type="button">บันทึกรายจ่าย</button></div>`;
   $('#eCat').addEventListener('change',e=>{$('#eNewWrap').hidden=e.target.value!=='__new';if(!$('#eNewWrap').hidden)$('#eNew').focus()});}
 async function saveExp(){const amount=nval('eAmt');if(!(amount>0))return toast('ใส่จำนวนเงิน','bad');
   let cat=val('eCat');if(cat==='__new'){cat=val('eNew');if(!cat)return toast('ใส่ชื่อหมวด','bad');addListItem('expCats',cat)}
   const ref=S.db.collection('expenses').doc();
-  const ok=await write('expenses/'+ref.id,r=>r.set({cat,amount,note:val('eNote'),at:fromDateInput(val('eDate')),pay:(S.sheet&&S.sheet.draft&&S.sheet.draft.pay)==='qr'?'qr':'cash',...shopTag()}));if(ok){closeSheet();toast('บันทึกรายจ่ายแล้ว')}}
+  const ok=await write('expenses/'+ref.id,r=>r.set({cat,amount,note:val('eNote'),at:fromDateInput(val('eDate')),pay:(S.sheet&&S.sheet.draft&&S.sheet.draft.pay)==='qr'?'qr':'cash',...shopTag()}));if(ok){const rd=S.sheet&&S.sheet.rider;closeSheet();toast(rd?'🛵 บันทึกค่า Rider '+baht(amount)+' แล้ว':'บันทึกรายจ่ายแล้ว')}}
 
 const BG_KEY='nl_bg';
 const getBg=()=>{try{const v=localStorage.getItem(BG_KEY);return v===null?50:Math.max(0,Math.min(100,+v))}catch(e){return 50}};
@@ -4173,7 +4175,7 @@ const ACT={
   purchase:d=>!can('stock')?deny():openSheet({type:'purchase',id:d.id||null}),
   savePurch,
   delPurch:d=>write('purchases/'+d.id,r=>r.delete()).then(ok=>ok&&toast('ลบรายการซื้อแล้ว (สต็อกไม่เปลี่ยน)')),
-  expense:()=>!can('expenses')?deny():openSheet({type:'expense'}),
+  expense:()=>!can('expenses')?deny():openSheet({type:'expense'}),riderExp:()=>{if(!can('expenses'))return deny();if(!expCats().includes(RIDER_CAT))addListItem('expCats',RIDER_CAT);openSheet({type:'expense',rider:1,draft:{cat:RIDER_CAT,pay:'cash',date:toDateInput(Date.now())}})},
   saveExp,
   payTg:async d=>{if(!can('expenses'))return deny();const L=d.c==='expenses'?(S.exp||[]):(S.purch||[]),x=L.find(y=>y.id===d.id);if(!x)return;const v=x.pay==='qr'?'cash':'qr';const ok=await write(d.c+'/'+d.id,r=>r.update({pay:v}));if(ok){x.pay=v;render();toast(v==='qr'?'เปลี่ยนเป็น 📱 โอนออก':'เปลี่ยนเป็น 💵 เงินสด')}},
   delExp:d=>write('expenses/'+d.id,r=>r.delete()).then(ok=>ok&&toast('ลบรายจ่ายแล้ว')),
@@ -4609,7 +4611,8 @@ function kfQrTaps(){const o={by:{},n:0,v:0};Object.entries(kfCounts()).forEach((
 function kfQrDone(){const day=kfId().slice(1),kn=kfSh()==='kn',L=(kn?(S.knSales||[]):(S.today||[])).filter(o=>o&&o.fastQr&&o.status==='paid'&&toDateInput(+(kn?o.at:o.paidAt)||0).replace(/-/g,'')===day);
   const by={};let n=0,v=0,cv=0,cn=0;L.forEach(o=>{(o.items||[]).forEach(l=>{const q=+l.qty||0;if(!(q>0))return;by[l.menuId]=(by[l.menuId]||0)+q;n+=q;if(isConsL(l)){cv+=q*((+l.price||0)+(+l.extra||0));cn+=q}});v+=+o.total||0});
   return {by,n,v:r2(v),cv:r2(cv),cn,bills:L.slice().sort((a,b)=>(+(kn?a.at:a.paidAt)||0)-(+(kn?b.at:b.paidAt)||0))}}
-const kfHead=T=>{const Q=kfQrDone(),TQ=kfQrTaps();return `<div><small>⚡ ขายด่วนวันนี้</small><b>${num(T.n+Q.n)} ที่ · ${baht(r2(T.v+Q.v))}</b><small class="kfh2">ยังไม่บันทึก ${num(T.n)} ที่ · ${baht(T.v)}${TQ.n?` <span class="kfqd">(💵 ${baht(r2(T.v-TQ.v))} · 📱 ${baht(TQ.v)})</span>`:''}${Q.bills.length?` · <span class="kfqd">📱 จ่ายผ่าน QR แล้ว ${baht(Q.v)}</span>`:''}</small>${kfQrRx()?`<small class="kfqrx">📱 รับโอน (ไม่แยกเมนู) ${baht(kfQrRx())}</small>`:''}${(T.cv||0)+(Q.cv||0)>0?`<small class="kfcs"><span class="cs1">🏪 ของร้าน ${baht(r2(T.v+Q.v-(T.cv||0)-(Q.cv||0)))}</span><span class="cs2">🧺 ฝากขาย ${num((T.cn||0)+(Q.cn||0))} ชิ้น · ${baht(r2((T.cv||0)+(Q.cv||0)))}</span></small>`:''}</div><div class="kfhb"><button type="button" class="btn kfqrb" data-act="kfQrOpen">${kfQrBtnTxt()}</button><button type="button" class="btn pri" data-act="kfSum" ${T.n||Q.bills.length?'':'disabled'}>🧾 สรุปยอด · บันทึก</button></div>`};
+const kfHead=T=>{const Q=kfQrDone(),TQ=kfQrTaps();return `<div><small>⚡ ขายด่วนวันนี้</small><b>${num(T.n+Q.n)} ที่ · ${baht(r2(T.v+Q.v))}</b><small class="kfh2">ยังไม่บันทึก ${num(T.n)} ที่ · ${baht(T.v)}${TQ.n?` <span class="kfqd">(💵 ${baht(r2(T.v-TQ.v))} · 📱 ${baht(TQ.v)})</span>`:''}${Q.bills.length?` · <span class="kfqd">📱 จ่ายผ่าน QR แล้ว ${baht(Q.v)}</span>`:''}</small>${kfQrRx()?`<small class="kfqrx">📱 รับโอน (ไม่แยกเมนู) ${baht(kfQrRx())}</small>`:''}${(T.cv||0)+(Q.cv||0)>0?`<small class="kfcs"><span class="cs1">🏪 ของร้าน ${baht(r2(T.v+Q.v-(T.cv||0)-(Q.cv||0)))}</span><span class="cs2">🧺 ฝากขาย ${num((T.cn||0)+(Q.cn||0))} ชิ้น · ${baht(r2((T.cv||0)+(Q.cv||0)))}</span></small>`:''}</div><div class="kfhb">${can('expenses')?`<button type="button" class="btn kfrd" data-act="riderExp" title="บันทึกค่า Rider ที่ร้านจ่ายเอง">🛵 ค่า Rider${kfRider()?` <span class="kfqn">${baht(kfRider())}</span>`:''}</button>`:''}<button type="button" class="btn kfqrb" data-act="kfQrOpen">${kfQrBtnTxt()}</button><button type="button" class="btn pri" data-act="kfSum" ${T.n||Q.bills.length?'':'disabled'}>🧾 สรุปยอด · บันทึก</button></div>`};
+const RIDER_CAT='ค่า Rider';const kfRider=()=>{const t0=sod();return r2((S.exp||[]).filter(e=>e&&e.cat===RIDER_CAT&&+e.at>=t0&&+e.at<t0+DAY&&(e.shop||'')===(shopTag().shop||'')).reduce((a,e)=>a+(+e.amount||0),0))};
 const kfPP=()=>isKn()?knPP():String(S.settings.promptpay||'').replace(/\D/g,'')||(ppQr()?'QR':'');
 const kfQrBtnTxt=()=>{const n=kfDrafts().length;return '📱 QR รับเงิน'+(n?` <span class="kfqn">ค้าง ${n}</span>`:'')};
 const kfQrBadge=()=>{const h=kfQrBtnTxt();document.querySelectorAll('.kfqrb').forEach(b=>{if(b.innerHTML!==h)b.innerHTML=h})};
