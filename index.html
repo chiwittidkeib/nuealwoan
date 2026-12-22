@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.22-162526">
+<meta name="app-version" content="2026.12.22-163559">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="color-scheme" content="dark">
@@ -650,7 +650,7 @@ body.shop-po .top{box-shadow:inset 0 -3px 0 #f0a54a}
 .prr2{grid-template-columns:34px minmax(0,1.3fr) minmax(0,1.4fr) minmax(0,1.1fr)!important}
 .prk2{font-size:15px;font-weight:700;color:var(--muted);text-align:center}
 .prn .hot{font-size:10.5px;font-weight:700;color:#fff;background:linear-gradient(90deg,#eb6834,#e34948);padding:1px 7px;border-radius:99px;vertical-align:2px;margin-left:4px}
-.prb2{background:rgba(0,0,0,.05);border-radius:6px;padding:0}.prb2 .prb{height:14px}
+.prb2{background:rgba(255,255,255,.06);border-radius:99px;padding:0;box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}.prb2 .prb{height:12px;border-radius:99px;overflow:hidden;gap:2px}
 .prb .unk{border-radius:5px;background:repeating-linear-gradient(135deg,rgba(42,120,214,.45) 0 6px,rgba(42,120,214,.18) 6px 12px)}
 .mgp{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;margin-left:4px}.mgp.ok{color:#14805a;background:rgba(27,175,122,.14)}.mgp.mid{color:#9a6a00;background:rgba(237,161,0,.16)}.mgp.bad{color:#c22b2b;background:rgba(227,73,72,.12)}.mgp.warn{color:#8a6d00;background:rgba(237,161,0,.18)}
 .prr2.nc .prn b,.prr2.eq .prn b{color:inherit}
@@ -1084,9 +1084,10 @@ body.shop-po .sgm i,body.shop-kn .sgm i{background:rgba(0,0,0,.1)}
 .sgm.ok i.on{background:linear-gradient(180deg,#2dd4bf,#0d9488);box-shadow:0 0 6px rgba(20,184,166,.45)}
 .sgm.low i.on{background:linear-gradient(180deg,#fdba74,#ea580c);box-shadow:0 0 8px rgba(249,115,22,.7)}
 .sgm i.last{animation:sgBlink .9s ease-in-out infinite}
-.prb2 .prb{-webkit-mask-image:repeating-linear-gradient(90deg,#000 0 7px,transparent 7px 9px);mask-image:repeating-linear-gradient(90deg,#000 0 7px,transparent 7px 9px)}
-.prb2 .prb span{position:relative;border-radius:0!important}
-.prb2 .prb span:last-child::after{content:"";position:absolute;right:0;top:0;bottom:0;width:9px;background:#fff;opacity:0;animation:prbBlink .9s ease-in-out infinite}
+.prb2 .prb{-webkit-mask-image:none;mask-image:none}
+.prb2 .prb span{position:relative;border-radius:0!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -2px 3px rgba(0,0,0,.18)}
+.prb2 .prb span:last-child{border-radius:0 99px 99px 0!important}
+.prb2 .prb span:last-child::after{display:none;content:"";position:absolute;right:0;top:0;bottom:0;width:9px;background:#fff;opacity:0;animation:prbBlink .9s ease-in-out infinite}
 .prb2 .prb span.unk{background:var(--uc,#94a3b8)!important;opacity:1;box-shadow:0 0 8px color-mix(in srgb,var(--uc,#94a3b8) 60%,transparent)}
 @keyframes prbBlink{0%,100%{opacity:0}50%{opacity:.85}}
 @media (prefers-reduced-motion:reduce){.prb2 .prb span:last-child::after{animation:none}}
@@ -1929,6 +1930,9 @@ body.rpl-on{overflow:hidden}
 .rphelp{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:rgba(62,224,208,.08);border:1px solid rgba(62,224,208,.22);font-size:12.5px;line-height:1.55;color:#cfe9e6}
 @media (max-width:600px){.kfsum .kfhb .btn.kfrd{flex:1 1 100%;order:3}}
 .kfrd{background:linear-gradient(135deg,#5a3a12,#8a5a1c);color:#ffe7c2;border-color:#b07a2c}
+.rh-wait{display:block;font-style:normal;margin-top:6px;padding:4px 8px;border-radius:8px;background:rgba(255,190,60,.12);border:1px dashed rgba(255,190,60,.45);color:#ffd27a;font-size:12px}.rh-wait b{color:#ffe2a0;font-size:inherit!important;display:inline!important;line-height:inherit}
+.rh-wsum{margin-top:8px;padding:6px 10px;border-radius:10px;background:rgba(62,224,208,.08);font-size:12.5px;color:#cfe9e6}
+.fpw{display:block;color:#ffd27a;font-size:11.5px;font-weight:600}.fpdv .fpw{display:inline}
 </style>
 </head>
 <body>
@@ -2837,12 +2841,12 @@ function nCostCard(D,A){if(!can('stock')&&!can('report'))return '';const W=(S.wd
 /* ---------- แก้เงินสด/โอน ของบิลขายด่วนที่บันทึกแล้ว (ตัดยอดนับเงินรายสัปดาห์) · เจ้าของ/แอดมิน · เก็บประวัติการแก้ ---------- */
 const fpCan=()=>S.role==='owner'||S.role==='admin'||poAdmin();
 const fpSplit=(o,kn)=>{const t=+o.total||0,qp=+o.qrPart||0;if(kn?o.pay==='qr':o.method==='promptpay')return {cash:0,qr:t,t};return {cash:r2(t-qp),qr:r2(qp),t}};
-function fpCard(L,kn){const B=L.filter(o=>o&&!o._pend&&(o.fast||o.src==='fast')).sort((a,b)=>(+(kn?b.at:b.paidAt)||0)-(+(kn?a.at:a.paidAt)||0));if(!B.length)return '';
-  let C=0,Q=0;const G={};B.forEach(o=>{const x=fpSplit(o,kn),t=+(kn?o.at:o.paidAt)||0,k=dKey(t);C+=x.cash;Q+=x.qr;const g=G[k]=G[k]||{k,t,n:0,c:0,q:0,L:[],ed:0};g.n++;g.c+=x.cash;g.q+=x.qr;g.L.push(o);if((o.payEdits||[]).length)g.ed++});const ed=fpCan();
+function fpCard(L,kn){const B=L.filter(o=>o&&!o._pend&&(o.fast||o.src==='fast')).sort((a,b)=>(+(kn?b.at:b.paidAt)||0)-(+(kn?a.at:a.paidAt)||0));const VO=L.find(o=>o&&o._pend),PS=VO?pendSplit({pend:kfTotal()}):null;if(!B.length&&!PS)return '';
+  let C=0,Q=0;const G={};B.forEach(o=>{const x=fpSplit(o,kn),t=+(kn?o.at:o.paidAt)||0,k=dKey(t);C+=x.cash;Q+=x.qr;const g=G[k]=G[k]||{k,t,n:0,c:0,q:0,L:[],ed:0};g.n++;g.c+=x.cash;g.q+=x.qr;g.L.push(o);if((o.payEdits||[]).length)g.ed++});let PC=0,PQ=0;if(PS){const t=+(VO.paidAt||VO.at)||Date.now(),k=dKey(t),g=G[k]=G[k]||{k,t,n:0,c:0,q:0,L:[],ed:0};g.pc=PS.c;g.pq=PS.q;g.c+=PS.c;g.q+=PS.q;C+=PS.c;Q+=PS.q;PC=PS.c;PQ=PS.q}const ed=fpCan();const wt=v=>v>0?`<small class="fpw">(⏳ รอยืนยัน ${baht(r2(v))})</small>`:'';
   const days=Object.values(G).sort((a,b)=>b.k.localeCompare(a.k));
-  return `<div class="card prcard"><div class="fpsum"><div><span>💵 เงินสด (ต้องนับได้)</span><b>${baht(r2(C))}</b></div><div><span>📱 เงินโอน (เช็กแอปธนาคาร)</span><b>${baht(r2(Q))}</b></div><div><span>รวม ${num(days.length)} วัน</span><b>${baht(r2(C+Q))}</b></div></div>
+  return `<div class="card prcard"><div class="fpsum"><div><span>💵 เงินสด (ต้องนับได้)</span><b>${baht(r2(C))}</b>${wt(PC)}</div><div><span>📱 เงินโอน (เช็กแอปธนาคาร)</span><b>${baht(r2(Q))}</b>${wt(PQ)}</div><div><span>รวม ${num(days.length)} วัน</span><b>${baht(r2(C+Q))}</b></div></div>
    <p class="help" style="margin:6px 0 8px">ตัดยอดนับเงิน: เลือกช่วง "7 วัน" ด้านบน แล้วนับเงินสดให้ตรงยอด 💵 · วันไหนไม่ตรง กด ✏️ แก้ ที่วันนั้น${ed?'':' (แก้ได้เฉพาะเจ้าของร้าน/แอดมิน)'}</p>
-   <div class="fpdays">${days.map(g=>`<div class="fpday"><div class="fpsm"><div class="fpdh"><b>${dshort(g.t)}</b>${g.ed?'<small><span class="pill info">แก้แล้ว</span></small>':''}</div><div class="fpdv"><span>💵 ${baht(r2(g.c))}</span><span>📱 ${baht(r2(g.q))}</span></div><b class="fpdt">${baht(r2(g.c+g.q))}</b>${ed?`<button class="btn sm" data-act="fpDay" data-day="${g.k}" data-kn="${kn?1:''}" type="button">✏️ แก้</button>`:''}</div></div>`).join('')}</div></div>`}
+   <div class="fpdays">${days.map(g=>`<div class="fpday"><div class="fpsm"><div class="fpdh"><b>${dshort(g.t)}</b>${g.ed?'<small><span class="pill info">แก้แล้ว</span></small>':''}</div><div class="fpdv"><span>💵 ${baht(r2(g.c))}${g.pc>0?` <small class="fpw">(⏳ ${baht(r2(g.pc))})</small>`:''}</span><span>📱 ${baht(r2(g.q))}${g.pq>0?` <small class="fpw">(⏳ ${baht(r2(g.pq))})</small>`:''}</span></div><b class="fpdt">${baht(r2(g.c+g.q))}</b>${ed?`<button class="btn sm" data-act="fpDay" data-day="${g.k}" data-kn="${kn?1:''}" type="button">✏️ แก้</button>`:''}</div></div>`).join('')}</div></div>`}
 function fpDayBills(k,kn){const D=S.report&&S.report.data;const L=kn?(S.knSales||[]):((D&&D.orders)||[]);return L.filter(o=>o&&!o._pend&&(o.fast||o.src==='fast')&&dKey(+(kn?o.at:o.paidAt)||0)===k)}
 function sheetFpDay(){const s=S.sheet,B=fpDayBills(s.day,s.kn);if(!B.length){$('#panel').innerHTML=head('แก้เงินสด/โอน','')+'<div class="sh-body"><div class="empty">ไม่พบยอดของวันนี้</div></div>';return}
   let T=0,Q0=0;B.forEach(o=>{const x=fpSplit(o,s.kn);T+=x.t;Q0+=x.qr});T=r2(T);Q0=r2(Q0);if(s.qr==null)s.qr=Q0;const qr=r2(Math.min(T,Math.max(0,+s.qr||0))),cash=r2(T-qr);
@@ -4817,10 +4821,12 @@ function rvQrCard(st,svg){const L=(typeof locOf==='function'?locOf('noodle'):{})
     <p style="margin:16px 0 0;background:rgba(255,255,255,.06);border-left:4px solid ${T.ac};border-radius:10px;padding:10px 14px;text-align:left;font-size:16.5px;line-height:1.55;position:relative">ทุกการรีวิวของท่าน <b style="color:${T.ac}">เราอ่านทุกข้อความ</b> และจะนำไปปรับปรุงคุณภาพอาหารและบริการให้ดียิ่งขึ้น</p><div style="position:relative;width:100%;margin-top:auto">${info}</div>`)}
 function payFlow(sh,EX,PU,a,b){const out=L=>(L||[]).reduce((o,x)=>{const v=+x.amount||0;if(x.pay==='qr')o.q+=v;else o.c+=v;return o},{c:0,q:0}),E=out(EX),P=out(PU),M=(S.cmoves||[]).filter(x=>cmShop(x)===sh&&+x.at>=a&&+x.at<b);
   const dep=M.filter(x=>x.dir!=='wd').reduce((t,x)=>t+(+x.amount||0),0),wd=M.filter(x=>x.dir==='wd').reduce((t,x)=>t+(+x.amount||0),0);return {sh,ec:r2(E.c+P.c),eq:r2(E.q+P.q),dep:r2(dep),wd:r2(wd),M}}
-function flowHtml(o){const F=o.flow;if(!F)return '';const cn=r2(o.cash-F.ec-F.dep+F.wd),bn=r2(o.qr-F.eq+F.dep-F.wd),ok=can('expenses')||effRole()==='owner';
+function pendSplit(o){if(o&&o.pc!=null)return null;const P=o&&o.pend&&o.pend.n>0?o.pend:null;if(!P)return null;let q=0;Object.entries(P.C||{}).forEach(([k,n])=>{if(!(n>0))return;const K=kfK(k);if(K.q)q+=n*K.price});q=r2(q);return {c:r2(P.v-q),q}}
+const pendTag=(v,t)=>v>0?`<em class="rh-wait">(⏳ รอยืนยัน <b>${baht(v)}</b> · ${t})</em>`:'';
+function flowHtml(o){const F=o.flow;if(!F)return '';const PS={c:+o.pc||0,q:+o.pq||0};const cn=r2(o.cash-F.ec-F.dep+F.wd),bn=r2(o.qr-F.eq+F.dep-F.wd),ok=can('expenses')||effRole()==='owner';
   return `<div class="rh-flow">
-   <div class="rh-fg"><div class="f1"><small>💵 เงินสด</small><b class="${cn<0?'neg':''}">${baht(cn)}</b><i>รับ ${baht(r2(o.cash))}${F.ec?' − จ่าย '+baht(F.ec):''}${F.dep?' − ฝาก '+baht(F.dep):''}${F.wd?' + ถอน '+baht(F.wd):''}</i></div>
-   <div class="f2"><small>📱 บัญชีธนาคาร</small><b class="${bn<0?'neg':''}">${baht(bn)}</b><i>รับ ${baht(r2(o.qr))}${F.eq?' − จ่าย '+baht(F.eq):''}${F.dep?' + ฝาก '+baht(F.dep):''}${F.wd?' − ถอน '+baht(F.wd):''}</i></div></div>
+   <div class="rh-fg"><div class="f1"><small>💵 เงินสด</small><b class="${cn<0?'neg':''}">${baht(cn)}</b><i>รับ ${baht(r2(o.cash))}${F.ec?' − จ่าย '+baht(F.ec):''}${F.dep?' − ฝาก '+baht(F.dep):''}${F.wd?' + ถอน '+baht(F.wd):''}</i>${pendTag(PS.c,'รอปิดร้าน')}</div>
+   <div class="f2"><small>📱 บัญชีธนาคาร</small><b class="${bn<0?'neg':''}">${baht(bn)}</b><i>รับ ${baht(r2(o.qr))}${F.eq?' − จ่าย '+baht(F.eq):''}${F.dep?' + ฝาก '+baht(F.dep):''}${F.wd?' − ถอน '+baht(F.wd):''}</i>${pendTag(PS.q,'ยังไม่กดรับโอน')}</div></div>
    ${F.M.length?`<div class="rh-mv">${F.M.slice(0,5).map(x=>`<div><span>${x.dir==='wd'?'🏧 ถอนเงินสด':'🏦 ฝากเงินสดเข้าบัญชี'} · ${dshort(+x.at)} ${hm(+x.at)}${x.note?' · '+esc(x.note):''}</span><b>${baht(+x.amount||0)}</b></div>`).join('')}${F.M.length>5?`<small class="muted">+ อีก ${F.M.length-5} รายการ</small>`:''}</div>`:''}
    ${ok?`<button type="button" class="btn sm" data-act="cmOpen" data-v="${F.sh}">🏦 ฝากเงินสด / ถอน</button>`:''}</div>`}
 function sheetCashMove(){const s=S.sheet,dir=s.dir||'dep',sh=s.sh||'noodle',L=(S.cmoves||[]).filter(x=>cmShop(x)===sh).slice(0,15);
@@ -4850,7 +4856,7 @@ function rpAcc(k,title,right,html){if(!html||!String(html).trim())return '';retu
 if(!window.__rpAccEv){window.__rpAccEv=1;document.addEventListener('toggle',e=>{const d=e.target;if(!d||!d.matches||!d.matches('details.rpacc'))return;rpOpen()[d.dataset.acc]=d.open;try{localStorage.setItem('rp_open',JSON.stringify(S.rpOpen))}catch(x){}},true)}
 function rpChart(d,h){d=d&&String(d).trim()?d:'';h=h&&String(h).trim()?h:'';if(!d||!h)return (d||h)?`<div class="rpch rpch1">${d||h}<button type="button" class="chip rplbtn" data-act="rpChLand" aria-label="ดูกราฟแนวนอนเต็มจอ">⛶ แนวนอน</button></div>`:'';const m=S.rpCh==='d'?'d':'h';
   return `<div class="rpch"><div class="chips"><b>📈 ยอดขาย</b><button type="button" class="chip" aria-pressed="${m==='h'}" data-act="rpCh" data-v="h">รายชั่วโมง</button><button type="button" class="chip" aria-pressed="${m==='d'}" data-act="rpCh" data-v="d">รายวัน</button><button type="button" class="chip rplbtn" data-act="rpChLand" aria-label="ดูกราฟแนวนอนเต็มจอ">⛶ แนวนอน</button></div>${m==='h'?h:d}</div>`}
-function repHero(o){const P=o.pend&&o.pend.n>0?o.pend:null;if(P&&o.pendIncl){o={...o};o.sales0=r2(o.sales-P.v);o.fast=r2((o.fast||0)-P.v)}else if(P){o={...o};o.sales0=o.sales;o.sales=r2(o.sales+P.v);o.cost=r2(o.cost+P.c);if(o.net!=null)o.net=r2(o.net+P.v-P.c);
+function repHero(o){const P=o.pend&&o.pend.n>0?o.pend:null;{const PS=pendSplit(o);if(PS){o={...o,cash:r2((+o.cash||0)+PS.c),qr:r2((+o.qr||0)+PS.q),pc:PS.c,pq:PS.q}}}if(P&&o.pendIncl){o={...o};o.sales0=r2(o.sales-P.v);o.fast=r2((o.fast||0)-P.v)}else if(P){o={...o};o.sales0=o.sales;o.sales=r2(o.sales+P.v);o.cost=r2(o.cost+P.c);if(o.net!=null)o.net=r2(o.net+P.v-P.c);
     if(o.hours){o.hours=[...o.hours];o.hours[new Date().getHours()]+=P.v}if(o.series&&o.series.length&&!o.hours){o.series=[...o.series];o.series[o.series.length-1]+=P.v}else if(o.series&&o.hours){const i=new Date().getHours()-8;if(i>=0&&i<o.series.length){o.series=[...o.series];o.series[i]+=P.v}}
     const T={};(o.top||[]).forEach(x=>T[x.n]={...x});Object.entries(P.C||{}).forEach(([k,q])=>{if(!(q>0))return;const K=kfK(k),n=K.m?K.m.name:'(เมนูถูกลบ)',t=T[n]=T[n]||{n,q:0,s:0};t.q+=q;t.s+=q*K.price});o.top=Object.values(T).sort((x,y)=>y.s-x.s);o.pcs=(o.pcs||0)+P.n}
   const d=o.prev>0?Math.round((o.sales-o.prev)/o.prev*100):null,pf=o.sales-o.cost,net=o.net??(pf-(o.exp||0)),avg=o.bills?o.sales/o.bills:0,tot=o.cash+o.qr,cp=tot?Math.round(o.cash/tot*100):0;
@@ -4860,7 +4866,7 @@ function repHero(o){const P=o.pend&&o.pend.n>0?o.pend:null;if(P&&o.pendIncl){o={
   return `<div class="rh">
    <div class="rh-hero rh2"><span>${esc(o.label||'ยอดขาย')}</span><div class="rh-big"><b>${baht(o.sales)}</b>${d==null?'':`<em class="${d>=0?'up':'dn'}">${d>=0?'▲':'▼'} ${Math.abs(d)}%</em>`}</div><small>${num(o.bills)} บิล${o.pcs?' · '+num(o.pcs)+' '+(o.unit||'ที่'):''} · เฉลี่ย ${baht(Math.round(avg))}/บิล</small>${P?`<div class="rh-pend">⚡ รวมขายด่วนที่ยังไม่บันทึก <b>${baht(P.v)}</b> · ${num(P.n)} ที่</div>`:''}${o.fast==null&&o.unpaid>0?`<div class="rh-pend">⏳ ยังไม่ได้รับเงิน <b>${baht(r2(o.unpaid))}</b></div>`:''}
     <div class="rh-k3"><div><small>ต้นทุนอาหาร</small><b>${baht(r2(o.cost))}</b></div><div><small>รายจ่ายร้าน</small><b class="bad">${baht(r2(o.exp||0))}</b></div><div class="nt"><small>💎 กำไรสุทธิ</small><b class="${net>=0?'ok':'bad'}">${baht(r2(net))}</b><i>${o.sales?Math.round(net/o.sales*100):0}% ของยอดขาย</i></div></div></div>
-   ${tot?`<div class="card rh-pay"><div class="rh-h"><h3>💰 เงินอยู่ที่ไหน</h3>${o.drawer!=null?`<span>ลิ้นชักควรมี ${baht(r2(o.drawer))}</span>`:''}</div><div class="rh-bar"><i style="width:${cp}%"></i><i style="width:${100-cp}%"></i></div>${o.flow?flowHtml(o):`<div class="rh-lg"><div><span class="c1"></span><small>เงินสด ${cp}%</small><b>${baht(r2(o.cash))}</b></div><div><span class="c2"></span><small>โอน / สแกน ${100-cp}%</small><b>${baht(r2(o.qr))}</b></div></div>`}</div>`:''}
+   ${tot?`<div class="card rh-pay"><div class="rh-h"><h3>💰 เงินอยู่ที่ไหน</h3>${o.drawer!=null?`<span>ลิ้นชักควรมี ${baht(r2(o.drawer))}</span>`:''}</div><div class="rh-bar"><i style="width:${cp}%"></i><i style="width:${100-cp}%"></i></div>${o.flow?flowHtml(o):`<div class="rh-lg"><div><span class="c1"></span><small>เงินสด ${cp}%</small><b>${baht(r2(o.cash))}</b>${pendTag(o.pc,'รอปิดร้าน')}</div><div><span class="c2"></span><small>โอน / สแกน ${100-cp}%</small><b>${baht(r2(o.qr))}</b>${pendTag(o.pq,'ยังไม่กดรับโอน')}</div></div>`}</div>`:''}
    ${(RHHR=o.hm?hrCard(o.hm,o.hr,o.unit||'ที่'):HS.length?`<div class="card rh-hr"><div class="rh-h"><h3>ยอดรายชั่วโมง</h3><span>พีค ${hb+pk}:00 · ${baht(r2(HS[pk]||0))}</span></div><div class="rh-bars">${HS.map((v,i)=>`<i title="${hb+i}:00 · ${baht(r2(v))}" class="${i===pk?'pk':''}" style="height:${Math.max(3,Math.round(v/hm*100))}%"></i>`).join('')}</div><div class="rh-ax"><span>${hb}:00</span><span>${hb+HS.length-1}:00</span></div></div>`:'',RHHR?'':'')}
    ${top.length?`<div class="card rh-top"><div class="rh-h"><h3>🍜 เมนูขายดี</h3>${o.pcs?`<span>${num(o.pcs)} ${o.unit||'ที่'}</span>`:''}</div>${top.map((x,i)=>`<div class="rh-r"><span class="${i?'':'g'}">${i+1}</span><div><div class="rh-rn"><b>${esc(x.n)}</b><small>${num(x.q)} ${o.unit||'ที่'}</small></div><div class="rh-rb"><i style="width:${Math.round(x.s/tm*100)}%"></i></div></div><b>${baht(r2(x.s))}</b></div>`).join('')}<button type="button" class="rp-more" data-act="rpGo" data-k="menu">ดูทุกเมนู · กำไร · สัดส่วน ▾</button></div>`:''}
   </div>`}
