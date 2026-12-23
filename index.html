@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.23-151915">
+<meta name="app-version" content="2026.12.23-162236">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -2096,6 +2096,8 @@ body.auth main.wrap>.login{margin:auto!important}
 body.shop-kn .ctip .ctr.res.bad{color:#b91c1c}body.shop-kn .ctip .ctr.res.ok{color:#15803d}
 .ctip{background:rgba(14,12,10,.98)!important;backdrop-filter:blur(6px)}body.shop-kn .ctip{background:rgba(255,251,243,.99)!important}
 .ctip .ctr.big{padding:4px 8px;margin:2px 0 4px;border-radius:8px;background:rgba(74,222,128,.14);border:1px solid rgba(74,222,128,.45)}.ctip .ctr.big b{color:#86efac}body.shop-kn .ctip .ctr.big{background:rgba(34,197,94,.12)}body.shop-kn .ctip .ctr.big b{color:#15803d}
+.ctip::after{content:'👆 แตะ/คลิกเพื่อปักค้างไว้';display:block;margin-top:7px;font-size:10.5px;opacity:.55;text-align:center}.ctip.pin::after{content:'📌 ปักค้างอยู่ · แตะ/คลิกช่องเดิมอีกครั้งเพื่อปิด';opacity:.75}
+.ctip.pin{border-color:#5eead4!important;box-shadow:0 0 0 1px rgba(94,234,212,.35),0 10px 28px rgba(0,0,0,.5)!important}
 </style>
 </head>
 <body><div id="sbar" aria-hidden="true"></div>
@@ -6164,8 +6166,12 @@ Object.assign(ACT,{procOpen:()=>{if(!wdOK())return deny();procLoad(true);openShe
 Object.assign(ACT,{hrMode:d=>{S.hrMode=d.v;try{localStorage.setItem('nl_hrm',d.v)}catch(e){}render()},hrHide:d=>{if((S.hrMode||(()=>{try{return localStorage.getItem('nl_hrm')}catch(e){}})()||'a')==='a')return;S.hrHide={...(S.hrHide||{})};S.hrHide[d.v]=!S.hrHide[d.v];render()}});
 if(!window.__ctipEv){window.__ctipEv=1;const show=(t)=>{const r=t.closest('[data-ctip]');if(!r)return;const w=r.closest('.cwrap'),tp=w&&w.querySelector('.ctip');if(!tp)return;tp.innerHTML=r.dataset.ctip;tp.hidden=false;const wb=w.getBoundingClientRect(),rb=r.getBoundingClientRect();let x=rb.left-wb.left+rb.width/2+10;if(x+tp.offsetWidth>wb.width)x=rb.left-wb.left-tp.offsetWidth-6;tp.style.left=Math.max(0,x)+'px';tp.style.top='4px';
     w.querySelectorAll('[data-ctip].hv').forEach(x=>x.classList.remove('hv'));r.classList.add('hv')};
-  document.addEventListener('pointerover',e=>{if(e.pointerType==='mouse'&&e.target.closest)show(e.target)});document.addEventListener('pointerdown',e=>{if(!e.target.closest)return;if(e.target.closest('[data-ctip]'))show(e.target);else document.querySelectorAll('.ctip:not([hidden])').forEach(t=>t.hidden=true)});
-  document.addEventListener('pointerout',e=>{if(e.pointerType!=='mouse'||!e.target.closest)return;const w=e.target.closest('.cwrap');if(!w)return;const rt=e.relatedTarget;if(rt&&rt.closest&&rt.closest('.cwrap')===w)return;const tp=w.querySelector('.ctip');if(tp)tp.hidden=true})}
+  /* ชี้ = แสดงชั่วคราว · แตะ/คลิก = ปักค้าง · แตะ/คลิกช่องเดิมอีกครั้ง หรือนอกกราฟ = ปิด */
+  const hideAll=()=>document.querySelectorAll('.ctip').forEach(t=>{t.hidden=true;t.classList.remove('pin');const w=t.closest('.cwrap');if(w)w.querySelectorAll('[data-ctip].hv').forEach(x=>x.classList.remove('hv'))}),pinned=w=>{const t=w&&w.querySelector('.ctip');return !!(t&&!t.hidden&&t.classList.contains('pin'))};
+  document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse'||!e.target.closest)return;const r=e.target.closest('[data-ctip]');if(!r||pinned(r.closest('.cwrap')))return;show(e.target)});
+  document.addEventListener('pointerdown',e=>{if(!e.target.closest)return;const r=e.target.closest('[data-ctip]');if(!r){if(!e.target.closest('.ctip'))hideAll();return}
+    const w=r.closest('.cwrap'),tp=w&&w.querySelector('.ctip');if(!tp)return;if(pinned(w)&&r.classList.contains('hv')){hideAll();return}show(e.target);tp.classList.add('pin')});
+  document.addEventListener('pointerout',e=>{if(e.pointerType!=='mouse'||!e.target.closest)return;const w=e.target.closest('.cwrap');if(!w||pinned(w))return;const rt=e.relatedTarget;if(rt&&rt.closest&&rt.closest('.cwrap')===w)return;const tp=w.querySelector('.ctip');if(tp)tp.hidden=true})}
 Object.assign(ACT,{
   rvAll:()=>{S.rvAll=!S.rvAll;render()},
   rvR:d=>{S.rvR=d.v;render()},
