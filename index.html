@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.23-141831">
+<meta name="app-version" content="2026.12.23-151316">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -2088,6 +2088,13 @@ body.auth main.wrap>.login{margin:auto!important}
 .rh-k3 .nt.loss{background:linear-gradient(160deg,rgba(127,29,29,.45),rgba(60,20,20,.35))!important;box-shadow:inset 0 0 0 1px rgba(248,113,113,.55)!important}
 .rh-k3 .nt .ntl{display:block;font-style:normal;font-size:12px;font-weight:700;color:#fca5a5;line-height:1.2}
 @media(min-width:721px){.rh-k3 .nt .ntl{display:inline;font-size:inherit;color:inherit;margin-right:.3em}}
+.ctip{max-width:300px!important;min-width:210px!important}.ctip .ctsec{margin-top:4px}.ctip .ctsec+.ctsec{margin-top:8px;padding-top:7px;border-top:1px dashed rgba(148,163,184,.35)}
+.ctip .ctt{font-size:11px;font-weight:700;letter-spacing:.2px;opacity:.65;margin-bottom:3px}
+.ctip .ctr{display:flex;align-items:baseline;gap:8px;line-height:1.5}.ctip .ctr span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ctip .ctr em{font-style:normal;opacity:.7;min-width:16px;text-align:right}.ctip .ctr b{white-space:nowrap;text-align:right;min-width:62px;font-weight:700}
+.ctip .ctr.big span,.ctip .ctr.big b{font-size:14.5px;font-weight:800}.ctip .ctl{margin-top:3px;padding-left:2px}.ctip .ctl .ctr{font-size:12px}
+.ctip .ctr.res{margin-top:3px;padding:3px 7px;border-radius:7px;font-weight:800}.ctip .ctr.res.bad{background:rgba(239,68,68,.16);color:#f87171}.ctip .ctr.res.ok{background:rgba(34,197,94,.16);color:#4ade80}
+body.shop-kn .ctip .ctr.res.bad{color:#b91c1c}body.shop-kn .ctip .ctr.res.ok{color:#15803d}
+.ctip{background:rgba(14,12,10,.98)!important;backdrop-filter:blur(6px)}body.shop-kn .ctip{background:rgba(255,251,243,.99)!important}
 </style>
 </head>
 <body><div id="sbar" aria-hidden="true"></div>
@@ -5284,7 +5291,8 @@ function hrCard(HM,R,unit,BE){BEMR=[];const mode=(()=>{try{return S.hrMode||loca
   const BX=BE&&R.days===1?(()=>{const fx=Math.max(0,+BE.fixed||0),fr=Math.min(.95,Math.max(0,+BE.fr||0));let a=0;const CS=ts.map(v=>a+=v),CK=CS.map(v=>fx+fr*v);const tg=Math.ceil(fx/(1-fr));return {fx,fr,CS,CK,tg}})():null;
   const FC=BX&&BE.hist&&!R.close?beFc(BE.hist,BX.CS[BX.CS.length-1]):null,fut=[];if(FC)for(let h=R.h1+1;h<=Math.min(23,FC.close);h++)fut.push(h);const hrsA=[...hrs,...fut],bw=(X1-X0)/hrsA.length;
   if(FC){const L=BX.CS.length-1,s0=BX.CS[L];FC.P=fut.map(h=>Math.max(s0,Math.round(FC.F*Math.min(1,FC.sh(h))/Math.max(FC.sh(FC.close),.01))));if(FC.P.length)FC.P[FC.P.length-1]=FC.F;FC.pl=r2(FC.F-(BX.fx+BX.fr*FC.F));if(s0<BX.tg&&FC.F>=BX.tg){let prev=s0,ph=hrs[L]+.5;for(let k=0;k<fut.length;k++){const v=FC.P[k],hh=fut[k]+.5;if(v>=BX.tg){const t=(BX.tg-prev)/((v-prev)||1),m=Math.round((ph+t*(hh-ph))*60);FC.eta=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');break}prev=v;ph=hh}}}
-  const tip=h=>{const ii=hrs.indexOf(h);return `<b class="cth">${h}:00–${h+1}:00 · ${num(tq[ii])} ${unit} · ${baht(r2(ts[ii]))}</b>`+(BX?`<i style="background:#f97316"></i>ขายสะสม ${baht(r2(BX.CS[ii]))}<br><i style="background:#ef4444"></i>ต้นทุนสะสม ${baht(r2(BX.CK[ii]))}<br>${BX.CS[ii]>=BX.CK[ii]?'✅ กำไร '+baht(r2(BX.CS[ii]-BX.CK[ii])):'🔻 ขาดทุน '+baht(r2(BX.CK[ii]-BX.CS[ii]))}<br>`:'')+M.map(n=>{const v=val(h,n);return v.q?`<i style="background:${col(n)}"></i>${esc(n)} ${num(v.q)} · ${baht(r2(v.s))}`:''}).filter(Boolean).join('<br>')};
+  const tip=h=>{const ii=hrs.indexOf(h),rows=M.map(n=>{const v=val(h,n);return v.q?`<div class="ctr"><span><i style="background:${col(n)}"></i>${esc(n)}</span><em>${num(v.q)}</em><b>${baht(r2(v.s))}</b></div>`:''}).filter(Boolean).join('');
+    return `<b class="cth">🕐 ${h}:00–${h+1}:00</b><div class="ctsec"><div class="ctt">ชั่วโมงนี้ขายได้</div><div class="ctr big"><span>${num(tq[ii])} ${unit}</span><b>${baht(r2(ts[ii]))}</b></div>${rows?`<div class="ctl">${rows}</div>`:''}</div>`+(BX?`<div class="ctsec cum"><div class="ctt">สะสมตั้งแต่เปิดร้าน ถึง ${h+1}:00</div><div class="ctr"><span><i style="background:#f97316"></i>ขายแล้ว</span><b>${baht(r2(BX.CS[ii]))}</b></div><div class="ctr"><span><i style="background:#ef4444"></i>ต้นทุน</span><b>${baht(r2(BX.CK[ii]))}</b></div><div class="ctr res ${BX.CS[ii]>=BX.CK[ii]?'ok':'bad'}"><span>${BX.CS[ii]>=BX.CK[ii]?'✅ กำไร':'🔻 ขาดทุน'}</span><b>${baht(r2(Math.abs(BX.CS[ii]-BX.CK[ii])))}</b></div></div>`:'')};
   let g='';const hs2=bw<44?2:1,xl=hrsA.map((h,i)=>(hrsA.length-1-i)%hs2?'':`<text x="${(X0+i*bw+bw/2).toFixed(1)}" y="${Y1+16}" class="hrx${i>=hrs.length?' fut':''}">${h}:00</text>`).join('');
   {const AX=axTicks(Math.max(...ts,...(BX?[...BX.CS,...BX.CK,BX.tg]:[]),...(FC?[FC.F,BX.fx+BX.fr*FC.F]:[]))),ms=AX.mx,AG2=axGrid(AX,X0,X1,Y0,Y1,Math.max(...tq),null,'จำนวน'+unit),mq=AG2.mq;g+=AG2.g;
     const pS=hrs.map((h,i)=>[X0+i*bw+bw/2,Y1-ts[i]/ms*(Y1-Y0)]),pQ=hrs.map((h,i)=>[X0+i*bw+bw/2,Y1-tq[i]/mq*(Y1-Y0)]);
@@ -7527,7 +7535,9 @@ Object.assign(ACT,{
     const {error}=await SB.rpc('shop_session',{p_closed:!cl,p_shop:sh});if(error)return toast(/function|PGRST20/i.test(error.message)?'ยังไม่ได้รัน SQL ล่าสุด (nuealwoan-update.sql)':'ทำไม่สำเร็จ: '+error.message,'bad');
     const key=sh==='po'?'shopSessionPo':'shopSession';S.lists=S.lists||{};S.lists[key]={...(S.lists[key]||{}),closed:!cl,[cl?'openedAt':'closedAt']:Date.now()};
     if(!cl){if(sh==='po')S.po={...poCfg(),open:false};else S.lists.shopState={...(S.lists.shopState||{}),open:false}}render();
-    toast(cl?'🔓 เปิดร้าน "'+nm+'" แล้ว · ขายได้ตามปกติ':'🔒 ปิดร้าน "'+nm+'" แล้ว');if(cl&&!cashCur(sh))openSheet({type:'cashOpen'})},
+    toast(cl?'🔓 เปิดร้าน "'+nm+'" แล้ว · ขายได้ตามปกติ':'🔒 ปิดร้าน "'+nm+'" แล้ว');
+    if(cl&&sh==='noodle'&&!shopOpen()&&confirm('🛵 เปิดรับออร์เดอร์เดลิเวอรี่ออนไลน์ด้วยไหม?\n\nกด OK = เปิดรับเลย (ลูกค้าสั่งผ่านลิงก์ / LINE OA ได้)\nกด ยกเลิก = ยังไม่เปิด (เปิดทีหลังได้ที่ปุ่มเดลิเวอรี่)')){const v={open:true,at:Date.now(),by:S.me||''};S.lists.shopState=v;render();if(await write('lists/shopState',r=>r.set(v))){toast('🟢 เปิดร้าน + เปิดรับออร์เดอร์ออนไลน์แล้ว');oaAuto('open')}}
+    if(cl&&!cashCur(sh))openSheet({type:'cashOpen'})},
   dlVia:d=>{S.sheet.via=d.v;sheetDlReq()},
   lmCopyJob:d=>{const j=(S.dlv||[]).find(x=>x.id===d.id);if(j)lmCopy(j.cust||{},dlNo({orderNo:j.orderNo||j.billNo}))},
   lmBook:d=>openSheet({type:'lmBook',id:d.id}),
