@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.23-121905">
+<meta name="app-version" content="2026.12.23-123621">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -2082,6 +2082,9 @@ body.app header.top{background:rgb(var(--veil-rgb,17,22,20))!important;-webkit-b
 /* ชื่อร้าน: เผื่อที่ให้สระบน + วรรณยุกต์ (ื้) ไม่ถูกตัด/ไม่ชิดกัน และไม่ทับบรรทัดสถานะ */
 body header.top .top-in .brand h1#shopName{line-height:1.42!important;padding:4px 4px 0 2px!important;margin:-4px 0 -2px!important;overflow:visible!important;text-overflow:clip!important;white-space:nowrap}
 body header.top .top-in .brand{overflow:visible!important}body header.top .top-in .brand #conn{position:relative;z-index:1}
+/* หน้าเข้าสู่ระบบ: กรอบอยู่กึ่งกลางพื้นที่ใต้หัวแอป */
+body.auth main.wrap{min-height:calc(100vh - 118px - env(safe-area-inset-top,0px))!important;min-height:calc(100dvh - 118px - env(safe-area-inset-top,0px))!important;justify-content:center}
+body.auth main.wrap>.login{margin:auto!important}
 </style>
 </head>
 <body><div id="sbar" aria-hidden="true"></div>
@@ -2778,7 +2781,7 @@ function render(){MEMO=null;
   if(S.state==='nostaff'){v.innerHTML=`<div class="empty"><b>บัญชีนี้ยังไม่มีสิทธิ์ใช้ระบบร้าน</b>ให้เจ้าของร้านเพิ่มชื่อผู้ใช้นี้ที่ ตั้งค่าร้าน &gt; พนักงาน<div style="margin-top:12px"><button class="btn sm" data-act="logout" type="button">ออกจากระบบ</button></div></div>`;return}
   if(S.state==='login'){let last='';try{last=localStorage.getItem('nl_user')||''}catch(e){}
     v.innerHTML=`<form class="login" id="lgForm" novalidate>
-    <div class="lg-brand">${isPo()||isKn()?`<img class="lg-logo" src="${isPo()?'images/logo-po.png':'images/logo-kn.png?v=20261022'}" alt="">`:`<div class="lg-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 0 1-16 0Z"/><path d="M9 3c-1 2 1 3 0 5M14 3c-1 2 1 3 0 5"/></svg></div>`}<div><h2>${esc(isPo()?((S.po&&S.po.shopName)||'ข้าวมันไก่'):isKn()?((S.kn&&S.kn.shopName)||'ล้านฅนเมียง'):(S.settings.shopName||'NueaLwoan'))}</h2><p class="help" style="margin:0">ระบบจัดการร้าน</p></div></div>
+    <div class="lg-brand">${true?`<img class="lg-logo" src="${isPo()?'images/logo-po.png':isKn()?'images/logo-kn.png?v=20261022':'images/logo-nl.png?v=20261016b'}" alt="">`:`<div class="lg-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 0 1-16 0Z"/><path d="M9 3c-1 2 1 3 0 5M14 3c-1 2 1 3 0 5"/></svg></div>`}<div><h2>${esc(isPo()?((S.po&&S.po.shopName)||'ข้าวมันไก่'):isKn()?((S.kn&&S.kn.shopName)||'ล้านฅนเมียง'):(S.settings.shopName||'NueaLwoan'))}</h2><p class="help" style="margin:0">ระบบจัดการร้าน</p></div></div>
     ${S.outMsg?`<div class="outmsg" role="alert">${esc(S.outMsg)}</div>`:''}
     <div class="field"><label for="lgUser">ชื่อผู้ใช้</label><input id="lgUser" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" value="${esc(last)}" placeholder="เช่น admin"></div>
     <div class="field"><label for="lgPw">รหัสผ่าน</label><div class="pw"><input id="lgPw" type="password" autocomplete="current-password"><button type="button" class="pw-eye" data-act="pwToggle" data-for="lgPw" aria-label="แสดงรหัสผ่าน">แสดง</button></div></div>
