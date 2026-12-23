@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.23-100121">
+<meta name="app-version" content="2026.12.23-101236">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="color-scheme" content="dark">
@@ -2026,6 +2026,17 @@ body.rpl-on{overflow:hidden}
 @media (max-width:700px){.sttop .stcat .chip{flex:0 0 auto!important;font-size:13px!important;padding:7px 12px!important}}
 .sttop .stcat .chip{font-size:17px!important;padding:11px 16px!important}
 @media (max-width:700px){.sttop .stcat .chip{font-size:15px!important;padding:8px 13px!important}}
+.stgh td{background:rgba(20,184,166,.12)!important;color:#5eead4;font-weight:700;font-size:14px;padding:8px 14px!important}.stgh small,.stgh2 small{color:var(--muted);font-weight:400;margin-left:6px;font-size:12px}
+.stgh2{grid-column:1/-1;margin:14px 2px 2px;font-weight:700;font-size:15px;color:#5eead4;border-bottom:1px dashed rgba(94,234,212,.3);padding-bottom:4px}
+.phtop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px}.phtl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}.phtl>b{font-size:16px}
+.phl{display:flex;flex-direction:column;gap:8px}.phi{border:1px solid var(--line);border-radius:14px;background:var(--card,rgba(20,24,24,.85));overflow:hidden}.phi.on{border-color:rgba(94,234,212,.5);box-shadow:0 0 0 1px rgba(94,234,212,.15),0 6px 22px rgba(20,184,166,.12)}
+.phh{display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer}.phh .grow{min-width:0;flex:1}.phh .grow b{font-size:15px;margin-right:6px}.phh .grow small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.phh .r{text-align:right;display:flex;align-items:center;gap:8px;white-space:nowrap}.phcv{font-style:normal;color:#5eead4;font-size:14px}.phh .wda{width:40px;height:40px;flex:none}
+.phx{padding:0 10px 10px;display:flex;flex-direction:column;gap:8px}.phx .phc{margin:0}.phrt{display:block;font-size:13.5px;margin:2px 2px 6px}.phrec .row{flex-wrap:wrap}
+.card.phtop{display:flex!important;flex-direction:row!important;align-items:center;justify-content:space-between;text-align:left}.phtl{flex:1;justify-content:flex-start}@media(max-width:560px){.card.phtop{flex-wrap:wrap!important}.phtl{flex:1 1 100%;justify-content:space-between}.phtl .smr{flex-wrap:wrap;overflow:visible}.card.phtop>.btn{margin-left:auto}}
+.phl .stgh2{background:rgba(10,14,14,.78);border:1px solid rgba(94,234,212,.22);border-radius:10px;padding:6px 12px;margin:8px 0 0;align-self:flex-start;backdrop-filter:blur(6px)}
+.phh .grow small span{white-space:nowrap}
+.strip.ph3{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr)!important}.strip.ph3 .stat b{white-space:nowrap;font-size:clamp(17px,4.6vw,24px)}
+@media(min-width:900px){.phx{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}}
 </style>
 </head>
 <body>
@@ -2848,6 +2859,7 @@ function viewMenu(){
 }
 
 /* 📊 ความเคลื่อนไหวคลัง: ซื้อเข้า / ใช้ไป (เบิกใช้ + ตัดตามสูตรตอนขาย) / ของเสีย / คงเหลือ รายวัน */
+const PHR=[['7','7 วัน',7],['15','15 วัน',15],['30','1 เดือน',30],['95','3 เดือน',95]];
 const SMR=[['today','วันนี้',1],['yday','เมื่อวาน',1],['3','3 วัน',3],['7','7 วัน',7],['10','10 วัน',10],['15','15 วัน',15],['30','1 เดือน',30]];
 const smCfg=()=>{const m=S.stMon=S.stMon||(()=>{try{return JSON.parse(localStorage.getItem('nl_stmon')||'{}')}catch(e){return {}}})();if(!m.r)m.r='7';if(!m.sel)m.sel={};return m};
 const smSave=()=>{try{localStorage.setItem('nl_stmon',JSON.stringify(S.stMon))}catch(e){}};
@@ -2861,7 +2873,7 @@ function smData(GK,SL){const [a,b,n]=smRange(),ids=new Set(SL.map(x=>x.id)),days
   if(!isPo()){const M=isKn()?(S.knMenu||[]):(S.nMenu||[]),need={};smOrders(a).forEach(o=>{const t=+(o.paidAt||o.at)||0;if(t<a||t>=b)return;(o.items||[]).forEach(l=>{const m=M.find(x=>x.id===l.menuId);(m&&m.recipe||[]).forEach(g=>{const st=SL.find(x=>x.id===g.stockId);if(!st||stCut(st)!=='sale')return;add(st.id,'use','🧾 ตัดตามสูตรตอนขาย',(+g.qty||0)*(+l.qty||0),+st.unitCost||0,t)})})})}
   return {a,b,n,days,E}}
 function smSeries(D,st){const e=D.E[st.id]||{},rows=D.days.map(d=>{const x=e[d]||{in:0,use:0,waste:0,L:[]};return {d,in:r2(x.in),use:r2(x.use),waste:r2(x.waste),L:x.L}});let cur=+st.qty||0;for(let i=rows.length-1;i>=0;i--){rows[i].left=r2(cur);cur=cur-rows[i].in+rows[i].use+rows[i].waste}const start=r2(cur);return {rows,start}}
-const stActH=t=>`<div class="stact">${wdOK()?`<button class="btn sm" data-act="poWd" data-g="${t==='dstock'?'drink':'food'}" type="button">✂️ ตัดสต็อกวันนี้</button>`:''}<button class="btn sm" data-act="purchase" type="button">🛒 ซื้อของเข้า</button>${wdOK()&&!isPo()?'<button class="btn sm" data-act="procOpen" type="button">🍲 สด → สุก</button><button class="btn sm" data-act="lotOpen" type="button">📦 ปิดล็อต</button>':''}</div>`;
+const stActH=t=>`<div class="stact">${wdOK()?`<button class="btn sm" data-act="poWd" data-g="${t==='dstock'?'drink':'food'}" type="button">✂️ ตัดสต็อกวันนี้</button>`:''}<button class="btn sm" data-act="purchase" type="button">🛒 ซื้อของเข้า</button>${wdOK()&&!isPo()&&t!=='dstock'?'<button class="btn sm" data-act="procOpen" type="button">🍲 สด → สุก</button><button class="btn sm" data-act="lotOpen" type="button">📦 ปิดล็อต</button>':''}</div>`;
 function stMonCard(GK,SL){if(!SL.length)return `<div class="card smon"><div class="smhd"><b class="smt1">📊 ความเคลื่อนไหวคลัง</b>${stActH(S.backTab)}</div></div>`;const C=smCfg(),SK=GK+(GK==='food'&&S.stSub?':'+S.stSub:''),D=smData(GK,SL),selId=SL.some(x=>x.id===C.sel[SK])?C.sel[SK]:'all',st=selId==='all'?null:SL.find(x=>x.id===selId);
   const val=(x,v)=>v*(+x.unitCost||0);let rows,start,unit,fmt;
   if(st){const S2=smSeries(D,st);rows=S2.rows;start=S2.start;unit=st.unit||'';fmt=v=>num(r2(v))+(unit?' '+esc(unit):'')}
@@ -2888,15 +2900,18 @@ function stMonCard(GK,SL){if(!SL.length)return `<div class="card smon"><div clas
    <p class="help" style="margin:6px 0 0">แตะแถววันไหน = ดูว่าซื้อ/ใช้อะไรไปบ้าง · ใช้ไป = เบิกใช้ (✂️) + ตัดตามสูตรตอนขาย · คงเหลือย้อนหลังคิดถอยจากยอดตอนนี้ (ถ้าเคยแก้ยอดคงเหลือเอง วันก่อนหน้านั้นอาจคลาด)</p></div>`}
 function wdToday1(g){if(!wdOK())return '';const W=isPo()?[...wdOf(poRounds()[0],g),...(poRounds()[1]?wdOf(poRounds()[1],g):[])]:wdTodayN(g);if(!W.length)return '';const c=W.reduce((a,w)=>a+(w.items||[]).reduce((b,x)=>b+(+x.q||0)*(+x.uc||0),0),0),n=new Set();W.forEach(w=>(w.items||[]).forEach(x=>n.add(x.n)));
   return `<div class="wdt1">✂️ วันนี้เบิกใช้แล้ว <b>${num(n.size)} รายการ · ${baht(r2(c))}</b> <span class="muted">${esc([...n].slice(0,4).join(', '))}${n.size>4?'…':''}</span></div>`}
+const STCO=[['meat','🥩 เนื้อสัตว์'],['proc','🍡 แปรรูป'],['veg','🥬 ผัก'],['noodle','🍜 เส้น/ข้าว'],['other','🍚 อื่นๆ'],['season','🧂 เครื่องปรุง'],['drink','🥤 เครื่องดื่ม'],['pack','📦 บรรจุภัณฑ์']];
+const stCatK=x=>stSub(x)||stTab(x),stCatI=x=>{const i=STCO.findIndex(c=>c[0]===stCatK(x));return i<0?99:i},stCatL=x=>(STCO.find(c=>c[0]===stCatK(x))||[,'อื่นๆ'])[1];
 function viewBack(){
   const BT=isPo()||isKn()?{stall:can('stock'),stock:can('stock'),dstock:can('stock'),pstock:can('stock'),sstock:can('stock'),proc:can('stock'),purch:can('stock'),exp:can('expenses'),inc:can('expenses')}:{stall:can('stock'),stock:can('stock'),dstock:can('stock'),pstock:can('stock'),sstock:can('stock'),proc:can('stock'),purch:can('stock'),consign:can('stock'),exp:can('expenses'),inc:can('expenses'),mem:can('members')};
   if(!BT[S.backTab])S.backTab=Object.keys(BT).find(k=>BT[k])||'stock';
   const t=S.backTab;
-  const STG=['stall','stock','dstock','pstock','sstock','proc','purch'],inSt=STG.includes(t);
-  let h=`<div class="subtabs" role="group">${BT.stock?`<button aria-pressed="${inSt}" data-act="backTab" data-v="${inSt?t:(S.stLast||'stall')}" type="button"><i>📦</i>คลังสินค้า</button>`:''}${BT.exp?`<button aria-pressed="${t==='exp'}" data-act="backTab" data-v="exp" type="button"><i>💸</i>รายจ่ายร้าน</button>`:''}${BT.consign?`<button aria-pressed="${t==='consign'}" data-act="backTab" data-v="consign" type="button"><i>🤝</i>ฝากขาย</button>`:''}</div>`;
+  const DIC=!!BT.consign,STG=['stall','stock',...(DIC?[]:['dstock']),'pstock','sstock','proc','purch'],inSt=STG.includes(t),inCg=DIC&&(t==='consign'||t==='dstock');
+  let h=`<div class="subtabs" role="group">${BT.stock?`<button aria-pressed="${inSt}" data-act="backTab" data-v="${inSt?t:(STG.includes(S.stLast)?S.stLast:'stall')}" type="button"><i>📦</i>คลังสินค้า</button>`:''}${BT.exp?`<button aria-pressed="${t==='exp'}" data-act="backTab" data-v="exp" type="button"><i>💸</i>รายจ่ายร้าน</button>`:''}${BT.consign?`<button aria-pressed="${inCg}" data-act="backTab" data-v="${inCg?t:(S.cgLast||'consign')}" type="button"><i>🤝</i>ฝากขาย</button>`:''}</div>`;
+  if(inCg){S.cgLast=t;h+=`<div class="sttop"><div class="chips stcat"><button type="button" class="chip" aria-pressed="${t==='consign'}" data-act="backTab" data-v="consign">🤝 สินค้าฝากขาย</button><button type="button" class="chip" aria-pressed="${t==='dstock'}" data-act="backTab" data-v="dstock">🥤 เครื่องดื่ม</button></div></div>`}
   if(inSt){S.stLast=t;const ch=(v,ic,tx)=>`<button type="button" class="chip" aria-pressed="${t===v}" data-act="backTab" data-v="${v}">${ic} ${tx}</button>`;
     const sc=(v,ic,tx)=>`<button type="button" class="chip" aria-pressed="${t==='stock'&&S.stSub===v}" data-act="stSubT" data-v="${v}">${ic} ${tx}</button>`,cnt=k=>stockList().filter(x=>stSub(x)===k).length;
-    h+=`<div class="sttop"><div class="chips stcat">${ch('stall','🗂️','ทั้งหมด')}${sc('meat','🥩','เนื้อสัตว์')}${ch('proc','🍡','แปรรูป')}${cnt('veg')?sc('veg','🥬','ผัก'):''}${cnt('noodle')?sc('noodle','🍜','เส้น/ข้าว'):''}${cnt('other')?sc('other','🍚','อื่นๆ'):''}${ch('sstock','🧂','เครื่องปรุง')}${ch('dstock','🥤','เครื่องดื่ม')}${ch('pstock','📦','บรรจุภัณฑ์')}${ch('purch','🧾','ประวัติซื้อ')}</div>
+    h+=`<div class="sttop"><div class="chips stcat">${ch('stall','🗂️','ทั้งหมด')}${sc('meat','🥩','เนื้อสัตว์')}${ch('proc','🍡','แปรรูป')}${cnt('veg')?sc('veg','🥬','ผัก'):''}${cnt('noodle')?sc('noodle','🍜','เส้น/ข้าว'):''}${cnt('other')?sc('other','🍚','อื่นๆ'):''}${ch('sstock','🧂','เครื่องปรุง')}${DIC?'':ch('dstock','🥤','เครื่องดื่ม')}${ch('pstock','📦','บรรจุภัณฑ์')}${ch('purch','🧾','ประวัติซื้อ')}</div>
     </div>`}
   if(t==='consign')return h+viewConsign();
   if(t==='inc')return h+viewIncome();
@@ -2910,21 +2925,25 @@ function viewBack(){
     const lay=(()=>{try{return localStorage.getItem('nl_stlay')||'card'}catch(e){return 'card'}})();
     h+=`<div class="stbar"><div class="seg prgrp" role="group"><button type="button" data-act="stLay" data-v="card" aria-pressed="${lay!=='table'}">▦ การ์ด</button><button type="button" data-act="stLay" data-v="table" aria-pressed="${lay==='table'}">☰ ตาราง</button></div><span class="muted">${SL.length} รายการ · มูลค่าคลัง ${baht(SL.reduce((a,x)=>a+Math.max(0,+x.qty||0)*(+x.unitCost||0),0))}</span></div>`;
     if(lay==='table'){const k=S.stSort||'name',dir=S.stDir||1,V={name:x=>String(x.name||''),qty:x=>+x.qty||0,cost:x=>+x.unitCost||0,val:x=>(+x.qty||0)*(+x.unitCost||0),st:x=>(+x.qty||0)<=0?0:isLow(x)?1:2},f=V[k]||V.name;
-      const L=[...SL].sort((a,b)=>{const A=f(a),B=f(b);return (typeof A==='string'?A.localeCompare(B,'th'):A-B)*dir});
+      const L=[...SL].sort((a,b)=>{if(gA){const d=stCatI(a)-stCatI(b);if(d)return d}const A=f(a),B=f(b);return (typeof A==='string'?A.localeCompare(B,'th'):A-B)*dir});let lastC=null;
       const th=(key,t,cl='')=>`<th class="${cl}"><button type="button" data-act="stSort" data-v="${key}" class="${k===key?'on':''}">${t}${k===key?(dir>0?' ▲':' ▼'):''}</button></th>`;
-      h+=`<div class="sttw"><table class="stt"><thead><tr><th></th>${th('name','วัตถุดิบ')}${th('qty','คงเหลือ','r')}<th class="sgth">ระดับสต็อก</th><th class="r">จุดสั่งซื้อ</th>${th('cost','ทุน/หน่วย','r')}${th('val','มูลค่า','r')}${isPo()?'<th>วิธีตัด</th>':''}${th('st','สถานะ')}</tr></thead><tbody>${L.map(s=>{const q=+s.qty||0,lw=isLow(s);return `<tr class="click${lw?' low':''}${q<=0?' out':''}" data-act="stockEdit" data-id="${s.id}" data-sn="${esc(String(s.name||'').toLowerCase())}"${hid(s)}><td class="av">${stAva(s)}</td><td><b>${esc(s.name)}</b>${trendTag(s)}</td><td class="r"><b class="qn">${num(q)}</b> <small>${esc(s.unit||'')}</small></td><td class="sgtd">${stMeter(s,1)}</td><td class="r muted">${num(+s.min||0)}</td><td class="r">${baht(+s.unitCost||0)}</td><td class="r">${baht(q*(+s.unitCost||0))}</td>${isPo()?`<td>${stCut(s)==='sale'?'<span class="tg tg-sale"><i>🧾</i>ตามยอดขาย</span>':'<span class="tg tg-use"><i>✂️</i>เบิกใช้</span>'}</td>`:''}<td>${q<=0?'<span class="sb sb-out"><i></i>หมด</span>':lw?'<span class="sb sb-low"><i></i>ต้องเติม</span>':'<span class="sb sb-ok"><i></i>พอ</span>'}</td></tr>`}).join('')}</tbody></table></div>`;
+      h+=`<div class="sttw"><table class="stt"><thead><tr><th></th>${th('name','วัตถุดิบ')}${th('qty','คงเหลือ','r')}<th class="sgth">ระดับสต็อก</th><th class="r">จุดสั่งซื้อ</th>${th('cost','ทุน/หน่วย','r')}${th('val','มูลค่า','r')}${isPo()?'<th>วิธีตัด</th>':''}${th('st','สถานะ')}</tr></thead><tbody>${L.map(s=>{const q=+s.qty||0,lw=isLow(s),ci=stCatI(s),gh=gA&&ci!==lastC?(lastC=ci,`<tr class="stgh"><td colspan="${isPo()?9:8}">${stCatL(s)} <small>${SL.filter(x=>stCatI(x)===ci).length} รายการ</small></td></tr>`):'';return gh+`<tr class="click${lw?' low':''}${q<=0?' out':''}" data-act="stockEdit" data-id="${s.id}" data-sn="${esc(String(s.name||'').toLowerCase())}"${hid(s)}><td class="av">${stAva(s)}</td><td><b>${esc(s.name)}</b>${trendTag(s)}</td><td class="r"><b class="qn">${num(q)}</b> <small>${esc(s.unit||'')}</small></td><td class="sgtd">${stMeter(s,1)}</td><td class="r muted">${num(+s.min||0)}</td><td class="r">${baht(+s.unitCost||0)}</td><td class="r">${baht(q*(+s.unitCost||0))}</td>${isPo()?`<td>${stCut(s)==='sale'?'<span class="tg tg-sale"><i>🧾</i>ตามยอดขาย</span>':'<span class="tg tg-use"><i>✂️</i>เบิกใช้</span>'}</td>`:''}<td>${q<=0?'<span class="sb sb-out"><i></i>หมด</span>':lw?'<span class="sb sb-low"><i></i>ต้องเติม</span>':'<span class="sb sb-ok"><i></i>พอ</span>'}</td></tr>`}).join('')}</tbody></table></div>`;
       return h+(gR?procLots():'')}
-    h+='<div class="stl">'+SL.map(s=>{const q=+s.qty||0,m=+s.min||0,mx=+s.max||0,full=mx>0?mx:m*3,pct=Math.min(100,full>0?q/full*100:100),mk=full>0&&m>0?Math.min(100,m/full*100):0,lw=isLow(s),val=q*(+s.unitCost||0);
+    let lastC2=null;h+='<div class="stl">'+(gA?[...SL].sort((a,b)=>stCatI(a)-stCatI(b)||String(a.name).localeCompare(String(b.name),'th')):SL).map(s=>{const ci=stCatI(s),gh=gA&&ci!==lastC2?(lastC2=ci,`<div class="stgh2">${stCatL(s)} <small>${SL.filter(x=>stCatI(x)===ci).length} รายการ</small></div>`):'';return gh+(()=>{const q=+s.qty||0,m=+s.min||0,mx=+s.max||0,full=mx>0?mx:m*3,pct=Math.min(100,full>0?q/full*100:100),mk=full>0&&m>0?Math.min(100,m/full*100):0,lw=isLow(s),val=q*(+s.unitCost||0);
       return `<div class="str click${lw?' low':''}${q<=0?' out':''}" data-act="stockEdit" data-id="${s.id}" data-sn="${esc(String(s.name||'').toLowerCase())}"${hid(s)}>${stAva(s)}<div class="wdm"><div class="wdt"><b title="${esc(s.name)}">${esc(s.name)}</b>${trendTag(s)}${lw?`<span class="stp ${q<=0?'out':'low'}">${q<=0?'หมด':'ต้องเติม'}</span>`:''}</div>
        <div class="wds"><span class="wdchip">ทุน ${baht(s.unitCost||0)}/${esc(s.unit)}</span>${isPo()?`<span class="wdchip ${stCut(s)==='sale'?'sale':'use'}">${stCut(s)==='sale'?'ตัดตามยอดขาย':'เบิกใช้'}</span>`:''}${s.buyPer&&s.buyUnit?`<span class="wdchip">1 ${esc(s.buyUnit)} ≈ ${num(s.buyPer)} ${esc(s.unit)}</span>`:''}</div>
-       ${stMeter(s)}<small class="stmc${mx>0&&q>mx?' ov':''}">${mx>0&&q>mx?`⚠️ เกินสต็อกเต็ม ${num(r2(q-mx))} ${esc(s.unit||'')} (เต็ม ${num(mx)})`:mx>0?`${Math.round(q/mx*100)}% ของสต็อกเต็ม ${num(mx)}${q<mx?` · ซื้อเพิ่ม ${num(r2(mx-q))} ${esc(s.unit||'')} ให้เต็ม`:''}`:m>0?`จุดสั่งซื้อ ${num(m)} ${esc(s.unit||'')} · ตั้ง "สต็อกเต็ม" ได้ในหน้าแก้ไข`:''}</small></div><div class="stq"><b>${num(q)}</b><small>${esc(s.unit)}</small>${val>0?`<em>${baht(val)}</em>`:''}</div></div>`}).join('')+'</div>';
+       ${stMeter(s)}<small class="stmc${mx>0&&q>mx?' ov':''}">${mx>0&&q>mx?`⚠️ เกินสต็อกเต็ม ${num(r2(q-mx))} ${esc(s.unit||'')} (เต็ม ${num(mx)})`:mx>0?`${Math.round(q/mx*100)}% ของสต็อกเต็ม ${num(mx)}${q<mx?` · ซื้อเพิ่ม ${num(r2(mx-q))} ${esc(s.unit||'')} ให้เต็ม`:''}`:m>0?`จุดสั่งซื้อ ${num(m)} ${esc(s.unit||'')} · ตั้ง "สต็อกเต็ม" ได้ในหน้าแก้ไข`:''}</small></div><div class="stq"><b>${num(q)}</b><small>${esc(s.unit)}</small>${val>0?`<em>${baht(val)}</em>`:''}</div></div>`})()}).join('')+'</div>';
     return h+(gR?procLots():'');}
   if(t==='purch'){
-    const sum=purchList().filter(p=>p.at>=sod()-29*DAY).reduce((s,p)=>s+(+p.amount||0),0);
-    h+=`<div class="sec-h"><h2>ซื้อของ 30 วันล่าสุด</h2><button class="btn pri sm" data-act="purchase" type="button">+ บันทึกการซื้อ</button></div>
-    <div class="strip" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="stat"><b class="money">${baht(sum)}</b><span>รวมค่าซื้อของ</span></div><div class="stat"><b class="num">${S.purch.length}</b><span>รายการ</span></div></div>`;
-    if(!purchList().length)return h+`<div class="empty"><b>ยังไม่มีการซื้อของ</b>บันทึกทุกครั้งที่ไปตลาด ระบบจะเติมจำนวนในสต็อกและอัปเดตต้นทุนให้</div>`;
-    return h+'<div class="list">'+purchList().map(p=>`<div class="row"><div class="grow"><div class="t">${esc(p.name)} <span class="muted">${p.buyQty?num(p.buyQty)+' '+esc(p.buyUnit||'')+' = ':''}${num(p.qty)} ${esc(p.unit||'')}</span></div><div class="s">${dshort(p.at)} ${hm(p.at)}${p.note?' · '+esc(p.note):''}</div></div><div class="r"><b>${baht(p.amount)}</b><button type="button" class="paypill ${p.pay==='qr'?'q':'c'}" data-act="payTg" data-c="purchases" data-id="${p.id}" title="แตะเพื่อสลับ เงินสด/โอน">${p.pay==='qr'?'📱 โอน':'💵 เงินสด'}</button></div><button class="btn sm danger" data-act="delPurch" data-id="${p.id}" data-confirm="1" type="button">ลบ</button></div>`).join('')+'</div>';}
+    const rk=S.phR||'30',RR=PHR.find(r=>r[0]===rk)||PHR[2],a0=sod()-(RR[2]-1)*DAY,P=purchList().filter(p=>p.at>=a0).sort((a,b)=>b.at-a.at),sum=P.reduce((x,p)=>x+(+p.amount||0),0);
+    h+=`<div class="card phtop"><div class="phtl"><b>🧾 ประวัติซื้อ</b><div class="chips smr">${PHR.map(([r,tx])=>`<button type="button" class="chip" aria-pressed="${rk===r}" data-act="phR" data-v="${r}">${tx}</button>`).join('')}</div></div><button class="btn pri sm" data-act="purchase" type="button">+ บันทึกการซื้อ</button></div>`;
+    const G={};P.forEach(p=>{const st=p.stockId&&S.stock.find(x=>x.id===p.stockId),k=st?'i:'+st.id:'n:'+String(p.name||'').trim();(G[k]=G[k]||{k,st,name:st?st.name:p.name,L:[]}).L.push(p)});
+    const IT=Object.values(G).sort((a,b)=>stCatI(a.st||{name:a.name})-stCatI(b.st||{name:b.name})||String(a.name).localeCompare(String(b.name),'th'));
+    h+=`<div class="strip ph3"><div class="stat"><b class="money">${baht(sum)}</b><span>รวมค่าซื้อของ</span></div><div class="stat"><b class="num">${num(P.length)}</b><span>รอบที่ซื้อ</span></div><div class="stat"><b class="num">${num(IT.length)}</b><span>รายการ</span></div></div>`;
+    if(!P.length)return h+`<div class="empty"><b>ยังไม่มีการซื้อของในช่วงนี้</b>บันทึกทุกครั้งที่ไปตลาด ระบบจะเติมจำนวนในสต็อกและอัปเดตต้นทุนให้</div>`;
+    let lc=null;
+    return h+'<div class="phl">'+IT.map(g=>{const o=g.st||{name:g.name},ci=stCatI(o),gh=ci!==lc?(lc=ci,`<div class="stgh2">${stCatL(o)} <small>${IT.filter(x=>stCatI(x.st||{name:x.name})===ci).length} รายการ</small></div>`):'',tot=g.L.reduce((x,p)=>x+(+p.amount||0),0),la=g.L[0],op=S.phOpen===g.k,u=g.st?g.st.unit:la.unit,lu=+la.qty>0?(+la.amount/(+la.qty)):0;
+      return gh+`<div class="phi${op?' on':''}"><div class="phh click" data-act="phOpen" data-k="${esc(g.k)}" role="button" aria-expanded="${op}">${stAva({name:g.name,img:g.st&&g.st.img,imgPath:g.st&&g.st.imgPath})}<div class="grow"><b>${esc(g.name)}</b>${g.st?trendTag(g.st):''}<small>${num(g.L.length)} รอบ · ล่าสุด ${dshort(la.at)}${lu>0?` · <span>${baht(lu)}/${esc(u||'หน่วย')}</span>`:''}</small></div><div class="r"><b>${baht(tot)}</b><i class="phcv">${op?'▴':'▾'}</i></div></div>${op?`<div class="phx">${g.st?priceHistHtml(g.st,a0,RR[1]):''}<div class="phrec"><b class="phrt">🧾 รายการที่บันทึก (${num(g.L.length)})</b><div class="list">${g.L.map(p=>`<div class="row"><div class="grow"><div class="t">${dshort(p.at)} ${hm(p.at)} <span class="muted">${p.buyQty?num(p.buyQty)+' '+esc(p.buyUnit||'')+' = ':''}${num(p.qty)} ${esc(p.unit||'')}</span></div>${p.note?`<div class="s">${esc(p.note)}</div>`:''}</div><div class="r"><b>${baht(p.amount)}</b><button type="button" class="paypill ${p.pay==='qr'?'q':'c'}" data-act="payTg" data-c="purchases" data-id="${p.id}" title="แตะเพื่อสลับ เงินสด/โอน">${p.pay==='qr'?'📱 โอน':'💵 เงินสด'}</button></div><button class="btn sm danger" data-act="delPurch" data-id="${p.id}" data-confirm="1" type="button">ลบ</button></div>`).join('')}</div></div></div>`:''}</div>`}).join('')+'</div>';}
   const sum=expList().reduce((s,e)=>s+(+e.amount||0),0);
   h+=`<div class="sec-h"><h2>รายจ่าย 30 วันล่าสุด</h2><button class="btn pri sm" data-act="expense" type="button">+ บันทึกรายจ่าย</button></div>${catBar('expCats')}
   <div class="strip" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="stat"><b class="money">${baht(sum)}</b><span>รวมรายจ่าย</span></div><div class="stat"><b class="num">${expList().length}</b><span>รายการ</span></div></div>`;
@@ -3824,10 +3843,10 @@ const unitOpts=(v,blank)=>{const UL=unitList(),all=UL||UNITS.flatMap(g=>g[1]),cu
 const setUnitSel=(el,v)=>{if(!el)return;v=v||'';if(v&&![...el.options].some(o=>o.value===v)){const o=document.createElement('option');o.value=v;o.textContent=v;el.appendChild(o)}el.value=v};
 
 // ประวัติราคาซื้อของวัตถุดิบ (แปลงเป็นหน่วยปัจจุบันของสต็อก) เก่า→ใหม่
-const priceHist=st=>{if(!st||!st.id)return [];return (S.purch||[]).filter(p=>p.stockId===st.id&&+p.amount>0&&+p.qty>0).map(p=>{const f=(p.unit&&st.unit&&p.unit!==st.unit?uFactor(p.unit,st.unit):1)||1;const q=+p.qty*f;return {at:p.at,q,amt:+p.amount,u:+p.amount/q,bq:+p.buyQty||0,bu:p.buyUnit||''}}).sort((a,b)=>a.at-b.at)};
+const priceHist=(st,a0=0)=>{if(!st||!st.id)return [];return (S.purch||[]).filter(p=>p.stockId===st.id&&p.at>=a0&&+p.amount>0&&+p.qty>0).map(p=>{const f=(p.unit&&st.unit&&p.unit!==st.unit?uFactor(p.unit,st.unit):1)||1;const q=+p.qty*f;return {at:p.at,q,amt:+p.amount,u:+p.amount/q,bq:+p.buyQty||0,bu:p.buyUnit||''}}).sort((a,b)=>a.at-b.at)};
 const priceTrend=st=>{const H=priceHist(st);if(H.length<2)return null;const a=H[H.length-2].u,b=H[H.length-1].u;if(!(a>0))return null;const pc=(b-a)/a*100;return Math.abs(pc)<5?null:pc};
 const trendTag=st=>{const pc=priceTrend(st);return pc==null?'':`<span class="ptr ${pc>0?'up':'dn'}" title="ราคาซื้อรอบล่าสุดเทียบรอบก่อน">${pc>0?'▲':'▼'}${num(Math.round(Math.abs(pc)))}%</span>`};
-function priceHistHtml(st){const H=priceHist(st);if(!H.length)return st&&st.id?`<div class="card phc"><h3>📈 ประวัติราคาซื้อ</h3><p class="help" style="margin:0">ยังไม่มีประวัติ (95 วันล่าสุด) — กด 🛒 ซื้อเติม ทุกครั้งที่ซื้อของ ระบบจะเก็บราคาไว้เทียบให้</p></div>`:'';
+function priceHistHtml(st,a0=0,rl=''){const H=priceHist(st,a0);if(!H.length)return st&&st.id?`<div class="card phc"><h3>📈 ประวัติราคาซื้อ</h3><p class="help" style="margin:0">ยังไม่มีประวัติ (${rl||'95 วันล่าสุด'}) — กด 🛒 ซื้อเติม ทุกครั้งที่ซื้อของ ระบบจะเก็บราคาไว้เทียบให้</p></div>`:'';
   const U=H.map(x=>x.u),mn=Math.min(...U),mx=Math.max(...U),tq=H.reduce((a,x)=>a+x.q,0),avg=H.reduce((a,x)=>a+x.amt,0)/tq,u=esc(st.unit||'หน่วย');
   let svg='';if(H.length>=2){const W=320,Hh=120,pl=8,pr=8,pt=14,pb=18,lo=Math.min(mn,avg)*.97,hi=Math.max(mx,avg)*1.03||1,X=i=>pl+(W-pl-pr)*(H.length===1?.5:i/(H.length-1)),Y=v=>pt+(Hh-pt-pb)*(1-(v-lo)/((hi-lo)||1));
     const pts=H.map((x,i)=>`${X(i).toFixed(1)},${Y(x.u).toFixed(1)}`).join(' ');
@@ -3837,9 +3856,9 @@ function priceHistHtml(st){const H=priceHist(st);if(!H.length)return st&&st.id?`
      <polyline points="${pts}" fill="none" stroke="#d97706" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
      ${H.map((x,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(x.u).toFixed(1)}" r="${i===H.length-1?4.5:3.2}" fill="${x.u===mx&&mx!==mn?'#dc2626':x.u===mn&&mx!==mn?'#059669':'#d97706'}" stroke="#fff" stroke-width="1.5"><title>${dshort(x.at)} · ${baht(x.u)}/${u}</title></circle>`).join('')}
      <text x="${W-pr}" y="${(Y(avg)-4).toFixed(1)}" text-anchor="end" font-size="10" fill="#64748b">เฉลี่ย ${baht(avg)}</text></svg>`}
-  const rows=[...H].reverse().slice(0,12).map((x,i,R)=>{const pv=R[i+1];let d='<span class="muted">—</span>';if(pv&&pv.u>0){const df=x.u-pv.u,pc=df/pv.u*100;d=Math.abs(pc)<.5?'<span class="muted">เท่าเดิม</span>':`<span class="pd ${df>0?'up':'dn'}">${df>0?'▲':'▼'} ${df>0?'+':'−'}${baht(Math.abs(df))} (${df>0?'+':'−'}${num(Math.round(Math.abs(pc)))}%)</span>`}
+  const rows=[...H].reverse().slice(0,a0?60:12).map((x,i,R)=>{const pv=R[i+1];let d='<span class="muted">—</span>';if(pv&&pv.u>0){const df=x.u-pv.u,pc=df/pv.u*100;d=Math.abs(pc)<.5?'<span class="muted">เท่าเดิม</span>':`<span class="pd ${df>0?'up':'dn'}">${df>0?'▲':'▼'} ${df>0?'+':'−'}${baht(Math.abs(df))} (${df>0?'+':'−'}${num(Math.round(Math.abs(pc)))}%)</span>`}
     return `<tr><td>${dshort(x.at)}</td><td class="r">${x.bq?num(x.bq)+' '+esc(x.bu)+'<br><small>':''}${num(Math.round(x.q*100)/100)} ${u}${x.bq?'</small>':''}</td><td class="r">${x.bq?baht(x.amt/x.bq)+'<br><small>ต่อ'+esc(x.bu)+'</small>':baht(x.amt)}</td><td class="r"><b>${baht(x.u)}</b></td><td class="r">${d}</td></tr>`}).join('');
-  return `<div class="card phc"><h3>📈 ประวัติราคาซื้อ <small class="muted">${H.length} รอบ · 95 วันล่าสุด</small></h3>
+  return `<div class="card phc"><h3>📈 ประวัติราคาซื้อ <small class="muted">${H.length} รอบ · ${rl||'95 วันล่าสุด'}</small></h3>
    <div class="phs"><div><small>ถูกสุด</small><b class="dn">${baht(mn)}</b></div><div><small>แพงสุด</small><b class="up">${baht(mx)}</b></div><div><small>เฉลี่ย</small><b>${baht(avg)}</b></div><div><small>ทุนตอนนี้</small><b>${baht(+st.unitCost||0)}</b></div></div>
    ${svg}<div class="phw"><table class="pht"><thead><tr><th>วันที่</th><th class="r">จำนวน</th><th class="r">ราคา</th><th class="r">ทุน/${u}</th><th class="r">เทียบรอบก่อน</th></tr></thead><tbody>${rows}</tbody></table></div>
    <p class="help" style="margin:0">ต้นทุนต่อหน่วยคิดแบบ <b>เฉลี่ยถ่วงน้ำหนัก</b> — ของเก่าที่เหลือ + ของซื้อใหม่ เฉลี่ยรวมกันทุกครั้งที่กด 🛒 ซื้อเติม</p></div>`}
@@ -4739,6 +4758,8 @@ Object.assign(ACT,{
   helpT:d=>{S.helpOpen=S.helpOpen===d.k?'':d.k;render()},
   acSet:()=>S.role==='owner'?openSheet({type:'acSet'}):deny(),
   acSave:async()=>{if(S.role!=='owner')return deny();const v={on:$('#acOn').checked,t:val('acT')||'23:50'};if(await write('config/settings',r=>r.update({autoClose:v}))){S.settings={...S.settings,autoClose:v};closeSheet();toast(v.on?'⏰ ตั้งปิดร้านอัตโนมัติ '+v.t+' น. แล้ว':'ปิดการปิดร้านอัตโนมัติแล้ว');render();acRun()}},
+  phOpen:d=>{S.phOpen=S.phOpen===d.k?null:d.k;render()},
+  phR:d=>{S.phR=d.v;render()},
   stSubT:d=>{S.backTab='stock';S.stSub=d.v;render()},
   smRng:d=>{smCfg().r=d.v;smSave();render()},
   smSel:d=>{smCfg().sel[d.g]=d.v;smSave();render()},
@@ -6303,7 +6324,7 @@ const stGrp=t=>t&&(t.grp==='pack'||t.grp==='season'||t.grp==='proc')?'food':t&&(
 // แท็บที่แสดง: อาหาร / เครื่องดื่ม / บรรจุภัณฑ์ (บรรจุภัณฑ์นับเป็นอาหารเวลาคิดต้นทุน)
 const SUBS=[['meat','🥩','เนื้อสัตว์'],['proc','🍡','แปรรูป'],['veg','🥬','ผัก/สมุนไพร'],['noodle','🍜','เส้น/ข้าว'],['other','🍚','อาหารอื่นๆ']];
 const stSub=t=>{if(!t)return null;if(t.grp==='proc')return 'proc';if(stTab(t)!=='food')return null;if(t.sub&&SUBS.some(x=>x[0]===t.sub))return t.sub;const n=String(t.name||'');
-  if(/ลูกชิ้น|ไส้กรอก|หมูยอ|แหนม|กุนเชียง|เต้าหู้|ต้ม|ตุ๋น|สุก|ทอด|ย่าง|แช่น้ำปลา|หมัก/.test(n))return 'proc';
+  if(/ลูกชิ้น|ไส้กรอก|หมูยอ|แหนม|กุนเชียง|เต้าหู้|เจียว|กิมจิ|ดอง|ต้ม|ตุ๋น|สุก|ทอด|ย่าง|แช่น้ำปลา|หมัก/.test(n))return 'proc';
   if(/เนื้อ|น่อง|สามชั้น|ซี่โครง|สะโพก|สันใน|สันนอก|ผ้าขี้ริ้ว|ตับ|เอ็น|ไส้|หมู|ไก่|วัว|กุ้ง|ปลา|แซลม่อน|หมึก|เป็ด|ไข่/.test(n))return 'meat';
   if(/ผัก|กะเพรา|กระเพรา|โหระพา|ถั่วงอก|คะน้า|ต้นหอม|ผักชี|กระเทียม|พริก|มะนาว|หอม|ขิง|ข่า|ตะไคร้|แตงกวา|กะหล่ำ|ใบ|มะเขือ|ฟัก|แครอท|ขึ้นฉ่าย/.test(n))return 'veg';
   if(/เส้น|หมี่|บะหมี่|วุ้นเส้น|ข้าว|มาม่า/.test(n))return 'noodle';return 'other'};
