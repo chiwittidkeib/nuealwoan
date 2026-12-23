@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.23-101236">
+<meta name="app-version" content="2026.12.23-102702">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="color-scheme" content="dark">
@@ -2037,6 +2037,15 @@ body.rpl-on{overflow:hidden}
 .phh .grow small span{white-space:nowrap}
 .strip.ph3{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr)!important}.strip.ph3 .stat b{white-space:nowrap;font-size:clamp(17px,4.6vw,24px)}
 @media(min-width:900px){.phx{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}}
+.phg2{margin:6px 0 4px;padding:0 2px}.php{position:relative;height:150px;border-radius:12px;background:linear-gradient(180deg,rgba(45,212,191,.05),transparent);overflow:visible}.php svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.phd{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#0f1717;border:2.5px solid #2dd4bf;box-shadow:0 0 8px rgba(45,212,191,.7);font-style:normal;z-index:1}
+.phd.mn{border-color:#34d399;box-shadow:0 0 8px rgba(52,211,153,.8)}.phd.mx{border-color:#f87171;box-shadow:0 0 8px rgba(248,113,113,.8)}
+.phd.last{width:14px;height:14px;margin:-7px 0 0 -7px;background:#2dd4bf;animation:phpl 1.8s ease-in-out infinite}.phd.last.mx{background:#f87171}.phd.last.mn{background:#34d399}
+@keyframes phpl{0%,100%{box-shadow:0 0 0 0 rgba(45,212,191,.55),0 0 8px rgba(45,212,191,.7)}50%{box-shadow:0 0 0 8px rgba(45,212,191,0),0 0 12px rgba(45,212,191,.9)}}
+.phd b{position:absolute;left:50%;bottom:calc(100% + 5px);transform:translateX(-50%);font-size:11.5px;font-weight:700;color:#e2e8f0;white-space:nowrap;text-shadow:0 1px 3px #000}.phd b.dn{bottom:auto;top:calc(100% + 5px)}.phd.mn b{color:#6ee7b7}.phd.mx b{color:#fca5a5}
+.phavg{position:absolute;right:4px;transform:translateY(-50%);font-size:10.5px;color:#cbd5e1;background:rgba(15,23,23,.85);border:1px dashed rgba(148,163,184,.5);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.phlg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11.5px;color:var(--muted);margin-top:6px}.phlg span{display:inline-flex;align-items:center;gap:5px}.phlg i{display:inline-block}.phlg .l1{width:16px;height:3px;border-radius:2px;background:#2dd4bf;box-shadow:0 0 4px #2dd4bf}.phlg .l2{width:16px;border-top:1.5px dashed #94a3b8}.phlg .d{width:9px;height:9px;border-radius:50%;border:2px solid}.phlg .d.mn{border-color:#34d399}.phlg .d.mx{border-color:#f87171}
+.phxl{position:relative;height:18px;margin-top:4px}.phxl span{position:absolute;transform:translateX(-50%);font-size:11px;color:var(--muted);white-space:nowrap}.phxl span:first-child:not(:only-child){transform:none;margin-left:-6%}.phxl span:last-child:not(:only-child){transform:translateX(-100%);margin-left:6%}.ph1{color:#5eead4}
 </style>
 </head>
 <body>
@@ -3847,19 +3856,20 @@ const priceHist=(st,a0=0)=>{if(!st||!st.id)return [];return (S.purch||[]).filter
 const priceTrend=st=>{const H=priceHist(st);if(H.length<2)return null;const a=H[H.length-2].u,b=H[H.length-1].u;if(!(a>0))return null;const pc=(b-a)/a*100;return Math.abs(pc)<5?null:pc};
 const trendTag=st=>{const pc=priceTrend(st);return pc==null?'':`<span class="ptr ${pc>0?'up':'dn'}" title="ราคาซื้อรอบล่าสุดเทียบรอบก่อน">${pc>0?'▲':'▼'}${num(Math.round(Math.abs(pc)))}%</span>`};
 function priceHistHtml(st,a0=0,rl=''){const H=priceHist(st,a0);if(!H.length)return st&&st.id?`<div class="card phc"><h3>📈 ประวัติราคาซื้อ</h3><p class="help" style="margin:0">ยังไม่มีประวัติ (${rl||'95 วันล่าสุด'}) — กด 🛒 ซื้อเติม ทุกครั้งที่ซื้อของ ระบบจะเก็บราคาไว้เทียบให้</p></div>`:'';
-  const U=H.map(x=>x.u),mn=Math.min(...U),mx=Math.max(...U),tq=H.reduce((a,x)=>a+x.q,0),avg=H.reduce((a,x)=>a+x.amt,0)/tq,u=esc(st.unit||'หน่วย');
-  let svg='';if(H.length>=2){const W=320,Hh=120,pl=8,pr=8,pt=14,pb=18,lo=Math.min(mn,avg)*.97,hi=Math.max(mx,avg)*1.03||1,X=i=>pl+(W-pl-pr)*(H.length===1?.5:i/(H.length-1)),Y=v=>pt+(Hh-pt-pb)*(1-(v-lo)/((hi-lo)||1));
-    const pts=H.map((x,i)=>`${X(i).toFixed(1)},${Y(x.u).toFixed(1)}`).join(' ');
-    svg=`<svg class="phg" viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" role="img" aria-label="กราฟทุนต่อหน่วยแต่ละรอบ"><defs><linearGradient id="phgf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f59e0b" stop-opacity=".35"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></linearGradient></defs>
-     <polygon points="${X(0).toFixed(1)},${Hh-pb} ${pts} ${X(H.length-1).toFixed(1)},${Hh-pb}" fill="url(#phgf)"/>
-     <line x1="${pl}" x2="${W-pr}" y1="${Y(avg).toFixed(1)}" y2="${Y(avg).toFixed(1)}" stroke="#64748b" stroke-dasharray="4 4" stroke-width="1"/>
-     <polyline points="${pts}" fill="none" stroke="#d97706" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-     ${H.map((x,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(x.u).toFixed(1)}" r="${i===H.length-1?4.5:3.2}" fill="${x.u===mx&&mx!==mn?'#dc2626':x.u===mn&&mx!==mn?'#059669':'#d97706'}" stroke="#fff" stroke-width="1.5"><title>${dshort(x.at)} · ${baht(x.u)}/${u}</title></circle>`).join('')}
-     <text x="${W-pr}" y="${(Y(avg)-4).toFixed(1)}" text-anchor="end" font-size="10" fill="#64748b">เฉลี่ย ${baht(avg)}</text></svg>`}
+  const U=H.map(x=>x.u),mn=Math.min(...U),mx=Math.max(...U),tq=H.reduce((a,x)=>a+x.q,0),avg=Math.round(H.reduce((a,x)=>a+x.amt,0)/tq*100)/100,avgR=Math.round(avg),u=esc(st.unit||'หน่วย');
+  let svg='';if(H.length>=1){const n=H.length,lo=Math.min(mn,avg),hi=Math.max(mx,avg),X=i=>n===1?50:6+88*(i/(n-1)),Y=v=>hi>lo?26+56*(1-(v-lo)/(hi-lo)):54,few=n<=8;
+    const pts=H.map((x,i)=>`${X(i).toFixed(2)},${Y(x.u).toFixed(2)}`).join(' '),ya=Y(avg);
+    svg=`<div class="phg2" role="img" aria-label="กราฟทุนต่อหน่วยแต่ละรอบ"><div class="php"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="phgf2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2dd4bf" stop-opacity=".32"/><stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/></linearGradient></defs>
+     ${[26,54,82].map(g=>`<line x1="0" x2="100" y1="${g}" y2="${g}" stroke="rgba(148,163,184,.12)" stroke-width="1" vector-effect="non-scaling-stroke"/>`).join('')}
+     ${n>1?`<polygon points="${X(0).toFixed(2)},100 ${pts} ${X(n-1).toFixed(2)},100" fill="url(#phgf2)"/>`:`<line x1="50" x2="50" y1="${Y(H[0].u).toFixed(2)}" y2="100" stroke="#2dd4bf" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>`}
+     <line x1="0" x2="100" y1="${ya.toFixed(2)}" y2="${ya.toFixed(2)}" stroke="#94a3b8" stroke-opacity=".55" stroke-dasharray="5 5" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+     <polyline points="${pts}" fill="none" stroke="#2dd4bf" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" style="filter:drop-shadow(0 0 4px rgba(45,212,191,.6))"/></svg>
+     ${H.map((x,i)=>{const c=x.u===mx&&mx!==mn?'mx':x.u===mn&&mx!==mn?'mn':'',last=i===n-1,show=few||c||last||i===0;return `<i class="phd ${c}${last?' last':''}" style="left:${X(i).toFixed(2)}%;top:${Y(x.u).toFixed(2)}%" title="${dshort(x.at)} · ${baht(x.u)}/${u}">${show?`<b>${num(Math.round(x.u*100)/100)}</b>`:''}</i>`}).join('')}</div>
+     <div class="phxl">${H.map((x,i)=>few||i===0||i===n-1?`<span style="left:${X(i).toFixed(2)}%">${dshort(x.at)}</span>`:'').join('')}</div><div class="phlg"><span><i class="l1"></i>ทุน/${u} แต่ละรอบ</span><span><i class="l2"></i>เฉลี่ย ${baht(avgR)}</span>${n>1?'<span><i class="d mn"></i>ถูกสุด</span><span><i class="d mx"></i>แพงสุด</span>':'<span class="ph1">💡 ซื้ออีก 1 รอบ จะเห็นเส้นเทียบราคาขึ้น-ลง</span>'}</div></div>`}
   const rows=[...H].reverse().slice(0,a0?60:12).map((x,i,R)=>{const pv=R[i+1];let d='<span class="muted">—</span>';if(pv&&pv.u>0){const df=x.u-pv.u,pc=df/pv.u*100;d=Math.abs(pc)<.5?'<span class="muted">เท่าเดิม</span>':`<span class="pd ${df>0?'up':'dn'}">${df>0?'▲':'▼'} ${df>0?'+':'−'}${baht(Math.abs(df))} (${df>0?'+':'−'}${num(Math.round(Math.abs(pc)))}%)</span>`}
     return `<tr><td>${dshort(x.at)}</td><td class="r">${x.bq?num(x.bq)+' '+esc(x.bu)+'<br><small>':''}${num(Math.round(x.q*100)/100)} ${u}${x.bq?'</small>':''}</td><td class="r">${x.bq?baht(x.amt/x.bq)+'<br><small>ต่อ'+esc(x.bu)+'</small>':baht(x.amt)}</td><td class="r"><b>${baht(x.u)}</b></td><td class="r">${d}</td></tr>`}).join('');
   return `<div class="card phc"><h3>📈 ประวัติราคาซื้อ <small class="muted">${H.length} รอบ · ${rl||'95 วันล่าสุด'}</small></h3>
-   <div class="phs"><div><small>ถูกสุด</small><b class="dn">${baht(mn)}</b></div><div><small>แพงสุด</small><b class="up">${baht(mx)}</b></div><div><small>เฉลี่ย</small><b>${baht(avg)}</b></div><div><small>ทุนตอนนี้</small><b>${baht(+st.unitCost||0)}</b></div></div>
+   <div class="phs"><div><small>ถูกสุด</small><b class="dn">${baht(mn)}</b></div><div><small>แพงสุด</small><b class="up">${baht(mx)}</b></div><div><small>เฉลี่ย</small><b>${baht(avgR)}</b></div><div><small>ทุนตอนนี้</small><b>${baht(+st.unitCost||0)}</b></div></div>
    ${svg}<div class="phw"><table class="pht"><thead><tr><th>วันที่</th><th class="r">จำนวน</th><th class="r">ราคา</th><th class="r">ทุน/${u}</th><th class="r">เทียบรอบก่อน</th></tr></thead><tbody>${rows}</tbody></table></div>
    <p class="help" style="margin:0">ต้นทุนต่อหน่วยคิดแบบ <b>เฉลี่ยถ่วงน้ำหนัก</b> — ของเก่าที่เหลือ + ของซื้อใหม่ เฉลี่ยรวมกันทุกครั้งที่กด 🛒 ซื้อเติม</p></div>`}
 function stOvChk(){const q=$('#sQty'),m=$('#sMax');if(!q||!m)return;const qv=nval('sQty'),mv=nval('sMax'),ov=mv>0&&qv>mv,f=q.closest('.field');q.classList.toggle('ovmax',ov);m.classList.toggle('ovmax',ov);if(!f)return;let w=f.querySelector('.ovw');if(ov){if(!w){w=document.createElement('small');w.className='ovw';f.appendChild(w)}w.textContent='⚠️ เกินสต็อกเต็ม '+num(r2(qv-mv))+' '+(val('sUnit')||'')+' (เต็ม '+num(mv)+')'}else if(w)w.remove()}
