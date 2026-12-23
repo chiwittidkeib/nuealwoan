@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.23-111658">
+<meta name="app-version" content="2026.12.23-112205">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="color-scheme" content="dark">
@@ -3205,7 +3205,7 @@ function viewReport(){const RK=S.report.range in RANGES?S.report.range:'today';i
   h+=rpSubTabs();
   {const AG=repAgg(D.orders,o=>o.paidAt),cc=cashCur('noodle'),dl=D.b-D.a<=DAY;h+=repHero({label:dl?(RK==='yday'?'ยอดขายเมื่อวาน':'ยอดขายวันนี้'):RK==='month'?'ยอดขายเดือนนี้ · '+TH_MON[new Date().getMonth()]:RK==='year'?'ยอดขาย'+RANGES.year:'ยอดขาย '+len+' วัน',sales,prev:B.T.s,bills:realN,pcs:AG.pcs,cost:cogs+gpT,exp:exp+DC.t,expSub:DC.t&&exp?'ค่าที่/ค่าแรง '+baht(DC.t)+' · อื่นๆ '+baht(r2(exp)):DC.t?'ค่าที่ + ค่าแรง':'',net,pendIncl:!!VP,fast:D.orders.filter(o=>o.fast).reduce((x,o)=>x+(+o.total||0),0),pend:VP?VP.P:null,cash,qr:pp+platNet,flow:payFlow('noodle',D.exp,D.purch,D.a,D.b),drawer:cc&&RK==='today'?(+cc.float||0)+cashSales(cc).cash:null,series:dl?AG.H.slice(8,22):A.D.map(r=>r.s),slabs:dl?null:A.D.map(r=>{const d=new Date(r.d+'T12:00:00');return d.getDate()+' '+TH_MON[d.getMonth()]}),hours:dl?AG.H:null,hm:AG.HM,hr:{...shopHrs('noodle',D.a,D.b,AG.H),days:dl?1:A.D.length},unit:'ที่',side:(x=>x?'<h3 class="rhRh">⚡ ขายด่วน · เงินสด/โอน</h3>'+x:'')(fpCard(D.orders,false)),top:AG.top,be:dl?{fixed:exp+DC.t-oinc,fr:sales?(cogs+gpT+vatT)/sales:0,hist:RK==='today'?D.hist:null}:null})}
   h+=`${rpChart((()=>{const wa=Math.min(D.a,D.b-7*DAY),RW=wa<D.a?nAgg([...(VP?[VP]:[]),...(D.w7||D.orders)],wa,D.b).D:A.D;return RW.length>1})()?`<div class="card prcard"><div class="prh"><h3>ยอดขายรายวัน</h3></div>${(()=>{const wa=Math.min(D.a,D.b-7*DAY),RW=wa<D.a?nAgg([...(VP?[VP]:[]),...(D.w7||D.orders)],wa,D.b).D:A.D;const KX={};DC.days.forEach(x=>KX[x.k]=(KX[x.k]||0)+x.sum);D.exp.forEach(e=>{const k=dKey(+e.at);KX[k]=(KX[k]||0)+(+e.amount||0)});(D.inc||[]).forEach(e=>{const k=dKey(+e.at);KX[k]=(KX[k]||0)-(+e.amount||0)});const ka=dKey(D.a);return dlChart(RW.map(r=>({d:r.d,s:r.s,q:r.f,k:r.d>=ka?(+r.c||0)+(KX[r.d]||0):null})),dKey(wa),dKey(D.b-1),'ชาม','noodle',dKey(D.a))})()}<p class="help" style="margin:0">แตะ/ชี้ที่วัน = ยอดเงิน จำนวนชาม ต้นทุน และกำไร/ขาดทุนของวันนั้น · เส้นแดงอยู่สูงกว่าเส้นทอง = วันนั้นขาดทุน</p></div>`:'',rhHr())}
-  <p class="prdr2">📅 ${dshort(D.a)}${D.b-D.a>DAY?' – '+dshort(D.b-1):''} · ${realN} บิล${VP?' + ⚡ ขายด่วนยังไม่บันทึก '+baht(VP.total):''}${disc?' · ส่วนลดรวม '+baht(disc):''}</p>
+  ${VP||disc?`<p class="prdr2">${[VP?'⚡ ขายด่วนยังไม่บันทึก '+baht(VP.total):'',disc?'🏷️ ส่วนลดรวม '+baht(disc):''].filter(Boolean).join(' · ')}</p>`:''}
   <div class="prk${anim?' anim':''}"><div class="stat"><span>ยอดขาย</span><b class="num"${anim?cntB(sales):''}>${baht(sales)}</b>${cmp?prDelta(sales,B.T.s):''}${sp(r=>r.s,PRC.s)}</div>
    <div class="stat"><span>ต้นทุนอาหาร${gpT?' + GP':''}</span><b class="num"${anim?cntB(cogs+gpT):''}>${baht(cogs+gpT)}</b>${cmp?prDelta(cogs+gpT,B.T.c,1):''}${sp(r=>r.c,PRC.c)}</div>
    <div class="stat"><span>กำไรขั้นต้น</span><b class="num"${anim?cntB(gross):''} style="color:${gross>=0?'var(--ok,#2e7d32)':'var(--chili)'}">${baht(gross)}</b><small class="muted">ส่วนต่าง ${gm}%${vatT?' · หัก VAT '+baht(vatT):''}</small>${sp(r=>r.s-r.c,PRC.p)}</div>
