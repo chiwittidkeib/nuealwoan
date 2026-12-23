@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.23-110446">
+<meta name="app-version" content="2026.12.23-111658">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="color-scheme" content="dark">
@@ -638,7 +638,7 @@ body.shop-po .top{box-shadow:inset 0 -3px 0 #f0a54a}
 .dsheen{transform-origin:90px 90px;animation:dSpin 7s linear infinite}
 .dnt-in b{transition:transform .2s}.dnt.hov .dnt-in b{transform:scale(1.06)}
 @keyframes dSweep{from{stroke-dasharray:0 var(--C)}}
-@keyframes dPop{from{transform:scale(.7) rotate(-25deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes dPop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
 @keyframes dSpin{to{transform:rotate(360deg)}}
 .prc .col .bar{filter:drop-shadow(0 3px 4px rgba(42,120,214,.18))}
 .prk .stat::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);pointer-events:none}
@@ -2069,6 +2069,8 @@ body.rpl-on{overflow:hidden}
 @media(max-width:520px){.fpsm{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"d t b" "v v v";gap:4px 10px}.fpdh{grid-area:d;width:auto}.fpdt{grid-area:t;text-align:right}.fpsm>.btn{grid-area:b}.fpdv{grid-area:v}}
 .rpch>.chips{flex-wrap:wrap!important;overflow:visible!important;row-gap:6px}.rpch>.chips>.chip{flex:none!important;max-width:none}
 .ghrm{margin-top:6px;align-self:flex-start;font-size:12px!important;padding:4px 10px!important}
+.prpie{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0}.cavb{width:100%;max-width:260px;border:1px solid rgba(94,234,212,.25);border-radius:14px;padding:10px 12px;background:rgba(20,184,166,.07)}.cavb h4{margin:0 0 6px;font-size:13.5px;color:#5eead4}
+.cav{display:flex;flex-direction:column;gap:1px;padding:4px 0}.cav+.cav{border-top:1px dashed var(--line)}.cav small{color:var(--muted);font-size:12px}.cav b{font-size:18px}.cav b i{font-style:normal;font-size:.7em;opacity:.75;margin-left:2px}.cav span{font-size:11.5px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -3097,6 +3099,10 @@ function nAgg(orders,a,b){const D={},I={};const T={o:0,q:0,f:0,dr:0,s:0,c:0,u:0}
       const it=I[l.name]=I[l.name]||{n:l.name,q:0,s:0,c:0,pd:0,dd:0,dk};if(isConsL(l))it.cs=1;it.q+=q;it.s+=lineAmt(l);it.c+=(+l.cost||0)*q;it.pd+=LD[li].p;it.dd+=LD[li].d});
     [r,T].forEach(x=>{if(!x)return;x.o++;x.q+=f+dr;x.f+=f;x.dr+=dr;x.s+=+o.total||0;x.c+=c})});
   return {D:Object.values(D),I:Object.values(I),T}}
+function nAvgBox(D,A){const W=(S.wdN||[]).filter(w=>w.at>=D.a&&w.at<D.b),wd=g=>W.filter(w=>(w.g||'food')===g).reduce((a,w)=>a+(w.items||[]).reduce((b,x)=>b+(+x.q||0)*(+x.uc||0),0),0);
+  const row=(ic,t,u,n,rec,b)=>n?`<div class="cav"><small>${ic} ${t} · ${num(n)} ${u}</small><b>${baht(r2((rec+b)/n))}<i>/${u}</i></b>${b>0?`<span>ตามสูตร ${baht(r2(rec/n))} + เบิกใช้ ${baht(r2(b/n))}</span>`:''}</div>`:'';
+  const recF=A.I.filter(x=>!x.dk).reduce((a,x)=>a+x.c,0),recD=A.I.filter(x=>x.dk).reduce((a,x)=>a+x.c,0),h=row('🍜','อาหาร','ชาม',A.T.f,recF,wd('food'))+row('🥤','เครื่องดื่ม','แก้ว',A.T.dr,recD,wd('drink'));
+  return h?`<div class="cavb"><h4>🧮 ต้นทุนเฉลี่ย</h4>${h}</div>`:''}
 function nCostCard(D,A){if(!can('stock')&&!can('report'))return '';const W=(S.wdN||[]).filter(w=>w.at>=D.a&&w.at<D.b),ag=g=>{const X={};W.filter(w=>(w.g||'food')===g).forEach(w=>(w.items||[]).forEach(x=>{const a=X[x.sid]=X[x.sid]||{n:x.n,u:x.u,q:0,c:0};a.q+=+x.q||0;a.c+=(+x.q||0)*(+x.uc||0)}));return Object.values(X)};
   const F=ag('food'),Dk=ag('drink'),BF=F.reduce((a,x)=>a+x.c,0),BD=Dk.reduce((a,x)=>a+x.c,0),bowls=A.T.f,cups=A.T.dr;
   const recF=A.I.filter(x=>!x.dk).reduce((a,x)=>a+x.c,0),recD=A.I.filter(x=>x.dk).reduce((a,x)=>a+x.c,0);
@@ -3206,10 +3212,9 @@ function viewReport(){const RK=S.report.range in RANGES?S.report.range:'today';i
    <div class="stat"><span>บิล</span><b class="num"${anim?cntB(A.T.o,'i'):''}>${A.T.o}</b><small class="muted">🍜 ${A.T.f} ชาม${A.T.dr?' · 🥤 น้ำ '+A.T.dr:''}</small></div></div>
   
   <p class="rpsec">รายละเอียดเพิ่มเติม · แตะเพื่อเปิด</p>`;
-  h+=rpAcc('cost','🧮 ต้นทุนเฉลี่ยต่อชาม · ตัดสต็อก','',nCostCard(D,A));
   const hasFD=A.I.some(x=>x.dk)&&A.I.some(x=>!x.dk),gg=hasFD?prGrp():'all',gI=A.I.filter(x=>gg==='all'||((gg==='d')===!!x.dk)),gA=anim||PRGA;PRGA=false;PRANIM=gA;
   const dn=prDonut([...gI].map(x=>({...x,s:x.s-(x.pd||0)-(x.dd||0)})).sort((x,y)=>y.s-x.s).map(x=>[x.n,x.s]),gI.reduce((s,x)=>s+x.s-(x.pd||0)-(x.dd||0),0),gg==='d'?'ยอดขายน้ำ':gg==='f'?'ยอดขายอาหาร':'สัดส่วนยอดขาย'),ih=prItems(A.I);PRANIM=anim;if(gA&&!anim)setTimeout(prCount,30);
-  h+=rpAcc('menu','🍜 ทุกเมนู · กำไร · สัดส่วน',num(A.I.length)+' เมนู',`<div class="card prcard"><div class="prh"><h3>แยกตามเมนู · ขายดี</h3><div class="prlg"><span><i style="background:${PRC.c}"></i>ต้นทุน</span><span><i class="dsc pro"></i>โปรโมชั่น</span><span><i class="dsc"></i>ส่วนลด</span><span><i style="background:${PRC.p}"></i>กำไร</span></div></div><div class="prsplit${gA?' anim':''}">${dn}<div>${ih}</div></div></div>`);
+  h+=rpAcc('menu','🍜 ทุกเมนู · กำไร · สัดส่วน',num(A.I.length)+' เมนู',`<div class="card prcard"><div class="prh"><h3>แยกตามเมนู · ขายดี</h3><div class="prlg"><span><i style="background:${PRC.c}"></i>ต้นทุน</span><span><i class="dsc pro"></i>โปรโมชั่น</span><span><i class="dsc"></i>ส่วนลด</span><span><i style="background:${PRC.p}"></i>กำไร</span></div></div><div class="prsplit${gA?' anim':''}"><div class="prpie">${dn}${nAvgBox(D,A)}</div><div>${ih}</div></div></div>`);
   {const cs=consignCard(D.orders.filter(o=>!o._pend),D.a,D.b);if(cs)h+=cs.replace('</summary>','</summary>'+rpHelp('cons')).replace('</details>',`<div class="inrow" style="margin-top:8px"><button class="btn sm" data-act="rpGoBack" data-v="consign" type="button">🤝 ไปหน้าฝากขาย · จ่ายเงินแม่ค้า</button></div></details>`)}
     const chs=['dinein','walkin','takeaway',...DELIV].map(c=>{const os=D.orders.filter(o=>!o._pend&&chOf(o)===c);return [c,os.length,os.reduce((s,o)=>s+(+o.total||0),0),os.reduce((s,o)=>s+(+o.gp||0),0)]}).filter(x=>x[1]);
   if(chs.length>1)h+=rpAcc('ch','🛵 ยอดขายแยกช่องทาง',num(chs.length)+' ช่องทาง',`<div class="card prcard"><div class="prh"><h3>ยอดขายแยกช่องทาง</h3></div><div class="prsplit">${prDonut(chs.map(([c,n,v])=>[CH[c].n+' ('+n+')',v]),chs.reduce((s,x)=>s+x[2],0),'ทุกช่องทาง')}<div class="pri">${chs.map(([c,n,v,g])=>`<div class="kv"><span><span class="chip-ch" style="--chc:${CH[c].c}">${CH[c].n}</span> ${n} บิล</span><span>${baht(v)}${g?` <small class="muted">GP ${baht(g)}</small>`:''}</span></div>`).join('')}</div></div></div>`);
@@ -5186,7 +5191,7 @@ function repHero(o){const P=o.pend&&o.pend.n>0?o.pend:null;{const PS=pendSplit(o
    ${(RHTOP=top.length?`<div class="card rh-top"><div class="rh-h"><h3>🍜 เมนูขายดี</h3>${o.pcs?`<span>${num(o.pcs)} ${o.unit||'ที่'}</span>`:''}</div>${top.map((x,i)=>`<div class="rh-r"><span class="${i?'':'g'}">${i+1}</span><div><div class="rh-rn"><b>${esc(x.n)}</b><small>${num(x.q)} ${o.unit||'ที่'}</small></div><div class="rh-rb"><i style="width:${Math.round(x.s/tm*100)}%"></i></div></div><b>${baht(r2(x.s))}</b></div>`).join('')}<button type="button" class="rp-more" data-act="rpGo" data-k="menu">ดูทุกเมนู · กำไร · สัดส่วน ▾</button></div>`:'','')}
   </div>`}
 const hrEst=(t,sh)=>{const a=sod(+t),b=a+DAY,cs=(S.cashS||[]).filter(x=>(!sh||x.shop===sh)&&+x.at<b&&(+x.closeAt||Date.now())>=a);let h0=99,h1=-1;cs.forEach(x=>{const o=new Date(Math.max(+x.at,a)).getHours(),c=new Date(Math.min(+x.closeAt||Date.now(),b-1)).getHours();if(o>=6)h0=Math.min(h0,o);if(c>=6)h1=Math.max(h1,c)});if(h0>23)h0=10;if(h1<h0)h1=Math.max(h0,20);const L=[];for(let h=h0;h<=Math.min(h1,23);h++)L.push(h);return L};
-let RHHR='',RHTOP='';const rhHr=()=>{const x=RHHR;RHHR='';return x},rhTop=()=>{const x=RHTOP;RHTOP='';return x};
+let RHHR='',RHTOP='';const rhHr=()=>{const x=RHHR;RHHR='';return x},rhTop=()=>{RHTOP='';return ''};
 function repAgg(L,tf){const H=Array(24).fill(0),I={},HM={};let pcs=0;const add=(h,n,q,v)=>{H[h]+=v;const m=HM[h]=HM[h]||{},x=m[n]=m[n]||{q:0,s:0};x.q+=q;x.s+=v};
   L.forEach(o=>{if(o.hrs&&Object.keys(o.hrs).length){let EL=null,ei=0;Object.entries(o.hrs).forEach(([h,m])=>Object.entries(m).forEach(([k,q])=>{const K=kfK(k),it=(o.items||[]).find(l=>l.menuId===K.id),n=(K.m&&K.m.name)||(it&&it.name)||'(เมนู)';q=+q||0;if(+h<6){/* ชั่วโมงเดาผิด (ข้ามเที่ยงคืน) → กระจายในเวลาเปิดร้านของวันนั้น */EL=EL||hrEst(tf(o)||o.at,cashShop());for(let j=0;j<q;j++){add(EL[ei%EL.length],n,1,K.price);ei++}}else add(+h,n,q,q*K.price)}))}
     else{const hh=new Date(+tf(o)).getHours();(o.items||[]).forEach(l=>{if(l.fee)return;add(hh,l.name,+l.qty||0,((+l.price||0)+(+l.extra||0))*(+l.qty||0))});const it=(o.items||[]).reduce((a,l)=>a+(l.fee?0:((+l.price||0)+(+l.extra||0))*(+l.qty||0)),0),df=(+o.total||0)-it;if(Math.abs(df)>.5)H[hh]+=df}
