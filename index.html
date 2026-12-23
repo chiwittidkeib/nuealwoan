@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.22-205440">
+<meta name="app-version" content="2026.12.22-215213">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="color-scheme" content="dark">
@@ -1980,6 +1980,14 @@ body.rpl-on{overflow:hidden}
 .fcg.hold .fcrun{animation:none;stroke-dashoffset:0}.fcg.hold .fcs{animation:none}.fcg.hold .fcend{opacity:1;animation:beBlink 1.1s ease-in-out infinite}
 .fcg .fcmk{animation:fcShow .25s ease forwards;opacity:0}
 .fcconn{stroke:#a78bfa;stroke-width:1.4;stroke-dasharray:3 3;opacity:.85}
+.rpl-body .bepg,.rpl-body .help,.rpl-body .hrfoot,.rpl-body .befc,.rpl-body .dlhead .muted{display:none!important}
+.rpl-body .rh-h{flex:none!important;margin-bottom:2px!important}.rpl-body .prlg{flex:none!important}
+@media (max-width:600px){.hrc .rh-h{flex-wrap:wrap;gap:2px 10px;align-items:baseline}.hrc .rh-h h3{white-space:nowrap;flex:1 1 auto}.hrc .rh-h>span{font-size:12px;white-space:nowrap}.hrc .rh-h>span.beok,.hrc .rh-h>span.bebad{margin-left:0!important;margin-right:0!important;order:3}
+ .hrc .prlg{gap:4px 10px;flex-wrap:wrap!important;overflow:visible!important}.hrc .prlg span{white-space:nowrap;font-size:11.5px}}
+.rpch{padding-top:14px!important}
+@media (max-width:600px){.rpch>.chips{gap:5px;padding:0 10px 6px}.rpch>.chips .chip{padding:5px 10px!important;font-size:12.5px!important;min-height:0!important}.rpch>.chips b{flex:1 0 100%;margin-bottom:2px}
+ .rh-k3 b{white-space:nowrap!important;font-size:clamp(11px,3.05vw,15px)!important;letter-spacing:-.3px}.rh-k3>div{min-width:0;padding-left:9px!important;padding-right:6px!important}
+ .subtabs button{padding-left:6px!important;padding-right:6px!important;font-size:13.5px!important;min-width:0}}
 </style>
 </head>
 <body>
@@ -3027,6 +3035,7 @@ function viewReport(){const RK=S.report.range in RANGES?S.report.range:'today';i
   if(!D||D.key!==key){if(!S.report.loading)setTimeout(loadReport,0);return h+`<div class="empty"><b>กำลังรวมยอด…</b>คำนวณยอดขาย ต้นทุน และรายจ่ายของช่วงที่เลือก</div>`}
   const ak='n'+key+D.orders.length,anim=ak!==PRAK;PRAK=ak;PRANIM=anim;if(anim&&!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(prCount,30);
   const VP=D.a<=Date.now()&&Date.now()<D.b&&!isKn()?kfVirtual():null,realN=D.orders.length;if(VP)D={...D,orders:[VP,...D.orders]};
+  {const mg=(L,X)=>{if(!X)return L;if(D.a>=sod()-94*DAY)return X.filter(x=>x&&+x.at>=D.a&&+x.at<D.b&&NOOD(x));const M=new Map((L||[]).map(x=>[x.id,x]));X.forEach(x=>{if(x&&x.id&&+x.at>=D.a&&+x.at<D.b&&NOOD(x))M.set(x.id,x)});return [...M.values()]};D={...D,exp:mg(D.exp,S.exp),purch:mg(D.purch,S.purch),inc:mg(D.inc,S.inc)}}
   const A=nAgg(D.orders,D.a,D.b),B=nAgg(D.prev||[],D.a-(D.b-D.a),D.a);PRD=A.D;if(VP){A.T.o--;const dr=A.D.find(r=>r.d===dKey(VP.paidAt));if(dr)dr.o--}
   const sales=A.T.s,disc=D.orders.reduce((s,o)=>s+(+o.discount||0),0),cogs=D.orders.reduce((s,o)=>s+(+o.cost||0),0);
   const sumBy=f=>D.orders.filter(f).reduce((s,o)=>s+(+o.total||0),0),__x=0,cash=sumBy(o=>o.method==='cash')-D.orders.filter(o=>o.method==='cash').reduce((s,o)=>s+(+o.qrPart||0),0),pp=sumBy(o=>o.method==='promptpay')+D.orders.filter(o=>o.method==='cash').reduce((s,o)=>s+(+o.qrPart||0),0);
@@ -5046,7 +5055,7 @@ function hrCard(HM,R,unit,BE){BEMR=[];const mode=(()=>{try{return S.hrMode||loca
   const FC=BX&&BE.hist&&!R.close?beFc(BE.hist,BX.CS[BX.CS.length-1]):null,fut=[];if(FC)for(let h=R.h1+1;h<=Math.min(23,FC.close);h++)fut.push(h);const hrsA=[...hrs,...fut],bw=(X1-X0)/hrsA.length;
   if(FC){const L=BX.CS.length-1,s0=BX.CS[L];FC.P=fut.map(h=>Math.max(s0,Math.round(FC.F*Math.min(1,FC.sh(h))/Math.max(FC.sh(FC.close),.01))));if(FC.P.length)FC.P[FC.P.length-1]=FC.F;FC.pl=r2(FC.F-(BX.fx+BX.fr*FC.F));if(s0<BX.tg&&FC.F>=BX.tg){let prev=s0,ph=hrs[L]+.5;for(let k=0;k<fut.length;k++){const v=FC.P[k],hh=fut[k]+.5;if(v>=BX.tg){const t=(BX.tg-prev)/((v-prev)||1),m=Math.round((ph+t*(hh-ph))*60);FC.eta=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');break}prev=v;ph=hh}}}
   const tip=h=>{const ii=hrs.indexOf(h);return `<b class="cth">${h}:00–${h+1}:00 · ${num(tq[ii])} ${unit} · ${baht(r2(ts[ii]))}</b>`+(BX?`<i style="background:#f97316"></i>ขายสะสม ${baht(r2(BX.CS[ii]))}<br><i style="background:#ef4444"></i>ต้นทุนสะสม ${baht(r2(BX.CK[ii]))}<br>${BX.CS[ii]>=BX.CK[ii]?'✅ กำไร '+baht(r2(BX.CS[ii]-BX.CK[ii])):'🔻 ขาดทุน '+baht(r2(BX.CK[ii]-BX.CS[ii]))}<br>`:'')+M.map(n=>{const v=val(h,n);return v.q?`<i style="background:${col(n)}"></i>${esc(n)} ${num(v.q)} · ${baht(r2(v.s))}`:''}).filter(Boolean).join('<br>')};
-  let g='';const hs2=bw<44?2:1,xl=hrsA.map((h,i)=>i%hs2&&i!==hrsA.length-1?'':`<text x="${(X0+i*bw+bw/2).toFixed(1)}" y="${Y1+16}" class="hrx${i>=hrs.length?' fut':''}">${h}:00</text>`).join('');
+  let g='';const hs2=bw<44?2:1,xl=hrsA.map((h,i)=>(hrsA.length-1-i)%hs2?'':`<text x="${(X0+i*bw+bw/2).toFixed(1)}" y="${Y1+16}" class="hrx${i>=hrs.length?' fut':''}">${h}:00</text>`).join('');
   {const AX=axTicks(Math.max(...ts,...(BX?[...BX.CS,...BX.CK]:[]),...(FC?[FC.F,BX.fx+BX.fr*FC.F]:[]))),ms=AX.mx,AG2=axGrid(AX,X0,X1,Y0,Y1,Math.max(...tq),null,'จำนวน'+unit),mq=AG2.mq;g+=AG2.g;
     const pS=hrs.map((h,i)=>[X0+i*bw+bw/2,Y1-ts[i]/ms*(Y1-Y0)]),pQ=hrs.map((h,i)=>[X0+i*bw+bw/2,Y1-tq[i]/mq*(Y1-Y0)]);
     g+=`<path d="${smoothD(pS,Y0,Y1)} L${pS[pS.length-1][0].toFixed(1)} ${Y1} L${pS[0][0].toFixed(1)} ${Y1} Z" class="dla"/><path d="${smoothD(pS,Y0,Y1)}" class="dls"/><path d="${smoothD(pQ,Y0,Y1)}" class="dlq"/>`;
