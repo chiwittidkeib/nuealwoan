@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.23-172904">
+<meta name="app-version" content="2026.12.23-191943">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -2146,6 +2146,7 @@ body header.top #hdrMore{position:absolute;z-index:3}
 .bxsc.bxfc{height:26px;margin:6px 0 0}.bxfcl{position:absolute;top:0;white-space:nowrap;font-size:11.5px;font-weight:800;color:#e9d5ff;background:rgba(76,29,149,.55);border:1px solid rgba(167,139,250,.6);padding:1px 8px;border-radius:7px}
 .bxfca{position:absolute;bottom:0;width:0;height:0;margin-left:-5px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid #a78bfa}
 .bepgt.bx2 .bepgf{top:0;bottom:0;width:3px;margin-left:-1.5px;background:#c4b5fd;box-shadow:0 0 8px #a78bfa;z-index:3}
+.rpl-body .cwrap{align-items:center}.rpl-body .cwrap>svg{height:auto!important;max-height:100%!important}
 </style>
 </head>
 <body><div id="sbar" aria-hidden="true"></div>
@@ -4872,6 +4873,8 @@ Object.assign(ACT,{
     const body=document.createElement('div');body.className='rpl-body';let src=box;
     try{S.chWOv=Math.round(Math.max(window.visualViewport?visualViewport.width:innerWidth,window.visualViewport?visualViewport.height:innerHeight)-110);const t=document.createElement('template');t.innerHTML=viewReport();const all=[...t.content.querySelectorAll('.rpch')],i=[...document.querySelectorAll('#view .rpch')].indexOf(box);if(all[i])src=all[i]}catch(e){}finally{S.chWOv=0}
     [...src.children].forEach(x=>{if(!x.classList.contains('chips')&&!x.classList.contains('rplbtn'))body.appendChild(x.cloneNode(true))});
+    /* id ซ้ำกับกราฟเดิม (mask/gradient) → เส้นคาดการณ์หาย · เปลี่ยน id ในหน้าต่างแนวนอนให้ไม่ซ้ำ */
+    {const M={};body.querySelectorAll('[id]').forEach(e=>{const n=e.id+'_rl';M[e.id]=n;e.id=n});if(Object.keys(M).length)body.querySelectorAll('*').forEach(e=>{for(const at of [...e.attributes]){let v=at.value,ch=false;v=v.replace(/url\(#([^)]+)\)/g,(m,k)=>M[k]?(ch=true,'url(#'+M[k]+')'):m);if((at.name==='href'||at.name==='xlink:href')&&v[0]==='#'&&M[v.slice(1)]){v='#'+M[v.slice(1)];ch=true}if(ch)e.setAttribute(at.name,v)}})}
     c.innerHTML=`<div class="rpl-in"><div class="rpl-h"><b>📈 ยอดขาย · ${S.rpCh==='d'?'รายวัน':'รายชั่วโมง'}</b><button type="button" class="rpl-x" aria-label="ปิด">✕ ปิด</button></div></div>`;c.firstElementChild.appendChild(body);
     const fit=()=>{const vv=window.visualViewport,W=Math.round(vv?vv.width:innerWidth),H=Math.round(vv?vv.height:innerHeight),inn=c.firstElementChild;if(H>W){inn.style.cssText=`position:absolute;inset:auto;top:0;left:${W}px;width:${H}px;height:${W}px;transform-origin:top left;transform:rotate(90deg)`}else inn.style.cssText=''};fit();const onR=()=>fit();addEventListener('resize',onR);window.visualViewport&&visualViewport.addEventListener('resize',onR);
     c.addEventListener('click',e=>{if(e.target.closest('.rpl-x')||e.target===c){c.remove();document.body.classList.remove('rpl-on');removeEventListener('resize',onR);window.visualViewport&&visualViewport.removeEventListener('resize',onR)}});document.body.appendChild(c);document.body.classList.add('rpl-on')},
