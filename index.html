@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.23-163625">
+<meta name="app-version" content="2026.12.23-164057">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -2113,6 +2113,12 @@ body.shop-kn .ctip .ctr.res.bad{color:#b91c1c}body.shop-kn .ctip .ctr.res.ok{col
 @keyframes bepgBlink{0%,100%{box-shadow:0 0 6px rgba(249,115,22,.45);filter:brightness(1)}50%{box-shadow:0 0 18px 3px rgba(249,115,22,.9);filter:brightness(1.25)}}
 @keyframes bepgBlinkOk{0%,100%{box-shadow:0 0 6px rgba(34,197,94,.45);filter:brightness(1)}50%{box-shadow:0 0 18px 3px rgba(34,197,94,.9);filter:brightness(1.2)}}
 @media (prefers-reduced-motion:reduce){.bepgb{animation:none}}
+/* หัวแอปบน iPhone: ชื่อร้านคมชัด (ลดแสงเรืองที่ฟุ้ง) + ไอคอนเฟืองเป็นเส้นคม */
+body:not(.shop-po):not(.shop-kn) header.top h1#shopName{text-shadow:0 0 1px rgba(255,77,79,.9),0 0 5px rgba(229,56,59,.55)!important;-webkit-font-smoothing:antialiased}
+header.top #hdrMore{color:#e2e8f0}header.top #hdrMore svg{display:block}
+/* ช่องกรอกที่ iPhone/เบราว์เซอร์เติมให้อัตโนมัติ (พื้นเหลือง): ใช้พื้นครีม + ตัวอักษรเข้ม ให้อ่านออกทุกเครื่อง */
+input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus,.login input:-webkit-autofill,.login input:-webkit-autofill:focus{-webkit-text-fill-color:#2a1d10!important;color:#2a1d10!important;caret-color:#2a1d10!important;-webkit-box-shadow:0 0 0 60px #fff6d8 inset!important;box-shadow:0 0 0 60px #fff6d8 inset!important;font-weight:600}
+input:autofill{color:#2a1d10!important;background:#fff6d8!important}
 </style>
 </head>
 <body><div id="sbar" aria-hidden="true"></div>
@@ -2125,7 +2131,7 @@ body.shop-kn .ctip .ctr.res.bad{color:#b91c1c}body.shop-kn .ctip .ctr.res.ok{col
   <button class="btn sm hbtn" data-act="settings" id="hdrSys" type="button">⚙️ <span>ตั้งค่า<span class="hfull">ระบบ</span>ส่วนกลาง</span></button>
   <button class="btn sm hbtn" data-act="shopSet" id="hdrShopSet" type="button" hidden>🏪 <span>ตั้งค่าร้าน<span class="hfull" id="hdrShopSetN"></span></span></button><i class="hbr" aria-hidden="true"></i>
   <button class="btn sm" id="hdrShop" data-act="shopSession" type="button" hidden>🔒 ปิดร้าน</button>
-  <button type="button" id="hdrMore" data-act="hdrMore" aria-label="แสดงปุ่มตั้งค่า" title="แสดง/ซ่อน ปุ่มตั้งค่า">⚙️</button>
+  <button type="button" id="hdrMore" data-act="hdrMore" aria-label="แสดงปุ่มตั้งค่า" title="แสดง/ซ่อน ปุ่มตั้งค่า"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
   <button class="btn sm hbtn hout" id="hdrLogout" data-act="logout" data-confirm="1" type="button">🚪 ออกจากระบบ</button>
 </div></header>
 
