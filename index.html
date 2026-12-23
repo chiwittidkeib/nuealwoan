@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.23-104858">
+<meta name="app-version" content="2026.12.23-105252">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="color-scheme" content="dark">
@@ -2063,6 +2063,10 @@ body.rpl-on{overflow:hidden}
 .phtp{position:relative;height:74px;margin-top:4px}.ptd{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#facc15;box-shadow:0 0 8px #facc15;font-style:normal}.ptd.e{width:12px;height:12px;margin:-6px 0 0 -6px}
 .ptd b{position:absolute;top:calc(100% + 3px);font-size:11.5px;color:#fde68a;white-space:nowrap;text-shadow:0 1px 3px #000}.ptd b.l{left:-4px}.ptd b.r{right:-4px}
 .phts{font-size:12.5px;margin-top:4px;display:flex;flex-wrap:wrap;gap:2px 14px}.phts span,.phts b{white-space:nowrap}.phtn{display:block;font-size:11px;margin-top:2px}
+.fptg{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding:9px 12px;border-radius:12px;border:1px solid rgba(94,234,212,.3);background:rgba(20,184,166,.08);color:#5eead4;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}.fptg small{color:var(--muted);font-weight:400}.fptg i{font-style:normal}.fptg[aria-expanded="true"]{background:rgba(20,184,166,.16)}
+.fpsum span{white-space:nowrap}
+.fpdv span{white-space:nowrap}.fpdt{white-space:nowrap}
+@media(max-width:520px){.fpsm{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"d t b" "v v v";gap:4px 10px}.fpdh{grid-area:d;width:auto}.fpdt{grid-area:t;text-align:right}.fpsm>.btn{grid-area:b}.fpdv{grid-area:v}}
 </style>
 </head>
 <body>
@@ -3104,9 +3108,9 @@ const fpSplit=(o,kn)=>{const t=+o.total||0,qp=+o.qrPart||0;if(kn?o.pay==='qr':o.
 function fpCard(L,kn){const B=L.filter(o=>o&&!o._pend&&(o.fast||o.src==='fast')).sort((a,b)=>(+(kn?b.at:b.paidAt)||0)-(+(kn?a.at:a.paidAt)||0));const VO=L.find(o=>o&&o._pend),PS=VO?pendSplit({pend:kfTotal()}):null;if(!B.length&&!PS)return '';
   let C=0,Q=0;const G={};B.forEach(o=>{const x=fpSplit(o,kn),t=+(kn?o.at:o.paidAt)||0,k=dKey(t);C+=x.cash;Q+=x.qr;const g=G[k]=G[k]||{k,t,n:0,c:0,q:0,L:[],ed:0};g.n++;g.c+=x.cash;g.q+=x.qr;g.L.push(o);if((o.payEdits||[]).length)g.ed++});let PC=0,PQ=0;if(PS){const t=+(VO.paidAt||VO.at)||Date.now(),k=dKey(t),g=G[k]=G[k]||{k,t,n:0,c:0,q:0,L:[],ed:0};g.pc=PS.c;g.pq=PS.q;g.c+=PS.c;g.q+=PS.q;C+=PS.c;Q+=PS.q;PC=PS.c;PQ=PS.q}const ed=fpCan();const wt=v=>v>0?`<small class="fpw">(⏳ รอยืนยัน ${baht(r2(v))})</small>`:'';
   const days=Object.values(G).sort((a,b)=>b.k.localeCompare(a.k));
-  return `<div class="card prcard"><div class="fpsum"><div><span>💵 เงินสด <small>ต้องนับได้</small></span><b>${baht(r2(C))}</b>${wt(PC)}</div><div><span>📱 เงินโอน <small>เช็กแอปธนาคาร</small></span><b>${baht(r2(Q))}</b>${wt(PQ)}</div><div><span>รวม ${num(days.length)} วัน</span><b>${baht(r2(C+Q))}</b></div></div>
-   <p class="help" style="margin:6px 0 8px">ตัดยอดนับเงิน: เลือกช่วง "7 วัน" ด้านบน แล้วนับเงินสดให้ตรงยอด 💵 · วันไหนไม่ตรง กด ✏️ แก้ ที่วันนั้น${ed?'':' (แก้ได้เฉพาะเจ้าของร้าน/แอดมิน)'}</p>
-   <div class="fpdays">${days.map(g=>`<div class="fpday"><div class="fpsm"><div class="fpdh"><b>${dshort(g.t)}</b>${g.ed?'<small><span class="pill info">แก้แล้ว</span></small>':''}</div><div class="fpdv"><span>💵 ${baht(r2(g.c))}${g.pc>0?` <small class="fpw">(⏳ ${baht(r2(g.pc))})</small>`:''}</span><span>📱 ${baht(r2(g.q))}${g.pq>0?` <small class="fpw">(⏳ ${baht(r2(g.pq))})</small>`:''}</span></div><b class="fpdt">${baht(r2(g.c+g.q))}</b>${ed?`<button class="btn sm" data-act="fpDay" data-day="${g.k}" data-kn="${kn?1:''}" type="button">✏️ แก้</button>`:''}</div></div>`).join('')}</div></div>`}
+  return `<div class="card prcard"><div class="fpsum"><div><span>💵 เงินสด</span><b>${baht(r2(C))}</b>${wt(PC)}</div><div><span>📱 เงินโอน</span><b>${baht(r2(Q))}</b>${wt(PQ)}</div><div><span>รวม ${num(days.length)} วัน</span><b>${baht(r2(C+Q))}</b></div></div>
+   <button type="button" class="fptg" data-act="fpTg" aria-expanded="${!!S.fpOpen}"><span>📅 ดูยอดรายวัน${ed?' / แก้ไข':''} <small>(${num(days.length)} วัน)</small></span><i>${S.fpOpen?'▴':'▾'}</i></button>${S.fpOpen?`<p class="help" style="margin:6px 0 8px">ตัดยอดนับเงิน: เลือกช่วง "7 วัน" ด้านบน แล้วนับเงินสดให้ตรงยอด 💵 · วันไหนไม่ตรง กด ✏️ แก้ ที่วันนั้น${ed?'':' (แก้ได้เฉพาะเจ้าของร้าน/แอดมิน)'}</p>
+   <div class="fpdays">${days.map(g=>`<div class="fpday"><div class="fpsm"><div class="fpdh"><b>${dshort(g.t)}</b>${g.ed?'<small><span class="pill info">แก้แล้ว</span></small>':''}</div><div class="fpdv"><span>💵 ${baht(r2(g.c))}${g.pc>0?` <small class="fpw">(⏳ ${baht(r2(g.pc))})</small>`:''}</span><span>📱 ${baht(r2(g.q))}${g.pq>0?` <small class="fpw">(⏳ ${baht(r2(g.pq))})</small>`:''}</span></div><b class="fpdt">${baht(r2(g.c+g.q))}</b>${ed?`<button class="btn sm" data-act="fpDay" data-day="${g.k}" data-kn="${kn?1:''}" type="button">✏️ แก้</button>`:''}</div></div>`).join('')}</div>`:''}</div>`}
 function fpDayBills(k,kn){const D=S.report&&S.report.data;const L=kn?(S.knSales||[]):((D&&D.orders)||[]);return L.filter(o=>o&&!o._pend&&(o.fast||o.src==='fast')&&dKey(+(kn?o.at:o.paidAt)||0)===k)}
 function sheetFpDay(){const s=S.sheet,B=fpDayBills(s.day,s.kn);if(!B.length){$('#panel').innerHTML=head('แก้เงินสด/โอน','')+'<div class="sh-body"><div class="empty">ไม่พบยอดของวันนี้</div></div>';return}
   let T=0,Q0=0;B.forEach(o=>{const x=fpSplit(o,s.kn);T+=x.t;Q0+=x.qr});T=r2(T);Q0=r2(Q0);if(s.qr==null)s.qr=Q0;const qr=r2(Math.min(T,Math.max(0,+s.qr||0))),cash=r2(T-qr);
@@ -4790,6 +4794,7 @@ Object.assign(ACT,{
   helpT:d=>{S.helpOpen=S.helpOpen===d.k?'':d.k;render()},
   acSet:()=>S.role==='owner'?openSheet({type:'acSet'}):deny(),
   acSave:async()=>{if(S.role!=='owner')return deny();const v={on:$('#acOn').checked,t:val('acT')||'23:50'};if(await write('config/settings',r=>r.update({autoClose:v}))){S.settings={...S.settings,autoClose:v};closeSheet();toast(v.on?'⏰ ตั้งปิดร้านอัตโนมัติ '+v.t+' น. แล้ว':'ปิดการปิดร้านอัตโนมัติแล้ว');render();acRun()}},
+  fpTg:()=>{S.fpOpen=!S.fpOpen;render()},
   phTip:(d,b)=>{const on=b.classList.contains('tip');document.querySelectorAll('.phd.tip').forEach(x=>x.classList.remove('tip'));if(!on)b.classList.add('tip')},
   phOpen:d=>{S.phOpen=S.phOpen===d.k?null:d.k;render()},
   phR:d=>{S.phR=d.v;render()},
