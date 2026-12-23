@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.23-141332">
+<meta name="app-version" content="2026.12.23-141831">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -3214,7 +3214,7 @@ function viewReport(){const RK=S.report.range in RANGES?S.report.range:'today';i
   const gpT=D.orders.reduce((s,o)=>s+(+o.gp||0),0),platGross=sumBy(o=>DELIV.includes(o.method)),platNet=r2(platGross-gpT);
   const buy=D.purch.reduce((s,p)=>s+(+p.amount||0),0),wasteT=D.exp.filter(e=>e.waste||e.cat===WASTE_CAT).reduce((s,e)=>s+(+e.amount||0),0),exp=D.exp.reduce((s,e)=>s+(+e.amount||0),0);
   const vatT=D.orders.reduce((s,o)=>s+(+o.vat||0),0),oinc=(D.inc||[]).reduce((s,e)=>s+(+e.amount||0),0);
-  const DC=dcCalc(D.a,D.b,new Set(D.orders.filter(o=>+o.total>0).map(o=>dKey(o.paidAt)))),exp0=exp;
+  const DC=dcCalc(D.a,D.b,new Set([...D.orders.filter(o=>+o.total>0).map(o=>dKey(o.paidAt)),...(S.cashS||[]).filter(x=>x.shop==='noodle'&&+x.at<D.b&&+x.at>=D.a).map(x=>dKey(+x.at))])),exp0=exp;
   const gross=sales-vatT-cogs-gpT,net=gross+oinc-exp-DC.t,gm=sales?Math.round(gross/sales*100):0,cmp=B.T.o>=Math.max(3,A.T.o*.3),len=Math.round((D.b-D.a)/DAY);
   const sp=(f,c)=>prSpark(A.D.map(f),c);
   if(rpSub()==='exp')return h+rpSubTabs()+rpExpTab(DC,D,rpAcc('inv','💵 เงินสดเข้า-ออก · คืนทุน','',cashCardG({out:{buy,exp:exp-wasteT+DC.t},got:cash+pp+platNet+oinc,gotTxt:`เงินสด ${baht(cash)} · พร้อมเพย์ ${baht(pp)}${platGross?' · แอป(หัก GP) '+baht(platNet):''}${oinc?' · รายรับอื่น '+baht(oinc):''}`,owe:0,vat:vatT,len,rec:{purch:D.purch,exp:[],inc:D.inc||[]},stock:stockList()})),'',{sales,food:cogs+gpT,gp:gpT,exp,vat:vatT,oinc});
