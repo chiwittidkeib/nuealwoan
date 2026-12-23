@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.23-095118">
+<meta name="app-version" content="2026.12.23-100121">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="color-scheme" content="dark">
@@ -2022,6 +2022,10 @@ body.rpl-on{overflow:hidden}
 .smon .stact [data-act=poWd]{background:linear-gradient(135deg,#f97316,#ea580c)}.smon .stact [data-act=purchase]{background:linear-gradient(135deg,#16a34a,#15803d)}.smon .stact [data-act=procOpen]{background:linear-gradient(135deg,#d97706,#b45309)}.smon .stact [data-act=lotOpen]{background:linear-gradient(135deg,#7c3aed,#6d28d9)}
 @media (max-width:700px){.smon .smhd .stact{width:100%;display:grid!important;grid-template-columns:1fr 1fr;gap:8px}.smon .stact .btn{width:100%;justify-content:center;padding:10px 8px!important}.smhl .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.smhl .chips .chip{flex:none}}
 .fpsum span small{display:block;font-size:10.5px;opacity:.75}
+.sttop .stcat{flex:1 1 auto!important;width:100%}.sttop .stcat .chip{flex:1 0 auto!important;justify-content:center;text-align:center;font-size:14.5px!important;padding:9px 14px!important;font-weight:600}
+@media (max-width:700px){.sttop .stcat .chip{flex:0 0 auto!important;font-size:13px!important;padding:7px 12px!important}}
+.sttop .stcat .chip{font-size:17px!important;padding:11px 16px!important}
+@media (max-width:700px){.sttop .stcat .chip{font-size:15px!important;padding:8px 13px!important}}
 </style>
 </head>
 <body>
@@ -2909,12 +2913,12 @@ function viewBack(){
       const L=[...SL].sort((a,b)=>{const A=f(a),B=f(b);return (typeof A==='string'?A.localeCompare(B,'th'):A-B)*dir});
       const th=(key,t,cl='')=>`<th class="${cl}"><button type="button" data-act="stSort" data-v="${key}" class="${k===key?'on':''}">${t}${k===key?(dir>0?' ▲':' ▼'):''}</button></th>`;
       h+=`<div class="sttw"><table class="stt"><thead><tr><th></th>${th('name','วัตถุดิบ')}${th('qty','คงเหลือ','r')}<th class="sgth">ระดับสต็อก</th><th class="r">จุดสั่งซื้อ</th>${th('cost','ทุน/หน่วย','r')}${th('val','มูลค่า','r')}${isPo()?'<th>วิธีตัด</th>':''}${th('st','สถานะ')}</tr></thead><tbody>${L.map(s=>{const q=+s.qty||0,lw=isLow(s);return `<tr class="click${lw?' low':''}${q<=0?' out':''}" data-act="stockEdit" data-id="${s.id}" data-sn="${esc(String(s.name||'').toLowerCase())}"${hid(s)}><td class="av">${stAva(s)}</td><td><b>${esc(s.name)}</b>${trendTag(s)}</td><td class="r"><b class="qn">${num(q)}</b> <small>${esc(s.unit||'')}</small></td><td class="sgtd">${stMeter(s,1)}</td><td class="r muted">${num(+s.min||0)}</td><td class="r">${baht(+s.unitCost||0)}</td><td class="r">${baht(q*(+s.unitCost||0))}</td>${isPo()?`<td>${stCut(s)==='sale'?'<span class="tg tg-sale"><i>🧾</i>ตามยอดขาย</span>':'<span class="tg tg-use"><i>✂️</i>เบิกใช้</span>'}</td>`:''}<td>${q<=0?'<span class="sb sb-out"><i></i>หมด</span>':lw?'<span class="sb sb-low"><i></i>ต้องเติม</span>':'<span class="sb sb-ok"><i></i>พอ</span>'}</td></tr>`}).join('')}</tbody></table></div>`;
-      return h}
+      return h+(gR?procLots():'')}
     h+='<div class="stl">'+SL.map(s=>{const q=+s.qty||0,m=+s.min||0,mx=+s.max||0,full=mx>0?mx:m*3,pct=Math.min(100,full>0?q/full*100:100),mk=full>0&&m>0?Math.min(100,m/full*100):0,lw=isLow(s),val=q*(+s.unitCost||0);
       return `<div class="str click${lw?' low':''}${q<=0?' out':''}" data-act="stockEdit" data-id="${s.id}" data-sn="${esc(String(s.name||'').toLowerCase())}"${hid(s)}>${stAva(s)}<div class="wdm"><div class="wdt"><b title="${esc(s.name)}">${esc(s.name)}</b>${trendTag(s)}${lw?`<span class="stp ${q<=0?'out':'low'}">${q<=0?'หมด':'ต้องเติม'}</span>`:''}</div>
        <div class="wds"><span class="wdchip">ทุน ${baht(s.unitCost||0)}/${esc(s.unit)}</span>${isPo()?`<span class="wdchip ${stCut(s)==='sale'?'sale':'use'}">${stCut(s)==='sale'?'ตัดตามยอดขาย':'เบิกใช้'}</span>`:''}${s.buyPer&&s.buyUnit?`<span class="wdchip">1 ${esc(s.buyUnit)} ≈ ${num(s.buyPer)} ${esc(s.unit)}</span>`:''}</div>
        ${stMeter(s)}<small class="stmc${mx>0&&q>mx?' ov':''}">${mx>0&&q>mx?`⚠️ เกินสต็อกเต็ม ${num(r2(q-mx))} ${esc(s.unit||'')} (เต็ม ${num(mx)})`:mx>0?`${Math.round(q/mx*100)}% ของสต็อกเต็ม ${num(mx)}${q<mx?` · ซื้อเพิ่ม ${num(r2(mx-q))} ${esc(s.unit||'')} ให้เต็ม`:''}`:m>0?`จุดสั่งซื้อ ${num(m)} ${esc(s.unit||'')} · ตั้ง "สต็อกเต็ม" ได้ในหน้าแก้ไข`:''}</small></div><div class="stq"><b>${num(q)}</b><small>${esc(s.unit)}</small>${val>0?`<em>${baht(val)}</em>`:''}</div></div>`}).join('')+'</div>';
-    return h;}
+    return h+(gR?procLots():'');}
   if(t==='purch'){
     const sum=purchList().filter(p=>p.at>=sod()-29*DAY).reduce((s,p)=>s+(+p.amount||0),0);
     h+=`<div class="sec-h"><h2>ซื้อของ 30 วันล่าสุด</h2><button class="btn pri sm" data-act="purchase" type="button">+ บันทึกการซื้อ</button></div>
@@ -6374,9 +6378,10 @@ async function procLoad(force){if(!S.db)return;if(S.procL&&!force&&Date.now()-S.
   const [P,L]=await Promise.all([g(PROC_C),g(LOT_C)]);S.procL={t:Date.now(),P:P.filter(inShop).sort((a,b)=>b.at-a.at),L:L.filter(inShop).sort((a,b)=>b.at-a.at)};renderSoon();if(S.sheet&&(S.sheet.type==='stProc'||S.sheet.type==='stLot'))renderSheet()}
 const procAvg=rid=>{const P=((S.procL||{}).P||[]).filter(x=>x.raw&&x.raw.sid===rid).slice(0,5);if(!P.length)return null;const a=P.reduce((s,x)=>s+(+x.raw.q||0),0),b=P.reduce((s,x)=>s+(+x.out.q||0),0);return a>0?b/a:null};
 function procCard(){if(!S.procL)procLoad();const P=((S.procL||{}).P||[]).slice(0,8);
-  return `<div class="card prcc"><div class="inrow" style="justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div class="grow"><h3 style="margin:0">🍲 ของแปรรูป (สด → สุก)</h3><small class="muted">ต้มแล้วชั่งน้ำหนักที่ได้ · ระบบตัดของสด เพิ่มของสุก คิดน้ำหนักที่หาย % และต้นทุนต่อกิโลของสุกให้</small></div>${wdOK()?'<div class="inrow" style="gap:6px"><button class="btn pri" data-act="procOpen" type="button">🍲 แปรรูป</button><button class="btn plb lot" data-act="lotOpen" type="button">📦 ปิดล็อต</button></div>':''}</div>
+  return `<div class="card prcc"><div class="inrow" style="justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div class="grow"><h3 style="margin:0">🍲 ของแปรรูป (สด → สุก)</h3><small class="muted">ต้มแล้วชั่งน้ำหนักที่ได้ · ระบบตัดของสด เพิ่มของสุก คิดน้ำหนักที่หาย % และต้นทุนต่อกิโลของสุกให้</small></div></div>
    ${P.length?`<div class="prch"><b>ประวัติแปรรูปล่าสุด</b>${P.map((x,i)=>{const y=x.raw.q>0?x.out.q/x.raw.q:0,loss=1-y;return `<div class="prcr${loss>.35?' bad':''}"><div class="grow"><b>${esc(x.raw.n)}</b> ${num(x.raw.q)} ${esc(x.raw.u)} → <b>${esc(x.out.n)}</b> ${num(x.out.q)} ${esc(x.out.u)}<small>${dshort(x.at)} ${hm(x.at)}${x.by?' · '+esc(x.by):''}</small></div><div class="r"><span class="ploss">หาย ${num(r2(x.raw.q-x.out.q))} ${esc(x.raw.u)} · ${Math.round(loss*100)}%</span><small>ทุนสุก ${baht(r2(x.uc))}/${esc(x.out.u)}</small></div>${i===0&&wdOK()?`<button class="btn sm danger" data-act="procUndo" data-id="${x.id}" data-confirm="1" type="button">↩ ยกเลิก</button>`:''}</div>`}).join('')}</div>`:''}
-   ${(()=>{const L=((S.procL||{}).L||[]).slice(0,6);return L.length?`<div class="prch"><b>📦 ล็อตที่ปิดแล้ว</b>${L.map(x=>`<div class="prcr"><div class="grow"><b>${esc(x.n)}</b> ${num(x.q)} ${esc(x.u)} · ${dshort(x.from)}–${dshort(x.to)}<small>${num(x.bowls)} ${esc(x.unit||'ชาม')}${x.gPer?' · ใช้ '+num(Math.round(x.gPer))+' กรัม/'+esc(x.unit||'ชาม'):''}</small></div><div class="r"><span class="plper">${baht(r2(x.per))}/${esc(x.unit||'ชาม')}</span><small>รวม ${baht(r2(x.cost))}</small></div></div>`).join('')}</div>`:''})()}</div>`}
+</div>`}
+function procLots(){if(!S.procL)procLoad();return `<div class="card prcc" style="margin-top:12px">${(()=>{const L=((S.procL||{}).L||[]).slice(0,6);return L.length?`<div class="prch"><b>📦 ล็อตที่ปิดแล้ว</b>${L.map(x=>`<div class="prcr"><div class="grow"><b>${esc(x.n)}</b> ${num(x.q)} ${esc(x.u)} · ${dshort(x.from)}–${dshort(x.to)}<small>${num(x.bowls)} ${esc(x.unit||'ชาม')}${x.gPer?' · ใช้ '+num(Math.round(x.gPer))+' กรัม/'+esc(x.unit||'ชาม'):''}</small></div><div class="r"><span class="plper">${baht(r2(x.per))}/${esc(x.unit||'ชาม')}</span><small>รวม ${baht(r2(x.cost))}</small></div></div>`).join('')}</div>`:''})()}</div>`}
 function sheetStProc(){const s=S.sheet;if(!S.procL)procLoad();const RAW=stockList().filter(x=>x.grp!=='proc').sort((a,b)=>String(a.name).localeCompare(String(b.name),'th'));
   if(!s.rid&&RAW.length)s.rid=(RAW.find(x=>+x.qty>0)||RAW[0]).id;const r=RAW.find(x=>x.id===s.rid),OUT=stockList().filter(x=>x.grp==='proc'),outs=r?OUT.filter(x=>x.from===r.id):[];
   if(r&&s.oid==null)s.oid=outs[0]?outs[0].id:'';const o=OUT.find(x=>x.id===s.oid),ou=o?o.unit:(r?r.unit:'กก.');if(r&&s.on==null)s.on=r.name.replace(/\s*\(สด\)\s*$/,'')+' (ต้ม)';
