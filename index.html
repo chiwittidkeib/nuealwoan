@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.24-140431">
+<meta name="app-version" content="2026.12.24-141222">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -2234,7 +2234,8 @@ body.shop-kn .fpsum>div:nth-child(1) span{color:#15803d}body.shop-kn .fpsum>div:
 .rhfwc{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9999}
 @media(max-width:720px){.rhw{flex:1 1 100%}.rhwf{justify-content:center;gap:10px}.rhring{width:108px;height:108px}.rhcr em b{font-size:13px}}
 @media(max-width:420px){.rhwf{gap:8px}.rhring{width:88px;height:88px}.rhrc b{font-size:13.5px}.rhcm{font-size:12px}.rhcr{gap:5px;grid-template-columns:8px 1fr auto}.rhcr>i{width:8px;height:8px}.rhcr em b{font-size:12.5px}.rhcr em small{margin-left:3px;font-size:10.5px}.rhcr span small.rhat{font-size:10px}}
-@media(max-width:370px){.rhcr span{white-space:normal}.rhcr span small.rhat{display:block}.rhcr em small{display:block;margin:0}}
+@media(max-width:440px){.rhcr span{white-space:normal}.rhcr span small.rhat{display:block;line-height:1.2}}
+@media(max-width:370px){.rhcr em small{display:block;margin:0}}
 @media (prefers-reduced-motion:reduce){.rhring g.t,.rhring g.lt{animation:none}.rhwi{transition:none}}
 </style>
 </head>
@@ -5356,14 +5357,14 @@ function rhClose(sh,open){const t=String((locOf(sh||'noodle').hours)||'').match(
 const rhDur=ms=>{const m=Math.max(0,Math.round(ms/6e4)),h=Math.floor(m/60);return (h?h+' ชม. ':'')+(m%60)+' นาที'};
 function rhCText(t0,t1){const n=Date.now();return {el:rhDur(n-t0),rm:t1?(n<t1?'เหลืออีก '+rhDur(t1-n)+' (ปิด '+hm(t1)+')':'เลยเวลาปิด ('+hm(t1)+') มา '+rhDur(n-t1)):'เปิดตั้งแต่ '+hm(t0),p:t1?Math.min(1,Math.max(0,(n-t0)/(t1-t0))):null}}
 function rhCmp(L,tf,a,b){const live=a<=Date.now()&&Date.now()<b,cut=live?Date.now()-(b-a):a,AG=repAgg(L||[],tf),d=new Date(cut),ch=d.getHours(),fr=d.getMinutes()/60;let sm=0,q=0;
-  for(let h=0;h<24;h++){const f=!live?1:h<ch?1:h===ch?fr:0;if(!f)continue;sm+=(AG.H[h]||0)*f;Object.values((AG.HM||{})[h]||{}).forEach(x=>q+=(+x.q||0)*f)}return {s:r2(sm),q:Math.round(q),at:cut}}
+  for(let h=0;h<24;h++){const f=!live?1:h<ch?1:0;if(!f)continue;sm+=(AG.H[h]||0)*f;Object.values((AG.HM||{})[h]||{}).forEach(x=>q+=(+x.q||0)*f)}return {s:r2(sm),q:Math.round(q),at:cut,h:live?ch:null}}
 function rhWid(o){const R=o.hr;if(!R||!R.live||R.days!==1)return '';const F=[];
   {const be=o.be;if(be){const fx=Math.max(0,+be.fixed||0),fr=Math.min(.95,Math.max(0,+be.fr||0)),tg=fx>0?Math.ceil(fx/(1-fr)):0;if(tg>0&&(+o.sales||0)>=tg)rhFwQ(R.sh)}}
   const Y=o.cmp;if(Y){const t=+o.sales||0,y=+Y.s||0,N=40,tot=t+y,nt=tot?Math.round(t/tot*N):0;let g='';const mx=(A,B,f)=>`rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*f))})`,P=(r,a)=>(59+r*Math.cos(a)).toFixed(2)+' '+(59+r*Math.sin(a)).toFixed(2);
     for(let k=0;k<N;k++){const a=(k+.12)/N*6.2832-1.5708,a2=(k+.82)/N*6.2832-1.5708,r1=45,r2=57,td=k<nt,c=!tot?'':td?mx([45,212,191],[8,145,178],k/Math.max(1,nt-1)):mx([248,113,113],[190,18,60],(k-nt)/Math.max(1,N-nt-1)*.6),cl=!tot?'off':td?'t':'y';
       g+=`<g class="${cl}${td&&k===nt-1?' lt':''}" style="--i:${k}${c?';--c:'+c:''}"><path d="M${P(r1,a)}L${P(r2,a)}A${r2} ${r2} 0 0 1 ${P(r2,a2)}L${P(r1,a2)}A${r1} ${r1} 0 0 0 ${P(r1,a)}Z"/><path class="hl" d="M${P(r2-1.5,a)}A${r2-1.5} ${r2-1.5} 0 0 1 ${P(r2-1.5,a2)}"/></g>`}
     const pc=y>0?Math.round((t-y)/y*100):null,dq=(o.pcs||0)-(Y.q||0),ds=r2(t-y),u=o.unit||'ที่';
-    F.push(`<div class="rhwf rhwA"><div class="rhring"><svg viewBox="0 0 118 118">${g}</svg><div class="rhrc">${pc==null?(t?'<b class="up">▲ ใหม่</b>':'<b>—</b>'):`<b class="${pc>=0?'up':'dn'}">${pc>=0?'▲':'▼'} ${Math.abs(pc)}%</b>`}<small>เทียบเมื่อวาน<br>เวลาเดียวกัน</small></div></div><div class="rhwt rhcm"><div class="rhcr ct"><i></i><span>วันนี้</span><em><b>${baht(r2(t))}</b><small>${num(o.pcs||0)} ${u}</small></em></div><div class="rhcr cy"><i></i><span>เมื่อวาน <small class="rhat" title="ยอดเมื่อวานถึงเวลานี้">(ถึง ${hm(Y.at)})</small></span><em><b>${baht(r2(y))}</b><small>${num(Y.q||0)} ${u}</small></em></div>${tot?`<div class="rhcd ${ds>=0?'up':'dn'}">${ds>=0?'▲ มากกว่า':'▼ น้อยกว่า'} ${baht(Math.abs(ds))} · ${num(Math.abs(dq))} ${u}</div>`:''}</div></div>`)}
+    F.push(`<div class="rhwf rhwA"><div class="rhring"><svg viewBox="0 0 118 118">${g}</svg><div class="rhrc">${pc==null?(t?'<b class="up">▲ ใหม่</b>':'<b>—</b>'):`<b class="${pc>=0?'up':'dn'}">${pc>=0?'▲':'▼'} ${Math.abs(pc)}%</b>`}<small>เทียบเมื่อวาน<br>เวลาเดียวกัน</small></div></div><div class="rhwt rhcm"><div class="rhcr ct"><i></i><span>วันนี้</span><em><b>${baht(r2(t))}</b><small>${num(o.pcs||0)} ${u}</small></em></div><div class="rhcr cy"><i></i><span>เมื่อวาน <small class="rhat" title="ยอดเมื่อวาน นับถึงชั่วโมงที่ครบแล้ว">(${Y.h==null?'ทั้งวัน':Y.h?String(Y.h-1).padStart(2,'0')+':00–'+String(Y.h).padStart(2,'0')+':00':'ยังไม่ถึงชั่วโมงแรก'})</small></span><em><b>${baht(r2(y))}</b><small>${num(Y.q||0)} ${u}</small></em></div>${tot?`<div class="rhcd ${ds>=0?'up':'dn'}">${ds>=0?'▲ มากกว่า':'▼ น้อยกว่า'} ${baht(Math.abs(ds))} · ${num(Math.abs(dq))} ${u}</div>`:''}</div></div>`)}
   if(R.open&&!R.close){const t1=rhClose(R.sh,R.open),T=rhCText(R.open,t1),C=2*Math.PI*48;F.push(`<div class="rhwf rhwC" data-t0="${R.open}" data-t1="${t1||''}"><svg class="rhclk" viewBox="0 0 110 110"><circle cx="55" cy="55" r="48" class="bg"/>${T.p!=null?`<circle cx="55" cy="55" r="48" class="fg" stroke-dasharray="${(C*T.p).toFixed(1)} 999"/>`:''}<line class="hand" x1="55" y1="55" x2="55" y2="17" style="transform:rotate(${((T.p!=null?T.p:((Date.now()-R.open)/36e5%12)/12)*360).toFixed(1)}deg)"/><circle cx="55" cy="55" r="3.5" fill="#fff"/></svg><div class="rhwt">⏱ เปิดมาแล้ว<br><b class="c rhel">${T.el}</b><br><small class="rhrm">${T.rm}</small>${T.p!=null?`<div class="rhpb"><i style="width:${Math.round(T.p*100)}%"></i></div>`:''}</div></div>`)}
   if(!F.length)return '';const two=F.length>1,fl=two&&S.rhFlip?' fl':'';
   return `<div class="rhw${two?' two':''}${fl}"${two?' data-act="rhFlip" role="button" tabindex="0" aria-label="แตะเพื่อสลับ เทียบเมื่อวาน/เวลาร้าน"':''}><div class="rhwi">${F.map((x,i)=>x.replace('class="rhwf',`class="rhwf f${i}`)).join('')}</div><div class="rhwd">${two?'<i></i><i></i><span>แตะเพื่อสลับ</span>':''}<button type="button" class="rhfb" data-act="rhFw" aria-label="เล่นพลุ">🎆 พลุ</button></div></div>`}
