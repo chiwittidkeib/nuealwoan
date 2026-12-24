@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.24-123451">
+<meta name="app-version" content="2026.12.24-132110">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -2200,6 +2200,17 @@ body.shop-kn .rh-fg .f1 small{color:#15803d}body.shop-kn .rh-fg .f2 small{color:
 .fpsum>div:nth-child(3){background:linear-gradient(160deg,rgba(245,158,11,.2),rgba(217,119,6,.06))!important;border:1px solid rgba(251,191,36,.6);box-shadow:inset 3px 0 0 #f59e0b,0 0 12px rgba(245,158,11,.15)}
 .fpsum>div:nth-child(1) span{color:#86efac;opacity:1}.fpsum>div:nth-child(2) span{color:#7dd3fc;opacity:1}.fpsum>div:nth-child(3) span{color:#fcd34d;opacity:1}.fpsum>div:nth-child(3) b{color:#fbbf24}
 body.shop-kn .fpsum>div:nth-child(1) span{color:#15803d}body.shop-kn .fpsum>div:nth-child(2) span{color:#0369a1}body.shop-kn .fpsum>div:nth-child(3) span,body.shop-kn .fpsum>div:nth-child(3) b{color:#b45309}
+
+/* hero tiles · แบบ B การ์ดไล่สีเต็ม */
+.rh-k3.hb>div,.rh-k3.hb>div.nt.loss{background:linear-gradient(135deg,var(--c),var(--c2));background:linear-gradient(135deg,color-mix(in srgb,var(--c) 88%,#2a1d15),color-mix(in srgb,var(--c2) 80%,#2a1d15))!important;box-shadow:0 6px 16px -6px var(--c),inset 0 1px 0 rgba(255,255,255,.35)!important;color:#fff;border:0!important}
+.rh-k3.hb>div{--c:#e0823f;--c2:#ecbb5c}
+.rh-k3.hb>.ke{--c:#d4679a;--c2:#eaa6c4}
+.rh-k3.hb>.nt{--c:#22a884;--c2:#72d8c2}
+.rh-k3.hb>div.nt.loss{--c:#d94f4f;--c2:#f29090}
+.rh-k3.hb small{color:rgba(255,255,255,.88);opacity:1}
+.rh-k3.hb b,.rh-k3.hb b.ok,.rh-k3.hb b.bad{color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.rh-k3.hb i{color:rgba(255,255,255,.85);opacity:1}
+.rh-k3.hb .nt .ntl{color:#fff}
 </style>
 </head>
 <body><div id="sbar" aria-hidden="true"></div>
@@ -5321,7 +5332,7 @@ function repHero(o){const P=o.pend&&o.pend.n>0?o.pend:null;{const PS=pendSplit(o
   const top=(o.top||[]).slice(0,5),tm=Math.max(1,...top.map(x=>x.s));
   return `<div class="rh">
    <div class="rh-hero rh2${o.side?' rhsplit':''}"><div class="rhL"><span>${esc(o.label||'ยอดขาย')}</span><div class="rh-big"><b>${baht(o.sales)}</b>${d==null?'':`<em class="${d>=0?'up':'dn'}">${d>=0?'▲':'▼'} ${Math.abs(d)}%</em>`}</div><small>${num(o.bills)} บิล${o.pcs?' · '+num(o.pcs)+' '+(o.unit||'ที่'):''} · เฉลี่ย ${baht(Math.round(avg))}/บิล</small>${P?`<div class="rh-pend">⚡ รวมขายด่วนที่ยังไม่บันทึก <b>${baht(P.v)}</b> · ${num(P.n)} ที่</div>`:''}${o.fast==null&&o.unpaid>0?`<div class="rh-pend">⏳ ยังไม่ได้รับเงิน <b>${baht(r2(o.unpaid))}</b></div>`:''}
-    <div class="rh-k3"><div><small>ต้นทุนอาหาร</small><b>${baht(r2(o.cost))}</b></div><div><small>รายจ่ายร้าน</small><b class="bad">${baht(r2(o.exp||0))}</b>${o.expSub?`<i>${o.expSub}</i>`:''}</div><div class="nt${net<0?' loss':''}"><small>${net<0?'🔻':'💎'} กำไรสุทธิ</small><b class="${net>=0?'ok':'bad'}">${net<0?'<em class="ntl">ขาดทุน</em>'+baht(r2(-net)):baht(r2(net))}</b>${o.sales?`<i>${net<0?'ขาดทุน '+Math.abs(Math.round(net/o.sales*100)):Math.round(net/o.sales*100)}% ของยอดขาย</i>`:''}</div></div></div>${o.side?`<div class="rhR">${o.side}</div>`:''}</div>
+    <div class="rh-k3 hb"><div class="kc"><small>🍲 ต้นทุนอาหาร</small><b>${baht(r2(o.cost))}</b></div><div class="ke"><small>🧾 รายจ่ายร้าน</small><b class="bad">${baht(r2(o.exp||0))}</b>${o.expSub?`<i>${o.expSub}</i>`:''}</div><div class="nt${net<0?' loss':''}"><small>${net<0?'🔻':'💎'} กำไรสุทธิ</small><b class="${net>=0?'ok':'bad'}">${net<0?'<em class="ntl">ขาดทุน</em>'+baht(r2(-net)):baht(r2(net))}</b>${o.sales?`<i>${net<0?'ขาดทุน '+Math.abs(Math.round(net/o.sales*100)):Math.round(net/o.sales*100)}% ของยอดขาย</i>`:''}</div></div></div>${o.side?`<div class="rhR">${o.side}</div>`:''}</div>
    ${tot?`<div class="card rh-pay"><div class="rh-h"><h3>💰 เงินอยู่ที่ไหน</h3>${o.drawer!=null?`<span>ลิ้นชักควรมี ${baht(r2(o.drawer))}</span>`:''}</div><div class="rh-bar3"><div class="rb3c">${(()=>{const n=Math.round(cp/2.5);return Array.from({length:40},(_,k)=>`<span class="${k<n?'c':'q'}"></span>`).join('')})()}<i class="rb3m"></i></div><div class="rb3s"><span class="l">💵 ${cp}%</span><span class="m">50%</span><span class="r">📱 ${100-cp}%</span></div></div>${o.flow?flowHtml(o):`<div class="rh-lg"><div><span class="c1"></span><small>เงินสด ${cp}%</small><b>${baht(r2(o.cash))}</b>${pendTag(o.pc,'รอปิดร้าน')}</div><div><span class="c2"></span><small>โอน / สแกน ${100-cp}%</small><b>${baht(r2(o.qr))}</b>${pendTag(o.pq,'ยังไม่กดรับโอน')}</div></div>`}</div>`:''}
    ${(RHHR=o.hm?hrCard(o.hm,o.hr,o.unit||'ที่',o.be):HS.length?`<div class="card rh-hr"><div class="rh-h"><h3>ยอดรายชั่วโมง</h3><span>พีค ${hb+pk}:00 · ${baht(r2(HS[pk]||0))}</span></div><div class="rh-bars">${HS.map((v,i)=>`<i title="${hb+i}:00 · ${baht(r2(v))}" class="${i===pk?'pk':''}" style="height:${Math.max(3,Math.round(v/hm*100))}%"></i>`).join('')}</div><div class="rh-ax"><span>${hb}:00</span><span>${hb+HS.length-1}:00</span></div></div>`:'',RHHR?'':'')}
    ${(RHTOP=top.length?`<div class="card rh-top"><div class="rh-h"><h3>🍜 เมนูขายดี</h3>${o.pcs?`<span>${num(o.pcs)} ${o.unit||'ที่'}</span>`:''}</div>${top.map((x,i)=>`<div class="rh-r"><span class="${i?'':'g'}">${i+1}</span><div><div class="rh-rn"><b>${esc(x.n)}</b><small>${num(x.q)} ${o.unit||'ที่'}</small></div><div class="rh-rb"><i style="width:${Math.round(x.s/tm*100)}%"></i></div></div><b>${baht(r2(x.s))}</b></div>`).join('')}<button type="button" class="rp-more" data-act="rpGo" data-k="menu">ดูทุกเมนู · กำไร · สัดส่วน ▾</button></div>`:'','')}
