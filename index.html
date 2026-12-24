@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.24-091135">
+<meta name="app-version" content="2026.12.24-092107">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -2180,6 +2180,17 @@ body.shop-kn .rb3s .l{color:#15803d!important}body.shop-kn .rb3s .r{color:#0369a
 .prb2 .prb span.pprf{background:linear-gradient(90deg,#2dd4bf,#0891b2)!important}
 .prb2 .prb span.dsc.pro{background:repeating-linear-gradient(135deg,#fcd34d 0 5px,#d97706 5px 10px)!important}
 .prlg i.lgc{background:linear-gradient(90deg,#e11d48,#f97316)}.prlg i.lgp{background:linear-gradient(90deg,#2dd4bf,#0891b2)}
+/* แถบรายเมนู: ไฟ LED ปุ่มนูน 3 มิติ 40 ช่อง */
+.prb2.led{display:grid!important;grid-template-columns:repeat(40,1fr);gap:2px;height:20px!important;background:none!important;-webkit-mask-image:none!important;mask-image:none!important;border-radius:0!important;box-shadow:none!important}
+.prb2.led::after{display:none!important}
+.prb2.led>i{border-radius:3px;background:linear-gradient(180deg,#3a2d26,#1d1512);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 0 #0a0706}
+.prb2.led>i.on{background:var(--c);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(0,0,0,.28),0 2px 0 rgba(0,0,0,.6),0 0 7px var(--c)}
+.prb2.led>i.pr{background:repeating-linear-gradient(135deg,#fcd34d 0 4px,#d97706 4px 8px);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(0,0,0,.28),0 2px 0 rgba(0,0,0,.6),0 0 7px #f59e0b}
+.prb2.led>i.ds{background:repeating-linear-gradient(135deg,#f9a8d4 0 4px,#db2777 4px 8px);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(0,0,0,.28),0 2px 0 rgba(0,0,0,.6),0 0 7px #ec4899}
+@media(max-width:520px){.prb2.led{gap:1.5px;height:16px!important}.prb2.led>i{border-radius:2px}}
+/* โดนัทสัดส่วนเมนู: ไฟ LED 60 ช่อง นูน 3 มิติ */
+.dnt .dseg{filter:saturate(1.25) brightness(1.08)}
+.dnt-l i{border-radius:4px!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(0,0,0,.3),0 0 6px currentColor}
 </style>
 </head>
 <body><div id="sbar" aria-hidden="true"></div>
@@ -3996,6 +4007,10 @@ const priceHist=(st,a0=0)=>{if(!st||!st.id)return [];return (S.purch||[]).filter
 const priceTrend=st=>{const H=priceHist(st);if(H.length<2)return null;const a=H[H.length-2].u,b=H[H.length-1].u;if(!(a>0))return null;const pc=(b-a)/a*100;return Math.abs(pc)<5?null:pc};
 const trendTag=st=>{const pc=priceTrend(st);return pc==null?'':`<span class="ptr ${pc>0?'up':'dn'}" title="ราคาซื้อรอบล่าสุดเทียบรอบก่อน">${pc>0?'▲':'▼'}${num(Math.round(Math.abs(pc)))}%</span>`};
 const dd0=(a,b)=>{const df=a-b,pc=b>0?df/b*100:0;return `<b class="${df>0.005?'up':df<-0.005?'dn':''}">${df>0.005?'▲ +':df<-0.005?'▼ −':''}${baht(Math.abs(Math.round(df*100)/100))} (${df>0?'+':df<0?'−':''}${num(Math.round(Math.abs(pc)*10)/10)}%)</b>`};
+const prLed=(x,mx,t,ds,p)=>{const N=40,r=v=>Math.max(0,Math.round(v/mx*N)),mix=(a,b,f)=>'rgb('+a.map((v,k)=>Math.round(v+(b[k]-v)*f)).join(',')+')';let A=[];
+  if(t==='nc'){const n=Math.max(1,r(x.s));A=Array(n).fill('u')}else{const dv=ds>0.005?Math.min(ds,Math.max(0,x.s-x.c)):0;let nc=r(x.c),nd=dv>0?Math.max(1,r(dv)):0,np=p>0?r(x.c+dv+p)-nc-nd:0;if(x.c>0&&nc===0)nc=1;A=[...Array(nc).fill('c'),...Array(nd).fill(x.pd>=x.dd?'pr':'ds'),...Array(Math.max(0,np)).fill('p')]}
+  A=A.slice(0,N);const cc=A.filter(v=>v==='c').length,pc=A.filter(v=>v==='p').length;let ic=0,ip=0;
+  return Array.from({length:N},(_,k)=>{const v=A[k];if(!v)return '<i></i>';let col='';if(v==='c'){col=mix([225,29,72],[249,115,22],cc>1?ic++/(cc-1):1)}else if(v==='p'){col=mix([45,212,191],[8,145,178],pc>1?ip++/(pc-1):0)}else if(v==='u')col='#f472b6';return `<i class="on ${v}"${col?` style="--c:${col}"`:''}></i>`}).join('')};
 const bxCol=x=>{const st=[[0,[225,29,72]],[30,[249,115,22]],[70,[45,212,191]],[100,[8,145,178]]];for(let i=1;i<st.length;i++)if(x<=st[i][0]){const[a,c1]=st[i-1],[b,c2]=st[i],t=(x-a)/(b-a);return 'rgb('+c1.map((v,k)=>Math.round(v+(c2[k]-v)*t)).join(',')+')'}return 'rgb(8,145,178)'};
 const phCurve=P=>{if(P.length<2)return '';let d=`M${P[0][0].toFixed(2)},${P[0][1].toFixed(2)}`;for(let i=0;i<P.length-1;i++){const p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||p2;d+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(2)},${(p1[1]+(p2[1]-p0[1])/6).toFixed(2)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(2)},${(p2[1]-(p3[1]-p1[1])/6).toFixed(2)} ${p2[0].toFixed(2)},${p2[1].toFixed(2)}`}return d};
 const phAxis=(a,b)=>{const m=Math.max(Math.abs(a),Math.abs(b),1),st=Math.pow(10,Math.floor(Math.log10(m))),mi=st>=100?st/2:0;let lo=Math.max(0,Math.floor(a/st)*st),hi=Math.ceil(b/st)*st;if(hi<=lo){lo=Math.max(0,lo-st);hi=hi+st}if(hi<=lo)hi=lo+st;const t=[],k=mi||st;for(let v=lo;v<=hi+1e-9;v+=k){v=Math.round(v*1e6)/1e6;t.push([v,Math.abs(v/st-Math.round(v/st))<1e-9])}return {lo,hi,t}};
@@ -6026,8 +6041,8 @@ function prDonut(L,tot,title,unit,sub){if(!(tot>0))return '';const top=L.slice(0
   return `<div class="dnt${PRANIM?' anim':''}" data-tot="${esc(baht(tot))}" data-ttl="${esc(title)}"><div class="dnt-c"><svg viewBox="0 0 180 180" role="img" aria-label="${esc(title)}"><defs>
     <filter id="${uid}s" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#3b2314" flood-opacity=".22"/></filter>
     <radialGradient id="${uid}g" cx="50%" cy="50%" r="50%"><stop offset="72%" stop-color="#fff" stop-opacity="0"/><stop offset="80%" stop-color="#fff" stop-opacity=".38"/><stop offset="88%" stop-color="#fff" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".12"/></radialGradient>
-    <linearGradient id="${uid}h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
-    <g transform="rotate(-90 90 90)" filter="url(#${uid}s)">${seg}</g>
+    <linearGradient id="${uid}h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="${uid}m" maskUnits="userSpaceOnUse" x="0" y="0" width="180" height="180"><circle r="${R}" cx="90" cy="90" fill="none" stroke="#fff" stroke-width="24" stroke-dasharray="${(C/60-2.2).toFixed(3)} 2.2"/></mask><radialGradient id="${uid}b" cx="90" cy="90" r="76" gradientUnits="userSpaceOnUse"><stop offset="0.66" stop-color="#000" stop-opacity=".35"/><stop offset="0.7" stop-color="#000" stop-opacity=".12"/><stop offset="0.8" stop-color="#fff" stop-opacity="0"/><stop offset="0.93" stop-color="#fff" stop-opacity=".55"/><stop offset="0.97" stop-color="#fff" stop-opacity=".15"/></radialGradient></defs>
+    <g transform="rotate(-90 90 90)" filter="url(#${uid}s)"><g mask="url(#${uid}m)">${seg}<circle r="${R}" cx="90" cy="90" fill="none" stroke="url(#${uid}b)" stroke-width="24" pointer-events="none"/></g></g>
     <circle cx="90" cy="90" r="74" fill="url(#${uid}g)" pointer-events="none"/>
     <g class="dsheen" pointer-events="none"><circle r="${R}" cx="90" cy="90" fill="none" stroke="url(#${uid}h)" stroke-width="24" stroke-dasharray="34 ${(C-34).toFixed(2)}" opacity=".55"/></g></svg>
     <div class="dnt-in"><small>${esc(title)}</small><b${PRANIM?cntB(tot):''}>${baht(tot)}</b></div></div>
@@ -6067,7 +6082,7 @@ function prItems(I0,raw){const g=raw?'all':prGrp(),hasCs=I0.some(x=>x.cs),cf=has
    <div class="pri">${L.map((x,i)=>{const ds=DS(x),net=x.s-ds,p=net-x.c,pc=net>0?Math.round(p/net*100):0,t=st(x),rk=i<3?['🥇','🥈','🥉'][i]:'#'+(i+1);return `<div class="prr prr2${t?' '+t:''}" data-pn="${esc(x.n)}" style="--d:${Math.min(i*60,700)}ms" title="${esc(x.n)} · ขาย ${x.q} · ยอด ${baht(x.s)} · ต้นทุน ${baht(x.c)} · กำไร ${baht(p)}">
      <span class="prk2">${rk}</span>
      <div class="prn"><b>${esc(x.n)}${x.cs?' <small class="csb">📦 ฝากขาย</small>':''}${top&&top.n===x.n&&k!=='q'?' <small class="hot">ขายดี</small>':''}</b><span class="muted">${num(x.q)} ${x.dk?'ขวด':isKn()?'ที่':isPo()?'กล่อง':'ชาม'} · ทุน ${baht(x.c)}</span>${prBE(x)}${x.n==='(เมนูถูกลบ)'&&fpCan()?`<button type="button" class="btn sm ghrm" data-act="ghostRm">↪ ย้ายไปรายได้อื่นๆ</button>`:''}</div>
-     <div class="prb2"><div class="prb">${t==='nc'?`<span class="unk" style="width:${x.s/mx*100}%;--uc:${DCOL[x.n]||PROTH}"></span>`:`<span class="pcst" style="width:${x.c/mx*100}%;background:linear-gradient(90deg,#f6915f,${PRC.c})"></span>${ds>0.005?`<span class="dsc${x.pd>=x.dd?' pro':''}" style="width:${Math.min(ds,Math.max(0,x.s-x.c))/mx*100}%" title="${x.pd>=x.dd?'โปรโมชั่น':'ส่วนลด'} −${baht(ds)}"></span>`:''}${p>0?`<span class="pprf" style="width:${p/mx*100}%;background:linear-gradient(90deg,#3cc795,${PRC.p})"></span>`:''}`}</div></div>
+     <div class="prb2 led">${prLed(x,mx,t,ds,p)}</div>
      <div class="prv"><b${PRANIM?cntB(net):''}>${baht(net)}</b>${ds>0.005?`<small class="dscl">${x.s>net?'<s>'+baht(x.s)+'</s> ':''}${x.pd>0.005?'🎁 โปร −'+baht(x.pd):''}${x.pd>0.005&&x.dd>0.005?' · ':''}${x.dd>0.005?'🏷️ ส่วนลด −'+baht(x.dd):''}</small>`:''}<small>กำไร <b style="color:${p>0&&!t?'#1a8a5c':t?'var(--muted)':'var(--chili)'}">${t==='nc'?'?':baht(p)}</b> ${pill(x,pc)}</small></div></div>`}).join('')||'<div class="empty"><b>ยังไม่มียอดในช่วงนี้</b></div>'}</div>
    ${nc||eq?`<div class="prwarn"><span>⚠️ ${nc?`<b>${nc}</b> เมนูยังไม่ใส่ต้นทุน (กำไรจะสูงเกินจริง)`:''}${nc&&eq?' · ':''}${eq?`<b>${eq}</b> เมนูต้นทุนเท่าราคาขาย`:''} — แก้ที่แท็บ เมนู → ช่อง "ต้นทุน"${cpPlan()?'':' หรือบันทึก 🧮 ต้นทุนเฉลี่ยต่อรอบ'}</span><button class="btn sm" data-act="tab" data-v="menu" type="button">ไปหน้าเมนู</button></div>`:''}`}
 function prExp(t0,t1){if(!can('expenses'))return '';const P=x=>x.shop==='po'&&x.at>=t0&&x.at<t1,G={};(S.exp||[]).filter(P).forEach(x=>{const c=x.waste?WASTE_CAT:(x.cat||'อื่นๆ');G[c]=(G[c]||0)+(+x.amount||0)});
